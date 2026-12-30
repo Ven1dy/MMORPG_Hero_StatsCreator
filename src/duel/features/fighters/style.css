@@ -1,0 +1,105 @@
+/* Панели бойцов */
+
+.dnote button {
+  min-height: 44px;
+  min-width: 48px;
+  padding: 4px 10px;
+  border: 1px solid #6d8b91;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #1f434c, #0f262c);
+}
+
+.dnote button {
+  color: #ffe3a6;
+}
+
+.dp {
+  display: grid;
+  gap: 12px;
+}
+
+.dp .ccl {
+  height: 112px;
+}
+
+.dp .ccl b {
+  font-size: 19px;
+}
+
+.dp .kch {
+  margin-top: 0;
+}
+
+.dnote {
+  font-size: 15px;
+  line-height: 1.35;
+  color: #d5dfdc;
+}
+
+.dnote b {
+  color: #ffd98a;
+}
+
+.dst {
+  list-style: none;
+  margin: 0;
+  padding: 10px 0 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px 16px;
+  border-top: 1px solid #5f929b55;
+  font-size: 15px;
+}
+
+.dst li {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  color: #c9d6d4;
+}
+
+.dst b {
+  color: #fff;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.own {
+  border-top: 1px solid #5f929b55;
+  padding-top: 8px;
+}
+
+.own .iq {
+  gap: 1px;
+}
+
+.own .iq svg {
+  width: 20px;
+}
+
+.own label b {
+  font-size: 26px;
+}
+
+@media (max-width: 760px) {
+  .dp {
+    padding: 10px;
+  }
+  .dp .ccl {
+    height: 84px;
+  }
+  .dp .ccl b {
+    font-size: 14.5px;
+  }
+  .dp .ccls {
+    gap: 4px;
+  }
+}
+
+@media (max-width: 430px) {
+  .dp .ccl {
+    height: 104px;
+  }
+  .dp .ccl b {
+    font-size: 18px;
+  }
+}

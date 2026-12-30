@@ -1,0 +1,80 @@
+/* Путь 1-50: полосы силы вещей */
+
+.pow {
+  display: grid;
+  gap: 11px;
+  margin-top: 22px;
+}
+
+.prow {
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr) 270px;
+  gap: 16px;
+  align-items: center;
+}
+
+.prow b {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.prow b i {
+  font-size: 29px;
+  width: 34px;
+  text-align: center;
+  color: #a3221f;
+}
+
+.trk {
+  height: 32px;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #5d3f1f, #8c673a);
+  position: relative;
+  box-shadow: inset 0 3px 7px #000a, 0 1px 0 #fff7;
+}
+
+.trk span {
+  position: absolute;
+  inset-block: 3px;
+  min-width: 9px;
+  display: block;
+  border-radius: 4px;
+  transition: left 0.25s, width 0.25s;
+  box-shadow: inset 0 0 0 1px #0009, 0 1px 3px #0009;
+}
+
+.trk span::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #ffffffb3 4%, #fff2 44%, #0000 50%, #0005);
+}
+
+.prow.off {
+  opacity: 0.66;
+}
+
+@media (max-width: 860px) {
+  .prow {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 12px;
+  }
+  .prow .trk {
+    grid-column: 1/-1;
+    order: 3;
+  }
+  .prow > span {
+    text-align: right;
+  }
+}
+
+@media (max-width: 700px) {
+  .prow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .prow > span {
+    text-align: left;
+  }
+}

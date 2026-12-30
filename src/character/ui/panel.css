@@ -1,0 +1,41 @@
+/* Темная панель с золотой каймой и ромбами */
+
+.gp {
+  position: relative;
+  background: linear-gradient(180deg, #0f2329e8, #070f12ed);
+  border: 1px solid #c0914c;
+  box-shadow:
+    inset 0 0 0 3px #060d10,
+    inset 0 0 0 4px #c0914c59,
+    inset 0 1px 40px #1f4650a6,
+    0 18px 40px #000b;
+  padding: 16px;
+}
+
+.gp::before,
+.gp::after {
+  content: "";
+  position: absolute;
+  width: 13px;
+  height: 13px;
+  rotate: 45deg;
+  background: linear-gradient(135deg, #fff0c4, #b27f38 60%, #5f3d17);
+  box-shadow: 0 0 0 2px #0a0f10;
+  pointer-events: none;
+}
+
+.gp::before {
+  left: calc(50% - 6px);
+  top: -7px;
+}
+
+.gp::after {
+  left: calc(50% - 6px);
+  bottom: -7px;
+}
+
+@media (max-width: 760px) {
+  .gp {
+    padding: 14px 12px;
+  }
+}

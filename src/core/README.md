@@ -1,0 +1,27 @@
+# Общее ядро
+
+Мелочи, которыми пользуются все части сайта: доступ к элементам, числа по-русски, запись в браузер, загрузка Three.js. Ядро ни от кого не зависит.
+
+## Как править
+
+- Сюда попадает только то, что нужно хотя бы двум частям сайта.
+- Версия Three.js записана в `three.js`. Код рассчитан на r152: в версиях после r160 сборки `three.min.js` нет.
+
+<!-- index:start -->
+
+## Файлы
+
+| Файл | Что внутри | Строк |
+| --- | --- | ---: |
+| [dom.js](dom.js) | Короткий доступ к элементам страницы. | 18 |
+| [math.js](math.js) | Мелкая математика, общая для всех разделов. | 10 |
+| [motion.js](motion.js) | Системная настройка «меньше движения». | 6 |
+| [runes.js](runes.js) | Десять рун, контуры в поле 5 x 10. | 16 |
+| [storage.js](storage.js) | Память браузера: чтение и запись JSON без падений. | 20 |
+| [text.js](text.js) | Числа и слова по-русски. | 21 |
+| [three.js](three.js) | Загрузка Three.js r152 с CDN. | 14 |
+
+## Нужна для
+
+[Числа баланса](../balance/README.md), [Вкладка «Герой»](../character/README.md), [Раздел «Вещи с боссов»](../character/features/boss-items/README.md), [Раздел «Три класса рядом»](../character/features/class-compare/README.md), [Раздел спутников](../character/features/companions/README.md), [Раздел «Пять характеристик»](../character/features/five-stats/README.md), [Раздел «Как растет вещь»](../character/features/growth/README.md), [Первый экран героя](../character/features/hero-screen/README.md), [Карточка вещи героя](../character/features/item-card/README.md), [Раздел «Восстановление»](../character/features/regen/README.md), [Раздел «Все доп. характеристики»](../character/features/secondary-list/README.md), [Раздел «Сеты»](../character/features/sets/README.md), [Панель характеристик](../character/features/stats-panel/README.md), [Раздел «Оружие 50 уровня»](../character/features/weapons/README.md), [Расчет героя](../character/rules/README.md), [Вкладка «Арена»](../duel/README.md), [Расчет боя](../duel/engine/README.md), [Показ боя](../duel/features/arena/README.md), [Карта баланса](../duel/features/balance-map/README.md), [Панели бойцов](../duel/features/fighters/README.md), [Правила боя словами](../duel/features/rulebook/README.md), [Проверка на тысячах боев](../duel/features/tests/README.md), [Мастерская](../duel/features/workshop/README.md), [Планировщик](../planner/README.md), [Раздел «Решено»](../planner/features/decisions/README.md), [Раздел «Персонаж»](../planner/features/gear/README.md), [Раздел «Качество»](../planner/features/hero/README.md), [3D-предмет первого экрана](../planner/features/hero/scene3d/README.md), [Раздел «Профессии»](../planner/features/professions/README.md), [Раздел «Открытые вопросы»](../planner/features/questions/README.md), [Раздел «Путь 1-50»](../planner/features/road/README.md), [Раздел «Симулятор лута»](../planner/features/simulator/README.md), [Раздел «Источники»](../planner/features/sources/README.md), [Раздел «Возвышение»](../planner/features/upgrade/README.md), [Правила планировщика](../planner/rules/README.md), [3D-сцена героя](../stage3d/README.md)
+<!-- index:end -->

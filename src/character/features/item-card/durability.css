@@ -1,0 +1,80 @@
+/* Карточка вещи: прочность и собранный сет */
+
+.dur {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #c0914c59;
+  font-size: 15px;
+  line-height: 1.3;
+}
+
+.dur span {
+  display: flex;
+  justify-content: space-between;
+}
+
+.dur i {
+  display: block;
+  height: 9px;
+  margin: 5px 0;
+  background: #04090b;
+  border-radius: 3px;
+  overflow: hidden;
+  box-shadow: inset 0 2px 4px #000;
+}
+
+.dur u {
+  display: block;
+  height: 100%;
+  background: linear-gradient(180deg, #fff0c4, #c08a3d);
+  transition: width 0.3s;
+}
+
+.dur small {
+  color: var(--mute);
+  font-size: 14px;
+}
+
+.dur.zero {
+  color: #ff9d8f;
+}
+
+.dur.zero small {
+  color: #ffb0a0;
+}
+
+.dur div {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.dur button {
+  min-height: 44px;
+  padding: 4px 10px;
+  border: 1px solid #6d8b91;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #1f434c, #0f262c);
+  font-size: 14.5px;
+}
+
+.dur button:hover:not(:disabled) {
+  filter: brightness(1.25);
+}
+
+.dur button:disabled {
+  opacity: 0.45;
+}
+
+.iset {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #c0914c59;
+  font-size: 14.5px;
+  line-height: 1.3;
+}
+
+.iset > b {
+  color: color-mix(in srgb, var(--k) 75%, #fff);
+}

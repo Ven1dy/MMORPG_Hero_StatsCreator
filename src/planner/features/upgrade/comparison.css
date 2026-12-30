@@ -1,0 +1,82 @@
+/* Возвышение: было, стало и что изменилось */
+
+.cmp {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr);
+  gap: 8px;
+  text-align: center;
+  align-items: start;
+  margin-top: 14px;
+}
+
+.cmp .slot {
+  width: 104px;
+  margin: 0 auto 10px;
+  font-size: 60px;
+}
+
+.cmp > svg {
+  width: 44px;
+  margin-top: 32px;
+}
+
+.cmp b {
+  display: block;
+  font: 400 21px/1.12 Forum, serif;
+  color: color-mix(in srgb, var(--c) 78%, #fff);
+  text-shadow: 0 1px 3px #000;
+}
+
+.diff {
+  display: grid;
+  gap: 5px;
+  margin-top: 18px;
+}
+
+.diff div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 62px;
+  gap: 12px;
+  align-items: center;
+  padding: 6px 11px;
+  border-radius: 7px;
+  background: #070f12b3;
+  line-height: 1.2;
+  box-shadow: inset 0 2px 5px #000, 0 1px 0 #9fd0d833;
+}
+
+.diff span:nth-child(2) {
+  color: var(--mute);
+  font-variant-numeric: lining-nums tabular-nums;
+  white-space: nowrap;
+}
+
+.diff b {
+  color: #fff;
+}
+
+.diff em {
+  font-style: normal;
+  font-weight: 700;
+  color: #8be07a;
+  text-align: right;
+}
+
+.diff .st {
+  font-size: 20px;
+  padding-block: 10px;
+}
+
+.diff .st b {
+  font: 400 32px/1 Forum, serif;
+}
+
+@media (max-width: 700px) {
+  .cmp .slot {
+    width: 84px;
+    font-size: 48px;
+  }
+  .cmp > svg {
+    margin-top: 22px;
+  }
+}

@@ -1,0 +1,10 @@
+/* Отключение анимации по настройке системы */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

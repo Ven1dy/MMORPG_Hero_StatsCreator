@@ -1,0 +1,38 @@
+/* Вкладка «Герой»: показ вкладки и фон разделов */
+
+#char {
+  display: none;
+  --ac: #ff8a3d;
+}
+
+.charon #char {
+  display: block;
+}
+
+.charon main,
+.charon > footer {
+  position: absolute;
+  width: 100%;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
+
+#char h3 {
+  font-family: Forum, "Palatino Linotype", serif;
+  font-weight: 400;
+}
+
+.cband {
+  --light:
+    radial-gradient(50% 480px at 16% 0, color-mix(in srgb, var(--ac) 26%, transparent), transparent),
+    radial-gradient(44% 460px at 90% 12%, #ffb65a2b, transparent),
+    linear-gradient(180deg, #050b0dbf, #050b0d99 50%, #050b0dd9);
+  background-color: #0f2024;
+}
+
+.cband:nth-of-type(odd) {
+  --light:
+    radial-gradient(54% 520px at 84% 0, color-mix(in srgb, var(--ac) 28%, transparent), transparent),
+    linear-gradient(180deg, #070f128c, #070f12bd);
+}

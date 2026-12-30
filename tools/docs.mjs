@@ -1,0 +1,84 @@
+/**
+ * Указатели: node tools/docs.mjs
+ * Собирает docs/INDEX.md и таблицы файлов в README.md каждой папки из первых комментариев файлов.
+ * С ключом --check ничего не пишет, только сообщает, что указатель устарел.
+ */
+import { existsSync, writeFileSync } from 'node:fs';
+import { dirname, posix } from 'node:path';
+import { ROOT, headerOf, importsOf, listFiles, read } from './lib/project.mjs';
+
+const CHECK = process.argv.includes('--check');
+const START = '<!-- index:start -->';
+const END = '<!-- index:end -->';
+
+const all = listFiles('src');
+const files = all
+  .filter(f => /\.(js|css)$/.test(f))
+  .map(path => {
+    const source = read(path);
+    return { path, title: headerOf(source), lines: source.split('\n').length - 1, imports: path.endsWith('.js') ? importsOf(path, source) : [] };
+  });
+const readmes = all.filter(f => f.endsWith('/README.md'));
+
+/* Папка с README, которой принадлежит файл */
+const homes = readmes.map(f => dirname(f)).sort((a, b) => b.length - a.length);
+const homeOf = path => homes.find(d => path.startsWith(d + '/'));
+const titleOf = home => read(`${home}/README.md`).match(/^# (.+)/)?.[1] ?? home;
+const cell = text => text.replace(/\|/g, '\\|');
+const link = (from, home) => `[${titleOf(home)}](${posix.relative(from, home)}/README.md)`;
+
+/* Связи между папками считаются по импортам */
+const uses = new Map(homes.map(h => [h, new Set()]));
+for (const f of files)
+  for (const i of f.imports) {
+    const from = homeOf(f.path);
+    const to = homeOf(i.file);
+    if (from && to && from !== to) uses.get(from).add(to);
+  }
+
+function folderIndex(home) {
+  const rows = files.filter(f => homeOf(f.path) === home).map(f => `| [${posix.relative(home, f.path)}](${posix.relative(home, f.path)}) | ${cell(f.title)} | ${f.lines} |`);
+  const inside = homes.filter(h => dirname(h) === home || (h.startsWith(home + '/') && homeOf(dirname(h) + '/x') === home)).sort();
+  const needs = [...uses.get(home)].filter(h => !inside.includes(h)).sort();
+  const neededBy = homes.filter(h => uses.get(h).has(home) && !inside.includes(h)).sort();
+  const parts = [];
+  if (inside.length) parts.push('## Папки внутри', '', ...inside.map(h => `- ${link(home, h)}`), '');
+  if (rows.length) parts.push('## Файлы', '', '| Файл | Что внутри | Строк |', '| --- | --- | ---: |', ...rows, '');
+  if (needs.length) parts.push('## Берет из', '', needs.map(h => link(home, h)).join(', '), '');
+  if (neededBy.length) parts.push('## Нужна для', '', neededBy.map(h => link(home, h)).join(', '), '');
+  return ['', ...parts].join('\n');
+}
+
+function wholeIndex() {
+  const out = ['# Указатель файлов', '', 'Собирается командой `npm run docs` из первых комментариев файлов. Руками не правится.', ''];
+  const sorted = [...homes].sort();
+  out.push('## Папки', '', ...sorted.map(h => `${'  '.repeat(h.split('/').length - 2)}- [${titleOf(h)}](../${h}/README.md): \`${h}\``), '');
+  const groups = [['src', files.filter(f => !homeOf(f.path))], ...sorted.map(h => [h, files.filter(f => homeOf(f.path) === h)])];
+  for (const [home, list] of groups) {
+    if (!list.length) continue;
+    out.push(`## ${home === 'src' ? 'Корень src' : titleOf(home)}`, '', '| Файл | Что внутри | Строк |', '| --- | --- | ---: |');
+    out.push(...list.map(f => `| [${posix.relative(home, f.path)}](../${f.path}) | ${cell(f.title)} | ${f.lines} |`), '');
+  }
+  return out.join('\n');
+}
+
+const stale = [];
+function save(path, text) {
+  if (existsSync(`${ROOT}/${path}`) && read(path) === text) return;
+  stale.push(path);
+  if (!CHECK) writeFileSync(`${ROOT}/${path}`, text);
+}
+
+for (const path of readmes) {
+  const text = read(path);
+  const [before, rest] = text.split(START);
+  if (rest === undefined) throw new Error(`В ${path} нет метки ${START}`);
+  save(path, before + START + '\n' + folderIndex(dirname(path)) + END + rest.split(END)[1]);
+}
+save('docs/INDEX.md', wholeIndex());
+
+if (!stale.length) console.log(`Указатели в порядке, файлов: ${files.length}`);
+else if (CHECK) {
+  console.error(`Устарели: ${stale.join(', ')}. Запусти npm run docs`);
+  process.exitCode = 1;
+} else console.log(`Обновлено: ${stale.length}, файлов в указателе: ${files.length}`);

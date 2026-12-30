@@ -1,0 +1,95 @@
+/* Мастерская: липкая полоса с итогом */
+
+.wbar {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto auto;
+  gap: 14px;
+  align-items: center;
+  margin: 20px -14px 0;
+  padding: 10px 14px;
+  background: linear-gradient(180deg, #16313af7, #08131700 0), #0a171bf7;
+  border: 1px solid #c0914c;
+  box-shadow: 0 -14px 30px #000b, inset 0 0 0 3px #060d10;
+}
+
+.wres {
+  display: grid;
+  grid-template-columns: auto minmax(60px, 1fr) auto;
+  gap: 2px 12px;
+  align-items: center;
+}
+
+.wres b {
+  font: 400 27px/1 Forum, serif;
+  color: #fff;
+}
+
+.wres i {
+  position: relative;
+  display: flex;
+  height: 20px;
+  border: 1px solid #c0914c;
+}
+
+.wres u {
+  background-color: var(--c);
+  transition: width 0.3s;
+}
+
+.wres s {
+  flex: 1;
+  background-color: var(--c);
+}
+
+.wres u,
+.wres s {
+  background-image: linear-gradient(180deg, #fff6, #fff0 45%, #0006);
+}
+
+.wres em {
+  position: absolute;
+  top: -6px;
+  bottom: -6px;
+  width: 3px;
+  margin-left: -1px;
+  background: #fff;
+  box-shadow: 0 0 4px #000;
+}
+
+.wres small {
+  grid-column: 1/-1;
+  font-size: 14.5px;
+  color: #c9d6d4;
+}
+
+.sm {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .wbar {
+    grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr);
+    gap: 8px;
+    margin-inline: -8px;
+    padding: 8px 10px;
+  }
+  .wres {
+    grid-column: 1/-1;
+  }
+  .wres b {
+    font-size: 22px;
+  }
+  .wbar .lg {
+    display: none;
+  }
+  .wbar .sm {
+    display: inline;
+  }
+  .wbar .btn {
+    min-width: 0;
+    padding-inline: 8px;
+  }
+}

@@ -1,0 +1,57 @@
+/* Сумка, журнал и кнопки «продать все» */
+
+#log {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  font-size: 15.5px;
+  display: grid;
+  gap: 5px;
+  align-content: start;
+  height: 124px;
+  overflow: hidden;
+  color: var(--mute);
+}
+
+#log li:first-child {
+  color: #fff;
+}
+
+.baghead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+#bag {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.bulk {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.bulk .btn {
+  flex: 1 1 200px;
+  padding-inline: 10px;
+}
+
+@media (max-width: 1080px) {
+  #log {
+    height: auto;
+    max-height: 96px;
+  }
+}
+
+@media (max-width: 560px) {
+  #bag {
+    gap: 5px;
+  }
+}

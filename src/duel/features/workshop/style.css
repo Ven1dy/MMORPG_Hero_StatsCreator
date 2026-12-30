@@ -1,0 +1,122 @@
+/* Мастерская: поиск, вкладки и карточки */
+
+#shop {
+  scroll-margin-top: 56px;
+}
+
+.wtools {
+  display: grid;
+  gap: 10px;
+  margin-top: 26px;
+}
+
+#wq {
+  width: min(100%, 420px);
+  min-height: 48px;
+  padding: 0 14px;
+  font: inherit;
+  color: #fff;
+  background: #04090be0;
+  border: 1px solid #c0914c;
+  border-radius: 4px;
+}
+
+#wq::placeholder {
+  color: #9fb0ae;
+}
+
+.wtabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.wtabs button {
+  min-height: 44px;
+  padding: 6px 14px;
+  border: 1px solid #6d8b91;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #1f434c, #0f262c);
+}
+
+.wtabs button:hover {
+  filter: brightness(1.25);
+}
+
+.wtabs [aria-pressed=true] {
+  background: linear-gradient(180deg, #ffeebf, #e8bd6c 46%, #c58d3d);
+  color: #281606;
+  border-color: #3b2408;
+  font-weight: 700;
+}
+
+.wcl button {
+  min-height: 40px;
+  border-style: dashed;
+}
+
+.wnote {
+  color: var(--mute);
+  margin-top: 12px;
+  min-height: 1.5em;
+}
+
+.wgrid2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr));
+  gap: 18px;
+  margin-top: 10px;
+  align-items: start;
+}
+
+.wc0 {
+  padding: 14px 14px 10px;
+}
+
+.wc0 h3 {
+  font-size: 24px;
+  line-height: 1.1;
+  color: color-mix(in srgb, var(--c) 75%, #fff);
+  margin-bottom: 4px;
+}
+
+.wio {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-top: 18px;
+}
+
+.wio p {
+  flex: 1 1 260px;
+  color: #ffe3a6;
+}
+
+.wtext {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+  margin-top: 12px;
+}
+
+.wtext textarea {
+  width: 100%;
+  font: 15px/1.4 ui-monospace, Menlo, monospace;
+  color: #fff;
+  background: #04090be0;
+  border: 1px solid #c0914c;
+  padding: 10px;
+}
+
+@media (max-width: 760px) {
+  .wtabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin-inline: -12px;
+    padding: 2px 12px 6px;
+  }
+  .wtabs button {
+    flex: none;
+  }
+}

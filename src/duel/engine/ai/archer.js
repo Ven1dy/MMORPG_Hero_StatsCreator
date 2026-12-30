@@ -1,0 +1,65 @@
+/**
+ * Как дерется лучник: держит дистанцию, целится, стреляет.
+ */
+import { EFFECTS } from '../../../character/data/game.js';
+import { clamp } from '../../../core/math.js';
+import { distance, enemyOf, logEvent } from '../battle-log.js';
+import { slow } from '../control.js';
+import { attackRate, isReady, move, payMana, startCooldown } from '../resources.js';
+import { SKILLS } from '../skills.js';
+import { strike } from '../strike.js';
+
+export function actArcher(battle, f) {
+  const e = enemyOf(battle, f),
+    a = f.d,
+    D = distance(battle),
+    dir = Math.sign(e.x - f.x) || 1,
+    k = SKILLS.a;
+  if (D < 6 && isReady(battle, f, 'back') && f.root <= battle.time && payMana(battle, f, k.back[5])) {
+    startCooldown(battle, f, 'back', k.back[1]);
+    let to = f.x - dir * k.back[2];
+    if (to < -12 || to > 32) to = f.x + dir * (k.back[2] + 3);
+    f.x = clamp(to, -12, 32);
+    slow(battle, e, k.back[3], k.back[4]);
+    if (a.B.legs) e.stun = Math.max(e.stun, battle.time + EFFECTS.bale);
+    logEvent(battle, f, 'jump', 0, { n: k.back[0] });
+    f.atkT = Math.max(f.atkT, battle.time + 0.35);
+    return;
+  }
+  if (D > k.hit[1]) {
+    move(battle, f, dir);
+    return;
+  }
+  if (a.S(2, 5) && D < 20) move(battle, f, f.x - dir * 2 > -12 && f.x - dir * 2 < 32 ? -dir : 0, 0.5);
+  if (a.S(0, 6) && battle.time >= f.treeT) {
+    f.treeT = battle.time + EFFECTS.ta0e;
+    e.root = battle.time + EFFECTS.ta0t;
+    e.pois.push({ t: battle.time + 4, d: a.atk * 0.1 });
+    logEvent(battle, f, 'ctl', 2, { n: 'Живая чаща' });
+  }
+  if (isReady(battle, f, 'aim') && battle.time >= f.atkT - 0.1 && payMana(battle, f, k.aim[3])) {
+    startCooldown(battle, f, 'aim', k.aim[1]);
+    f.atkT = battle.time + (k.aim[4] * 100) / a.v.as + 0.25;
+    f.cast = {
+      t: battle.time + (k.aim[4] * 100) / a.v.as,
+      n: k.aim[0],
+      f: () => {
+        if (a.B.bracers)
+          for (let i = 0; i < 3; i++)
+            strike(battle, f, (k.aim[2] * EFFECTS.babr) / 100, k.aim[0], { k: 'aim' });
+        else strike(battle, f, k.aim[2], k.aim[0], { k: 'aim' });
+      },
+    };
+    return;
+  }
+  if (battle.time >= f.atkT) {
+    f.n++;
+    strike(battle, f, k.hit[2] / a.sp, k.hit[0]);
+    if (a.tr && f.n % EFFECTS.tan === 0)
+      strike(battle, f, EFFECTS.tav / 100, 'Огненный дракон', { sure: 1, k: 'aim' });
+    if (a.S(2, 5) && f.n % EFFECTS.ta2n === 0 && e.root <= battle.time) {
+      e.x = clamp(e.x + dir * EFFECTS.ta2m, -12, 32);
+    }
+    f.atkT = battle.time + 1 / attackRate(battle, f);
+  }
+}

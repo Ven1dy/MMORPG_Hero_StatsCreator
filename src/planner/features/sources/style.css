@@ -1,0 +1,96 @@
+/* Источники: строки таблицы «откуда какое качество» */
+
+#src {
+  background-color: #15292d;
+  --light:
+    radial-gradient(60% 420px at 14% 0, #ffb65a3d, transparent),
+    radial-gradient(60% 420px at 88% 0, #ffb65a2e, transparent),
+    linear-gradient(180deg, #070f1266, #070f12b8);
+}
+
+.mx {
+  margin-top: 30px;
+  display: grid;
+  gap: 9px;
+}
+
+.mrow {
+  display: grid;
+  grid-template-columns: minmax(0, 284px) minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+  padding: 9px 14px;
+  text-align: left;
+  width: 100%;
+  border-radius: 9px;
+  border: 1px solid #081215;
+  box-shadow: inset 0 1px 0 #a9dbe04d, inset 0 -4px 8px #0007, 0 8px 16px -4px #000c;
+  transition: filter 0.15s;
+}
+
+.mrow:hover {
+  filter: brightness(1.18);
+}
+
+.mrow[aria-pressed=true] {
+  box-shadow:
+    inset 0 0 0 2px #f0c878,
+    inset 0 0 34px #e8b45c40,
+    0 0 26px #e8b45c38,
+    0 8px 16px -4px #000c;
+}
+
+.mname {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+.mname i {
+  font-size: 40px;
+  color: #e9bd70;
+  width: 46px;
+  text-align: center;
+  flex: none;
+}
+
+.mname b {
+  display: block;
+  font-size: 19.5px;
+  line-height: 1.2;
+  text-shadow: 0 1px 3px #000;
+}
+
+.mhead {
+  display: grid;
+  grid-template-columns: minmax(0, 284px) minmax(0, 1fr);
+  gap: 14px;
+  padding: 0 14px;
+  color: var(--mute);
+  font-size: 14px;
+  align-items: end;
+  text-shadow: 0 1px 2px #000;
+}
+
+.mhead .cells span {
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 860px) {
+  .mrow,
+  .mhead {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 9px;
+  }
+  .mhead > :first-child {
+    display: none;
+  }
+}
+
+@media (max-width: 700px) {
+  .mhead {
+    display: none;
+  }
+}

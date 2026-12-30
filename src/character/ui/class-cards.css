@@ -1,0 +1,65 @@
+/* Выбор класса: три портрета */
+
+.ccls {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.ccl {
+  position: relative;
+  height: 148px;
+  border: 1px solid #7d5b2c;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 30%, color-mix(in srgb, var(--c) 55%, #0a1417), #070f12 80%);
+  box-shadow: inset 0 0 0 3px #060d10, 0 8px 18px #000a;
+  transition: filter 0.2s, transform 0.2s;
+}
+
+.ccl::before {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  background: var(--im) 50% 4%/250% no-repeat;
+  filter: saturate(0.45) brightness(0.62);
+  transition: filter 0.25s, transform 0.4s;
+}
+
+.ccl:hover::before {
+  transform: scale(1.06);
+  filter: none;
+}
+
+.ccl[aria-pressed=true] {
+  border-color: #ffe3a0;
+  box-shadow:
+    inset 0 0 0 3px #060d10,
+    inset 0 0 0 4px var(--c),
+    0 0 30px color-mix(in srgb, var(--c) 60%, transparent);
+}
+
+.ccl[aria-pressed=true]::before {
+  filter: none;
+}
+
+.ccl span {
+  position: absolute;
+  inset: auto 3px 3px;
+  padding: 26px 2px 6px;
+  display: grid;
+  justify-items: center;
+  font-size: 13px;
+  line-height: 1.1;
+  color: #dfe8e4;
+  background: linear-gradient(0deg, #04090bf2 45%, transparent);
+  text-shadow: 0 1px 3px #000;
+}
+
+.ccl b {
+  font: 400 22px/1.1 Forum, serif;
+  color: #fff;
+}
+
+.ccl .gi {
+  display: none;
+}

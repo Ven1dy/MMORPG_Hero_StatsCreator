@@ -1,0 +1,17 @@
+/* Цвета и общие переменные */
+
+:root {
+  --deep: #070f12;
+  --night: #0d1d21;
+  --stone: #17323a;
+  --stone2: #22464f;
+  --line: #416a73;
+  --bone: #f7eeda;
+  --mute: #bccbc6;
+  --brass: #e0b870;
+  --parch: #e8d4a4;
+  --ink: #2a1a0e;
+  --wax: #a3221f;
+  --q: #ff8f33;
+  --gold: linear-gradient(180deg, #fff3cf 0, #eecb84 28%, #b27f38 58%, #e9c27a 80%, #8a5c25 100%);
+}

@@ -1,0 +1,11 @@
+/* Пометка «герой считается по твоим числам» */
+
+.crul {
+  grid-column: 1/-1;
+  color: #ffd98a;
+  font-size: 15.5px;
+}
+
+.crul a {
+  color: #fff;
+}

@@ -1,0 +1,140 @@
+/* Первый экран: сцена, сетка и имя героя */
+
+.stage {
+  position: relative;
+  isolation: isolate;
+  background: radial-gradient(60% 60% at 50% 38%, color-mix(in srgb, var(--ac) 30%, #0a1a1f), #050b0d 78%);
+  overflow: clip;
+}
+
+.stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 1s;
+}
+
+.stage.on canvas {
+  opacity: 1;
+}
+
+.stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, #04090bd9, transparent 30% 66%, #04090be0),
+    linear-gradient(0deg, #04090bcc, transparent 22%);
+}
+
+.sgrid0 {
+  display: grid;
+  grid-template-columns: minmax(0, 318px) minmax(0, 1fr) minmax(0, 408px);
+  gap: 20px;
+  max-width: 1720px;
+  margin-inline: auto;
+  padding: 18px max(1.6vw, 14px) 30px;
+  min-height: calc(100vh - 56px);
+}
+
+.lft {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+}
+
+.mid0 {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  justify-items: center;
+}
+
+.mid0 header {
+  position: relative;
+  isolation: isolate;
+  text-align: center;
+  text-shadow: 0 1px 3px #000, 0 2px 10px #000, 0 0 30px #000;
+}
+
+.mid0 header::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -20px -8% -18px;
+  background: radial-gradient(50% 50% at 50% 55%, #03080ad9 35%, transparent);
+}
+
+.mid0 h1 {
+  font-size: clamp(46px, 5vw, 76px);
+  line-height: 0.95;
+  background: linear-gradient(180deg, #fffaf0 15%, #f1cf8d 55%, #b27f38 95%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: none;
+  filter: drop-shadow(0 3px 2px #000) drop-shadow(0 0 26px color-mix(in srgb, var(--ac) 60%, transparent));
+}
+
+.mid0 header p {
+  max-width: 46ch;
+  margin: 4px auto 0;
+}
+
+.pw0 {
+  color: #d3dfe0;
+}
+
+.pw0 b {
+  font: 400 30px/1 Forum, serif;
+  color: #ffe3a6;
+  margin-left: 6px;
+}
+
+.stage.on #cimg {
+  display: none;
+}
+
+@media (min-width: 1500px) {
+  .sgrid0 {
+    grid-template-columns: minmax(0, 350px) minmax(0, 1fr) minmax(0, 450px);
+  }
+}
+
+@media (max-width: 1180px) {
+  .sgrid0 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    min-height: 0;
+  }
+  .mid0 {
+    grid-column: 1/-1;
+    order: -1;
+  }
+  .stage canvas {
+    height: 1000px;
+  }
+  .stage::after {
+    background: linear-gradient(0deg, #050b0d, #050b0d calc(100% - 1040px), transparent calc(100% - 760px));
+  }
+}
+
+@media (max-width: 760px) {
+  .sgrid0 {
+    grid-template-columns: minmax(0, 1fr);
+    padding-inline: 12px;
+  }
+  .lft {
+    order: 0;
+  }
+  .stage canvas {
+    height: 820px;
+  }
+  .stage::after {
+    background: linear-gradient(0deg, #050b0d, #050b0d calc(100% - 860px), transparent calc(100% - 620px));
+  }
+}

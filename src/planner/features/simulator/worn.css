@@ -1,0 +1,55 @@
+/* Симулятор: надетые вещи и сила героя */
+
+#doll {
+  width: 100%;
+  max-width: 310px;
+  display: block;
+  margin-inline: auto;
+}
+
+.worn {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 14px;
+}
+
+.worn .slot {
+  font-size: 27px;
+}
+
+.worn .btn {
+  grid-column: span 4;
+  min-height: 0;
+  padding: 4px 8px;
+  text-decoration: none;
+  color: inherit;
+}
+
+.power {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-top: 14px;
+}
+
+.power b {
+  font: 400 54px/1 Forum, serif;
+  color: #ffe3a6;
+  text-shadow: 0 2px 0 #0009, 0 0 26px #e8b45c99;
+}
+
+@media (max-width: 1080px) {
+  .dollw {
+    display: grid;
+    grid-template-columns: minmax(0, 280px) minmax(0, 1fr);
+    gap: 20px;
+    align-items: center;
+  }
+}
+
+@media (max-width: 700px) {
+  .dollw {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

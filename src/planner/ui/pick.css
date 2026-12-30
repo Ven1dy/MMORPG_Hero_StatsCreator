@@ -1,0 +1,22 @@
+/* Ряд маленьких кнопок с иконками */
+
+.pick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.pick button {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  font-size: 27px;
+  color: #d7e6e6;
+}
+
+.pick .pi {
+  width: 1.15em;
+  height: 1.15em;
+}

@@ -1,0 +1,31 @@
+/* Источники: пояснение к выбранному источнику */
+
+#srcinfo {
+  margin-top: 26px;
+}
+
+#srcinfo > div {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 8px 26px;
+  align-items: center;
+  padding: 8px 14px;
+  text-shadow: 0 1px 3px #000;
+}
+
+#srcinfo > div > i {
+  font-size: 82px;
+  color: #e9bd70;
+}
+
+@media (max-width: 700px) {
+  #srcinfo > div {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  #srcinfo > div > i {
+    font-size: 60px;
+  }
+  #srcinfo .btn {
+    grid-column: 1/-1;
+  }
+}

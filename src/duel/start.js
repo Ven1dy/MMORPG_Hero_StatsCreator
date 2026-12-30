@@ -1,0 +1,41 @@
+/**
+ * Запуск вкладки «Арена».
+ */
+import { $ } from '../core/dom.js';
+import { bindCanvas } from './features/arena/canvas.js';
+import { bindArena } from './features/arena/playback.js';
+import { renderBalanceMap } from './features/balance-map/view.js';
+import { bindFighters } from './features/fighters/events.js';
+import { renderFighters } from './features/fighters/view.js';
+import { renderRulebook } from './features/rulebook/view.js';
+import { bindTests } from './features/tests/events.js';
+import { renderLog } from './features/tests/log.js';
+import { renderReport } from './features/tests/view.js';
+import { bindFields } from './features/workshop/events-fields.js';
+import { bindShare } from './features/workshop/events-share.js';
+import { bindShop } from './features/workshop/events.js';
+import { renderWorkshop } from './features/workshop/view.js';
+import { routeDuel } from './route.js';
+import { mountDuel } from './shell.js';
+import { duel } from './state.js';
+
+/* Порядок важен: сначала разметка, потом события, потом первая отрисовка */
+export function startDuel() {
+  mountDuel();
+  bindCanvas();
+  bindArena();
+  bindFields();
+  bindShop();
+  bindShare();
+  bindTests();
+  bindFighters();
+  $('dlive').checked = !!duel.live;
+  renderFighters();
+  renderRulebook();
+  renderWorkshop();
+  renderBalanceMap();
+  renderLog();
+  renderReport();
+  addEventListener('hashchange', routeDuel);
+  routeDuel();
+}

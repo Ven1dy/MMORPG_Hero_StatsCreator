@@ -1,0 +1,108 @@
+/**
+ * Сборка одной вещи: база, очки, доп. характеристики, имя, сет или имморталка.
+ */
+import { BOSS_ITEMS } from '../data/boss-items.js';
+import { CLASSES } from '../data/classes.js';
+import { COMPANIONS } from '../data/companions.js';
+import { GAME } from '../data/game.js';
+import { ADJECTIVES, COMMON_NAMES, ENDINGS, ENDING_KIND } from '../data/item-names.js';
+import { SECONDARY } from '../data/secondary.js';
+import { SETS } from '../data/sets.js';
+import { CLASS_POOLS } from '../data/slot-pools.js';
+import { SET_SLOTS, SLOT_BY_ID } from '../data/slots.js';
+import { COMMON_WEAPON_SPEED, WEAPONS, WEAPON_SPEED } from '../data/weapons.js';
+import { maxDurability, repairCost } from './durability.js';
+import { splitPoints } from './points.js';
+import { isEndgame, qualityMultiplier, secondaryCount, secondaryValue } from './quality.js';
+import { hero } from '../state.js';
+import { capitalize } from '../../core/text.js';
+
+export const commonItemName = (c, s, q) => {
+  const [n, g] = CLASSES[c].names[s] || COMMON_NAMES[s];
+  return ADJECTIVES[q] + ENDINGS[ENDING_KIND[q]][g] + ' ' + n.toLowerCase();
+};
+
+export function buildItem(c, s, l, q, by = hero.by[c]) {
+  const [, sn, w, t] = SLOT_BY_ID[s],
+    X = CLASSES[c],
+    two = s === 'weapon' && c !== 'w',
+    W = two ? w + 0.8 : w,
+    m = qualityMultiplier(q),
+    o = { s, c, l, q, sn, base: [], sec: [] };
+  o.a = splitPoints(Math.max(3, Math.round((l * 0.22 * m + 1.2) * W)), X.s);
+  const p = (l * m + 3) * w;
+  if (t === 'w') {
+    const ws = isEndgame(l, q) && by.wp >= 0 ? WEAPON_SPEED[c][by.wp] : COMMON_WEAPON_SPEED[c];
+    o.base.push(
+      ['atk', X.atk, Math.round(((l * m + 4) * (two ? 1.5 : 1) * GAME.WD) / 100)],
+      ['wsp', c === 'm' ? 'Заклинаний в секунду' : 'Ударов в секунду', ws],
+    );
+  }
+  if (t === 'a')
+    o.base.push(
+      ['pd', 'Физическая защита', Math.round(p * X.pd)],
+      ['md', 'Магическая защита', Math.round(p * X.md)],
+    );
+  if (t === 'o')
+    o.base.push(
+      ['pd', 'Физическая защита', Math.round(p * 1.5)],
+      ['blk', 'Блок, %', Math.round((8 + l * 0.14) * 10) / 10],
+    );
+  /* бижутерия: основной стат, а вместо живучести и духа сразу здоровье и мана */
+  if (t === 'j') {
+    o.base.push(['hpf', 'Здоровье', o.a.vit * GAME.HPV], ['mpf', 'Мана', o.a.spi * GAME.MPS]);
+    o.a = { [X.main]: o.a[X.main] };
+  }
+  if (t === 'c')
+    o.base.push(
+      ['pd', 'Физическая защита', Math.round(p * 0.4)],
+      ['md', 'Магическая защита', Math.round(p * 0.4)],
+    );
+  o.sec = CLASS_POOLS[c][s].slice(0, secondaryCount(q)).map(id => [id, secondaryValue(id, l, q)]);
+  o.eg = isEndgame(l, q);
+  o.n = null;
+  if (COMPANIONS[s]) {
+    const v = COMPANIONS[s][by.co[s]];
+    o.co = v;
+    o.n = v[0] + (s === 'wings' ? ' крылья' : '');
+    o.sec = [
+      [v[2], Math.round(secondaryValue(v[2], l, Math.max(2, q)) * 2 * 10) / 10, 1],
+      ...o.sec.filter(x => x[0] !== v[2]),
+    ].slice(0, Math.max(1, secondaryCount(q)));
+    o.fx = [v[0], v[3]];
+  } else if (s === 'weapon') {
+    if (o.eg && by.wp >= 0) {
+      const v = WEAPONS[c][by.wp];
+      o.n = v[0];
+      o.imm = [v[2], v[3]];
+      o.kind = 'Уникальное оружие';
+    }
+  } else if (SET_SLOTS.includes(s) && o.eg) {
+    const k = by.k[s];
+    if (k === 'b') {
+      const v = BOSS_ITEMS[c][s];
+      o.n = v[0];
+      o.imm = ['Имморталка', v[2]];
+      o.kind = 'Босс: ' + v[1];
+      o.trio = v[3];
+    } else if (k !== 'n') {
+      const v = SETS[c][k];
+      o.n = capitalize(CLASSES[c].names[s][0]) + ' ' + v[1];
+      o.set = +k;
+      o.kind = 'Сет: ' + v[0];
+    }
+  }
+  o.dm = maxDurability(l, q);
+  o.dur = Math.max(0, o.dm - GAME.DEATH * (hero.dead || 0));
+  o.fix = ((o.dm - o.dur) / 10) * repairCost(l, q, W);
+  o.f10 = repairCost(l, q, W);
+  o.n ??= commonItemName(c, s, q);
+  o.kind ??= o.eg && !COMPANIONS[s] ? 'Обычная вещь, без сета и имморталки' : '';
+  o.pow = Math.round(
+    Object.values(o.a).reduce((a, b) => a + b, 0) * 2 +
+      o.base.reduce((a, b) => a + (b[0] === 'blk' || b[0] === 'wsp' ? 0 : b[2]), 0) +
+      o.sec.reduce((a, x) => a + (x[1] / SECONDARY[x[0]][1]) * 30, 0) +
+      (o.imm ? 60 : o.set !== undefined ? 35 : 0),
+  );
+  return o;
+}

@@ -1,0 +1,87 @@
+/* Все стили по порядку. Порядок важен: при равной силе правил побеждает нижнее */
+
+/* общее */
+@import "./styles/tokens.css";
+@import "./styles/reset.css";
+@import "./styles/typography.css";
+@import "./styles/band.css";
+@import "./styles/frame.css";
+@import "./styles/icons.css";
+@import "./styles/buttons.css";
+@import "./styles/scrollbar.css";
+@import "./styles/range.css";
+@import "./styles/nav.css";
+@import "./styles/footer.css";
+@import "./styles/motion.css";
+
+/* планировщик */
+@import "./planner/ui/slot.css";
+@import "./planner/ui/hero-figure/style.css";
+@import "./planner/ui/pick.css";
+@import "./planner/ui/resources.css";
+@import "./planner/features/hero/style.css";
+@import "./planner/features/hero/ladder.css";
+@import "./planner/features/sources/details.css";
+@import "./planner/features/sources/cells.css";
+@import "./planner/features/sources/style.css";
+@import "./planner/features/road/style.css";
+@import "./planner/features/road/power.css";
+@import "./planner/features/simulator/item-card.css";
+@import "./planner/features/simulator/bag.css";
+@import "./planner/features/simulator/worn.css";
+@import "./planner/features/simulator/style.css";
+@import "./planner/features/gear/doll.css";
+@import "./planner/features/gear/tools.css";
+@import "./planner/features/gear/style.css";
+@import "./planner/features/upgrade/comparison.css";
+@import "./planner/features/upgrade/master.css";
+@import "./planner/features/upgrade/style.css";
+@import "./planner/features/professions/branches.css";
+@import "./planner/features/professions/odds.css";
+@import "./planner/features/professions/craft.css";
+@import "./planner/features/professions/card.css";
+@import "./planner/features/professions/style.css";
+@import "./planner/features/decisions/style.css";
+@import "./planner/features/questions/book.css";
+@import "./planner/features/questions/style.css";
+
+/* герой */
+@import "./character/style.css";
+@import "./character/ui/panel.css";
+@import "./character/ui/slot.css";
+@import "./character/ui/quality-row.css";
+@import "./character/ui/choice-buttons.css";
+@import "./character/ui/bonus-list.css";
+@import "./character/ui/class-cards.css";
+@import "./character/features/hero-screen/style.css";
+@import "./character/features/hero-screen/controls.css";
+@import "./character/features/item-card/durability.css";
+@import "./character/features/item-card/immortal.css";
+@import "./character/features/item-card/style.css";
+@import "./character/features/stats-panel/style.css";
+@import "./character/features/stats-panel/groups.css";
+@import "./character/features/weapons/style.css";
+@import "./character/features/sets/style.css";
+@import "./character/features/boss-items/style.css";
+@import "./character/features/companions/style.css";
+@import "./character/features/five-stats/style.css";
+@import "./character/features/secondary-list/style.css";
+@import "./character/features/growth/style.css";
+@import "./character/features/class-compare/bars.css";
+@import "./character/features/class-compare/style.css";
+@import "./character/features/regen/style.css";
+@import "./character/features/open-questions/style.css";
+
+/* арена */
+@import "./duel/style.css";
+@import "./duel/ui/toggle.css";
+@import "./duel/features/arena/hud.css";
+@import "./duel/features/arena/style.css";
+@import "./duel/features/fighters/style.css";
+@import "./duel/features/tests/log.css";
+@import "./duel/features/tests/style.css";
+@import "./duel/features/balance-map/style.css";
+@import "./duel/features/workshop/field-row.css";
+@import "./duel/features/workshop/result-bar.css";
+@import "./duel/features/workshop/style.css";
+@import "./balance/badge.css";

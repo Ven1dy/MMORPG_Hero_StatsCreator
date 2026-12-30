@@ -1,0 +1,68 @@
+/**
+ * Все поля сцены. Объект stage передается первым параметром в функции сцены.
+ */
+import { reducedMotion } from '../core/motion.js';
+import { color } from './kit/math.js';
+import { T } from './kit/three.js';
+import { makePost, makeQuad } from './render/post.js';
+
+/* Все поля сцены */
+export function makeStage(canvas, box, renderer) {
+  const uniforms = { t: { value: 0 }, px: { value: 900 } };
+  return {
+    canvas,
+    box,
+    host: canvas.parentElement,
+    calm: reducedMotion,
+    renderer,
+    scene: new T.Scene(),
+    camera: new T.PerspectiveCamera(28, 1, 0.5, 90),
+    pmrem: new T.PMREMGenerator(renderer),
+    /* uniforms: время и масштаб точек; ticks - функции f(время) на каждый кадр; tints - функции f(цвет класса) */
+    uniforms,
+    ticks: new Set(),
+    time: 20,
+    tints: [],
+    /* root - герой со всеми частями, hall - зал */
+    root: new T.Group(),
+    hall: new T.Group(),
+    parts: {},
+    /* свет и вспышка */
+    rimLights: [0, 1].map(() => new T.PointLight('#fff', 2.6, 9, 1.5)),
+    underLight: new T.PointLight('#fff', 1.1, 5, 1.6),
+    environment: null,
+    glowStrength: 1,
+    burst: { b: { value: 9 }, k: { value: 1 }, c: { value: color('#fff') }, px: uniforms.px },
+    flash: new T.Mesh(
+      new T.RingGeometry(0.86, 1, 96),
+      new T.MeshBasicMaterial({ transparent: true, blending: T.AdditiveBlending, depthWrite: false }),
+    ),
+    /* что показано: look - набор, figure - герой, leaving - прошлый герой, пока растворяется */
+    look: null,
+    loadToken: 0,
+    figure: null,
+    figureLook: '',
+    leaving: null,
+    reveal: 9,
+    quad: makeQuad(),
+    post: makePost(uniforms),
+    width: 0,
+    height: 0,
+    distance: 15,
+    visible: true,
+    paused: false,
+    dead: false,
+    last: 0,
+    raf: 0,
+    queued: false,
+    queue: Promise.resolve(),
+    /* мышь и поворот */
+    drag: null,
+    yaw: 0,
+    yawSpeed: 0,
+    mouseX: 0,
+    mouseY: 0,
+    shiftX: 0,
+    shiftY: 0,
+  };
+}

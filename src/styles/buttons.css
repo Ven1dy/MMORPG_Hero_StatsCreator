@@ -1,0 +1,72 @@
+/* Кнопки: литые пластины */
+
+.btn,
+.srcs button,
+.pick button,
+.wt button,
+.chips button,
+.br button {
+  border-radius: 7px;
+  border: 1px solid #0a1518;
+  background: linear-gradient(180deg, #38646e, #1f434c 48%, #163239 52%, #1c3e46);
+  box-shadow:
+    inset 0 1px 0 #a9dbe059,
+    inset 0 0 0 1px #6fa4ad33,
+    inset 0 -3px 5px #0007,
+    0 3px 7px #000a;
+  text-shadow: 0 1px 2px #000b;
+  transition: filter 0.15s, transform 0.1s;
+}
+
+.btn {
+  min-height: 46px;
+  padding: 8px 18px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+}
+
+.btn:hover:not(:disabled),
+.srcs button:hover,
+.pick button:hover,
+.wt button:hover,
+.chips button:hover,
+.br button:hover:not(:disabled) {
+  filter: brightness(1.25);
+}
+
+.btn:active:not(:disabled),
+.srcs button:active,
+.pick button:active {
+  transform: translateY(2px);
+}
+
+.btn:disabled,
+.br button:disabled {
+  opacity: 0.5;
+  filter: saturate(0.4);
+}
+
+.btn.main,
+.srcs [aria-pressed=true],
+.pick [aria-pressed=true],
+.wt [aria-pressed=true],
+.kinds .btn[aria-pressed=true] {
+  background: linear-gradient(180deg, #ffeebf, #e8bd6c 46%, #c58d3d 54%, #dcab58);
+  color: #281606;
+  border-color: #3b2408;
+  box-shadow:
+    inset 0 1px 0 #fffbe8,
+    inset 0 0 0 1px #fff0c466,
+    inset 0 -3px 5px #7a4a1280,
+    0 3px 8px #000a,
+    0 0 22px #e8b45c40;
+  text-shadow: 0 1px 0 #fff3cf99;
+  font-weight: 700;
+}
+
+.btn i {
+  font-size: 20px;
+}

@@ -1,0 +1,66 @@
+/* Грубая проверка баланса: полосы */
+
+.bh {
+  font-size: 34px;
+  color: #ffe9bd;
+  margin: 40px 0 14px;
+}
+
+.bt {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px 34px;
+}
+
+.bt h3 {
+  font-size: 24px;
+  color: #ffe9bd;
+  margin-bottom: 8px;
+}
+
+.bt p {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) 62px;
+  gap: 10px;
+  align-items: center;
+  margin: 5px 0;
+}
+
+.bt i {
+  height: 18px;
+  background: #04090b;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: inset 0 2px 5px #000;
+}
+
+.bt u {
+  display: block;
+  height: 100%;
+  box-shadow: inset 0 6px 5px -3px #fff9;
+  transition: width 0.3s;
+}
+
+.bt p b {
+  text-align: right;
+  font-variant-numeric: lining-nums;
+}
+
+.bv {
+  margin-top: 16px;
+  max-width: none;
+}
+
+.bv b {
+  color: #8be07a;
+}
+
+.bv.bad b {
+  color: #ff9d8f;
+}
+
+@media (max-width: 760px) {
+  .bt {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

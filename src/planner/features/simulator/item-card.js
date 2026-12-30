@@ -1,0 +1,44 @@
+/**
+ * Карточка выбранной вещи.
+ */
+import { $ } from '../../../core/dom.js';
+import { BRANCHES } from '../../data/branches.js';
+import { ITEMS } from '../../data/items.js';
+import { MAIN_STAT, PROPS } from '../../data/props.js';
+import { QUALITY } from '../../data/quality.js';
+import { SOURCES } from '../../data/sources.js';
+import { findItem, placeItem, wornSlot } from '../../rules/equip.js';
+import { upgradeNames } from '../../rules/names.js';
+import { itemPower } from '../../rules/power.js';
+import { resourceText, salvageReturn, sellPrice } from '../../rules/trade.js';
+import { state } from '../../state.js';
+import { itemIcon } from '../../ui/icon.js';
+
+/* Карточка выбранной вещи: сила, свойства, что с ней можно сделать */
+export const renderItemCard = () => {
+  const it = findItem(state.sel),
+    C = $('card');
+  if (it) {
+    const T = ITEMS[it.t],
+      on = wornSlot(it),
+      w = on ? 0 : placeItem(it).out.length,
+      p = itemPower(it),
+      d = p - (on ? 0 : placeItem(it).out.reduce((a, k) => a + itemPower(state.worn[k]), 0));
+    C.style.setProperty('--c', QUALITY[it.q].c);
+    C.innerHTML = `<div class="ttl">
+        ${`<span>${itemIcon(T)}</span>`}
+        <div>
+          <h4>${it.n}</h4>
+          <span>${QUALITY[it.q].n}, ${it.l} уровень, ${it.w !== undefined ? BRANCHES[1][it.w].toLowerCase() + ', ' : ''}${SOURCES.find(x => x.id === it.src).n.toLowerCase()}</span>
+        </div>
+      </div>
+      <p>${MAIN_STAT[T.k]} <b class="big">${p}</b>${on ? ', надето' : w ? `, ${d >= 0 ? 'лучше' : 'хуже'} надетого на ${Math.abs(d)}` : ', слот пустой'}</p>
+      ${it.p?.length ? `<ul class="props">${it.p.map(([i, v]) => `<li>+${v}% ${PROPS[T.k][i]}</li>`).join('')}</ul>` : '<p class="small">Без дополнительных свойств</p>'}
+      <div class="acts">
+        ${on ? '<button class="btn" data-off="1">Снять</button>' : `<button class="btn main" data-wear="1">Надеть</button><button class="btn" data-salv="1"><i class="ra ra-recycle"></i>Разобрать: ${resourceText(salvageReturn(it)) || '0'}</button><button class="btn" data-sell="1"><i class="ra ra-gold-bar"></i>Продать за ${sellPrice(it)}</button>`}${it.q < 10 ? '<button class="btn" data-toup="1"><i class="ra ra-gem"></i>' + upgradeNames()[2] + '</button>' : ''}</div>`;
+  } else {
+    C.style.removeProperty('--c');
+    C.innerHTML =
+      '<p style="color:var(--mute)">Добудь вещь и нажми на нее в сумке: здесь появятся сила, цена разбора и цена торговца.</p>';
+  }
+};

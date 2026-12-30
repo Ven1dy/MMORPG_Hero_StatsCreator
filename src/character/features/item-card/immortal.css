@@ -1,0 +1,38 @@
+/* Карточка вещи: особенность имморталки или оружия */
+
+.imm {
+  display: flex;
+  gap: 11px;
+  margin-top: 12px;
+  padding: 11px 12px;
+  background: linear-gradient(100deg, #7a1118cc, #2a0a0d);
+  border: 1px solid #ff5b5b99;
+  box-shadow: inset 0 0 26px #ff334055;
+  line-height: 1.3;
+  font-size: 15.5px;
+}
+
+.imm .gi {
+  font-size: 32px;
+  color: #ffb0a0;
+  filter: drop-shadow(0 0 7px #ff3340);
+}
+
+.imm b {
+  color: #ffd9d0;
+}
+
+.imm.fx {
+  background: linear-gradient(100deg, #164a55cc, #0a1f25);
+  border-color: #63c6d899;
+  box-shadow: inset 0 0 26px #4fc3d84d;
+}
+
+.imm.fx .gi {
+  color: #b6f1ff;
+  filter: drop-shadow(0 0 7px #4fc3ff);
+}
+
+.imm.fx b {
+  color: #d9f8ff;
+}

@@ -1,0 +1,107 @@
+/* Все доп. характеристики */
+
+.dgr {
+  columns: 2;
+  column-gap: 34px;
+  margin-top: 28px;
+}
+
+.dg {
+  break-inside: avoid-column;
+  margin-bottom: 26px;
+}
+
+.dg h3 {
+  font-size: 30px;
+  color: #ffe9bd;
+  margin-bottom: 8px;
+}
+
+.dg:nth-child(3) {
+  break-after: column;
+}
+
+.dr {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+  gap: 2px 13px;
+  align-items: center;
+  padding: 9px 13px;
+  margin-bottom: 6px;
+  background: linear-gradient(90deg, #0d2026f2, #0a171bcc);
+  box-shadow: inset 0 0 0 1px #c0914c4d, 0 5px 10px -3px #000a;
+  line-height: 1.25;
+}
+
+.dr > .gi {
+  font-size: 36px;
+  color: #f0c878;
+  grid-row: 1/3;
+  filter: drop-shadow(0 2px 2px #000);
+}
+
+.dr b {
+  font-size: 18px;
+}
+
+.dr p {
+  color: var(--mute);
+  font-size: 15px;
+}
+
+.dr em {
+  font: 400 24px/1 Forum, serif;
+  color: #8be07a;
+  font-variant-numeric: lining-nums;
+}
+
+.ds {
+  grid-column: 2/-1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  margin-top: 4px;
+}
+
+.ds button {
+  width: 32px;
+  height: 32px;
+  padding: 3px;
+  background: #04090ba6;
+  border-radius: 4px;
+}
+
+.ds button:hover {
+  background: #e0b87055;
+}
+
+.ds img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.ds small {
+  color: var(--mute);
+  font-size: 14px;
+}
+
+.dr.off {
+  opacity: 0.5;
+}
+
+@media (max-width: 900px) {
+  .dgr {
+    columns: 1;
+  }
+  .dg:nth-child(3) {
+    break-after: auto;
+  }
+}
+
+@media (max-width: 760px) {
+  .ds button {
+    width: 40px;
+    height: 40px;
+  }
+}

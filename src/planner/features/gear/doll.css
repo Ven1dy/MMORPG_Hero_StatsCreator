@@ -1,0 +1,145 @@
+/* Персонаж: слоты вокруг фигуры */
+
+.gg {
+  display: grid;
+  grid-template-columns: minmax(0, 1.62fr) minmax(0, 0.6fr) minmax(0, 1fr);
+  gap: 22px;
+  margin-top: 32px;
+  align-items: stretch;
+}
+
+.gg h3 {
+  color: #ffe9bd;
+  text-shadow: 0 2px 3px #000;
+}
+
+.gg > :first-child {
+  display: flex;
+  flex-direction: column;
+}
+
+.pd {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr) 76px;
+  gap: 14px;
+}
+
+.pd .col {
+  display: grid;
+  gap: 10px;
+  align-content: space-between;
+}
+
+.pd .mid {
+  display: grid;
+  gap: 10px;
+  align-content: space-between;
+  justify-items: center;
+}
+
+.pd .top {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 76px));
+  gap: 12px;
+  justify-content: center;
+  width: 100%;
+}
+
+.pd .fig {
+  max-width: 390px;
+  margin-block: auto;
+}
+
+.gs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+  justify-items: center;
+  width: 100%;
+  font-size: 14px;
+  line-height: 1.1;
+  color: var(--mute);
+  text-align: center;
+}
+
+.gs .slot {
+  pointer-events: none;
+}
+
+.gs:hover .slot {
+  filter: brightness(1.25);
+}
+
+.gs[aria-pressed=true] {
+  color: #fff;
+  font-weight: 700;
+}
+
+.gs[aria-pressed=true] .slot {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+
+.gs .slot .pi {
+  width: 76%;
+  height: 76%;
+}
+
+.gs .slot.gh .pi {
+  width: 66%;
+  height: 66%;
+}
+
+.duo {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 14px auto 26px;
+  max-width: 172px;
+}
+
+.duo > :first-child {
+  grid-column: 1/-1;
+  width: calc(50% - 6px);
+  margin-inline: auto;
+}
+
+@media (max-width: 1080px) {
+  .gg {
+    grid-template-columns: minmax(0, 2.3fr) minmax(0, 1fr);
+  }
+  .gg > :last-child {
+    grid-column: 1/-1;
+  }
+}
+
+@media (max-width: 700px) {
+  .gg {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pd {
+    grid-template-columns: 56px minmax(0, 1fr) 56px;
+    gap: 8px;
+  }
+  .pd .top {
+    grid-template-columns: repeat(3, 54px);
+    gap: 6px;
+  }
+  .pd .gs {
+    font-size: 13px;
+  }
+  .duo {
+    max-width: none;
+    grid-template-columns: repeat(3, 64px);
+    justify-content: center;
+  }
+  .duo > :first-child {
+    grid-column: auto;
+    width: 100%;
+  }
+  .duo.five {
+    grid-template-columns: repeat(5, minmax(0, 54px));
+    gap: 8px;
+  }
+}

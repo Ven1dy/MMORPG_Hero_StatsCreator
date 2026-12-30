@@ -1,0 +1,89 @@
+/* Доп. характеристики по группам */
+
+.sr:hover {
+  background-color: #ffffff14;
+}
+
+.grps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 14px;
+  margin-top: 8px;
+}
+
+.grps h4 {
+  margin: 9px 0 3px;
+  font: 400 20px/1.1 Forum, serif;
+  color: #f1cf8d;
+}
+
+.sr {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr) auto;
+  gap: 7px;
+  align-items: center;
+  width: 100%;
+  min-height: 33px;
+  text-align: left;
+  font-size: 14.5px;
+  line-height: 1.08;
+  border-bottom: 1px solid #5f929b2e !important;
+  padding: 2px 3px;
+}
+
+.sr .gi {
+  font-size: 17px;
+  color: #d9ab62;
+}
+
+.sr b {
+  text-align: right;
+  color: #fff;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.sr i {
+  display: block;
+  font-style: normal;
+  font-weight: 500;
+  font-size: 13px;
+  color: #8be07a;
+  text-align: right;
+}
+
+.grps .wide {
+  grid-column: 1/-1;
+}
+
+.wide > div {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 14px;
+}
+
+.sr[aria-pressed=true] {
+  background: linear-gradient(90deg, #e0b87047, transparent);
+}
+
+.sr.off {
+  opacity: 0.38;
+}
+
+.jew h4 {
+  color: #ffb9ee;
+}
+
+.jew .gi {
+  color: #ff9fe5;
+}
+
+@media (max-width: 760px) {
+  .grps {
+    gap: 4px 10px;
+  }
+  .sr {
+    font-size: 14px;
+    gap: 5px;
+    min-height: 40px;
+  }
+}

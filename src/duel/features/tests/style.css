@@ -1,0 +1,119 @@
+/* Проверка на тысячах боев: доли побед и урона */
+
+.dwin {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 20px;
+  align-items: center;
+  margin-top: 30px;
+}
+
+.dwin b {
+  display: block;
+  font: 400 56px/1 Forum, serif;
+  color: #fff;
+}
+
+.dwin div:last-child {
+  text-align: right;
+}
+
+.dwin span {
+  color: var(--mute);
+  font-size: 18px;
+}
+
+.dwin i {
+  display: flex;
+  height: 38px;
+  border: 1px solid #c0914c;
+  box-shadow: 0 0 0 3px #060d10, 0 10px 24px #000b;
+}
+
+.dwin u {
+  background-color: var(--c);
+  transition: width 0.4s;
+}
+
+.dwin s {
+  flex: 1;
+  background-color: var(--c);
+}
+
+.dwin u,
+.dwin s {
+  background-image: linear-gradient(180deg, #fff6, #fff0 45%, #0006);
+}
+
+.dv {
+  margin-top: 18px;
+  font-size: 18px;
+  max-width: none;
+}
+
+.dv b {
+  color: #8be07a;
+}
+
+.dv.bad b {
+  color: #ff9d8f;
+}
+
+.dsrcs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 50px;
+}
+
+.dsrc h3 {
+  font-size: 25px;
+  color: #ffe9bd;
+  margin-bottom: 6px;
+}
+
+.dsrc p {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr) 64px;
+  gap: 10px;
+  align-items: center;
+  margin: 5px 0;
+  line-height: 1.1;
+}
+
+.dsrc i {
+  height: 16px;
+  background: #04090b;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.dsrc u {
+  display: block;
+  height: 100%;
+  background: var(--c);
+  box-shadow: inset 0 6px 5px -3px #fff9;
+}
+
+.dsrc p b {
+  text-align: right;
+}
+
+.dsrc small {
+  color: var(--mute);
+  font-size: 15px;
+}
+
+@media (max-width: 760px) {
+  .dwin b {
+    font-size: 38px;
+  }
+  .dwin {
+    gap: 10px;
+  }
+  .dsrcs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dsrc p {
+    grid-template-columns: 112px minmax(0, 1fr) 56px;
+  }
+}

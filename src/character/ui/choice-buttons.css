@@ -1,0 +1,93 @@
+/* Кнопки выбора: раса, вид вещи, слот */
+
+.race {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.race > span {
+  color: var(--mute);
+}
+
+.race > div {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  flex: 1;
+}
+
+.race button,
+.kch button,
+.gsl button {
+  min-height: 44px;
+  padding: 5px 11px;
+  border: 1px solid #6d8b91;
+  background: linear-gradient(180deg, #1f434c, #0f262c);
+  box-shadow: inset 0 1px 0 #a9dbe033;
+  border-radius: 4px;
+}
+
+.race button:hover,
+.kch button:hover,
+.gsl button:hover {
+  filter: brightness(1.25);
+}
+
+.race [aria-pressed=true],
+.gsl [aria-pressed=true] {
+  background: linear-gradient(180deg, #ffeebf, #e8bd6c 46%, #c58d3d);
+  color: #281606;
+  border-color: #3b2408;
+  font-weight: 700;
+}
+
+.kch {
+  margin-top: 14px;
+}
+
+.kch > span {
+  color: var(--mute);
+  font-size: 14px;
+}
+
+.kch > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 5px;
+}
+
+.kch button {
+  padding: 4px 9px;
+  font-size: 14.5px;
+  line-height: 1.1;
+  border-color: color-mix(in srgb, var(--k, #6d8b91) 70%, #0a1417);
+}
+
+.kch [aria-pressed=true] {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--k, #e8bd6c) 55%, #fff), var(--k, #e8bd6c));
+  color: #120a04;
+  font-weight: 700;
+}
+
+.gsl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 26px;
+}
+
+.gsl button {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  padding: 3px 10px 3px 5px;
+  font-size: 15px;
+}
+
+.gsl img {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+}

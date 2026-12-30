@@ -1,0 +1,104 @@
+/* Пять характеристик */
+
+.fg {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 32px;
+}
+
+.fc {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+  padding: 24px 14px 20px;
+  line-height: 1.3;
+  border: 1px solid color-mix(in srgb, var(--c) 45%, #3d2a12);
+  background:
+    radial-gradient(100% 50% at 50% 14%, color-mix(in srgb, var(--c) 46%, transparent), transparent),
+    linear-gradient(180deg, #10252b, #070f12);
+  box-shadow: inset 0 0 0 3px #060d10, 0 16px 26px -8px #000d;
+}
+
+.fc > .gi {
+  font-size: 92px;
+  color: color-mix(in srgb, var(--c) 75%, #fff);
+  filter: drop-shadow(0 0 18px var(--c)) drop-shadow(0 5px 5px #000a);
+}
+
+.fc h3 {
+  font-size: 28px;
+  color: #fff;
+}
+
+.fc .n {
+  font: 400 54px/1 Forum, serif;
+  color: color-mix(in srgb, var(--c) 55%, #fff);
+  font-variant-numeric: lining-nums;
+}
+
+.fc .one {
+  color: #ffd98a;
+}
+
+.fc small {
+  color: var(--mute);
+  font-size: 14.5px;
+}
+
+.fc.off {
+  filter: saturate(0.25);
+  opacity: 0.62;
+}
+
+.fb {
+  display: flex;
+  width: 100%;
+  height: 14px;
+  margin-top: auto;
+  background: #050b0d;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: inset 0 2px 5px #000;
+}
+
+.fb i {
+  background: color-mix(in srgb, var(--c) 55%, #fff);
+}
+
+.fb u {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--c) 70%, #fff), var(--c));
+}
+
+@media (max-width: 1180px) {
+  .fg {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .fg {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .fc {
+    display: grid;
+    grid-template-columns: 78px minmax(0, 1fr);
+    text-align: left;
+    justify-items: start;
+    column-gap: 14px;
+  }
+  .fc > .gi {
+    font-size: 72px;
+    grid-row: 1/3;
+  }
+  .fc > p,
+  .fc > small,
+  .fc > .fb {
+    grid-column: 1/-1;
+  }
+  .fc .n {
+    font-size: 44px;
+  }
+}

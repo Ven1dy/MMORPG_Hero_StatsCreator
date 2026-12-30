@@ -1,0 +1,34 @@
+# Детали интерфейса героя
+
+Иконки, камни качества, рисунки вещей, панели и ячейки, общие для разделов вкладки и арены.
+
+## Как править
+
+- Векторные иконки: `src/character/data/icon-paths.js`.
+
+<!-- index:start -->
+
+## Файлы
+
+| Файл | Что внутри | Строк |
+| --- | --- | ---: |
+| [bonus-list.css](bonus-list.css) | Список бонусов сета | 39 |
+| [bonus-list.js](bonus-list.js) | Список бонусов сета: набранные пороги подсвечены. | 8 |
+| [choice-buttons.css](choice-buttons.css) | Кнопки выбора: раса, вид вещи, слот | 93 |
+| [class-cards.css](class-cards.css) | Выбор класса: три портрета | 65 |
+| [hero-look.js](hero-look.js) | Как одет герой: облик, плащ и цвет по надетым вещам. | 37 |
+| [icon.js](icon.js) | Векторная иконка по имени из data/icon-paths.js. | 7 |
+| [item-image.js](item-image.js) | Рисунки слотов и вещей. | 19 |
+| [panel.css](panel.css) | Темная панель с золотой каймой и ромбами | 41 |
+| [quality-gem.js](quality-gem.js) | Камень качества: чем выше качество, тем больше граней. | 27 |
+| [quality-row.css](quality-row.css) | Ряд из одиннадцати камней качества | 37 |
+| [slot.css](slot.css) | Ячейка вещи героя | 77 |
+
+## Берет из
+
+[Вкладка «Герой»](../README.md), [Данные героя](../data/README.md)
+
+## Нужна для
+
+[Вкладка «Герой»](../README.md), [Раздел «Вещи с боссов»](../features/boss-items/README.md), [Раздел «Три класса рядом»](../features/class-compare/README.md), [Раздел спутников](../features/companions/README.md), [Раздел «Пять характеристик»](../features/five-stats/README.md), [Раздел «Как растет вещь»](../features/growth/README.md), [Первый экран героя](../features/hero-screen/README.md), [Карточка вещи героя](../features/item-card/README.md), [Раздел «Все доп. характеристики»](../features/secondary-list/README.md), [Раздел «Сеты»](../features/sets/README.md), [Панель характеристик](../features/stats-panel/README.md), [Раздел «Оружие 50 уровня»](../features/weapons/README.md), [Панели бойцов](../../duel/features/fighters/README.md), [Мастерская](../../duel/features/workshop/README.md)
+<!-- index:end -->

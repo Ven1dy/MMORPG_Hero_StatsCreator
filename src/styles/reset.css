@@ -1,0 +1,59 @@
+/* Основа страницы */
+
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+html {
+  scroll-padding-top: 58px;
+  scroll-behavior: smooth;
+  background: var(--deep);
+}
+
+body {
+  margin: 0;
+  background: var(--deep);
+  color: var(--bone);
+  color-scheme: dark;
+  font: 17px/1.5 "Alegreya Sans", "Segoe UI", sans-serif;
+  font-variant-numeric: lining-nums;
+  overflow-x: clip;
+}
+
+p {
+  margin: 0;
+  max-width: 66ch;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  padding: 0;
+  touch-action: manipulation;
+}
+
+button:focus-visible,
+input:focus-visible,
+a:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--bone);
+  outline-offset: 2px;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+[hidden] {
+  display: none !important;
+}

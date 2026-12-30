@@ -1,0 +1,64 @@
+/* Журнал проверок */
+
+.dlog button {
+  min-height: 44px;
+  padding: 6px 14px;
+  border: 1px solid #6d8b91;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #1f434c, #0f262c);
+}
+
+.dlog button:hover {
+  filter: brightness(1.25);
+}
+
+.dlog {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.dlog li {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(130px, 1fr) minmax(0, 0.8fr) auto;
+  gap: 16px;
+  align-items: center;
+  padding: 8px 12px;
+  background: #0b1a1ecc;
+  border: 1px solid #5f929b44;
+}
+
+.dlog li b {
+  display: block;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.dlog strong {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 10px;
+  color: #fff;
+  text-shadow: 0 1px 2px #000, 0 0 4px #000;
+  background:
+    linear-gradient(180deg, #fff4, #fff0 45%, #0006),
+    linear-gradient(90deg, var(--a) var(--p), var(--b) var(--p));
+}
+
+.dlog small {
+  color: var(--mute);
+  font-size: 15px;
+}
+
+@media (max-width: 760px) {
+  .dlog li {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px 12px;
+  }
+  .dlog strong,
+  .dlog li > div {
+    grid-column: 1/-1;
+  }
+}

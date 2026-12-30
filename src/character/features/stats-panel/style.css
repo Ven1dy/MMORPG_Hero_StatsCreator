@@ -1,0 +1,120 @@
+/* Панель характеристик справа от героя */
+
+.rgt {
+  align-self: start;
+}
+
+.five {
+  display: grid;
+  grid-template-columns: repeat(5, auto);
+  justify-content: space-between;
+  gap: 2px;
+}
+
+.ms {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 10px 4px 8px;
+  min-width: 58px;
+  font-size: 13px;
+  line-height: 1.1;
+  border-radius: 6px;
+  color: #dfe8e4;
+}
+
+.ms .gi {
+  font-size: 35px;
+  color: var(--c);
+  filter: drop-shadow(0 0 9px color-mix(in srgb, var(--c) 70%, transparent)) drop-shadow(0 2px 2px #000);
+}
+
+.ms b {
+  font: 400 33px/1.05 Forum, serif;
+  color: #fff;
+  font-variant-numeric: lining-nums;
+}
+
+.ms:hover,
+.vb:hover {
+  background-color: #ffffff14;
+}
+
+.ms[aria-pressed=true] {
+  background: radial-gradient(90% 90% at 50% 30%, color-mix(in srgb, var(--c) 38%, transparent), transparent);
+  box-shadow: inset 0 -3px 0 var(--c);
+}
+
+.ms.off {
+  opacity: 0.36;
+  filter: saturate(0.2);
+}
+
+.vbs {
+  display: grid;
+  gap: 7px;
+  margin-top: 10px;
+}
+
+.vb {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr);
+  gap: 10px;
+  align-items: baseline;
+  padding: 5px 13px;
+  text-align: left;
+  min-height: 44px;
+  border: 1px solid #0a0f10;
+  border-radius: 4px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--c) 70%, #fff) 0, var(--c) 14%, color-mix(in srgb, var(--c) 58%, #000) 90%);
+  box-shadow: inset 0 0 0 1px #ffffff2e, inset 0 -8px 14px #0006, 0 4px 10px #000a;
+  text-shadow: 0 1px 3px #000c;
+}
+
+.vb b {
+  font: 400 28px/1.1 Forum, serif;
+  color: #fff;
+  font-variant-numeric: lining-nums;
+}
+
+.vb i {
+  font-style: normal;
+  font-size: 14.5px;
+  text-align: right;
+}
+
+.why {
+  margin-top: 12px;
+  padding: 11px 13px;
+  background: #04090bb0;
+  border-left: 0;
+  box-shadow: inset 0 0 0 1px #c0914c59;
+  font-size: 15px;
+  line-height: 1.35;
+  min-height: 112px;
+}
+
+.why > b {
+  font: 400 21px/1.1 Forum, serif;
+  color: #ffe3a6;
+}
+
+.why .src {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 13px;
+  margin-top: 6px;
+  color: var(--mute);
+  font-size: 14px;
+}
+
+.why .src b {
+  color: #fff;
+}
+
+@media (max-width: 760px) {
+  .rgt {
+    order: 0;
+  }
+}

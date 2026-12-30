@@ -1,0 +1,54 @@
+/* Переключатель «да / нет» */
+
+.tg0 {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.tg0 input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.tg0 i {
+  position: relative;
+  width: 48px;
+  height: 26px;
+  border-radius: 14px;
+  background: #04090b;
+  border: 1px solid #6d8b91;
+  flex: none;
+  transition: background 0.15s;
+}
+
+.tg0 i::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #9fb4b8;
+  transition: transform 0.15s;
+}
+
+.tg0 :checked + i {
+  background: linear-gradient(180deg, #ffeebf, #c58d3d);
+  border-color: #3b2408;
+}
+
+.tg0 :checked + i::after {
+  transform: translateX(22px);
+  background: #2a1705;
+}
+
+.tg0 :focus-visible + i {
+  outline: 3px solid var(--bone);
+  outline-offset: 2px;
+}

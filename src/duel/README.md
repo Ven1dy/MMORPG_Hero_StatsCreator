@@ -1,0 +1,40 @@
+# Вкладка «Арена»
+
+Бой один на один, тесты на тысячах боев, карта баланса и мастерская чисел. Открывается по адресу `#duel`.
+
+## Как править
+
+- Порядок разделов: `shell.js`.
+- Расчет боя (`engine/`) не знает об экране. Экран (`features/arena/`) только показывает готовый журнал боя.
+- Запись в браузере: `mmo-duel-v1`.
+
+<!-- index:start -->
+
+## Папки внутри
+
+- [Расчет боя](engine/README.md)
+- [Показ боя](features/arena/README.md)
+- [Карта баланса](features/balance-map/README.md)
+- [Панели бойцов](features/fighters/README.md)
+- [Правила боя словами](features/rulebook/README.md)
+- [Проверка на тысячах боев](features/tests/README.md)
+- [Мастерская](features/workshop/README.md)
+
+## Файлы
+
+| Файл | Что внутри | Строк |
+| --- | --- | ---: |
+| [data/companions.js](data/companions.js) | Что у бойцов по умолчанию: спутники класса и оружие, которое один на один не помогает. | 12 |
+| [route.js](route.js) | Показ вкладки по адресу #duel. | 29 |
+| [rules/fighter.js](rules/fighter.js) | Из настроек арены в бойца для симулятора. | 32 |
+| [shell.js](shell.js) | Каркас вкладки: порядок разделов. | 19 |
+| [start.js](start.js) | Запуск вкладки «Арена». | 41 |
+| [state.js](state.js) | Настройки арены, которые хранятся в браузере. | 29 |
+| [style.css](style.css) | Вкладка «Арена»: показ вкладки и сетка | 76 |
+| [ui/look.js](ui/look.js) | Имя, цвета и облик бойца. | 48 |
+| [ui/toggle.css](ui/toggle.css) | Переключатель «да / нет» | 54 |
+
+## Берет из
+
+[Вкладка «Герой»](../character/README.md), [Данные героя](../character/data/README.md), [Расчет героя](../character/rules/README.md), [Общее ядро](../core/README.md)
+<!-- index:end -->

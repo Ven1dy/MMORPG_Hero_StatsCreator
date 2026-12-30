@@ -1,0 +1,115 @@
+/* Карточка выбранной вещи: шапка и числа */
+
+.ihead {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  margin: -4px -4px 12px;
+  padding: 6px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--c) 42%, transparent), transparent);
+}
+
+.ihead h3 {
+  font-size: 23px;
+  line-height: 1.05;
+  color: color-mix(in srgb, var(--c) 72%, #fff);
+  text-shadow: 0 1px 3px #000;
+}
+
+.ihead p {
+  font-size: 14px;
+  color: var(--mute);
+  line-height: 1.25;
+  margin-top: 3px;
+}
+
+.ihead .knd {
+  color: #ffd98a;
+}
+
+#ccard ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+#ccard .iq {
+  gap: 1px;
+  margin-bottom: 10px;
+}
+
+#ccard .iq svg {
+  width: 22px;
+}
+
+.ib li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 15.5px;
+}
+
+.ib b {
+  font: 400 27px/1.1 Forum, serif;
+  color: #fff;
+}
+
+.ia {
+  display: grid;
+  gap: 3px;
+  margin-top: 8px !important;
+  border-top: 1px solid #c0914c59;
+  padding-top: 9px !important;
+}
+
+.ia li {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  color: color-mix(in srgb, var(--c) 60%, #fff);
+}
+
+.ia .gi {
+  font-size: 20px;
+  color: var(--c);
+}
+
+.is {
+  margin-top: 9px !important;
+  border-top: 1px solid #c0914c59;
+  padding-top: 9px !important;
+  columns: 1;
+  font-size: 15px;
+  line-height: 1.42;
+}
+
+.is li {
+  display: flex;
+  justify-content: space-between;
+  color: #a9d3f0;
+}
+
+.is b {
+  color: #d9efff;
+}
+
+.is .f {
+  color: #ffd98a;
+}
+
+.is .f b {
+  color: #ffe9b8;
+}
+
+.nosec,
+.lock {
+  font-size: 14.5px;
+  color: var(--mute);
+  margin-top: 10px;
+}
+
+.lock button {
+  color: #ffd98a;
+  text-decoration: underline;
+  min-height: 32px;
+}

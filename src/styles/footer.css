@@ -1,0 +1,14 @@
+/* Подвал с указанием авторов */
+
+footer {
+  background: var(--deep);
+  color: var(--mute);
+  padding: 22px max(5vw, 16px);
+  font-size: 14px;
+  border-top: 3px solid;
+  border-image: linear-gradient(180deg, #f6d997, #8a5c25) 3;
+}
+
+footer a {
+  color: var(--bone);
+}

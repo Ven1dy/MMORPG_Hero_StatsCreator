@@ -1,0 +1,35 @@
+/* Раздел страницы: отступы, свет и золотая кромка сверху */
+
+.band {
+  position: relative;
+  padding: clamp(52px, 6.5vw, 96px) max(5vw, 16px);
+}
+
+.band:not(#hero) {
+  isolation: isolate;
+  background-size: 512px;
+}
+
+.band:not(#hero)::after {
+  content: "";
+  position: absolute;
+  inset: -6px 0 auto;
+  height: 12px;
+  pointer-events: none;
+  background: linear-gradient(180deg, #2a1705, #fbe6b4 14%, #d9a657 34%, #8a5c25 52%, #e2b468 72%, #4e3112 92%, #140b04);
+  box-shadow: 0 8px 16px #000a;
+}
+
+.band:not(#hero)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--light);
+}
+
+.in {
+  max-width: 1240px;
+  margin-inline: auto;
+}

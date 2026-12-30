@@ -1,0 +1,23 @@
+/**
+ * Показ вкладки по адресу #char.
+ */
+import { bootStage } from './features/hero-screen/stage.js';
+import { view } from './view-state.js';
+
+export function routeCharacter() {
+  const on = location.hash === '#char';
+  document.body.classList.toggle('charon', on);
+  for (const a of document.querySelectorAll('nav a'))
+    a.toggleAttribute('aria-current', a.hash === '#char' && on);
+  if (on) {
+    scrollTo(0, 0);
+    requestAnimationFrame(() => {
+      bootStage();
+      view.stage?.pause?.(false);
+    });
+  } else {
+    view.stage?.pause?.(true);
+    const t = location.hash && document.getElementById(location.hash.slice(1));
+    if (t) requestAnimationFrame(() => t.scrollIntoView());
+  }
+}

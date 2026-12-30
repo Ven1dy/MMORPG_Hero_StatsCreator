@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="robots" content="noindex,nofollow">
+    <title>Закрытая страница</title>
+    <link rel="icon" href="data:,">
+    <style>
+      body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #0d0b0a; color: #e8dcc4; font: 18px/1.5 system-ui, sans-serif; }
+      form { width: min(340px, calc(100vw - 40px)); display: grid; gap: 14px; }
+      h1 { margin: 0; font-size: 24px; font-weight: 600; }
+      input, button { font: inherit; padding: 12px 14px; border-radius: 6px; border: 1px solid #6b5836; }
+      input { background: #17130f; color: inherit; }
+      button { background: #c9a35a; color: #1a130a; font-weight: 600; cursor: pointer; }
+      button:disabled { opacity: .6; cursor: wait; }
+      :focus-visible { outline: 2px solid #ffe2a0; outline-offset: 2px; }
+      p { margin: 0; min-height: 1.5em; color: #ffb199; }
+    </style>
+  </head>
+  <body>
+    <form id="form">
+      <h1>Закрытая страница</h1>
+      <input type="text" name="username" value="site" autocomplete="username" hidden>
+      <label for="password">Пароль</label>
+      <input id="password" type="password" autocomplete="current-password" required autofocus>
+      <button id="button">Войти</button>
+      <p id="message" role="alert"></p>
+    </form>
+    <script src="key-store.js"></script>
+    <script>
+      const SALT = '{{SALT}}';
+      const ROUNDS = {{ROUNDS}};
+      const $ = id => document.getElementById(id);
+      const say = text => { $('message').textContent = text; };
+
+      async function keyFrom(password) {
+        const salt = Uint8Array.from(SALT.match(/../g), x => parseInt(x, 16));
+        const raw = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveKey']);
+        const how = { name: 'PBKDF2', hash: 'SHA-256', salt, iterations: ROUNDS };
+        return crypto.subtle.deriveKey(how, raw, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+      }
+
+      /* Дальше страницу отдает service worker, поэтому нужна перезагрузка под его управлением */
+      async function enter() {
+        await navigator.serviceWorker.register('sw.js');
+        await navigator.serviceWorker.ready;
+        if (!navigator.serviceWorker.controller)
+          await new Promise(done => {
+            navigator.serviceWorker.addEventListener('controllerchange', done, { once: true });
+            setTimeout(done, 1500);
+          });
+        location.reload();
+      }
+
+      $('form').addEventListener('submit', async e => {
+        e.preventDefault();
+        $('button').disabled = true;
+        say('');
+        try {
+          const answer = await fetch('site.bin', { cache: 'no-cache' });
+          if (!answer.ok) throw new Error('network');
+          const key = await keyFrom($('password').value.trim());
+          await KeyStore.decrypt(key, await answer.arrayBuffer());
+          await KeyStore.set(key);
+          await enter();
+        } catch (error) {
+          say(error.name === 'OperationError' ? 'Пароль не подошел.' : 'Не получилось открыть. Проверь связь и попробуй еще раз.');
+          $('button').disabled = false;
+          $('password').select();
+        }
+      });
+
+      (async () => {
+        if (!window.isSecureContext || !navigator.serviceWorker || !window.DecompressionStream) {
+          say('Этот браузер не подходит. Открой страницу в свежем Chrome, Edge, Firefox или Safari, не в приватном окне.');
+          $('button').disabled = true;
+          return;
+        }
+        /* Ключ уже есть, а форма все равно открылась: так бывает после Ctrl+F5. Повтор не чаще раза в 10 секунд */
+        const tried = Number(sessionStorage.getItem('tried'));
+        if (Date.now() - tried > 10000 && (await KeyStore.get().catch(() => null))) {
+          sessionStorage.setItem('tried', Date.now());
+          await enter();
+        }
+      })();
+    </script>
+  </body>
+</html>

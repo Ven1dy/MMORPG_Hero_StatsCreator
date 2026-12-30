@@ -1,0 +1,119 @@
+/* Первый экран: слоты вокруг героя, уровень и сборки */
+
+.rb {
+  color: #ffd98a;
+  margin-top: -6px;
+  font-size: 15.5px;
+}
+
+.hb {
+  display: grid;
+  grid-template-columns: 62px minmax(0, 1fr) 62px;
+  gap: 8px;
+  width: 100%;
+  max-width: 760px;
+  height: 600px;
+}
+
+.cv {
+  display: grid;
+  align-content: space-between;
+  gap: 8px;
+}
+
+.ch {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+#cbox {
+  position: relative;
+  cursor: grab;
+  touch-action: pan-y;
+  display: grid;
+  place-items: center;
+}
+
+#cbox:active {
+  cursor: grabbing;
+}
+
+#cimg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 14px 20px #000);
+}
+
+.ctl {
+  width: 100%;
+  max-width: 760px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 2px 16px;
+  align-items: center;
+  --trk: #2c545d;
+}
+
+.ctl label {
+  font-size: 18px;
+}
+
+.ctl label b {
+  font: 400 34px/1 Forum, serif;
+  color: #ffe3a6;
+  display: inline-block;
+  min-width: 1.4em;
+  text-align: right;
+}
+
+.ql {
+  grid-column: 1/-1;
+  display: grid;
+  gap: 6px;
+}
+
+.pre {
+  grid-column: 1/-1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.pre .btn {
+  padding: 7px 8px;
+  line-height: 1.1;
+}
+
+.pre small {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  opacity: 0.86;
+  margin-top: 2px;
+}
+
+@media (min-width: 1500px) {
+  .hb {
+    height: 660px;
+  }
+}
+
+@media (max-width: 760px) {
+  .hb {
+    grid-template-columns: 50px minmax(0, 1fr) 50px;
+    gap: 4px;
+    height: 470px;
+  }
+  .pre .btn {
+    font-size: 15px;
+  }
+  .pre small {
+    display: none;
+  }
+}

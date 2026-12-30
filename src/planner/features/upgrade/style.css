@@ -1,0 +1,100 @@
+/* Возвышение: выбор вещи, лестница и цена */
+
+#up {
+  background-color: #0a1417;
+  --light:
+    radial-gradient(44% 620px at 16% 62%, color-mix(in srgb, var(--tc, #ff9fe5) 34%, transparent), transparent),
+    radial-gradient(40% 460px at 88% 10%, #ffab4f24, transparent),
+    linear-gradient(180deg, #050b0db3, #050b0d8c 50%, #050b0dd9);
+}
+
+.strip {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  overflow-x: auto;
+  margin-top: 26px;
+  padding: 7px 7px 12px;
+}
+
+.strip > span {
+  flex: none;
+  color: var(--mute);
+  margin-inline: 4px;
+}
+
+.strip .slot {
+  flex: none;
+  width: 62px;
+  font-size: 34px;
+}
+
+#upl {
+  margin: 14px 0 26px;
+}
+
+#upl button:disabled svg {
+  transform: none;
+}
+
+#upl .past {
+  opacity: 0.42;
+}
+
+#upl .cur {
+  border-color: var(--c);
+  color: #fff;
+}
+
+#upl small {
+  font-size: 13px;
+  line-height: 1;
+  color: var(--bone);
+}
+
+.upg {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 22px;
+  align-items: stretch;
+}
+
+.upg h3 {
+  color: #ffe9bd;
+  text-shadow: 0 2px 3px #000;
+}
+
+#pay {
+  display: flex;
+  flex-direction: column;
+}
+
+#pay .btn {
+  width: 100%;
+  margin-top: 9px;
+}
+
+#pay .btn.main {
+  min-height: 58px;
+  font-size: 20px;
+  margin-top: 18px;
+}
+
+#pay .small {
+  margin-top: 14px;
+}
+
+@media (max-width: 1080px) {
+  .upg {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  }
+  .upg .npc {
+    grid-row: span 2;
+  }
+}
+
+@media (max-width: 700px) {
+  .upg {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

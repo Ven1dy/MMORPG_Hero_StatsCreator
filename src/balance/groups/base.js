@@ -1,0 +1,31 @@
+/**
+ * Мастерская, вкладка «Общие».
+ */
+import { addField } from '../fields.js';
+import { GAME } from '../../character/data/game.js';
+import { BASE_STATS } from '../../character/data/secondary.js';
+
+/* Вкладка «Общие» */
+export function addBaseFields() {
+  addField('hpv', 'base', 'Статы', 'Здоровья за 1 живучести', GAME, 'HPV', { mn: 1 });
+  addField('mpv', 'base', 'Статы', 'Маны за 1 духа', GAME, 'MPS', { mn: 1 });
+  addField('start', 'base', 'Статы', 'Очков на старте', GAME, 'START', { st: 5, mn: 3 });
+  addField('perlv', 'base', 'Статы', 'Очков за уровень', GAME, 'PERLV');
+  addField('rk', 'base', 'Вещи', 'Прибавка за каждый ранг', GAME, 'RK', { u: '%' });
+  addField('nl', 'base', 'Вещи', 'Доп. характеристик, не больше', GAME, 'NL', { mn: 0, mx: 4 });
+  addField('wd', 'base', 'Вещи', 'Урон оружия', GAME, 'WD', { u: '%', st: 5 });
+  addField('death', 'base', 'Вещи', 'Прочности за смерть', GAME, 'DEATH', { mn: 1 });
+  addField('full', 'base', 'Восстановление', 'С нуля до полного', GAME, 'FULL', { u: 'мин', mn: 1 });
+  addField('acc', 'base', 'База у всех', 'Меткость', BASE_STATS, 'acc', { u: '%' });
+  addField('cr', 'base', 'База у всех', 'Шанс крита', BASE_STATS, 'cr', { u: '%' });
+  addField('cd', 'base', 'База у всех', 'Сила крита', BASE_STATS, 'cd', { u: '%', st: 5 });
+  addField('pvp', 'base', 'Бой', 'Урон по игрокам', GAME, 'PVP', { u: '%', st: 5, mn: 1 });
+  addField('blk', 'base', 'Бой', 'Блок гасит урона', GAME, 'BLK', { u: '%', st: 5, mx: 100 });
+  addField('kd', 'base', 'Бой', 'Защиты, чтобы резать половину урона', GAME, 'KD', {
+    st: 20,
+    mn: 20,
+    note: 'на 50 уровне',
+  });
+  addField('run', 'base', 'Бой', 'Скорость бега', GAME, 'RUN', { u: 'м/с', st: 0.5, mn: 1 });
+  addField('gap', 'base', 'Бой', 'Расстояние на старте', GAME, 'GAP', { u: 'м', mn: 2, mx: 24 });
+}

@@ -1,0 +1,80 @@
+/* Путь 1-50: лист пергамента и карта */
+
+#road {
+  background-color: #3a2415;
+  --light:
+    radial-gradient(70% 60% at 30% 12%, #ffbf6b47, transparent),
+    radial-gradient(120% 90% at 50% 50%, transparent 45%, #0a0502d9);
+}
+
+#road .lead {
+  color: #ecdcc0;
+}
+
+.sheetw {
+  margin-top: 32px;
+  filter: drop-shadow(0 26px 22px #000b) drop-shadow(0 3px 3px #0009);
+}
+
+.sheet {
+  color: var(--ink);
+  background-color: var(--parch);
+  background-size: 512px;
+  padding: clamp(20px, 3.4vw, 46px);
+  position: relative;
+}
+
+.sheet::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 70px #7a4a1a8c, inset 0 0 18px #5a2f0c80;
+  background:
+    radial-gradient(circle at 92% 8%, #8a5a2426, transparent 18%),
+    radial-gradient(circle at 6% 88%, #8a5a2430, transparent 22%);
+}
+
+.sheet > * {
+  position: relative;
+}
+
+.sheet .small {
+  color: #583a20;
+}
+
+#map {
+  width: 100%;
+  display: block;
+  overflow: visible;
+  touch-action: pan-y;
+  cursor: pointer;
+}
+
+#map text {
+  font-family: "Alegreya Sans", sans-serif;
+  fill: var(--ink);
+}
+
+.lvl {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 22px;
+  align-items: center;
+  margin-top: 14px;
+}
+
+.lvl output {
+  font: 400 68px/1 Forum, serif;
+  min-width: 2ch;
+  text-align: center;
+  display: block;
+  color: #7d1613;
+  text-shadow: 0 1px 0 #fff6;
+}
+
+@media (max-width: 700px) {
+  .sheetw {
+    margin-inline: -8px;
+  }
+}

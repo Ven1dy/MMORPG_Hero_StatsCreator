@@ -1,0 +1,118 @@
+/* Открытые вопросы: вопрос, ответы и итог */
+
+#ask {
+  background-color: #2c0d17;
+  background-size: 256px;
+  --light:
+    radial-gradient(60% 520px at 50% 10%, #ff9a5a40, transparent),
+    radial-gradient(120% 90% at 50% 50%, transparent 40%, #0a0205d9);
+}
+
+#ask .lead {
+  color: #f0d8d0;
+}
+
+.qs {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px clamp(40px, 7vw, 96px);
+}
+
+.qs fieldset {
+  border: 0;
+  margin: 0;
+  padding: 20px 0 22px;
+  border-bottom: 1px solid #8a5a2480;
+}
+
+.qs fieldset:last-child,
+.qs fieldset:nth-last-child(2):nth-child(odd) {
+  border-bottom: 0;
+}
+
+.qs legend {
+  float: left;
+  width: 100%;
+  padding: 0;
+  font: 400 26px/1.15 Forum, serif;
+  color: #701411;
+}
+
+.qs p {
+  clear: both;
+  padding-top: 7px;
+  color: #40280f;
+}
+
+.ans {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.ans button {
+  min-height: 46px;
+  padding: 8px 15px;
+  border-radius: 7px;
+  color: #331d0b;
+  background: linear-gradient(180deg, #fff3d0, #dfc48c);
+  border: 1px solid #8a5a24;
+  box-shadow: inset 0 1px 0 #fffbea, inset 0 -2px 3px #8a5a2447, 0 2px 4px #3b1d0759;
+  text-align: left;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.ans button:hover {
+  filter: brightness(1.06);
+}
+
+.ans [aria-pressed=true] {
+  background: linear-gradient(180deg, #d8443a, #a3221f 50%, #7d1613);
+  color: #fff6e6;
+  border-color: #4d0a10;
+  font-weight: 700;
+  text-shadow: 0 1px 2px #0009;
+  box-shadow: inset 0 1px 0 #ffb9a6, inset 0 -3px 4px #4d0a1080, 0 3px 7px #3b1d0780;
+}
+
+.live {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  color: #6a4418;
+  font-size: 15px;
+  margin-top: 10px;
+}
+
+.copy {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  align-items: center;
+  margin-top: 36px;
+}
+
+#ans {
+  width: 100%;
+  min-height: 150px;
+  font: 16px/1.45 "Alegreya Sans", sans-serif;
+  background: #1c070ee6;
+  color: var(--bone);
+  border: 2px solid #b98842;
+  border-radius: 8px;
+  box-shadow: inset 0 4px 12px #000b;
+  padding: 12px 14px;
+  resize: vertical;
+}
+
+@media (max-width: 860px) {
+  .qs fieldset:nth-last-child(2) {
+    border-bottom: 1px solid #8a5a2480;
+  }
+  .qs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

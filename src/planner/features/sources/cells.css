@@ -1,0 +1,55 @@
+/* Источники: ячейки качества в строке */
+
+.cells {
+  display: grid;
+  grid-template-columns: repeat(11, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.cell {
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: 7px;
+  background: #081317b8;
+  box-shadow: inset 0 3px 7px #000c, inset 0 -1px 0 #7fb4bd2e;
+}
+
+.cell svg {
+  width: 42px;
+  height: 42px;
+  max-width: 100%;
+}
+
+.cell.on {
+  background: radial-gradient(circle, color-mix(in srgb, var(--c) 58%, #081317), #081317 78%);
+}
+
+.cell.draft {
+  outline: 2px dashed color-mix(in srgb, var(--c) 75%, transparent);
+  outline-offset: -3px;
+}
+
+.cell.draft svg {
+  opacity: 0.8;
+}
+
+@media (max-width: 860px) {
+  .cell {
+    height: 44px;
+  }
+}
+
+@media (max-width: 700px) {
+  .cells {
+    gap: 2px;
+  }
+  .cell {
+    height: 34px;
+    border-radius: 4px;
+  }
+  .cell svg {
+    width: 30px;
+    height: 30px;
+  }
+}

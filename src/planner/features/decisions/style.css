@@ -1,0 +1,84 @@
+/* Решено: знамена на стене */
+
+#done {
+  background-color: #15292d;
+  --light:
+    radial-gradient(50% 460px at 50% 0, #ffb65a4d, transparent),
+    linear-gradient(180deg, #070f1259, #070f12bf);
+}
+
+.dn {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 34px 26px;
+  margin-top: 44px;
+}
+
+.ban {
+  position: relative;
+  filter: drop-shadow(0 16px 12px #000b);
+}
+
+.ban::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  top: -9px;
+  inset-inline: -9px;
+  height: 14px;
+  border-radius: 7px;
+  background: var(--gold);
+  box-shadow: 0 3px 5px #000a;
+}
+
+.ban > div {
+  height: 100%;
+  padding: 5px 5px 7px;
+  background: linear-gradient(180deg, #f6d997, #a87434);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 38px), 0 100%);
+}
+
+.ban > div > div {
+  height: 100%;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 8px), 50% calc(100% - 45px), 0 calc(100% - 8px));
+  padding: 26px 20px 70px;
+  text-align: center;
+  background:
+    linear-gradient(180deg, #0006, transparent 16% 70%, #0007),
+    repeating-linear-gradient(94deg, #0000 0 22px, #0005 40px, #fff2 52px, #0000 70px),
+    var(--b);
+}
+
+.ban i {
+  font-size: 66px;
+  color: #f3cd85;
+  display: block;
+  line-height: 1.1;
+}
+
+.ban h3 {
+  margin-top: 12px;
+  color: #fff3d6;
+  text-shadow: 0 2px 3px #000a;
+}
+
+.ban p {
+  margin-top: 8px;
+  color: #fff6e6;
+  line-height: 1.4;
+  text-shadow: 0 1px 3px #000a;
+}
+
+@media (max-width: 1080px) {
+  .dn {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .dn {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 330px;
+    margin-inline: auto;
+  }
+}

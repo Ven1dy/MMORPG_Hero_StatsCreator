@@ -1,0 +1,50 @@
+/**
+ * Мана, перезарядка, скорость атаки и бег.
+ */
+import { EFFECTS, GAME } from '../../character/data/game.js';
+import { clamp } from '../../core/math.js';
+import { STEP } from './step.js';
+
+export function manaCost(battle, f, k) {
+  return (
+    k *
+    f.d.unit *
+    (1 - Math.min(60, f.d.v.cost) / 100) *
+    (f.d.c === 'm' && f.d.S(1, 4) && f.mp > f.d.mpM / 2 ? EFFECTS.tm1c : 1)
+  );
+}
+
+/* Заплатить маной. false - не хватило, умение не сработает */
+export function payMana(battle, f, k) {
+  const c = manaCost(battle, f, k);
+  if (f.mp < c) return false;
+  f.mp -= c;
+  return true;
+}
+
+export function isReady(battle, f, k) {
+  return (f.cd[k] || 0) <= battle.time;
+}
+
+export function startCooldown(battle, f, k, s) {
+  f.cd[k] =
+    battle.random() * 100 < f.d.v.ign
+      ? battle.time + 0.5
+      : battle.time + s * (1 - Math.min(50, f.d.v.cdr) / 100);
+}
+
+/* Ударов или заклинаний в секунду */
+export function attackRate(battle, f) {
+  return (
+    ((f.d.sp * (f.d.c === 'm' ? f.d.v.cs : f.d.v.as)) / 100) *
+    (1 + (f.rageT > battle.time ? (f.rage * EFFECTS.s1v) / 100 : 0))
+  );
+}
+
+/* Шаг в сторону dir. m - доля обычной скорости */
+export function move(battle, f, dir, m) {
+  if (f.root > battle.time) return;
+  const s = ((GAME.RUN * f.d.v.ms) / 100) * (1 - (f.slowT > battle.time ? f.slow : 0)) * (m || 1) * STEP;
+  f.x = clamp(f.x + dir * s, -12, 32);
+  f.run = 1;
+}
