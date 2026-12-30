@@ -1,58 +1,45 @@
 /**
- * Герой в надетой экипировке из слоев Classic Idle.
+ * Герой в надетой экипировке: слои брони, оружие в руках и зал за спиной.
  */
+import { ARMOR_LAYERS, BARE_LAYERS } from '../../data/hero-layers.js';
 import { ITEMS } from '../../data/items.js';
 import { QUALITY } from '../../data/quality.js';
 import { state } from '../../state.js';
+import { heldStyle, isShield, shieldStyle } from './held.js';
 
-/* герой из Classic Idle: слои лежат на одном холсте 256x384, оружие ставится по точке хвата */
-export const HELD_WEAPONS = {
-  sword: [61, 210, 30, 172],
-  axe: [58, 155, 41, 121],
-  mace: [32, 150, 16, 112],
-  bow: [35, 238, 13, 120],
-  staff: [30, 326, 16, 162],
-};
+/* Порядок брони снизу вверх. У пустых мест из BARE видно тело */
+const ORDER = ['feet', 'legs', 'hands', 'chest', 'belt', 'bracers', 'shoulders', 'head'];
+const BARE = { feet: 'base-feet', hands: 'base-hands', head: 'base-head' };
 
-/* Ниша, свет и постамент. gc - цвет лучшей вещи, best - ее качество */
-export const nicheSvg = (gc, best) => `<svg viewBox="0 -22 260 372" aria-hidden="true">
-    <defs>
-      <radialGradient id="dg">
-        <stop offset="0" stop-color="${gc}" stop-opacity="${best < 0 ? 0.3 : 0.2 + best * 0.05}"/>
-        <stop offset="1" stop-color="${gc}" stop-opacity="0"/>
-      </radialGradient>
-      <linearGradient id="nic" x2="0" y2="1">
-        <stop stop-color="#0a1a1f"/>
-        <stop offset="1" stop-color="#1f454f"/>
-      </linearGradient>
-      <linearGradient id="ped" x2="1" y2="0">
-        <stop stop-color="#55808a"/>
-        <stop offset=".45" stop-color="#2b4d56"/>
-        <stop offset="1" stop-color="#0d2026"/>
-      </linearGradient>
-    </defs>
-    <path d="M12 312V104Q12-18 130-18T248 104V312z" fill="url(#gold)" stroke="#1b0f04" stroke-width="2"/>
-    <path d="M22 312V106Q22-8 130-8T238 106V312z" fill="url(#nic)" stroke="#1b0f04" stroke-width="2"/>
-    <path d="M130-8L46 312H214z" fill="${gc}" opacity=".13"/>
-    <ellipse cx="130" cy="150" rx="112" ry="150" fill="url(#dg)"/>
-    <path d="M34 312v18a96 18 0 0 0 192 0v-18z" fill="url(#ped)" stroke="#071013" stroke-width="2"/>
-    <ellipse cx="130" cy="312" rx="96" ry="18" fill="#3f6b75" stroke="#071013" stroke-width="2"/>
-    <ellipse cx="130" cy="312" rx="80" ry="13" fill="none" stroke="${gc}" stroke-width="2.500"/>
-    <ellipse cx="130" cy="313" rx="62" ry="9" fill="#04090b" opacity=".6"/>
-  </svg>`;
+const place = ([x, y, w]) => `left:${x}%;top:${y}%;width:${w}%`;
+const layer = (file, style, cls = '') => `<img${cls && ` class="${cls}"`} src="img/gear/body/${file}.webp" alt="" style="${style}">`;
+const icon = (w, style, cls) => `<img class="${cls}" src="img/gear/icon/${ITEMS[w.t].art}-${w.q}.webp" alt="" style="${light(w)};${style}">`;
+
+/* Свечение вещи: с качества Magic и сильнее с каждой ступенью */
+const light = w => `--c:${QUALITY[w.q].c};--gl:${w.q < 3 ? 0 : 1 + w.q * 0.5}`;
+
+const armor = (k, w, cls) =>
+  w ? layer(`${k}-${w.q}`, place(ARMOR_LAYERS[k][w.q]), cls) : BARE[k] ? layer(BARE[k], place(BARE_LAYERS[BARE[k]]), cls) : '';
+
+/* Оружие в кулаке: поверх рукояти еще раз рисуется кисть */
+function weapon(W) {
+  const w = W.weapon;
+  if (!w) return '';
+  const { art } = ITEMS[w.t];
+  return isShield(art) ? icon(w, shieldStyle(art), 'arm') : icon(w, heldStyle(art, w.q), 'arm') + armor('hands', W.hands, 'fist');
+}
+
+const medal = (w, side) => (w ? `<span class="med" style="${light(w)};${side}:3%">${icon(w, '', '')}</span>` : '');
 
 export function heroFigure() {
   const W = state.worn,
-    best = Math.max(-1, ...Object.values(W).map(x => x.q)),
-    gc = best >= 0 ? QUALITY[best].c : '#2c484e';
-  const st = w => `--c:${QUALITY[w.q].c};--gl:${w.q < 3 ? 0 : 1 + w.q * 0.6}`,
-    lay = (n, k, x = '') => (W[k] ? `<img src="img/planner/h-${n}.webp" alt="" style="${st(W[k])}${x}">` : '');
-  const hand = W.weapon && ITEMS[W.weapon.t].d,
-    H = HELD_WEAPONS[hand];
-  return `${nicheSvg(gc, best)}
-    <div class="hc">${lay('wings', 'wings', ';left:-7%;top:-3.1%')}${lay('cloak', 'cloak')}<img src="img/planner/h-body.webp" alt="">${lay('legs', 'legs')}${lay('feet', 'feet')}${lay('chest', 'chest')}${lay('hands', 'hands')}${lay('head', 'head')}
-      ${H ? `<img src="img/planner/w-${hand}.webp" alt="" style="${st(W.weapon)};left:${(202 - H[2]) / 2.56}%;top:${(137 - H[3]) / 3.84}%;width:${H[0] / 2.56}%;height:${H[1] / 3.84}%"><img class="fist" src="img/planner/h-body.webp" alt="">${W.hands ? '<img class="fist" src="img/planner/h-hands.webp" alt="">' : ''}` : ''}
-      ${W.off ? `<img class="free" src="img/planner/s-shield.webp" alt="" style="${st(W.off)};left:11%;top:42%;width:34%">` : ''}${W.spirit ? `<img class="free bob" src="img/planner/s-spirit.webp" alt="" style="${st(W.spirit)};left:-1%;top:2%;width:28%">` : ''}
+    best = Math.max(-1, ...Object.values(W).map(x => x?.q ?? -1)),
+    glow = best < 0 ? '#e8b45c' : QUALITY[best].c;
+  return `<div class="hall" style="--c:${glow};--k:${best < 0 ? 0.25 : 0.35 + best * 0.06}"><img src="img/gear/hall.webp" alt=""><i></i></div>
+    <div class="hc">
+      ${W.wings ? layer('wings-' + W.wings.q, light(W.wings), 'aura wing') : ''}${W.cloak ? layer('cloak-' + W.cloak.q, light(W.cloak), 'aura cape') : ''}
+      ${layer('base', place(BARE_LAYERS.base))}${ORDER.map(k => armor(k, W[k])).join('')}
+      ${weapon(W)}${W.off ? icon(W.off, shieldStyle(ITEMS[W.off.t].art), 'arm') : ''}${W.spirit ? icon(W.spirit, 'left:-12%;top:3%;width:27%', 'arm bob') : ''}
     </div>
-    ${W.pet ? `<span class="med" style="${st(W.pet)};left:2%"><img src="img/planner/s-pet.webp" alt=""></span>` : ''}${W.mount ? `<span class="med" style="${st(W.mount)};right:2%"><img src="img/planner/s-mount.webp" alt=""></span>` : ''}`;
+    ${best > 4 ? `<div class="sparks" style="--c:${glow}">${'<b></b>'.repeat(6)}</div>` : ''}${medal(W.pet, 'left')}${medal(W.mount, 'right')}`;
 }

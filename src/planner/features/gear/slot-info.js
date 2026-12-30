@@ -12,7 +12,7 @@ import { kindsOf } from '../../rules/make-item.js';
 import { upgradeNames } from '../../rules/names.js';
 import { itemPower } from '../../rules/power.js';
 import { state } from '../../state.js';
-import { itemIcon } from '../../ui/icon.js';
+import { cellLook, itemIcon } from '../../ui/icon.js';
 
 /* Справка об инструменте профессии */
 export const toolInfo = k => {
@@ -35,7 +35,7 @@ export const slotInfo = k => {
     ${
       w
         ? `<div class="sum" style="--c:${QUALITY[w.q].c}">
-            <span class="slot it" style="--c:${QUALITY[w.q].c}">${itemIcon(T)}<small>${w.l}</small></span><span><b>${w.n}</b><span class="small">${QUALITY[w.q].n}, ${MAIN_STAT[T.k].toLowerCase()} ${itemPower(w)}</span></span>
+            <span ${cellLook(w.q)}>${itemIcon(T, w.q)}<small>${w.l}</small></span><span><b>${w.n}</b><span class="small">${QUALITY[w.q].n}, ${MAIN_STAT[T.k].toLowerCase()} ${itemPower(w)}</span></span>
           </div>`
         : '<p class="small">Слот пустой.</p>'
     }
@@ -46,7 +46,7 @@ export const slotInfo = k => {
       b.length
         ? `<b>В сумке для этого слота</b>
           <div class="fromb">
-            ${b.map(x => `<button class="slot it" style="--c:${QUALITY[x.q].c}" data-gw="${x.id}" title="${x.n}" aria-label="Надеть: ${x.n}">${itemIcon(ITEMS[x.t])}<small>${x.l}</small></button>`).join('')}
+            ${b.map(x => `<button ${cellLook(x.q)} data-gw="${x.id}" title="${x.n}" aria-label="Надеть: ${x.n}">${itemIcon(ITEMS[x.t], x.q)}<small>${x.l}</small></button>`).join('')}
           </div>`
         : ''
     }

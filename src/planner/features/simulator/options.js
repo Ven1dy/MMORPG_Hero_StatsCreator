@@ -38,7 +38,7 @@ export const craftOptions = () => {
         .filter(i => ITEMS[i].k === T.k)
         .map(i => {
           const t = ITEMS[i];
-          return `<button data-ci="${i}" aria-pressed="${i === state.ci}" aria-label="${t.n}" title="${t.n}">${itemIcon(t)}</button>`;
+          return `<button data-ci="${i}" aria-pressed="${i === state.ci}" aria-label="${t.n}" title="${t.n}">${itemIcon(t, cq)}</button>`;
         })
         .join('')}
     </div>

@@ -3,7 +3,7 @@
  */
 
 /* Виды вещей. k - семейство (0 оружие, 1 броня, 2 украшения, 3 спутники и особые), s - слот, g - род имени,
-   i - иконка rpg-awesome, p - рисунок слота, v - свой рисунок */
+   i - иконка rpg-awesome, p - рисунок слота, v - свой рисунок, art - имя рисунка в img/gear/icon */
 export const ITEMS = [
   { k: 0, s: 'weapon', n: 'меч', g: 0, i: 'broadsword', d: 'sword' },
   { k: 0, s: 'weapon', n: 'топор', g: 0, i: 'battered-axe', d: 'axe' },
@@ -102,3 +102,33 @@ ITEMS.push(
     ['charm', 'оберег', 0, 'charm-clover'],
   ].map(([s, n, g, p], i) => ({ k: 3, s, n, g, p, ...(i > 3 ? { m: 0.2 } : {}) })),
 );
+
+/* Рисунок вещи: img/gear/icon/{art}-{качество}.webp. У вида без поля p имя берется отсюда по номеру вида */
+const ART = {
+  0: 'sword',
+  1: 'axe',
+  2: 'staff',
+  3: 'dagger',
+  4: 'crossbow',
+  12: 'bow',
+  13: 'wand',
+  15: 'saber',
+  16: 'rapier',
+  17: 'hammer',
+  18: 'mace',
+  19: 'scythe',
+  20: 'spear',
+  21: 'greataxe',
+  22: 'glaive',
+  23: 'reflector',
+  24: 'javelin',
+  25: 'sling',
+  26: 'discs',
+  27: 'pistol',
+  28: 'musket',
+  29: 'bombard',
+  30: 'buckler',
+  31: 'tower',
+  32: 'ward',
+};
+ITEMS.forEach((it, i) => (it.art = ART[i] ?? it.p));

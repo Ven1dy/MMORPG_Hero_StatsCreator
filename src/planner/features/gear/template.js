@@ -5,7 +5,7 @@
 export const gearTemplate = `<section id="gear" class="band">
     <div class="in">
       <h2>Персонаж и слоты</h2>
-      <p class="lead">Основа взята из Classic Idle: 57 слотов, те же виды вещей, тот же герой и рисунки. Жми на любой слот: справа видно, что в него надевают и что для него уже есть в игре. Надетые крылья, плащ, броня и оружие сразу появляются на герое.</p>
+      <p class="lead">Основа взята из Classic Idle: 57 слотов, те же виды вещей. Жми на любой слот: справа видно, что в него надевают и что для него уже есть в игре. У каждого качества своя броня, оружие и украшения: надетая вещь сразу видна на герое.</p>
       <div class="gg">
         <div class="frame">
           <h3>Персонаж</h3>
@@ -14,7 +14,7 @@ export const gearTemplate = `<section id="gear" class="band">
         </div>
         <div class="frame">
           <h3>Украшения</h3>
-          <div class="duo five" id="jw">
+          <div class="duo jewels" id="jw">
           </div>
           <h3>Компаньоны</h3>
           <div class="duo" id="cp">

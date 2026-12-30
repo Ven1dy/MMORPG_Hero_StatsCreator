@@ -1,13 +1,18 @@
 /**
- * Иконка вида вещи: рисунок, шрифт или свой svg.
+ * Иконка вида вещи и ячейка с рамкой по качеству.
  */
+import { QUALITY } from '../data/quality.js';
 
 /* Рисунок 64x64 внутри svg */
 export const svgIcon = p => `<svg viewBox="0 0 64 64" aria-hidden="true">${p}</svg>`;
 
-export const itemIcon = it =>
-  it.p
-    ? `<img class="pi" src="img/planner/s-${it.p}.webp" alt="">`
-    : it.i
-      ? `<i class="ra ra-${it.i} ic"></i>`
-      : `<span class="ic">${svgIcon(it.v)}</span>`;
+/* Рисунок вещи нужного качества */
+export const artIcon = (name, q) => `<img class="pi" src="img/gear/icon/${name}-${q}.webp" alt="">`;
+
+/* it - вид вещи, q - качество. В списках видов качества нет: там показана вещь Common */
+export const itemIcon = (it, q = 1) =>
+  it.art ? artIcon(it.art, q) : it.i ? `<i class="ra ra-${it.i} ic"></i>` : `<span class="ic">${svgIcon(it.v)}</span>`;
+
+/* Класс, качество и цвет ячейки с вещью; more - дополнительные классы */
+export const cellLook = (q, more = '') =>
+  `class="slot it${q > 5 ? ' hi' : ''}${more}" data-q="${q}" style="--c:${QUALITY[q].c}"`;

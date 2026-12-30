@@ -3,19 +3,18 @@
  */
 import { $ } from '../../../core/dom.js';
 import { ITEMS } from '../../data/items.js';
-import { QUALITY } from '../../data/quality.js';
 import { SPECIAL_FAMILIES, ghostIcon, slotFamily, slotName } from '../../data/slots.js';
 import { MATERIALS, TOOLS } from '../../data/tools-and-materials.js';
 import { slotInfo, toolInfo } from './slot-info.js';
 import { state } from '../../state.js';
 import { heroFigure } from '../../ui/hero-figure/view.js';
-import { itemIcon } from '../../ui/icon.js';
+import { artIcon, cellLook, itemIcon } from '../../ui/icon.js';
 
 /* Кнопка одного слота */
 export const slotCell = k => {
   const w = state.worn[k],
     n = slotName(k);
-  return `<button class="gs" data-gs="${k}" aria-pressed="${k === state.gs}" aria-label="${n}: ${w ? w.n : 'пусто'}">${w ? `<span class="slot it${w.q > 5 ? ' hi' : ''}" style="--c:${QUALITY[w.q].c}">${/\d$/.test(k) && SPECIAL_FAMILIES.includes(slotFamily(k)) ? `<img class="pi" src="img/planner/s-${ghostIcon(k)}.webp" alt="">` : itemIcon(ITEMS[w.t])}<small>${w.l}</small></span>` : `<span class="slot gh"><img class="pi" src="img/planner/s-${ghostIcon(k)}.webp" alt=""></span>`}${SPECIAL_FAMILIES.includes(slotFamily(k)) ? '' : n}</button>`;
+  return `<button class="gs" data-gs="${k}" aria-pressed="${k === state.gs}" aria-label="${n}: ${w ? w.n : 'пусто'}">${w ? `<span ${cellLook(w.q)}>${SPECIAL_FAMILIES.includes(slotFamily(k)) ? artIcon(ghostIcon(k), w.q) : itemIcon(ITEMS[w.t], w.q)}<small>${w.l}</small></span>` : `<span class="slot gh"><img class="pi" src="img/planner/s-${ghostIcon(k)}.webp" alt=""></span>`}${SPECIAL_FAMILIES.includes(slotFamily(k)) ? '' : n}</button>`;
 };
 
 export const slotCells = a => a.map(slotCell).join('');

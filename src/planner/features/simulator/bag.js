@@ -10,7 +10,7 @@ import { newItems } from './loot.js';
 import { itemPower } from '../../rules/power.js';
 import { state } from '../../state.js';
 import { heroFigure } from '../../ui/hero-figure/view.js';
-import { itemIcon } from '../../ui/icon.js';
+import { cellLook, itemIcon } from '../../ui/icon.js';
 
 export const renderBag = () => {
   $('bagn').textContent = `${state.bag.length} из 30`;
@@ -20,7 +20,7 @@ export const renderBag = () => {
   $('bag').innerHTML = Array.from({ length: 30 }, (_, i) => {
     const it = state.bag[i];
     return it
-      ? `<button class="slot it${it.q > 5 ? ' hi' : ''}${it.id === state.sel ? ' sel' : ''}${newItems.has(it.id) ? ' new' : ''}" style="--c:${QUALITY[it.q].c}" data-it="${it.id}" aria-label="${it.n}, ${QUALITY[it.q].n}, ${it.l} уровень">${itemIcon(ITEMS[it.t])}<small>${it.l}</small></button>`
+      ? `<button ${cellLook(it.q, (it.id === state.sel ? ' sel' : '') + (newItems.has(it.id) ? ' new' : ''))} data-it="${it.id}" aria-label="${it.n}, ${QUALITY[it.q].n}, ${it.l} уровень">${itemIcon(ITEMS[it.t], it.q)}<small>${it.l}</small></button>`
       : '<div class="slot"></div>';
   }).join('');
 };
@@ -31,7 +31,7 @@ export const renderWorn = () => {
       .map(k => {
         const w = state.worn[k];
         return w
-          ? `<button class="slot it${w.q > 5 ? ' hi' : ''}${w.id === state.sel ? ' sel' : ''}" style="--c:${QUALITY[w.q].c}" data-it="${w.id}" title="${slotName(k)}: ${w.n}" aria-label="${slotName(k)}: ${w.n}">${itemIcon(ITEMS[w.t])}<small>${w.l}</small></button>`
+          ? `<button ${cellLook(w.q, w.id === state.sel ? ' sel' : '')} data-it="${w.id}" title="${slotName(k)}: ${w.n}" aria-label="${slotName(k)}: ${w.n}">${itemIcon(ITEMS[w.t], w.q)}<small>${w.l}</small></button>`
           : `<div class="slot gh" title="${slotName(k)}">
               <img class="pi" src="img/planner/s-${ghostIcon(k)}.webp" alt="${slotName(k)}, пусто">
             </div>`;

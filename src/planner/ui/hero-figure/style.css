@@ -1,61 +1,68 @@
-/* Фигура героя в надетых вещах */
+/* Фигура героя в надетых вещах: зал, слои, спутники */
 
 .fig {
   position: relative;
   width: 100%;
-  aspect-ratio: 260/372;
+  aspect-ratio: 900/1288;
   margin-inline: auto;
 }
 
-.fig > svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-
+/* Холст слоев 768x1152, ступни стоят на рунном круге */
 .fig .hc {
   position: absolute;
-  left: 6.3%;
-  top: 5.6%;
-  width: 86.6%;
-  height: 90.8%;
+  left: 50%;
+  bottom: 14.5%;
+  height: 82%;
+  aspect-ratio: 2/3;
+  translate: -50% 0;
 }
 
 .fig .hc img {
   position: absolute;
-  left: 0;
-  top: 0;
-  width: 100%;
-  height: 100%;
+  height: auto;
+  max-width: none;
+}
+
+.fig .hc .aura,
+.fig .hc .arm {
   filter: drop-shadow(0 0 calc(var(--gl, 0)*1px) var(--c, transparent));
 }
 
-.fig .hc .fist {
-  clip-path: inset(32.3% 16% 60.9% 73.8%);
-  filter: none;
+.fig .hc .wing {
+  left: -11%;
+  top: -1%;
+  width: 122%;
 }
 
-.fig .hc .free {
-  height: auto;
+.fig .hc .cape {
+  left: 11%;
+  top: 13.5%;
+  width: 78%;
+}
+
+.fig .hc .fist {
+  clip-path: inset(0 55% 0 0);
 }
 
 .fig .med {
   position: absolute;
-  bottom: 0.5%;
+  bottom: 2%;
   width: 21%;
   aspect-ratio: 1;
   border-radius: 50%;
   display: grid;
   place-items: center;
-  border: 2px solid var(--c);
-  background: radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--c) 60%, #0a1417), #0a1417 78%);
-  box-shadow: 0 0 14px color-mix(in srgb, var(--c) 60%, transparent), 0 5px 9px #000b;
+  border: 2px solid color-mix(in srgb, var(--c) 80%, #fff);
+  background: radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--c) 45%, #0a1417), #0a1417 78%);
+  box-shadow:
+    0 0 0 2px #120a03,
+    0 0 0 4px #b98a45,
+    0 0 16px color-mix(in srgb, var(--c) 60%, transparent),
+    0 5px 9px #000b;
 }
 
 .fig .med img {
-  width: 72%;
-  height: 72%;
+  width: 88%;
+  height: 88%;
   object-fit: contain;
 }

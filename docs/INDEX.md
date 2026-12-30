@@ -53,7 +53,7 @@
 | Файл | Что внутри | Строк |
 | --- | --- | ---: |
 | [main.js](../src/main.js) | Точка входа. Порядок запуска важен: арене нужны правила, правилам нужен герой. | 13 |
-| [styles.css](../src/styles.css) | Все стили по порядку. Порядок важен: при равной силе правил побеждает нижнее | 87 |
+| [styles.css](../src/styles.css) | Все стили по порядку. Порядок важен: при равной силе правил побеждает нижнее | 88 |
 
 ## Числа баланса
 
@@ -390,8 +390,9 @@
 | [branches.js](../src/planner/data/branches.js) | Ветки ремесел: имена, иконки, бонусы рангов. | 45 |
 | [craft-costs.js](../src/planner/data/craft-costs.js) | Цены и условия по редкостям. Номер в списке - качество от 0 до 10. | 18 |
 | [decisions.js](../src/planner/data/decisions.js) | Что уже решено: [иконка, заголовок, пояснение]. | 68 |
+| [hero-layers.js](../src/planner/data/hero-layers.js) | Места слоев героя и точки хвата оружия. Файл пишет tools/art/layout.mjs, руками не править. | 48 |
 | [item-names.js](../src/planner/data/item-names.js) | Слова для имен вещей: «Героический меч павшего короля». | 43 |
-| [items.js](../src/planner/data/items.js) | Виды вещей. Новые добавляются только в конец: сохранения помнят номер вида. | 104 |
+| [items.js](../src/planner/data/items.js) | Виды вещей. Новые добавляются только в конец: сохранения помнят номер вида. | 134 |
 | [names.js](../src/planner/data/names.js) | Варианты названий ресурса и самого улучшения. | 18 |
 | [professions.js](../src/planner/data/professions.js) | Профессии и цена капа в очках. | 20 |
 | [props.js](../src/planner/data/props.js) | Свойства вещей и сколько их бывает. | 48 |
@@ -416,12 +417,12 @@
 | Файл | Что внутри | Строк |
 | --- | --- | ---: |
 | [actions.js](../src/planner/features/gear/actions.js) | Кнопки раздела «Персонаж и слоты». | 30 |
-| [doll.css](../src/planner/features/gear/doll.css) | Персонаж: слоты вокруг фигуры | 145 |
+| [doll.css](../src/planner/features/gear/doll.css) | Персонаж: слоты вокруг фигуры | 140 |
 | [slot-info.js](../src/planner/features/gear/slot-info.js) | Справка о выбранном слоте. | 58 |
 | [style.css](../src/planner/features/gear/style.css) | Персонаж: фон раздела и пояснение к слоту | 77 |
 | [template.js](../src/planner/features/gear/template.js) | Разметка раздела «Персонаж и слоты». | 47 |
 | [tools.css](../src/planner/features/gear/tools.css) | Персонаж: инструменты и материалы | 88 |
-| [view.js](../src/planner/features/gear/view.js) | Раздел «Персонаж и слоты»: 57 слотов вокруг героя. | 68 |
+| [view.js](../src/planner/features/gear/view.js) | Раздел «Персонаж и слоты»: 57 слотов вокруг героя. | 67 |
 
 ## Раздел «Качество»
 
@@ -574,16 +575,18 @@
 | Файл | Что внутри | Строк |
 | --- | --- | ---: |
 | [color.js](../src/planner/ui/color.js) | Смешивание цветов. | 18 |
-| [hero-figure/style.css](../src/planner/ui/hero-figure/style.css) | Фигура героя в надетых вещах | 61 |
-| [hero-figure/view.js](../src/planner/ui/hero-figure/view.js) | Герой в надетой экипировке из слоев Classic Idle. | 58 |
-| [icon.js](../src/planner/ui/icon.js) | Иконка вида вещи: рисунок, шрифт или свой svg. | 13 |
+| [hero-figure/hall.css](../src/planner/ui/hero-figure/hall.css) | Зал за спиной героя: свет цвета лучшей вещи, искры | 128 |
+| [hero-figure/held.js](../src/planner/ui/hero-figure/held.js) | Оружие и щит в руках героя: поворот, размер, место на холсте 768x1152. | 51 |
+| [hero-figure/style.css](../src/planner/ui/hero-figure/style.css) | Фигура героя в надетых вещах: зал, слои, спутники | 68 |
+| [hero-figure/view.js](../src/planner/ui/hero-figure/view.js) | Герой в надетой экипировке: слои брони, оружие в руках и зал за спиной. | 45 |
+| [icon.js](../src/planner/ui/icon.js) | Иконка вида вещи и ячейка с рамкой по качеству. | 18 |
 | [materials/apply.js](../src/planner/ui/materials/apply.js) | Фоны разделов. Рисуются в браузере, картинок для них нет. | 16 |
 | [materials/noise.js](../src/planner/ui/materials/noise.js) | Шум для фонов: одинаковый при каждом запуске. | 38 |
 | [materials/tiles.js](../src/planner/ui/materials/tiles.js) | Плитки фонов: кладка, плита, доски, пергамент, ткань. | 92 |
 | [pick.css](../src/planner/ui/pick.css) | Ряд маленьких кнопок с иконками | 22 |
 | [quality-gem.js](../src/planner/ui/quality-gem.js) | Камень качества. | 34 |
 | [resources.css](../src/planner/ui/resources.css) | Счетчики материалов и золота | 44 |
-| [slot.css](../src/planner/ui/slot.css) | Ячейка вещи: рамка по качеству, блик и вспышка новой вещи | 112 |
+| [slot.css](../src/planner/ui/slot.css) | Ячейка вещи: рамка по качеству, блик и вспышка новой вещи | 147 |
 
 ## 3D-сцена героя
 

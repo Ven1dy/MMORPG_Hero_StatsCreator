@@ -26,7 +26,7 @@ export const renderItemCard = () => {
       d = p - (on ? 0 : placeItem(it).out.reduce((a, k) => a + itemPower(state.worn[k]), 0));
     C.style.setProperty('--c', QUALITY[it.q].c);
     C.innerHTML = `<div class="ttl">
-        ${`<span>${itemIcon(T)}</span>`}
+        ${`<span>${itemIcon(T, it.q)}</span>`}
         <div>
           <h4>${it.n}</h4>
           <span>${QUALITY[it.q].n}, ${it.l} уровень, ${it.w !== undefined ? BRANCHES[1][it.w].toLowerCase() + ', ' : ''}${SOURCES.find(x => x.id === it.src).n.toLowerCase()}</span>

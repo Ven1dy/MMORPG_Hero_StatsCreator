@@ -9,7 +9,7 @@ import { renderPrice } from './price.js';
 import { wornItems } from '../../rules/equip.js';
 import { missingResources, raiseTo, upgradeCost, upgradeItem, upgradeTarget } from '../../rules/upgrade.js';
 import { state } from '../../state.js';
-import { itemIcon } from '../../ui/icon.js';
+import { cellLook, itemIcon } from '../../ui/icon.js';
 import { qualityGem } from '../../ui/quality-gem.js';
 
 export const master = {
@@ -20,7 +20,7 @@ export const master = {
 /* Ряд вещей: надетые и из сумки. it - та, что на алтаре */
 export function renderItemStrip(it) {
   const cell = x =>
-      `<button class="slot it${x === it ? ' sel' : ''}" style="--c:${QUALITY[x.q].c}" data-fit="${x.id}" aria-pressed="${x === it}" title="${x.n}" aria-label="${x.n}, ${QUALITY[x.q].n}, ${x.l} уровень">${itemIcon(ITEMS[x.t])}<small>${x.l}</small></button>`,
+      `<button ${cellLook(x.q, x === it ? ' sel' : '')} data-fit="${x.id}" aria-pressed="${x === it}" title="${x.n}" aria-label="${x.n}, ${QUALITY[x.q].n}, ${x.l} уровень">${itemIcon(ITEMS[x.t], x.q)}<small>${x.l}</small></button>`,
     wl = wornItems();
   $('ups').innerHTML =
     (wl.length ? '<span>Надето</span>' + wl.map(cell).join('') : '') +
@@ -38,7 +38,7 @@ export function renderQualitySteps(it, top, tq) {
 export const bigSlot = (
   x,
   k = '',
-) => `<div class="slot it${x.q > 5 ? ' hi' : ''}${k}" style="--c:${QUALITY[x.q].c}">${itemIcon(ITEMS[x.t])}<small>${x.l}</small>
+) => `<div ${cellLook(x.q, k)}>${itemIcon(ITEMS[x.t], x.q)}<small>${x.l}</small>
   </div>`;
 
 /* Весь раздел «Мастер возвышения» */

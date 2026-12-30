@@ -81,11 +81,6 @@
   outline-offset: 2px;
 }
 
-.gs .slot .pi {
-  width: 76%;
-  height: 76%;
-}
-
 .gs .slot.gh .pi {
   width: 66%;
   height: 66%;
@@ -138,7 +133,7 @@
     grid-column: auto;
     width: 100%;
   }
-  .duo.five {
+  .duo.jewels {
     grid-template-columns: repeat(5, minmax(0, 54px));
     gap: 8px;
   }
