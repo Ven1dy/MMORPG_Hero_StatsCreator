@@ -8,13 +8,20 @@ import { crystalNames, upgradeNames } from '../../rules/names.js';
 import { upgradeCost } from '../../rules/upgrade.js';
 import { state } from '../../state.js';
 
+/* Платить не за что: выбрано нынешнее качество или ниже */
+const freeText = (it, tq) =>
+  tq < it.q
+    ? ['Только сравнение', `Сейчас вещь ${QUALITY[it.q].n}, это выше, чем ${QUALITY[tq].n}. Мастер качество не понижает.`]
+    : ['Платить не за что', `Вещь уже ${QUALITY[it.q].n}.`];
+
 /* Цена и кнопка улучшения */
-export function renderPrice(it, tq, top, c, no) {
+export function renderPrice(it, tq, c, no) {
   const all10 = upgradeCost(it, 10),
     src = `${crystalNames()[1]} дают данжи (1-2), сложные данжи (8), мировые боссы (12) и разбор вещей от Magic.`;
-  $('pay').innerHTML = top
-    ? `<h3>Платить не за что</h3>
-      <p style="margin-top:12px">Выбери в ряду сверху другую вещь.</p>
+  const [title, text] = freeText(it, tq);
+  $('pay').innerHTML = tq <= it.q
+    ? `<h3>${title}</h3>
+      <p style="margin-top:12px">${text} ${it.q > 9 ? 'Улучшить можно другую вещь из ряда сверху.' : 'Чтобы увидеть цену, выбери камень выше нынешнего.'}</p>
       <p class="small">${src}</p>`
     : `<h3>Цена до ${QUALITY[tq].n}</h3>
       <div class="odds need">

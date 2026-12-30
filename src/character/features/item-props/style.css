@@ -1,0 +1,128 @@
+/* Настройка вещи: две колонки, шапка вещи, тип брони, сброс */
+
+.ipgrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 400px;
+  gap: 22px;
+  align-items: start;
+  margin-top: 24px;
+}
+
+.ipmain h3 {
+  margin: 20px 0 8px;
+  color: #ffe9bd;
+}
+
+.ipmark {
+  width: 9px;
+  height: 9px;
+  rotate: 45deg;
+  border: 1px solid #0a0f10;
+  background: #8be07a;
+}
+
+.iphead {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.ipmain .iphead h3 {
+  margin: 0 0 3px;
+  color: color-mix(in srgb, var(--c) 65%, #fff);
+}
+
+.iphead p {
+  margin: 0;
+  font-size: 15px;
+  color: var(--mute);
+}
+
+.iphead p b {
+  color: color-mix(in srgb, var(--c) 75%, #fff);
+}
+
+.iparms {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.iparm {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 9px;
+  align-content: start;
+  padding: 10px;
+  text-align: left;
+  font-size: 15px;
+  line-height: 1.25;
+  border: 1px solid color-mix(in srgb, var(--k) 55%, #0a1417);
+  border-radius: 5px;
+  background: linear-gradient(180deg, #17323a, #0c1e23);
+}
+
+.iparm .gi {
+  font-size: 26px;
+  color: var(--k);
+}
+
+.iparm b {
+  font-size: 17px;
+}
+
+.iparm small {
+  display: block;
+  margin-top: 3px;
+  font-size: 14px;
+  color: var(--mute);
+}
+
+.iparm .ipnum {
+  color: #fff;
+}
+
+.iparm:hover {
+  filter: brightness(1.2);
+}
+
+.iparm[aria-pressed=true] {
+  background: color-mix(in srgb, var(--k) 26%, #0c1e23);
+  box-shadow: 0 0 0 2px var(--k);
+}
+
+.ipmain u {
+  font-size: 14px;
+  text-decoration: none;
+  color: #ffe3a6;
+}
+
+.ipreset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 20px;
+}
+
+.ipreset p {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: 14px;
+  color: var(--mute);
+}
+
+@media (max-width: 1000px) {
+  .ipgrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .iparms {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ipreset .btn {
+    flex: 1 1 100%;
+  }
+}

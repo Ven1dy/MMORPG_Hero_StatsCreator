@@ -84,10 +84,21 @@
 .ds small {
   color: var(--mute);
   font-size: 14px;
+  flex: 1 1 180px;
+  align-self: center;
 }
 
-.dr.off {
-  opacity: 0.5;
+.dr[data-tip-on] {
+  box-shadow: inset 0 0 0 1px #ffe3a0, 0 5px 10px -3px #000a;
+}
+
+.dr em small {
+  display: block;
+  margin-top: 3px;
+  font: 500 14px/1.1 "Alegreya Sans", "Segoe UI", sans-serif;
+  font-variant-numeric: lining-nums;
+  color: #ffe3a6;
+  text-align: right;
 }
 
 @media (max-width: 900px) {

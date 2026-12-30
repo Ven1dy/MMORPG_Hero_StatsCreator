@@ -1,35 +1,39 @@
-/* Первый экран: слоты вокруг героя, уровень и сборки */
-
-.rb {
-  color: #ffd98a;
-  margin-top: -6px;
-  font-size: 15.5px;
-}
+/* Первый экран: слоты вокруг героя и общие правила панели уровня и качества */
 
 .hb {
   display: grid;
   grid-template-columns: 62px minmax(0, 1fr) 62px;
   gap: 8px;
   width: 100%;
-  max-width: 760px;
-  height: 600px;
+  height: clamp(470px, calc(100vh - 476px), 760px);
 }
 
 .cv {
   display: grid;
   align-content: space-between;
   gap: 8px;
+  position: relative;
+  z-index: 1;
 }
 
 .ch {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 62px));
   gap: 9px;
-  flex-wrap: wrap;
   justify-content: center;
+  width: 100%;
 }
 
+.ch .cs {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+}
+
+/* Блок героя заходит под слоты: размер 3D-героя зависит от ширины блока */
 #cbox {
   position: relative;
+  margin-inline: -70px;
   cursor: grab;
   touch-action: pan-y;
   display: grid;
@@ -50,11 +54,9 @@
 }
 
 .ctl {
-  width: 100%;
-  max-width: 760px;
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
-  gap: 2px 16px;
+  gap: 2px 14px;
   align-items: center;
   --trk: #2c545d;
 }
@@ -77,30 +79,15 @@
   gap: 6px;
 }
 
-.pre {
-  grid-column: 1/-1;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
-  margin-top: 10px;
+.ctl .iq {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 4px;
 }
 
-.pre .btn {
-  padding: 7px 8px;
-  line-height: 1.1;
-}
-
-.pre small {
-  display: block;
-  font-size: 13px;
-  font-weight: 500;
-  opacity: 0.86;
-  margin-top: 2px;
-}
-
-@media (min-width: 1500px) {
+@media (max-width: 1180px) {
   .hb {
-    height: 660px;
+    max-width: 760px;
+    height: 600px;
   }
 }
 
@@ -110,10 +97,10 @@
     gap: 4px;
     height: 470px;
   }
-  .pre .btn {
-    font-size: 15px;
+  #cbox {
+    margin-inline: -54px;
   }
-  .pre small {
-    display: none;
+  .ch {
+    gap: 5px;
   }
 }

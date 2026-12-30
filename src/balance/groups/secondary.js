@@ -2,15 +2,7 @@
  * Мастерская, вкладка «Доп. характеристики».
  */
 import { FIELDS, round6 } from '../fields.js';
-import { SECONDARY, isFlat } from '../../character/data/secondary.js';
-
-export const SECONDARY_GROUPS = [
-  ['Атака', 'dmf cr cd as cs acc pen mpen pve back el cdr'],
-  ['Защита', 'hpf res tgh eva par blk'],
-  ['Полезные', 'mpf ms mnt luck xp'],
-  ['Только на бижутерии', 'gd dbl exe ls mst hpk mpk cost ign thr heal rgn stn'],
-  ['Сопротивления', 'rfi ric rli rna rlt rdk'],
-];
+import { SECONDARY, SECONDARY_GROUPS, isFlat } from '../../character/data/secondary.js';
 
 /* Вкладка «Доп. характеристики»: на экране прибавка за один ранг, в данных потолок за девять */
 export function addSecondaryFields() {

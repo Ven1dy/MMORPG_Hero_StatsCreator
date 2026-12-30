@@ -1,0 +1,59 @@
+/**
+ * Доспех воина: латы паладина. Каждый слот собирается из материалов своего качества.
+ */
+import { addMesh } from '../../kit/shapes.js';
+import { T } from '../../kit/three.js';
+import { buildBracers } from './arms.js';
+import { Bag } from './bag.js';
+import { buildBelt } from './belt.js';
+import { buildBoots } from './boots.js';
+import { buildChest } from './cuirass.js';
+import { buildHands } from './gauntlets.js';
+import { buildHelm } from './helm.js';
+import { buildLegs } from './legs.js';
+import { armorSuit } from './metals.js';
+import { buildPack } from './pack.js';
+import { buildShoulders } from './shoulders.js';
+
+const SLOTS = {
+  head: buildHelm,
+  shoulders: buildShoulders,
+  chest: buildChest,
+  bracers: buildBracers,
+  hands: buildHands,
+  belt: buildBelt,
+  legs: buildLegs,
+  feet: buildBoots,
+  back: buildPack,
+};
+
+/* Формы слота зависят только от качества: повторная постройка берет готовые */
+const ready = new Map();
+const LIMIT = 60;
+
+function piece(slot, q, rich) {
+  const key = slot + q;
+  if (!ready.has(key)) {
+    const bag = new Bag(rich);
+    SLOTS[slot](bag, { q, rich });
+    if (ready.size >= LIMIT) ready.delete(ready.keys().next().value);
+    ready.set(key, bag.pack());
+  }
+  return ready.get(key);
+}
+
+export function buildWarrior({ gear, u }) {
+  const group = new T.Group();
+  group.userData.tick = [];
+  const pack = new T.Group();
+  pack.name = 'back';
+  group.add(pack);
+  for (const slot of Object.keys(SLOTS)) {
+    const { q, accent } = gear[slot],
+      mats = armorSuit(q, u, accent),
+      { forms, extra } = piece(slot, q, mats.tier.rich);
+    for (const [mat, form] of forms) addMesh(form, mats[mat], slot === 'back' ? pack : group).name = `${slot}-${mat}`;
+    for (const fn of extra) fn(group, mats, accent || mats.tier.gem);
+  }
+  return group;
+}

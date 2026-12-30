@@ -2,7 +2,7 @@
 
 .band {
   position: relative;
-  padding: clamp(52px, 6.5vw, 96px) max(5vw, 16px);
+  padding: clamp(52px, 6.5vw, 96px) var(--side);
 }
 
 .band:not(#hero) {
@@ -30,6 +30,5 @@
 }
 
 .in {
-  max-width: 1240px;
-  margin-inline: auto;
+  width: 100%;
 }

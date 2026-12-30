@@ -1,6 +1,7 @@
 /**
- * Мана, перезарядка, скорость атаки и бег.
+ * Мана, перезарядка, скорость и дальность атаки, бег.
  */
+import { capped } from '../../character/data/caps.js';
 import { EFFECTS, GAME } from '../../character/data/game.js';
 import { clamp } from '../../core/math.js';
 import { STEP } from './step.js';
@@ -9,7 +10,7 @@ export function manaCost(battle, f, k) {
   return (
     k *
     f.d.unit *
-    (1 - Math.min(60, f.d.v.cost) / 100) *
+    (1 - capped('cost', f.d.v.cost) / 100) *
     (f.d.c === 'm' && f.d.S(1, 4) && f.mp > f.d.mpM / 2 ? EFFECTS.tm1c : 1)
   );
 }
@@ -30,7 +31,7 @@ export function startCooldown(battle, f, k, s) {
   f.cd[k] =
     battle.random() * 100 < f.d.v.ign
       ? battle.time + 0.5
-      : battle.time + s * (1 - Math.min(50, f.d.v.cdr) / 100);
+      : battle.time + s * (1 - capped('cdr', f.d.v.cdr) / 100);
 }
 
 /* Ударов или заклинаний в секунду */
@@ -40,6 +41,9 @@ export function attackRate(battle, f) {
     (1 + (f.rageT > battle.time ? (f.rage * EFFECTS.s1v) / 100 : 0))
   );
 }
+
+/* Откуда достают стрелы и заклинания. m - дальность из умения */
+export const attackRange = (f, m) => m * (1 + f.d.v.rng / 100);
 
 /* Шаг в сторону dir. m - доля обычной скорости */
 export function move(battle, f, dir, m) {

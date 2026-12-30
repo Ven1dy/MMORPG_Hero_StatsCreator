@@ -5,7 +5,7 @@ import { EFFECTS } from '../../../character/data/game.js';
 import { clamp } from '../../../core/math.js';
 import { distance, enemyOf, logEvent } from '../battle-log.js';
 import { stun } from '../control.js';
-import { attackRate, isReady, move, payMana, startCooldown } from '../resources.js';
+import { attackRange, attackRate, isReady, move, payMana, startCooldown } from '../resources.js';
 import { SKILLS, STAFF_SPELLS } from '../skills.js';
 import { strike } from '../strike.js';
 
@@ -31,7 +31,7 @@ export function actMage(battle, f) {
     logEvent(battle, f, 'jump', 0, { n: k.blink[0] });
     return;
   }
-  if (D > k.hit[1]) {
+  if (D > attackRange(f, k.hit[1])) {
     move(battle, f, dir);
     return;
   }

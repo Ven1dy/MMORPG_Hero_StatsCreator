@@ -1,0 +1,78 @@
+/* Пометки у чисел: набранная доля предела и изменение после выбора игрока */
+
+/* Предел: линия под числом заполнена на набранную долю */
+.capline {
+  position: absolute;
+  right: 0;
+  bottom: -4px;
+  width: 42px;
+  height: 3px;
+  border-radius: 2px;
+  background: linear-gradient(#e0b870 0 0) 0 0 / var(--part) 100% no-repeat, #ffffff2e;
+}
+
+.sr.over b {
+  color: #ffb27a;
+}
+
+.sr.over .capline {
+  background: #ff7a3d;
+}
+
+/* Пометка ложится поверх названия и не сдвигает строку */
+.cdelta {
+  position: absolute;
+  padding: 0 5px;
+  border-radius: 3px;
+  background: #07130f;
+  font: 700 14px/1.35 "Alegreya Sans", "Segoe UI", sans-serif;
+  font-variant-numeric: lining-nums tabular-nums;
+  text-shadow: none;
+  white-space: nowrap;
+  animation: cdelta-show 2.6s both;
+}
+
+.cdelta.up {
+  color: #8be07a;
+}
+
+.cdelta.down {
+  color: #ff9a8d;
+}
+
+.sr .cdelta {
+  right: 100%;
+  margin-right: 6px;
+}
+
+.ms .cdelta,
+.vb .cdelta {
+  z-index: 1;
+  left: calc(100% + 7px);
+  top: 50%;
+  translate: 0 -50%;
+}
+
+@keyframes cdelta-show {
+  0% {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  8%,
+  75% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Узкая панель: справа от числа места нет, пометка встает над ним */
+@container (max-width: 559px) {
+  .ms .cdelta {
+    left: 50%;
+    top: -4px;
+    translate: -50% -50%;
+  }
+}

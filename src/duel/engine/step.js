@@ -1,10 +1,11 @@
 /**
  * Один шаг боя для обоих бойцов.
  */
+import { capped } from '../../character/data/caps.js';
 import { EFFECTS } from '../../character/data/game.js';
 import { chooseAction } from './ai/index.js';
 import { enemyOf, logEvent } from './battle-log.js';
-import { heal, takeDamage } from './health.js';
+import { heal, shieldPower, takeDamage } from './health.js';
 
 /* Шаг времени боя, секунд */
 export const STEP = 0.05;
@@ -17,9 +18,10 @@ export function stepFighter(battle, f) {
   let d = 0;
   for (const z of f.pois) d += z.d * STEP;
   if (d) {
-    f.pa = (f.pa || 0) + d * (1 - Math.min(75, f.d.v.rna) / 100);
+    f.pa = (f.pa || 0) + d * (1 - capped('rna', f.d.v.rna) / 100);
   }
-  if (f.burn > battle.time) f.ba = (f.ba || 0) + e.burnD * STEP * (1 - Math.min(75, f.d.v.rfi) / 100);
+  if (f.burn > battle.time)
+    f.ba = (f.ba || 0) + e.burnD * STEP * (1 - capped('rfi', f.d.v.rfi) / 100);
   if (Math.floor(battle.time) !== Math.floor(battle.time - STEP)) {
     if (f.pa) {
       takeDamage(battle, f, f.pa, e, 'Яд', { k: 'dot' });
@@ -39,7 +41,7 @@ export function stepFighter(battle, f) {
         over = f.mp + g - f.d.mpM;
       f.mp = Math.min(f.d.mpM, f.mp + g);
       if (over > 0 && f.d.c === 'm' && f.d.wp === 4)
-        f.sh = Math.min((f.d.hpM * EFFECTS.m4v) / 100, f.sh + over);
+        f.sh = Math.min(((f.d.hpM * EFFECTS.m4v) / 100) * shieldPower(f), f.sh + over * shieldPower(f));
     }
   }
   if (f.d.c === 'w' && f.d.B.feet && f.run) {
@@ -51,7 +53,7 @@ export function stepFighter(battle, f) {
   }
   if (f.d.c === 'w' && f.d.wp === 0 && battle.time >= f.shT) {
     f.shT = battle.time + EFFECTS.w0e;
-    f.sh = Math.max(f.sh, (f.d.hpM * EFFECTS.w0v) / 100);
+    f.sh = Math.max(f.sh, ((f.d.hpM * EFFECTS.w0v) / 100) * shieldPower(f));
     logEvent(battle, f, 'buff', 0, { n: 'Львиный рык' });
   }
   if (f.stun > battle.time) {

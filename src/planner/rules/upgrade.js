@@ -26,6 +26,16 @@ export const raiseTo = (it, q) => {
   return it;
 };
 
+/* Та же вещь в качестве ниже нынешнего. Только для сравнения: понизить вещь по-настоящему нельзя */
+export const lowerTo = (it, q) => {
+  const T = ITEMS[it.t],
+    sf = SUFFIXES.find(s => it.n.endsWith(s));
+  return { ...it, q, p: itemProps(T.k, q, it.t), n: adjectiveFor(T, q) + ' ' + T.n + (q > 4 && sf ? ' ' + sf : '') };
+};
+
+/* Та же вещь в любом качестве */
+export const itemAt = (it, q) => (q < it.q ? lowerTo(it, q) : raiseTo(it, q));
+
 /* Полная цена от нынешнего качества до q */
 export const upgradeCost = (it, q) => {
   const t = { ore: 0, hide: 0, ess: 0, cry: 0, heart: 0, bossh: 0, gold: 0 };
@@ -48,7 +58,8 @@ export const upgradeItem = () => {
   );
 };
 
-export const upgradeTarget = it => (it.q > 9 ? 10 : clamp(state.ft ?? it.q + 1, it.q + 1, 10));
+/* Выбранное качество, любое из одиннадцати. Пока не выбрано - следующее */
+export const upgradeTarget = it => clamp(state.ft ?? it.q + 1, 0, 10);
 
 /* Чего не хватает для этой цены */
 export const missingResources = c => RESOURCES.filter(([k]) => c[k] > state.res[k]);

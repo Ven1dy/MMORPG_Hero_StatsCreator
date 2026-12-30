@@ -2,9 +2,11 @@
  * Мастерская, вкладка «Классы и расы».
  */
 import { FIELDS, SHARE, addField } from '../fields.js';
+import { ARMOR_TYPES } from '../../character/data/armor-types.js';
 import { CLASSES, CLASS_IDS } from '../../character/data/classes.js';
 import { BASE_EVASION } from '../../character/data/game.js';
 import { RACES } from '../../character/data/races.js';
+import { SECONDARY } from '../../character/data/secondary.js';
 import { STATS } from '../../character/data/stats.js';
 import { formatNumber } from '../../core/text.js';
 
@@ -25,6 +27,19 @@ export function addClassFields() {
     addField(`${c}.eva`, 'cls', n, 'Уклонение, база', BASE_EVASION, c, { u: '%', cls: c });
     if (c === 'w') addField('w.par', 'cls', n, 'Парирование, база', BASE_EVASION, 'par', { u: '%', cls: c });
     addRaceFields(c);
+  }
+  addArmorFields();
+}
+
+/* Прибавка с одной вещи каждого типа брони */
+export function addArmorFields() {
+  for (const t in ARMOR_TYPES) {
+    const { n, bonus } = ARMOR_TYPES[t];
+    addField(`armor.${t}`, 'cls', 'Типы брони', `${n}, с одной вещи: ${SECONDARY[bonus[0]][0].toLowerCase()}`, bonus, 1, {
+      u: '%',
+      st: 0.1,
+      mx: 100,
+    });
   }
 }
 

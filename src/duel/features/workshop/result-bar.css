@@ -8,8 +8,8 @@
   grid-template-columns: minmax(0, 1fr) auto auto auto;
   gap: 14px;
   align-items: center;
-  margin: 20px -14px 0;
-  padding: 10px 14px;
+  margin: 20px calc(var(--side) * -1) 0;
+  padding: 10px var(--side);
   background: linear-gradient(180deg, #16313af7, #08131700 0), #0a171bf7;
   border: 1px solid #c0914c;
   box-shadow: 0 -14px 30px #000b, inset 0 0 0 3px #060d10;
@@ -73,8 +73,7 @@
   .wbar {
     grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr);
     gap: 8px;
-    margin-inline: -8px;
-    padding: 8px 10px;
+    padding-block: 8px;
   }
   .wres {
     grid-column: 1/-1;

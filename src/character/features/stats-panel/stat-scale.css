@@ -1,0 +1,94 @@
+/* Подсказка характеристики: график роста и числа под его делениями */
+
+.stscale {
+  --name: 118px;
+  font-size: 14px;
+}
+
+.stplot {
+  position: relative;
+  height: 46px;
+  margin: 8px 0 2px var(--name);
+  border-bottom: 1px solid #ffffff40;
+  background: repeating-linear-gradient(to left, #ffffff24 0 1px, transparent 1px calc(100% / var(--n)));
+}
+
+.stplot svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.starea {
+  fill: var(--c);
+  fill-opacity: 0.14;
+}
+
+.stcurve {
+  fill: none;
+  stroke: var(--c);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+/* Точка "сейчас" */
+.stplot i {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 2px #0a0c0b, 0 0 0 3px var(--c);
+}
+
+.stline {
+  display: grid;
+  grid-template-columns: var(--name) repeat(var(--n), minmax(0, 1fr));
+  line-height: 1.35;
+}
+
+.stline span {
+  color: var(--mute);
+}
+
+.stline b {
+  font-weight: 500;
+  color: #fff;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.staxis b {
+  color: var(--mute);
+}
+
+.stcard h5 small {
+  float: right;
+  font: 500 14px/1.4 "Alegreya Sans", "Segoe UI", sans-serif;
+  color: #fff;
+}
+
+.stnote {
+  font-size: 14px;
+  color: var(--mute);
+}
+
+.stcard .stnote {
+  margin-top: 4px;
+}
+
+/* Низкое окно и телефон: график ниже, чтобы подсказка вошла в экран */
+@media (max-height: 820px), (max-width: 760px) {
+  .stplot {
+    height: 32px;
+    margin-top: 5px;
+  }
+}
+
+@media (max-width: 760px) {
+  .stscale {
+    --name: 96px;
+  }
+}

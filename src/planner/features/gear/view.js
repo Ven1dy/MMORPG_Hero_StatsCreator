@@ -1,11 +1,10 @@
 /**
- * Раздел «Персонаж и слоты»: 57 слотов вокруг героя.
+ * Раздел «Персонаж и слоты»: 46 слотов вокруг героя.
  */
 import { $ } from '../../../core/dom.js';
 import { ITEMS } from '../../data/items.js';
 import { SPECIAL_FAMILIES, ghostIcon, slotFamily, slotName } from '../../data/slots.js';
-import { MATERIALS, TOOLS } from '../../data/tools-and-materials.js';
-import { slotInfo, toolInfo } from './slot-info.js';
+import { slotInfo } from './slot-info.js';
 import { state } from '../../state.js';
 import { heroFigure } from '../../ui/hero-figure/view.js';
 import { artIcon, cellLook, itemIcon } from '../../ui/icon.js';
@@ -44,24 +43,9 @@ export function renderSpecialSlots() {
     .join('');
 }
 
-export function renderToolSlots() {
-  $('tools').innerHTML = TOOLS.map(
-    ([p, n], i) =>
-      `<button class="gs" data-gs="tool${i}" aria-pressed="${state.gs === 'tool' + i}"><span class="slot gh"><img class="pi" src="img/planner/s-${p}.webp" alt=""></span>${n}</button>`,
-  ).join('');
-}
-
-export function renderMaterials() {
-  $('mats').innerHTML = MATERIALS.map(([n, l, c]) => `<span style="--c:${c}">${n}<b>${l}</b></span>`).join(
-    '',
-  );
-}
-
 /* Весь раздел «Персонаж и слоты» */
 export function renderGear() {
   renderBodySlots();
   renderSpecialSlots();
-  renderToolSlots();
-  renderMaterials();
-  $('gd1').innerHTML = state.gs.startsWith('tool') ? toolInfo(state.gs) : slotInfo(state.gs);
+  $('gd1').innerHTML = slotInfo(state.gs);
 }

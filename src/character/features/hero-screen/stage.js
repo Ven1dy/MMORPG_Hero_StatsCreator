@@ -4,16 +4,33 @@
 import { CLASSES } from '../../data/classes.js';
 import { COMPANIONS } from '../../data/companions.js';
 import { QUALITY } from '../../data/quality.js';
+import { SETS } from '../../data/sets.js';
 import { WEAPONS } from '../../data/weapons.js';
 import { renderSections } from '../../render.js';
 import { isEndgame } from '../../rules/quality.js';
 import { hero, slotQuality } from '../../state.js';
+import { totals } from '../../totals.js';
 import { accentColor, heroLook } from '../../ui/hero-look.js';
 import { view } from '../../view-state.js';
 import { $ } from '../../../core/dom.js';
 import { loadThree } from '../../../core/three.js';
 
 export let thumbnails = {};
+
+/* Что надето: слот -> качество и цвет сета или босса, если вещь его дает */
+const ARMOR_SLOTS = ['head', 'shoulders', 'chest', 'bracers', 'hands', 'belt', 'legs', 'feet', 'cloak', 'back'];
+
+const BOSS_COLOR = '#ff5560';
+
+function armorLook() {
+  const b = hero.by[hero.cls].k,
+    look = s => {
+      const x = totals.items.find(i => i.s === s),
+        boss = x?.eg && b[s] === 'b';
+      return { q: slotQuality(s), accent: x?.set !== undefined ? SETS[hero.cls][x.set][3] : boss ? BOSS_COLOR : null };
+    };
+  return Object.fromEntries(ARMOR_SLOTS.map(s => [s, look(s)]));
+}
 
 export function updateStage() {
   if (!view.stage) return;
@@ -26,6 +43,7 @@ export function updateStage() {
   view.stage.set({
     cls: hero.cls,
     look: X.looks[l],
+    armor: armorLook(),
     cloak: slotQuality('cloak') >= 3 ? ck || X.cloak[0] : null,
     wings: slotQuality('wings') >= 1 ? { k: b.co.wings, q: slotQuality('wings') } : null,
     weapon: { i: wi, c: eg ? WEAPONS[hero.cls][wi][1] : QUALITY[wq][1], q: wq },
@@ -79,9 +97,10 @@ export async function bootStage() {
     console.warn(e);
     view.stage = null;
   }
-  if (view.stage) {
-    $('cstage').classList.add('on');
-    updateStage();
-    loadThumbnails();
-  }
+  if (!view.stage) return;
+  updateStage();
+  /* До готовности сцены на странице стоит картинка героя. Миниатюры после: они занимают ту же видеокарту */
+  if (!(await view.stage.ready())) return;
+  $('cstage').classList.add('on');
+  loadThumbnails();
 }

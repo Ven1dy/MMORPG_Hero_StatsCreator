@@ -17,7 +17,7 @@
 
 ## Где что править
 
-- Цвета металла и камня рисованных вещей: `METAL` и `QUALITY` в `painted.py`.
-- Материалы оружия: `TIERS` в `forge/tiers.js`. Формы: `forge/blades.js`, `forge/ranged.js`, `forge/shields.js`.
-- Облик брони для качества: `armor.py`. Границы слотов: `SLOTS` в `poses.py`.
+- Рисованные вещи: цвета металла и камня - `METAL` и `QUALITY` в `palette.py`, места камней - `GEMS` в `gems.py`, раскраска по видам - `trinkets.py`, плащи и крылья - `garments.py`. `painted.py` только запускает раскраску и сохраняет файлы.
+- Материалы оружия: `TIERS` в `forge/tiers.js`. Формы: `forge/blades.js`, `forge/ranged.js`, `forge/magic.js`, `forge/guns.js`, `forge/shields.js`. Именное оружие высоких качеств: `forge/named.js`.
+- Облик брони для качества: `LOOKS` в `looks.py`. Нарезка на слои: `armor.py`. Границы слотов: `SLOTS` в `poses.py`.
 - Поворот и размер оружия в руке: `POSE` в `src/planner/ui/hero-figure/held.js`.

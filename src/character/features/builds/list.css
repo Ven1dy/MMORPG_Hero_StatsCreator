@@ -1,0 +1,96 @@
+/* Мои сборки: карточки списка */
+
+.bldlist {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 370px), 1fr));
+  gap: 14px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bldcard,
+.bldnone {
+  padding: 15px 17px;
+  background: #081317e6;
+  border: 1px solid #c0914c;
+  box-shadow: inset 0 0 0 3px #060d10, 0 14px 24px -8px #000d;
+}
+
+.bldcard {
+  border-top: 4px solid var(--c);
+}
+
+.bldon {
+  background: color-mix(in srgb, var(--c) 17%, #081317);
+}
+
+.bldnone {
+  grid-column: 1/-1;
+}
+
+.bldcard h3 {
+  overflow-wrap: anywhere;
+}
+
+.bldwho {
+  margin-top: 4px;
+  color: var(--mute);
+}
+
+.bldnum {
+  margin-top: 5px;
+}
+
+.bldnum span {
+  display: inline-block;
+}
+
+.bldnum b {
+  margin-right: 9px;
+  color: #fff;
+}
+
+.bldact,
+.bldren {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.bldact {
+  margin-top: 11px;
+}
+
+.bldren input {
+  flex: 1 1 170px;
+}
+
+.bldact button,
+.bldren button {
+  min-height: 44px;
+  padding: 5px 12px;
+  font-size: 15.5px;
+  border: 1px solid #6d8b91;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #1f434c, #0f262c);
+}
+
+.bldact button:hover,
+.bldren button:hover {
+  filter: brightness(1.25);
+}
+
+.bldact .bldwear {
+  font-weight: 700;
+  color: #281606;
+  border-color: #3b2408;
+  background: linear-gradient(180deg, #ffeebf, #e8bd6c 46%, #c58d3d);
+}
+
+.bldnow {
+  padding: 0 8px 0 0;
+  font-weight: 700;
+  color: #8be07a;
+}

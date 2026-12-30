@@ -3,6 +3,7 @@
  */
 import { clamp } from '../../core/math.js';
 import { dispose } from '../kit/dispose.js';
+import { TAU } from '../kit/math.js';
 import { applyBloom } from './bloom.js';
 
 /* Слои: 0 - зал, 1 - герой (первый раз отражением под помостом), 2 - искры перед героем */
@@ -17,6 +18,9 @@ export function drawLayers(stage, br) {
   layer(1);
   layer(0);
   stage.root.scale.set(1, br, 1);
+  /* Карта теней снимается с прямого героя, а не с отражения, и через кадр: покачивание медленное */
+  stage.shadowTurn = !stage.shadowTurn || stage.calm || stage.drag !== null;
+  if (stage.shadow) stage.renderer.shadowMap.needsUpdate = stage.figureModel && stage.shadowTurn;
   layer(1);
   layer(2);
 }
@@ -43,24 +47,27 @@ export function animateFlash(stage) {
   stage.flash.material.opacity = (1 - fk) ** 2 * stage.burst.k.value;
 }
 
-/* Поворот героя и камера: мышь, перетаскивание, дыхание. Возвращает масштаб дыхания */
+/* Поворот героя и камера: мышь, перетаскивание, дыхание. Возвращает масштаб дыхания.
+   Картинка сама возвращается лицом, модель остается повернутой до двойного щелчка */
 export function moveCamera(stage, dt) {
-  if (!stage.drag) {
+  const free = stage.figureModel;
+  if (stage.drag === null) {
     stage.yaw += stage.yawSpeed;
     stage.yawSpeed *= 0.9;
-    stage.yaw += (0 - stage.yaw) * Math.min(1, dt * 2.2);
-  }
-  stage.yaw = clamp(stage.yaw, -0.54, 0.54);
+    if (!free || stage.homing) {
+      const home = free ? Math.round(stage.yaw / TAU) * TAU : 0;
+      stage.yaw += (home - stage.yaw) * Math.min(1, dt * (free ? 5 : 2.2));
+      if (Math.abs(home - stage.yaw) < 0.002) stage.homing = false;
+    }
+  } else if (free) stage.yawSpeed *= 0.6; /* рука остановилась - после отпускания модель не едет дальше */
+  if (!free) stage.yaw = clamp(stage.yaw, -0.54, 0.54);
   stage.shiftX += (stage.mouseX - stage.shiftX) * Math.min(1, dt * 4);
   stage.shiftY += (stage.mouseY - stage.shiftY) * Math.min(1, dt * 4);
-  stage.root.rotation.y = clamp(
-    stage.yaw + stage.shiftX * 0.13 + Math.sin(stage.time * 0.5) * (stage.calm ? 0 : 0.07),
-    -0.58,
-    0.58,
-  );
+  const turn = stage.yaw + stage.shiftX * 0.13 + Math.sin(stage.time * 0.5) * (stage.calm ? 0 : 0.07);
+  stage.root.rotation.y = free ? turn : clamp(turn, -0.58, 0.58);
   const breath = 1 + Math.sin(stage.time * 1.7) * (stage.calm ? 0 : 0.0025);
   stage.camera.position.set(stage.shiftX * 0.45, 2.5 + stage.shiftY * 0.22, stage.distance);
-  stage.camera.lookAt(stage.shiftX * 0.1, 2.22, 0);
+  stage.camera.lookAt(stage.shiftX * 0.1, free ? 2.16 : 2.22, 0);
   return breath;
 }
 
@@ -72,6 +79,9 @@ export function drawFrame(stage, dt) {
     const t = stage.parts[k]?.userData.tick;
     t && t.forEach(f => f(stage.time, dt));
   }
+  stage.figure?.userData.tick?.forEach(f => f(stage.time, dt));
+  /* Дыхание: грудь модели расширяется в шейдере */
+  if (stage.figureModel && !stage.calm) stage.figure.userData.m[0].userData.u.uB.value = Math.sin(stage.time * 1.7);
   stage.burst.b.value += dt;
   animateReveal(stage, dt);
   animateFlash(stage);

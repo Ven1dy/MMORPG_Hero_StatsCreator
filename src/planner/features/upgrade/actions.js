@@ -15,10 +15,10 @@ import { state } from '../../state.js';
 /* Оплатить и поднять качество */
 export function payAndRaise() {
   const it = upgradeItem();
-  if (!it || it.q > 9) return;
+  if (!it) return;
   const q = upgradeTarget(it),
     c = upgradeCost(it, q);
-  if (missingResources(c).length) return;
+  if (q <= it.q || missingResources(c).length) return;
   const a = itemPower(it);
   for (const k in c) state.res[k] -= c[k];
   Object.assign(it, raiseTo(it, q));

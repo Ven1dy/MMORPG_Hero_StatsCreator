@@ -1,115 +1,103 @@
-/* Карточка выбранной вещи: шапка и числа */
+/* Карточка вещи: рамка, шапка, основные характеристики и сила предмета */
 
-.ihead {
-  display: flex;
-  gap: 14px;
-  align-items: center;
-  margin: -4px -4px 12px;
-  padding: 6px;
-  background: linear-gradient(90deg, color-mix(in srgb, var(--c) 42%, transparent), transparent);
+.tip-item {
+  width: min(404px, calc(100vw - 16px));
+  font: 15px/1.25 Georgia, "Times New Roman", serif;
+  font-variant-numeric: lining-nums;
+  color: #eee9dc;
 }
 
-.ihead h3 {
-  font-size: 23px;
-  line-height: 1.05;
-  color: color-mix(in srgb, var(--c) 72%, #fff);
-  text-shadow: 0 1px 3px #000;
-}
-
-.ihead p {
-  font-size: 14px;
-  color: var(--mute);
-  line-height: 1.25;
-  margin-top: 3px;
-}
-
-.ihead .knd {
-  color: #ffd98a;
-}
-
-#ccard ul {
+.tip-item :where(ul) {
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
-#ccard .iq {
-  gap: 1px;
-  margin-bottom: 10px;
+.tip-item p {
+  max-width: none;
 }
 
-#ccard .iq svg {
-  width: 22px;
-}
-
-.ib li {
+.ihead {
   display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  font-size: 15.5px;
-}
-
-.ib b {
-  font: 400 27px/1.1 Forum, serif;
-  color: #fff;
-}
-
-.ia {
-  display: grid;
-  gap: 3px;
-  margin-top: 8px !important;
-  border-top: 1px solid #c0914c59;
-  padding-top: 9px !important;
-}
-
-.ia li {
-  display: flex;
-  gap: 8px;
+  gap: 14px;
   align-items: center;
-  color: color-mix(in srgb, var(--c) 60%, #fff);
 }
 
-.ia .gi {
-  font-size: 20px;
+.ihead > img {
+  flex: none;
+  width: 76px;
+  height: 76px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 12px color-mix(in srgb, var(--c) 40%, transparent)) drop-shadow(0 3px 3px #000);
+}
+
+.ihead > div {
+  flex: 1;
+}
+
+#char .ihead h3 {
+  font: 700 19px/1.12 Georgia, "Times New Roman", serif;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
   color: var(--c);
 }
 
-.is {
-  margin-top: 9px !important;
-  border-top: 1px solid #c0914c59;
-  padding-top: 9px !important;
-  columns: 1;
-  font-size: 15px;
-  line-height: 1.42;
+.iq0 {
+  margin-top: 2px;
+  font-size: 17px;
+  color: var(--c);
 }
 
-.is li {
+.icat {
   display: flex;
   justify-content: space-between;
-  color: #a9d3f0;
+  gap: 12px;
+  color: #b99b68;
 }
 
-.is b {
-  color: #d9efff;
+.icat span:last-child {
+  flex: none;
 }
 
-.is .f {
-  color: #ffd98a;
+/* Основные характеристики в ряд, все одного размера, последней сила предмета */
+.isum {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  margin: 13px 0 11px;
+  padding: 9px 0;
+  border-block: 1px solid #856331;
 }
 
-.is .f b {
-  color: #ffe9b8;
+.isum > div {
+  padding: 3px 6px;
+  text-align: center;
 }
 
-.nosec,
-.lock {
-  font-size: 14.5px;
-  color: var(--mute);
-  margin-top: 10px;
+.isum > div + div {
+  border-left: 1px solid #85633188;
 }
 
-.lock button {
-  color: #ffd98a;
-  text-decoration: underline;
-  min-height: 32px;
+.isum b {
+  display: block;
+  font-size: 32px;
+  line-height: 1;
+  color: #fff9e9;
+}
+
+.isum span {
+  display: block;
+  margin-top: 5px;
+  font-size: 13.5px;
+  line-height: 1.15;
+  color: #a8afbf;
+}
+
+.isum .ipow b {
+  color: #ffd071;
+}
+
+.isum .ipow span {
+  color: #e7c17d;
 }

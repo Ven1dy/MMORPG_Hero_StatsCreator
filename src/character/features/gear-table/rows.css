@@ -1,0 +1,100 @@
+/* Вся одежда в таблице: строки вещей, итог и предел */
+
+.gtbl-item {
+  cursor: pointer;
+}
+
+.gtbl-item:hover td {
+  background: #ffffff0f;
+}
+
+.gtbl .gtbl-item > th:first-child {
+  padding: 0;
+}
+
+.gtbl-pick {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  gap: 9px;
+  align-items: center;
+  width: 100%;
+  min-height: 46px;
+  padding: 3px 9px;
+  text-align: left;
+}
+
+.gtbl-pick:focus-visible {
+  outline: 2px solid #ffe3a0;
+  outline-offset: -2px;
+}
+
+.gtbl-pick img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+}
+
+.gtbl-pick b {
+  display: block;
+  line-height: 1.1;
+  color: #fff;
+}
+
+.gtbl-pick small {
+  font-size: 14px;
+  line-height: 1.15;
+  color: var(--mute);
+}
+
+.gtbl-pick i {
+  font-style: normal;
+  color: var(--c);
+}
+
+.gtbl-on td {
+  background: #e0b87029;
+}
+
+.gtbl .gtbl-on > th:first-child {
+  background: #3a3322;
+  box-shadow: inset 4px 0 0 #ffe3a0;
+}
+
+.gtbl .gtbl-max {
+  font-weight: 700;
+  color: #8be07a;
+}
+
+.gtbl tfoot {
+  color: #dfe8e4;
+}
+
+.gtbl .gtbl-total > td,
+.gtbl .gtbl-total > th:first-child {
+  font-size: 18px;
+  color: #fff;
+  background: #1b3a42;
+  border-top: 1px solid #c0914c;
+}
+
+.gtbl-cap td {
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.gtbl-cap em {
+  display: block;
+  font-size: 14px;
+  font-style: normal;
+  color: #ff9a8d;
+}
+
+@media (max-width: 760px) {
+  .gtbl-pick {
+    grid-template-columns: minmax(0, 1fr);
+    font-size: 15px;
+  }
+  .gtbl-pick img {
+    display: none;
+  }
+}

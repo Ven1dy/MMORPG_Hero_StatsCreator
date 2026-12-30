@@ -1,89 +1,104 @@
-/* Доп. характеристики по группам */
-
-.sr:hover {
-  background-color: #ffffff14;
-}
+/* Все характеристики по группам */
 
 .grps {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 4px 14px;
+  columns: 4 196px;
+  column-gap: 20px;
   margin-top: 8px;
 }
 
-.grps h4 {
-  margin: 9px 0 3px;
-  font: 400 20px/1.1 Forum, serif;
+/* Длинная группа продолжается в следующей колонке, заголовок и последние строки одни не остаются */
+.sgr {
+  padding-bottom: 4px;
+}
+
+.sgr h4,
+.sgr .sr:nth-child(2) {
+  break-after: avoid;
+}
+
+.sgr .sr:last-child {
+  break-before: avoid;
+}
+
+.sgr h4 {
+  margin: 0;
+  padding: 5px 2px 3px;
+  font: 400 21px/1.1 Forum, serif;
   color: #f1cf8d;
+  border-bottom: 1px solid #c0914c73;
 }
 
 .sr {
+  position: relative;
+  break-inside: avoid;
   display: grid;
-  grid-template-columns: 18px minmax(0, 1fr) auto;
+  grid-template-columns: 17px minmax(0, 1fr) auto;
   gap: 7px;
   align-items: center;
   width: 100%;
-  min-height: 33px;
+  min-height: 26px;
+  padding: 1px 3px;
   text-align: left;
-  font-size: 14.5px;
-  line-height: 1.08;
-  border-bottom: 1px solid #5f929b2e !important;
-  padding: 2px 3px;
+  font-size: 15px;
+  line-height: 1.05;
+  border-bottom: 1px solid #5f929b2e;
+}
+
+.sr:hover,
+.sr[data-tip-on] {
+  background-color: #e0b87030;
+}
+
+.sr:focus-visible {
+  outline-offset: -2px;
 }
 
 .sr .gi {
-  font-size: 17px;
+  font-size: 16px;
   color: #d9ab62;
 }
 
 .sr b {
+  position: relative;
   text-align: right;
+  white-space: nowrap;
   color: #fff;
   font-variant-numeric: lining-nums tabular-nums;
 }
 
-.sr i {
-  display: block;
+.sr b i {
+  margin-left: 5px;
   font-style: normal;
   font-weight: 500;
-  font-size: 13px;
+  font-size: 14px;
   color: #8be07a;
-  text-align: right;
 }
 
-.grps .wide {
-  grid-column: 1/-1;
+.sr.zero b {
+  font-weight: 500;
+  color: #b9c8c3;
 }
 
-.wide > div {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0 14px;
-}
-
-.sr[aria-pressed=true] {
-  background: linear-gradient(90deg, #e0b87047, transparent);
-}
-
-.sr.off {
-  opacity: 0.38;
-}
-
-.jew h4 {
-  color: #ffb9ee;
-}
-
-.jew .gi {
-  color: #ff9fe5;
+/* Большой экран: строки крупнее, все группы по-прежнему помещаются по высоте */
+@media (min-height: 1020px) {
+  @container (min-width: 780px) {
+    .sr {
+      min-height: 29px;
+      font-size: 16px;
+    }
+  }
 }
 
 @media (max-width: 760px) {
-  .grps {
-    gap: 4px 10px;
-  }
   .sr {
-    font-size: 14px;
-    gap: 5px;
     min-height: 40px;
+  }
+}
+
+/* На большом экране строки выше: панель вровень с блоком героя */
+@media (min-width: 1601px) and (min-height: 900px) {
+  .sr {
+    min-height: 31px;
+    font-size: 16px;
   }
 }

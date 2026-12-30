@@ -1,6 +1,7 @@
 /**
  * Сборка одной вещи: база, очки, доп. характеристики, имя, сет или имморталка.
  */
+import { ARMOR_TYPES, armorShares } from '../data/armor-types.js';
 import { BOSS_ITEMS } from '../data/boss-items.js';
 import { CLASSES } from '../data/classes.js';
 import { COMPANIONS } from '../data/companions.js';
@@ -8,11 +9,11 @@ import { GAME } from '../data/game.js';
 import { ADJECTIVES, COMMON_NAMES, ENDINGS, ENDING_KIND } from '../data/item-names.js';
 import { SECONDARY } from '../data/secondary.js';
 import { SETS } from '../data/sets.js';
-import { CLASS_POOLS } from '../data/slot-pools.js';
 import { SET_SLOTS, SLOT_BY_ID } from '../data/slots.js';
 import { COMMON_WEAPON_SPEED, WEAPONS, WEAPON_SPEED } from '../data/weapons.js';
 import { maxDurability, repairCost } from './durability.js';
 import { splitPoints } from './points.js';
+import { armorOf, propsOf } from './props.js';
 import { isEndgame, qualityMultiplier, secondaryCount, secondaryValue } from './quality.js';
 import { hero } from '../state.js';
 import { capitalize } from '../../core/text.js';
@@ -38,11 +39,16 @@ export function buildItem(c, s, l, q, by = hero.by[c]) {
       ['wsp', c === 'm' ? 'Заклинаний в секунду' : 'Ударов в секунду', ws],
     );
   }
-  if (t === 'a')
+  if (t === 'a') {
+    const ar = (o.ar = armorOf(c, s, by)),
+      { n, bonus } = ARMOR_TYPES[ar],
+      [pd, md] = armorShares(ar);
     o.base.push(
-      ['pd', 'Физическая защита', Math.round(p * X.pd)],
-      ['md', 'Магическая защита', Math.round(p * X.md)],
+      ['pd', 'Физическая защита', Math.round(p * pd)],
+      ['md', 'Магическая защита', Math.round(p * md)],
+      [bonus[0], `${n}: ${SECONDARY[bonus[0]][0].toLowerCase()}, %`, bonus[1]],
     );
+  }
   if (t === 'o')
     o.base.push(
       ['pd', 'Физическая защита', Math.round(p * 1.5)],
@@ -58,7 +64,7 @@ export function buildItem(c, s, l, q, by = hero.by[c]) {
       ['pd', 'Физическая защита', Math.round(p * 0.4)],
       ['md', 'Магическая защита', Math.round(p * 0.4)],
     );
-  o.sec = CLASS_POOLS[c][s].slice(0, secondaryCount(q)).map(id => [id, secondaryValue(id, l, q)]);
+  o.sec = propsOf(c, s, by).slice(0, secondaryCount(q)).map(id => [id, secondaryValue(id, l, q)]);
   o.eg = isEndgame(l, q);
   o.n = null;
   if (COMPANIONS[s]) {
@@ -100,7 +106,7 @@ export function buildItem(c, s, l, q, by = hero.by[c]) {
   o.kind ??= o.eg && !COMPANIONS[s] ? 'Обычная вещь, без сета и имморталки' : '';
   o.pow = Math.round(
     Object.values(o.a).reduce((a, b) => a + b, 0) * 2 +
-      o.base.reduce((a, b) => a + (b[0] === 'blk' || b[0] === 'wsp' ? 0 : b[2]), 0) +
+      o.base.reduce((a, b) => a + (['atk', 'pd', 'md', 'hpf', 'mpf'].includes(b[0]) ? b[2] : 0), 0) +
       o.sec.reduce((a, x) => a + (x[1] / SECONDARY[x[0]][1]) * 30, 0) +
       (o.imm ? 60 : o.set !== undefined ? 35 : 0),
   );

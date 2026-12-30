@@ -16,9 +16,9 @@ export function listFiles(dir) {
 
 export const read = path => readFileSync(`${ROOT}/${path}`, 'utf8').replace(/\r\n/g, '\n');
 
-/* Первый комментарий файла: из него строится указатель */
+/* Первый комментарий файла: из него строится указатель. У Python это строка в тройных кавычках */
 export function headerOf(source) {
-  const m = source.match(/^\/\*\*?\s*([\s\S]*?)\*\//);
+  const m = source.match(/^\/\*\*?\s*([\s\S]*?)\*\//) ?? source.match(/^"""([\s\S]*?)"""/);
   if (!m) return '';
   return m[1]
     .split('\n')
@@ -27,13 +27,13 @@ export function headerOf(source) {
     .join(' ');
 }
 
-/* Адрес импорта относительно корня проекта */
-export const resolveImport = (from, to) => posix.normalize(posix.join(dirname(from), to));
+/* Адрес импорта относительно корня проекта. Путь с черты в начале отсчитывается от корня сайта */
+export const resolveImport = (from, to) => (to.startsWith('/') ? posix.normalize(to.slice(1)) : posix.normalize(posix.join(dirname(from), to)));
 
-/* Импорты файла: [{ file, names }]. names пуст у динамического import() */
+/* Импорты файла: [{ file, names }]. names пуст у динамического import(). Модули самого Node (node:fs) пропускаются */
 export function importsOf(path, source) {
   const out = [];
-  for (const m of source.matchAll(/^import\s*\{([^}]*)\}\s*from\s*'([^']+)'/gm))
+  for (const m of source.matchAll(/^import\s*\{([^}]*)\}\s*from\s*'(?!node:)([^']+)'/gm))
     out.push({
       file: resolveImport(path, m[2]),
       names: m[1].split(',').map(x => x.trim().split(/\s+as\s+/)[0]).filter(Boolean),

@@ -2,15 +2,19 @@
  * Мастерская, вкладка «Что на вещах».
  */
 import { FIELDS } from '../fields.js';
-import { SECONDARY_GROUPS } from './secondary.js';
 import { QUALITY } from '../../character/data/quality.js';
-import { SECONDARY } from '../../character/data/secondary.js';
+import { SECONDARY, SECONDARY_GROUPS } from '../../character/data/secondary.js';
 import { SLOT_POOLS } from '../../character/data/slot-pools.js';
 import { SLOTS } from '../../character/data/slots.js';
 
-export const JEWELRY_IDS = SECONDARY_GROUPS[3][1].split(' ');
+const JEWELRY_GROUP = SECONDARY_GROUPS.find(x => x[0] === 'Только на бижутерии');
 
-export const GEAR_IDS = SECONDARY_GROUPS.filter((_, i) => i !== 3)
+export const JEWELRY_IDS = JEWELRY_GROUP[1].split(' ');
+
+/* Без щита эти характеристики не работают */
+export const SHIELD_IDS = ['blk', 'blp'];
+
+export const GEAR_IDS = SECONDARY_GROUPS.filter(x => x !== JEWELRY_GROUP)
   .flatMap(x => x[1].split(' '))
   .filter(x => !['as', 'cs', 'pen', 'mpen', 'eva', 'par', 'el'].includes(x));
 
@@ -29,7 +33,7 @@ export function addSlotFields() {
       o = (
         j
           ? JEWELRY_IDS
-          : [...'sp pn df eva'.split(' '), ...GEAR_IDS.filter(i => i !== 'blk' || x[0] === 'off')]
+          : [...'sp pn df eva'.split(' '), ...GEAR_IDS.filter(i => x[0] === 'off' || !SHIELD_IDS.includes(i))]
       )
         .map(i => [i, POOL_NAMES[i] || SECONDARY[i][0]])
         .sort((a, b) => a[1].localeCompare(b[1], 'ru'));

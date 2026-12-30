@@ -13,5 +13,6 @@
   --ink: #2a1a0e;
   --wax: #a3221f;
   --q: #ff8f33;
+  --side: 10px;
   --gold: linear-gradient(180deg, #fff3cf 0, #eecb84 28%, #b27f38 58%, #e9c27a 80%, #8a5c25 100%);
 }

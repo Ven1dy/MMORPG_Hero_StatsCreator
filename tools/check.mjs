@@ -9,12 +9,13 @@ import { availableParallelism } from 'node:os';
 import { promisify } from 'node:util';
 import { ROOT, exportsOf, headerOf, importsOf, listFiles, read, resolveImport } from './lib/project.mjs';
 
-const MAX_LINES = { js: 160, css: 160 };
+const MAX_LINES = { js: 160, mjs: 160, css: 160, py: 160 };
 const problems = [];
 const problem = (file, text) => problems.push(`${file}: ${text}`);
 
-const files = listFiles('src').filter(f => /\.(js|css)$/.test(f));
-const js = files.filter(f => f.endsWith('.js'));
+const files = [...listFiles('src'), ...listFiles('tools')].filter(f => /\.(m?js|css|py)$/.test(f));
+const js = files.filter(f => /\.m?js$/.test(f));
+const py = files.filter(f => f.endsWith('.py'));
 const css = files.filter(f => f.endsWith('.css') && f !== 'src/styles.css');
 const sources = new Map(files.map(f => [f, read(f)]));
 
@@ -23,7 +24,7 @@ for (const [file, source] of sources) {
   const limit = MAX_LINES[file.split('.').pop()];
   const lines = source.split('\n').length - 1;
   if (lines > limit) problem(file, `${lines} строк, предел ${limit}. Раздели файл`);
-  if (!headerOf(source)) problem(file, 'нет первого комментария, он нужен указателю');
+  if (!headerOf(source)) problem(file, 'нет первого комментария о том, что в файле');
 }
 
 /* Импорты: файл есть и отдает нужное имя */
@@ -81,4 +82,4 @@ if (problems.length) {
   console.error(problems.join('\n'));
   console.error(`Проблем: ${problems.length}`);
   process.exitCode = 1;
-} else console.log(`Все в порядке: ${js.length} файлов JavaScript, ${css.length + 1} файлов CSS`);
+} else console.log(`Все в порядке: ${js.length} файлов JavaScript, ${css.length + 1} файлов CSS, ${py.length} файлов Python`);

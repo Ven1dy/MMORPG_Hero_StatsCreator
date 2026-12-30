@@ -15,16 +15,20 @@
 
 - [Данные героя](data/README.md)
 - [Раздел «Вещи с боссов»](features/boss-items/README.md)
+- [Раздел «Мои сборки»](features/builds/README.md)
 - [Раздел «Три класса рядом»](features/class-compare/README.md)
 - [Раздел спутников](features/companions/README.md)
 - [Раздел «Пять характеристик»](features/five-stats/README.md)
+- [Раздел «Вся одежда в таблице»](features/gear-table/README.md)
 - [Раздел «Как растет вещь»](features/growth/README.md)
 - [Первый экран героя](features/hero-screen/README.md)
 - [Карточка вещи героя](features/item-card/README.md)
+- [Раздел «Настройка вещи»](features/item-props/README.md)
 - [Раздел «Что нужно решить»](features/open-questions/README.md)
 - [Раздел «Восстановление»](features/regen/README.md)
 - [Раздел «Все доп. характеристики»](features/secondary-list/README.md)
 - [Раздел «Сеты»](features/sets/README.md)
+- [Раздел «Что выгоднее усилить»](features/stat-worth/README.md)
 - [Панель характеристик](features/stats-panel/README.md)
 - [Раздел «Оружие 50 уровня»](features/weapons/README.md)
 - [Расчет героя](rules/README.md)
@@ -34,15 +38,15 @@
 
 | Файл | Что внутри | Строк |
 | --- | --- | ---: |
-| [actions.js](actions.js) | Действия кнопок вкладки. Чтобы добавить кнопку: data-c="имя:значение" и строка в actions. | 105 |
-| [render.js](render.js) | Перерисовка вкладки: пересчет героя и вызов всех разделов. | 53 |
+| [actions.js](actions.js) | Действия кнопок вкладки. Чтобы добавить кнопку: data-c="имя:значение" и строка в actions. | 114 |
+| [render.js](render.js) | Перерисовка вкладки: пересчет героя и вызов всех разделов. | 61 |
 | [route.js](route.js) | Показ вкладки по адресу #char. | 23 |
-| [shell.js](shell.js) | Каркас вкладки: порядок разделов на странице. | 31 |
-| [start.js](start.js) | Запуск вкладки «Герой». | 18 |
-| [state.js](state.js) | Выбор игрока на вкладке героя: класс, раса, уровень, качество и сборка. qs - качество отдельных слотов, by - сборка каждого класса (k вещи, wp оружие, co спутники). | 38 |
+| [shell.js](shell.js) | Каркас вкладки: порядок разделов на странице. | 39 |
+| [start.js](start.js) | Запуск вкладки «Герой». | 26 |
+| [state.js](state.js) | Выбор игрока на вкладке героя: класс, раса, уровень, качество и сборка. qs - качество отдельных слотов, by - сборка каждого класса (k вещи, wp оружие, co спутники, p - свои доп. характеристики: слот -> коды по местам, ar - тип брони: слот -> plate, leather, cloth). | 39 |
 | [style.css](style.css) | Вкладка «Герой»: показ вкладки и фон разделов | 38 |
 | [totals.js](totals.js) | Итоги героя по текущей сборке. Все экраны читают totals, пересчитывает его recalc(). | 12 |
-| [view-state.js](view-state.js) | Что сейчас на экране, но не сохраняется: выбранная строка характеристик и 3D-сцена. | 9 |
+| [view-state.js](view-state.js) | Что сейчас на экране, но не сохраняется: 3D-сцена. | 8 |
 
 ## Берет из
 

@@ -3,7 +3,7 @@
  */
 import { EFFECTS } from '../../../character/data/game.js';
 import { distance, enemyOf, logEvent } from '../battle-log.js';
-import { stun } from '../control.js';
+import { buffTime, stun } from '../control.js';
 import { takeDamage } from '../health.js';
 import { attackRate, isReady, move, payMana, startCooldown } from '../resources.js';
 import { SKILLS } from '../skills.js';
@@ -16,7 +16,7 @@ export function actWarrior(battle, f) {
     dir = Math.sign(e.x - f.x) || 1,
     k = SKILLS.w;
   if (isReady(battle, f, 'guard') && f.hp < a.hpM * 0.6) {
-    f.g = battle.time + k.guard[3];
+    f.g = battle.time + buffTime(f, k.guard[3]);
     startCooldown(battle, f, 'guard', k.guard[1]);
     logEvent(battle, f, 'buff', 0, { n: k.guard[0] });
   }

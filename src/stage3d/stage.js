@@ -27,6 +27,8 @@ export function makeStage(canvas, box, renderer) {
     root: new T.Group(),
     hall: new T.Group(),
     parts: {},
+    /* номер последней замены каждой части: опоздавшая замена отбрасывается */
+    partTokens: {},
     /* свет и вспышка */
     rimLights: [0, 1].map(() => new T.PointLight('#fff', 2.6, 9, 1.5)),
     underLight: new T.PointLight('#fff', 1.1, 5, 1.6),
@@ -40,8 +42,16 @@ export function makeStage(canvas, box, renderer) {
     /* что показано: look - набор, figure - герой, leaving - прошлый герой, пока растворяется */
     look: null,
     loadToken: 0,
+    /* сколько моделей героя собирается: миниатюры ждут, пока не станет 0 */
+    building: 0,
     figure: null,
     figureLook: '',
+    /* figureModel - на сцене 3D-модель, а не картинка; figureCls - ее класс; shadow - тень ключевого света,
+       shadowTurn - в этом кадре карта теней снимается заново */
+    figureModel: false,
+    figureCls: '',
+    shadow: null,
+    shadowTurn: false,
     leaving: null,
     reveal: 9,
     quad: makeQuad(),
@@ -50,6 +60,8 @@ export function makeStage(canvas, box, renderer) {
     height: 0,
     distance: 15,
     visible: true,
+    /* open - шейдеры готовы, кадры рисуются */
+    open: false,
     paused: false,
     dead: false,
     last: 0,
@@ -60,6 +72,8 @@ export function makeStage(canvas, box, renderer) {
     drag: null,
     yaw: 0,
     yawSpeed: 0,
+    /* модель поворачивают обратно лицом */
+    homing: false,
     mouseX: 0,
     mouseY: 0,
     shiftX: 0,

@@ -48,9 +48,8 @@
   font-size: 14.5px;
 }
 
-.fc.off {
-  filter: saturate(0.25);
-  opacity: 0.62;
+.fc[data-tip-on] {
+  border-color: #ffe3a0;
 }
 
 .fb {

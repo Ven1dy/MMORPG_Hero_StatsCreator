@@ -5,7 +5,7 @@ import { drawFrame } from './frame.js';
 
 /* Без анимаций кадр рисуется только по событию */
 export function renderOnce(stage) {
-  if (!stage.calm || stage.queued) return;
+  if (!stage.calm || stage.queued || !stage.open) return;
   stage.queued = true;
   requestAnimationFrame(n => {
     stage.queued = false;
@@ -17,7 +17,7 @@ export function renderOnce(stage) {
 }
 
 export const isLive = stage =>
-  !stage.dead && !stage.paused && stage.visible && !document.hidden && !stage.calm;
+  stage.open && !stage.dead && !stage.paused && stage.visible && !document.hidden && !stage.calm;
 
 export function animate(stage, n) {
   stage.raf = 0;

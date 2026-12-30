@@ -1,0 +1,59 @@
+/* Первый экран: панель под героем, уровень, качество всего шмота и сборки */
+
+.hctl {
+  grid-template-columns: minmax(180px, 0.62fr) minmax(0, 1fr);
+  gap: 10px 22px;
+  width: 100%;
+  margin-top: 6px;
+  padding: 12px 16px 14px;
+}
+
+.hctl .hlv {
+  display: grid;
+  gap: 4px;
+}
+
+.hctl .ql {
+  grid-column: auto;
+  gap: 4px;
+}
+
+.hctl .iq {
+  grid-template-columns: repeat(11, minmax(0, 1fr));
+}
+
+.pre {
+  grid-column: 1/-1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.pre .btn {
+  padding: 7px 8px;
+  line-height: 1.1;
+}
+
+.pre small {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  opacity: 0.86;
+  margin-top: 2px;
+}
+
+/* Левая колонка узкая: камни качества занимают свой ряд */
+@media (min-width: 1181px) and (max-width: 1600px) {
+  .hctl {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .hctl {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hctl .iq {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}

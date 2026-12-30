@@ -1,0 +1,154 @@
+/* Что выгоднее усилить: полоски прироста по каждой характеристике */
+
+#swtop b {
+  color: #8be07a;
+}
+
+.sw-set {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 34px;
+}
+
+.sw-about {
+  margin-top: 14px;
+  color: var(--mute);
+  font-size: 16px;
+}
+
+.sw-main h3,
+.sw-h {
+  margin: 26px 0 10px;
+  font-size: 28px;
+  color: #ffe9bd;
+}
+
+.sw-five {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 8px;
+}
+
+.sw-c {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  gap: 1px 10px;
+  align-items: center;
+  padding: 9px 12px;
+  background: linear-gradient(90deg, #0d2026f2, #0a171bcc);
+  box-shadow: inset 3px 0 0 var(--c), inset 0 0 0 1px #c0914c4d;
+}
+
+.sw-c .gi {
+  grid-row: 1/3;
+  font-size: 32px;
+  color: var(--c);
+}
+
+.sw-c p {
+  font-size: 15px;
+  line-height: 1.25;
+}
+
+.sw-list {
+  display: grid;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sw-r {
+  display: grid;
+  grid-template-columns: 34px minmax(180px, 1.1fr) repeat(2, minmax(0, 1.4fr));
+  gap: 4px 22px;
+  align-items: center;
+  padding: 7px 13px;
+  background: linear-gradient(90deg, #0d2026f2, #0a171bcc);
+  box-shadow: inset 0 0 0 1px #c0914c4d;
+  line-height: 1.2;
+}
+
+.sw-r[data-tip-on],
+.sw-c[data-tip-on] {
+  outline: 1px solid #ffe3a0;
+}
+
+.sw-r > .gi {
+  font-size: 30px;
+  color: #f0c878;
+}
+
+.sw-n b {
+  display: block;
+  font-size: 18px;
+}
+
+.sw-r small {
+  font-size: 14px;
+  color: var(--mute);
+}
+
+.sw-n em {
+  margin-left: 6px;
+  font-style: normal;
+  color: #ff9d8f;
+}
+
+.sw-m {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px 10px;
+  font-size: 15px;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.sw-m small {
+  grid-column: 1/-1;
+  min-height: 17px;
+}
+
+.sw-m i {
+  grid-column: 1/-1;
+  height: 9px;
+  overflow: hidden;
+  background: #04090b;
+  border-radius: 3px;
+}
+
+.sw-m u {
+  display: block;
+  height: 100%;
+  background: #ffb14d;
+}
+
+.sw-m.ehp u {
+  background: #e0606c;
+}
+
+.sw-out {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.sw-out span {
+  padding: 5px 11px;
+  font-size: 15px;
+  background: #0a171bcc;
+  box-shadow: inset 0 0 0 1px #5f929b66;
+}
+
+@media (max-width: 760px) {
+  .sw-r {
+    grid-template-columns: 34px minmax(0, 1fr) calc(50% - 6px);
+    gap: 6px 12px;
+  }
+  .sw-n {
+    grid-column: 2/-1;
+  }
+  .sw-m.dps {
+    grid-column: 1/3;
+  }
+}

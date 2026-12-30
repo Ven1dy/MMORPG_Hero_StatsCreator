@@ -17,7 +17,7 @@ import { mountPlanner } from './shell.js';
 import { addSlotExamples, seedItems } from './starter-items.js';
 import { STORAGE_KEY, freshState, replaceState, state } from './state.js';
 import { mixColor } from './ui/color.js';
-import { applyMaterials } from './ui/materials/apply.js';
+import { applyMaterials, applyPlannerMaterials } from './ui/materials/apply.js';
 
 /* Градиенты камней качества и профессий */
 export function renderGradients() {
@@ -73,8 +73,17 @@ export function loadState() {
       state.worn[b] ??= state.worn[a];
       delete state.worn[a];
     }
-  if (!SLOTS.includes(state.gs) && !/^tool\d+$/.test(state.gs)) state.gs = 'wings';
+  if (!SLOTS.includes(state.gs)) state.gs = 'wings';
   addSlotExamples();
+}
+
+/* Фоны и 3D-предмет планировщика готовятся один раз, при первом его показе */
+let opened = false;
+function openPlanner() {
+  if (opened || /^#(char|duel)$/.test(location.hash)) return;
+  opened = true;
+  applyPlannerMaterials();
+  loadItemScene();
 }
 
 export function startPlanner() {
@@ -93,6 +102,7 @@ export function startPlanner() {
   /* тяжелое - после первой отрисовки */
   setTimeout(() => {
     applyMaterials();
-    loadItemScene();
+    openPlanner();
   }, 30);
+  addEventListener('hashchange', openPlanner);
 }

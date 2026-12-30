@@ -18,6 +18,7 @@ export const GAME = {
   RUN: 6,
   GAP: 20,
   BLK: 50,
+  SAME: 6,
 };
 
 export const BASE_EVASION = { w: 3, a: 6, m: 3, par: 3 };

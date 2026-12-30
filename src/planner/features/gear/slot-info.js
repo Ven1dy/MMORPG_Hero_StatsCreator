@@ -7,20 +7,11 @@ import { MAIN_STAT } from '../../data/props.js';
 import { QUALITY } from '../../data/quality.js';
 import { EXISTING_COUNT, SLOT_ABOUT } from '../../data/slot-info.js';
 import { slotFamily, slotName } from '../../data/slots.js';
-import { TOOLS } from '../../data/tools-and-materials.js';
 import { kindsOf } from '../../rules/make-item.js';
 import { upgradeNames } from '../../rules/names.js';
 import { itemPower } from '../../rules/power.js';
 import { state } from '../../state.js';
 import { cellLook, itemIcon } from '../../ui/icon.js';
-
-/* Справка об инструменте профессии */
-export const toolInfo = k => {
-  const [p, n, t] = TOOLS[k.slice(4)];
-  return `<h3>Инструмент: ${n.toLowerCase()}</h3>
-    <p>Предмет: ${t}. Ускоряет работу своей профессии и не влияет на бой.</p>
-    <p class="small">В Classic Idle: 8 вещей, по одной на каждый материал. Профессий там 11, у нас пока 8, и списки еще нужно свести.</p>`;
-};
 
 /* Справка о слоте: что надето, что есть в сумке, какие виды бывают */
 export const slotInfo = k => {

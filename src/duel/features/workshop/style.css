@@ -80,6 +80,20 @@
   margin-bottom: 4px;
 }
 
+/* Длинная группа: карточка на всю ширину, строки в несколько колонок */
+.wlong {
+  grid-column: 1/-1;
+}
+
+.wlong > div {
+  columns: 320px;
+  column-gap: 28px;
+}
+
+.wlong .field-row {
+  break-inside: avoid;
+}
+
 .wio {
   display: flex;
   flex-wrap: wrap;
@@ -113,8 +127,8 @@
   .wtabs {
     flex-wrap: nowrap;
     overflow-x: auto;
-    margin-inline: -12px;
-    padding: 2px 12px 6px;
+    margin-inline: calc(var(--side) * -1);
+    padding: 2px var(--side) 6px;
   }
   .wtabs button {
     flex: none;

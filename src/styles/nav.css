@@ -19,7 +19,7 @@ nav div {
   gap: 4px;
   overflow-x: auto;
   scrollbar-width: none;
-  padding-inline: max(5vw, 16px);
+  padding-inline: var(--side);
 }
 
 nav a {

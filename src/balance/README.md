@@ -5,6 +5,7 @@
 ## Как править
 
 - Новое число: `addField(...)` в `groups/`. `id` должен быть новым и дальше не меняться.
+- Пределы в бою, типы брони и лимит одинаковых характеристик: `groups/base.js` и `groups/classes.js`.
 - Исходное значение берется из данных при запуске, поэтому данные правь в `src/character/data/`, а не здесь.
 - Запись в браузере: `mmo-rules-v1`.
 
@@ -17,14 +18,14 @@
 | [badge.css](badge.css) | Пометка «герой считается по твоим числам» | 11 |
 | [badge.js](badge.js) | Плашка «числа изменены» на вкладке героя. | 15 |
 | [fields.js](fields.js) | Список всех чисел игры, которые можно менять, и функция добавления нового. | 36 |
-| [groups/base.js](groups/base.js) | Мастерская, вкладка «Общие». | 31 |
+| [groups/base.js](groups/base.js) | Мастерская, вкладка «Общие». | 46 |
 | [groups/bosses.js](groups/bosses.js) | Мастерская, вкладка «Вещи с боссов». | 57 |
-| [groups/classes.js](groups/classes.js) | Мастерская, вкладка «Классы и расы». | 54 |
+| [groups/classes.js](groups/classes.js) | Мастерская, вкладка «Классы и расы». | 69 |
 | [groups/effect.js](groups/effect.js) | Помощники для чисел внутри эффектов и бонусов. | 35 |
-| [groups/secondary.js](groups/secondary.js) | Мастерская, вкладка «Доп. характеристики». | 34 |
+| [groups/secondary.js](groups/secondary.js) | Мастерская, вкладка «Доп. характеристики». | 26 |
 | [groups/sets.js](groups/sets.js) | Мастерская, вкладка «Сеты». | 43 |
 | [groups/skills.js](groups/skills.js) | Мастерская, вкладка «Умения». | 93 |
-| [groups/slots.js](groups/slots.js) | Мастерская, вкладка «Что на вещах». | 49 |
+| [groups/slots.js](groups/slots.js) | Мастерская, вкладка «Что на вещах». | 53 |
 | [groups/weapons.js](groups/weapons.js) | Мастерская, вкладка «Оружие»: скорость и числа фишек. Ключи вида w0v лежат в EFFECTS, src/character/data/game.js. | 66 |
 | [overrides.js](overrides.js) | Правки игрока: хранение, применение к данным игры, возврат к исходным. | 71 |
 | [register.js](register.js) | Сборка списка полей при запуске. | 30 |

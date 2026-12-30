@@ -32,7 +32,7 @@
 @import "./planner/features/simulator/worn.css";
 @import "./planner/features/simulator/style.css";
 @import "./planner/features/gear/doll.css";
-@import "./planner/features/gear/tools.css";
+@import "./planner/features/gear/special.css";
 @import "./planner/features/gear/style.css";
 @import "./planner/features/upgrade/comparison.css";
 @import "./planner/features/upgrade/master.css";
@@ -50,17 +50,25 @@
 @import "./character/style.css";
 @import "./character/ui/panel.css";
 @import "./character/ui/slot.css";
+@import "./character/ui/tip.css";
 @import "./character/ui/quality-row.css";
 @import "./character/ui/choice-buttons.css";
 @import "./character/ui/bonus-list.css";
 @import "./character/ui/class-cards.css";
 @import "./character/features/hero-screen/style.css";
 @import "./character/features/hero-screen/controls.css";
-@import "./character/features/item-card/durability.css";
-@import "./character/features/item-card/immortal.css";
+@import "./character/features/hero-screen/level-panel.css";
+@import "./character/features/hero-screen/picker.css";
 @import "./character/features/item-card/style.css";
+@import "./character/features/item-card/rows.css";
+@import "./character/features/item-card/footer.css";
+@import "./character/features/item-card/controls.css";
 @import "./character/features/stats-panel/style.css";
 @import "./character/features/stats-panel/groups.css";
+@import "./character/features/stats-panel/marks.css";
+@import "./character/features/stats-panel/stat-tip.css";
+@import "./character/features/stats-panel/stat-scale.css";
+@import "./character/features/stats-panel/stat-sources.css";
 @import "./character/features/weapons/style.css";
 @import "./character/features/sets/style.css";
 @import "./character/features/boss-items/style.css";
@@ -72,6 +80,15 @@
 @import "./character/features/class-compare/style.css";
 @import "./character/features/regen/style.css";
 @import "./character/features/open-questions/style.css";
+@import "./character/features/item-props/style.css";
+@import "./character/features/item-props/places.css";
+@import "./character/features/item-props/diff.css";
+@import "./character/features/gear-table/style.css";
+@import "./character/features/gear-table/rows.css";
+@import "./character/features/stat-worth/style.css";
+@import "./character/features/builds/style.css";
+@import "./character/features/builds/list.css";
+@import "./character/features/builds/compare.css";
 
 /* арена */
 @import "./duel/style.css";

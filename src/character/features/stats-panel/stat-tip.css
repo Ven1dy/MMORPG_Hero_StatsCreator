@@ -1,0 +1,75 @@
+/* Подсказка характеристики: число, пояснение и сколько дает единица */
+
+#tip-stat {
+  width: min(430px, calc(100vw - 16px));
+}
+
+.stcard {
+  --c: #f0c878;
+  font-size: 15px;
+  line-height: 1.3;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.stcard header {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 11px;
+  align-items: center;
+  margin-bottom: 7px;
+}
+
+.stcard header .gi {
+  font-size: 34px;
+  color: var(--c);
+  filter: drop-shadow(0 2px 2px #000);
+}
+
+.stcard h4 {
+  margin: 0;
+  font: 400 23px/1.05 Forum, serif;
+  color: #ffe9bd;
+}
+
+.stcard header b {
+  font: 400 32px/1 Forum, serif;
+  color: #fff;
+  text-align: right;
+  font-variant-numeric: lining-nums;
+}
+
+.stcard header small {
+  display: block;
+  max-width: 190px;
+  font: 500 14px/1.2 "Alegreya Sans", "Segoe UI", sans-serif;
+  font-variant-numeric: lining-nums;
+  color: #8be07a;
+}
+
+.stgive {
+  margin: 7px 0 0;
+  padding: 6px 10px;
+  background: #e0b8701f;
+  box-shadow: inset 3px 0 0 var(--c);
+}
+
+.stgive div {
+  display: grid;
+  grid-template-columns: 108px minmax(0, 1fr);
+  gap: 10px;
+}
+
+.stgive dt {
+  color: var(--mute);
+}
+
+.stgive dd {
+  margin: 0;
+  color: #ffe3a6;
+}
+
+.stcard h5 {
+  margin: 10px 0 3px;
+  font: 400 18px/1.1 Forum, serif;
+  color: #f1cf8d;
+}

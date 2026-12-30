@@ -1,0 +1,93 @@
+/* Карточка вещи: строки свойств с ромбиками и уникальный эффект */
+
+.ilines li {
+  display: grid;
+  align-items: baseline;
+  gap: 8px;
+  margin-inline: -5px;
+  padding: 1px 5px;
+  border-radius: 3px;
+}
+
+.tip-item [data-tip]:hover,
+.tip-item [data-tip-on] {
+  background: #ffffff14;
+}
+
+/* --p - цвет свойства: голубой у статов, цвет качества у доп. характеристик */
+.ilines li {
+  --p: #65c5ee;
+  grid-template-columns: 9px minmax(0, 1fr) auto;
+  color: var(--p);
+}
+
+/* Бонус типа брони */
+.ilines .iarm {
+  --p: #e3c48b;
+}
+
+.ilines li::before {
+  content: "";
+  align-self: center;
+  width: 8px;
+  height: 8px;
+  rotate: 45deg;
+  border: 1px solid color-mix(in srgb, var(--p), #18264b 35%);
+  background: conic-gradient(from 45deg, var(--p), #18264b, var(--p), #e1f5ff, var(--p));
+  box-shadow: 0 0 3px color-mix(in srgb, var(--p) 35%, transparent);
+}
+
+.ilines small {
+  font-size: 12.5px;
+  opacity: 0.85;
+}
+
+.nosec,
+.lock {
+  margin-top: 8px;
+  font-size: 14px;
+  color: #a8afbf;
+}
+
+.lock button {
+  min-height: 32px;
+  color: #ffd98a;
+  text-decoration: underline;
+}
+
+.ieff {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid #856331;
+  line-height: 1.32;
+}
+
+.ieff > small {
+  display: block;
+  font-size: 13.5px;
+  color: #a8afbf;
+}
+
+.ieff > b {
+  font-size: 18px;
+  font-weight: 400;
+  color: color-mix(in srgb, var(--k, #ff9a3c) 82%, #fff);
+}
+
+.ieff > p {
+  font-size: 14px;
+  font-style: italic;
+  color: #d9b98a;
+}
+
+.ieff .bn {
+  gap: 4px;
+  margin-top: 5px !important;
+  font-size: 14px;
+}
+
+.ieff .bn li > b {
+  width: 21px;
+  height: 21px;
+  font-size: 12.5px;
+}

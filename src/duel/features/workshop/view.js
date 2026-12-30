@@ -9,6 +9,9 @@ import { fieldRow, fieldText } from './field-row.js';
 import { TABS, TAB_NOTES } from './tabs.js';
 import { duel } from '../../state.js';
 
+/* Больше строк - карточка занимает всю ширину, строки идут колонками */
+const LONG_GROUP = 14;
+
 /* Поля для показа: найденные, измененные или одна вкладка */
 export const visibleFields = q => {
   if (q)
@@ -41,8 +44,8 @@ export function renderWorkshop() {
   $('wgrid2').innerHTML = m.size
     ? [...m]
         .map(
-          ([k, a]) => `<div class="gp wc0" style="--c:${a[0].cls ? CLASSES[a[0].cls].c : '#ffe9bd'}">
-              <h3>${k}</h3>${a.map(fieldRow).join('')}</div>`,
+          ([k, a]) => `<div class="gp wc0${a.length > LONG_GROUP ? ' wlong' : ''}" style="--c:${a[0].cls ? CLASSES[a[0].cls].c : '#ffe9bd'}">
+              <h3>${k}</h3><div>${a.map(fieldRow).join('')}</div></div>`,
         )
         .join('')
     : `<p class="dv">${q ? 'Такого числа нет. Попробуй другое слово.' : 'Пока все числа исходные. Поменяй любое, и оно появится здесь.'}</p>`;

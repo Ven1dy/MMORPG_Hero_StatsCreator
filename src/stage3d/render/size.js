@@ -3,6 +3,9 @@
  */
 import { renderOnce } from './loop.js';
 
+/* Высота кадра в единицах сцены: модель стоит крупнее картинки, рога и навершие посоха остаются в кадре */
+const framed = stage => (stage.look?.armor ? 4.4 : 4.95);
+
 /* Размер холста. Герой стоит там, где на странице блок box */
 export function resize(stage) {
   const a = stage.host.getBoundingClientRect(),
@@ -23,7 +26,7 @@ export function resize(stage) {
   const bx = b.left - c.left + b.width / 2,
     by = b.top - c.top + b.height / 2,
     bh = Math.min(b.height, b.width * 1.16);
-  stage.distance = (4.95 * stage.height) / bh / (2 * Math.tan((14 * Math.PI) / 180));
+  stage.distance = (framed(stage) * stage.height) / bh / (2 * Math.tan((14 * Math.PI) / 180));
   stage.camera.aspect = stage.width / stage.height;
   stage.camera.setViewOffset(
     stage.width,

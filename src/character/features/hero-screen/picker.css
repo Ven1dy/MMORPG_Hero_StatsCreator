@@ -1,0 +1,70 @@
+/* Первый экран: выбор класса и расы одной строкой над характеристиками */
+
+.whois {
+  display: grid;
+  grid-template-columns: minmax(0, 520px) minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+}
+
+.whois .ccl {
+  height: 54px;
+}
+
+/* Портрет слева, имя класса справа от него */
+.whois .ccl::before {
+  right: auto;
+  width: 62px;
+  background-size: 185%;
+  mask: linear-gradient(90deg, #000 70%, transparent);
+}
+
+.whois .ccl span {
+  inset: 3px 3px 3px 66px;
+  padding: 0;
+  align-content: center;
+  justify-items: start;
+  font-size: 13px;
+  background: none;
+}
+
+.whois .ccl b {
+  font-size: 20px;
+  line-height: 1;
+}
+
+.whois .race {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+.whois .race > div {
+  flex: 0 1 220px;
+}
+
+.rb {
+  color: #ffd98a;
+  font-size: 15.5px;
+  line-height: 1.2;
+}
+
+@media (max-width: 760px) {
+  .whois {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+}
+
+@media (max-width: 460px) {
+  .whois .ccl::before {
+    width: 44px;
+  }
+  .whois .ccl span {
+    inset-inline-start: 46px;
+    font-size: 12px;
+  }
+  .whois .ccl b {
+    font-size: 17px;
+  }
+}

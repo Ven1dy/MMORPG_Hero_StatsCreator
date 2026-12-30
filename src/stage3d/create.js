@@ -12,6 +12,8 @@ import { addBurst } from './render/burst.js';
 import { drawFrame } from './render/frame.js';
 import { bindInput } from './render/input.js';
 import { wake } from './render/loop.js';
+import { openStage } from './render/open.js';
+import { skipShadow } from './render/shadow.js';
 import { resize } from './render/size.js';
 import { showLook } from './show-look.js';
 import { makeStage } from './stage.js';
@@ -37,7 +39,7 @@ export function makeRenderer(canvas) {
 }
 
 /* canvas - холст, box - блок страницы, под которым стоит герой. null, если нет WebGL 2.
-   set(набор) - показать, thumbs - миниатюры, snap и room - снимки для арены, pause - остановить */
+   set(набор) - показать, ready() - после первого set: обещание, что сцена готова к показу, thumbs - миниатюры, snap и room - снимки для арены, pause - остановить */
 export function createStage(canvas, box) {
   const renderer = makeRenderer(canvas);
   if (!renderer) return null;
@@ -46,6 +48,7 @@ export function createStage(canvas, box) {
   stage.root.visible = false;
   stage.scene.add(stage.root);
   addHall(stage);
+  skipShadow(stage.hall);
   addEmbers(stage);
   addBurst(stage);
   addLights(stage);
@@ -56,9 +59,10 @@ export function createStage(canvas, box) {
     console.warn(e);
     return null;
   }
-  wake(stage);
+  let opening;
   return {
     set: look => showLook(stage, look),
+    ready: () => (opening ??= openStage(stage)),
     thumbs: (kind, cls, colors) => makeThumbs(stage, kind, cls, colors),
     snap: (look, yaw) => snapHero(stage, look, yaw),
     room: (w, h, look) => snapHall(stage, w, h, look),

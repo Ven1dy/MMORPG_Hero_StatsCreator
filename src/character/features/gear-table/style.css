@@ -1,0 +1,100 @@
+/* Вся одежда в таблице: группы, рамка, закрепленные шапка и первый столбец */
+
+.gtbl-groups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 18px 0 10px;
+}
+
+.gtbl-groups button {
+  min-height: 44px;
+  padding: 6px 14px;
+  font-size: 16px;
+  border: 1px solid #6d8b91;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #1f434c, #0f262c);
+  box-shadow: inset 0 1px 0 #a9dbe033;
+}
+
+.gtbl-groups button:hover {
+  filter: brightness(1.25);
+}
+
+.gtbl-groups button[aria-pressed=true] {
+  color: #281606;
+  background: linear-gradient(180deg, #ffeebf, #e8bd6c 46%, #c58d3d);
+  border-color: #3b2408;
+  font-weight: 700;
+}
+
+.gtbl-note {
+  margin: 0 0 10px;
+  font-size: 15px;
+  color: var(--mute);
+}
+
+.gtbl-box {
+  max-height: min(84vh, 920px);
+  overflow: auto;
+  border: 1px solid #c0914c;
+  background: #081317;
+  box-shadow: 0 18px 30px -8px #000d;
+}
+
+.gtbl {
+  /* при слитых границах закрепленные ячейки теряют линии */
+  border-collapse: separate;
+  border-spacing: 0;
+  min-width: 100%;
+  font-size: 16px;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.gtbl th,
+.gtbl td {
+  padding: 5px 9px;
+  text-align: right;
+  font-weight: 500;
+  border-bottom: 1px solid #5f929b2e;
+}
+
+.gtbl thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  min-width: 92px;
+  padding-block: 9px;
+  font-size: 14px;
+  line-height: 1.15;
+  vertical-align: bottom;
+  color: #f1cf8d;
+  background: #0e2127;
+  border-bottom-color: #c0914c;
+}
+
+.gtbl thead th[data-tip-on] {
+  color: #fff;
+}
+
+.gtbl tr > th:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  width: 270px;
+  min-width: 270px;
+  text-align: left;
+  background: #0e2127;
+  border-right: 1px solid #c0914c73;
+}
+
+.gtbl thead tr > th:first-child {
+  z-index: 3;
+}
+
+@media (max-width: 760px) {
+  .gtbl tr > th:first-child {
+    width: 146px;
+    min-width: 146px;
+  }
+}

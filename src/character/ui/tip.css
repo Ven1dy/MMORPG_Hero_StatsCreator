@@ -1,0 +1,24 @@
+/* Подсказки при наведении: карточка вещи и пояснение к характеристике */
+
+.tip {
+  position: fixed;
+  z-index: 40;
+  width: min(460px, calc(100vw - 16px));
+  max-height: calc(100vh - 16px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 16px;
+  background: radial-gradient(ellipse at top left, #26251c, transparent 60%), linear-gradient(115deg, #0a0c0b, #070909 65%, #11120e);
+  border: 1px solid #94733d;
+  box-shadow: inset 0 0 0 3px #080a09, inset 0 0 0 4px #70552d99, 0 12px 36px #000c;
+}
+
+.tip-stat {
+  z-index: 41;
+  width: min(400px, calc(100vw - 16px));
+  pointer-events: none;
+}
+
+.tip-item.pinned {
+  border-color: #ffe3a6;
+}

@@ -2,6 +2,9 @@
  * Съемка вещи на прозрачном фоне. Свет, камера и поза общие для всех видов.
  */
 import * as blades from './blades.js';
+import * as guns from './guns.js';
+import * as magic from './magic.js';
+import { NAMED, named } from './named.js';
 import * as ranged from './ranged.js';
 import * as shields from './shields.js';
 import { T } from './parts.js';
@@ -37,8 +40,7 @@ function room(q) {
   return (rooms[q] = stage.pmrem.fromScene(s, 0.03).texture);
 }
 
-const { named, NAMED, ...far } = ranged;
-const MODELS = { ...blades, ...far, ...shields };
+const MODELS = { ...blades, ...ranged, ...magic, ...guns, ...shields };
 const FRONT = new Set(Object.keys(shields).concat('discs'));
 /* Крылья: [постройка, цвет] для высоких качеств */
 const WINGS = { 6: 4, 7: 1, 8: 3, 9: 2, 10: 3 };

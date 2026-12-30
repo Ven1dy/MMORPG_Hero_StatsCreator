@@ -33,12 +33,8 @@
   margin: 14px 0 26px;
 }
 
-#upl button:disabled svg {
-  transform: none;
-}
-
-#upl .past {
-  opacity: 0.42;
+#upl .past:not([aria-pressed=true], :hover, :focus-visible) {
+  opacity: 0.72;
 }
 
 #upl .cur {

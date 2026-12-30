@@ -4,6 +4,7 @@
 import { dispose } from '../kit/dispose.js';
 import { vec3 } from '../kit/math.js';
 import { T } from '../kit/three.js';
+import { compileAhead } from '../render/compile.js';
 import { enqueue, makeFilm, photograph } from './film.js';
 import { buildWeapon } from '../weapons/index.js';
 import { buildWings } from '../wings/index.js';
@@ -63,7 +64,9 @@ export const makeThumbs = (stage, kind, cls, colors) =>
         c = new T.PerspectiveCamera(20, w / h, 0.1, 60),
         out = [];
       for (let i = 0; i < 5 && !stage.dead; i++) {
-        await new Promise(r => setTimeout(r, 0));
+        /* Герой важнее: миниатюры ждут, пока он собирается */
+        do await new Promise(r => setTimeout(r, 40));
+        while (stage.building && !stage.dead);
         const g =
           kind === 'wings'
             ? buildWings(stage.uniforms, i, 8)
@@ -87,6 +90,7 @@ export const makeThumbs = (stage, kind, cls, colors) =>
         c.position.set(m.x, m.y, m.z + dd);
         c.lookAt(m);
         c.updateMatrixWorld();
+        await compileAhead(stage, r, s, film.a);
         out.push(photograph(stage, film, s, c, '#000', 0).toDataURL('image/webp', 0.88));
         dispose(r);
       }

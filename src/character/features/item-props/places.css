@@ -1,0 +1,150 @@
+/* Настройка вещи: места характеристик и раскрытый список */
+
+.ipplace {
+  display: grid;
+  grid-template-columns: 24px 24px minmax(0, 1fr) auto 84px;
+  gap: 10px;
+  align-items: center;
+  width: 100%;
+  min-height: 50px;
+  margin-top: 6px;
+  padding: 5px 12px;
+  text-align: left;
+  font-size: 16px;
+  line-height: 1.15;
+  border: 1px solid #6d8b91;
+  border-radius: 5px;
+  background: linear-gradient(180deg, #1f434c, #0f262c);
+}
+
+button.ipplace:hover {
+  filter: brightness(1.2);
+}
+
+.ipplace > i {
+  font: 400 21px/1 Forum, serif;
+  color: #f1cf8d;
+  text-align: center;
+}
+
+.ipplace .gi {
+  font-size: 22px;
+  color: #d9ab62;
+}
+
+.ipplace b,
+.ipopt b {
+  color: #fff;
+  white-space: nowrap;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.ipplace em {
+  font-style: normal;
+  font-size: 14px;
+  text-align: right;
+  color: #ffe3a6;
+}
+
+.ipplace small,
+.ipopt small {
+  display: block;
+  margin-top: 2px;
+  font-size: 14px;
+  color: var(--mute);
+}
+
+/* Закрытое место: приглушен фон, текст остается читаемым */
+.ipplace.ipoff {
+  border-style: dashed;
+  background: #0a171b;
+}
+
+.ipplace.ipstrong {
+  border-color: #e0b870;
+  background: linear-gradient(180deg, #4a3a1d, #1f190d);
+}
+
+.ipplace[aria-expanded=true] {
+  border-color: #ffe9b8;
+  border-radius: 5px 5px 0 0;
+}
+
+.iplist {
+  padding: 10px 12px 14px;
+  border: 1px solid #ffe9b8;
+  border-top: 0;
+  border-radius: 0 0 5px 5px;
+  background: #081317;
+}
+
+.iplist p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--mute);
+}
+
+.iplist h4 {
+  margin: 12px 0 5px;
+  font: 400 20px/1.1 Forum, serif;
+  color: #f1cf8d;
+}
+
+.ipopts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+  gap: 5px;
+}
+
+.ipopt {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+  min-height: 46px;
+  padding: 4px 9px;
+  text-align: left;
+  font-size: 15px;
+  line-height: 1.12;
+  border: 1px solid #43616a;
+  border-radius: 4px;
+  background: #132b32;
+}
+
+.ipopt .gi {
+  font-size: 18px;
+  color: #d9ab62;
+}
+
+.ipopt:hover:not(:disabled) {
+  background: #21454f;
+}
+
+.ipopt:disabled {
+  cursor: not-allowed;
+  border-style: dashed;
+  background: none;
+  color: var(--mute);
+}
+
+.ipopt:disabled b {
+  color: var(--mute);
+}
+
+.ipopt[aria-pressed=true] {
+  border-color: #ffe9b8;
+  background: #4a3a1d;
+  box-shadow: 0 0 0 1px #ffe9b8;
+}
+
+@media (max-width: 760px) {
+  .ipplace {
+    grid-template-columns: 16px 20px minmax(0, 1fr) auto;
+    gap: 7px;
+    padding: 5px 9px;
+  }
+  .ipplace em {
+    grid-column: 3/-1;
+    text-align: left;
+  }
+}

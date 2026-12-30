@@ -8,7 +8,7 @@ export const NOISE = Float32Array.from({ length: 8192 }, (_, i) => {
   return x - Math.floor(x);
 });
 
-/* Гладкий шум, бесшовный по краям */
+/* Гладкий шум, бесшовный по краям. x и y не меньше нуля. Вызывается миллионы раз, поэтому без вложенных функций */
 export const smoothNoise = (x, y, px, py, s) => {
   const X = Math.floor(x),
     Y = Math.floor(y);
@@ -16,11 +16,14 @@ export const smoothNoise = (x, y, px, py, s) => {
     g = y - Y;
   f = f * f * (3 - 2 * f);
   g = g * g * (3 - 2 * g);
-  const h = (a, b) => NOISE[((((a % px) + px) % px) * 73 + (((b % py) + py) % py) * 179 + s * 997) & 8191];
-  const a = h(X, Y),
-    b = h(X + 1, Y),
-    c = h(X, Y + 1),
-    d = h(X + 1, Y + 1);
+  const x0 = (X % px) * 73 + s * 997,
+    x1 = ((X + 1) % px) * 73 + s * 997,
+    y0 = (Y % py) * 179,
+    y1 = ((Y + 1) % py) * 179;
+  const a = NOISE[(x0 + y0) & 8191],
+    b = NOISE[(x1 + y0) & 8191],
+    c = NOISE[(x0 + y1) & 8191],
+    d = NOISE[(x1 + y1) & 8191];
   return a + (b - a) * f + (c - a) * g + (a - b - c + d) * f * g;
 };
 

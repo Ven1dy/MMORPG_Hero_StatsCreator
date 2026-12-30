@@ -22,8 +22,9 @@ export function calcHero(c, race, l, qf, by = hero.by[c]) {
   const X = CLASSES[c],
     lv = levelStats(c, race, l),
     R = { c, l, lv, gear: { str: 0, agi: 0, int: 0, vit: 0, spi: 0 }, src: {}, items: [], pow: 0, bon: [] },
-    add = (id, v, from) => {
-      (R.src[id] ??= []).push([from, v]);
+    /* откуда набралась характеристика: [источник, число, слот вещи, порог сета] */
+    add = (id, v, from, slot, n) => {
+      (R.src[id] ??= []).push([from, v, slot, n]);
     };
   for (const s of slotsFor(c)) {
     const it = buildItem(c, s, l, qf(s), by);
@@ -32,9 +33,10 @@ export function calcHero(c, race, l, qf, by = hero.by[c]) {
     R.pow += it.pow;
     for (const k in it.a) {
       R.gear[k] += it.a[k];
+      add(k, it.a[k], it.sn, s);
     }
-    for (const [id, , v] of it.base) add(id, v, it.sn);
-    for (const [id, v] of it.sec) add(id, v, it.sn);
+    for (const [id, , v] of it.base) add(id, v, it.sn, s);
+    for (const [id, v] of it.sec) add(id, v, it.sn, s);
   }
   const cnt = {};
   for (const it of R.items) if (it.set !== undefined && it.dur) cnt[it.set] = (cnt[it.set] || 0) + 1;
@@ -45,7 +47,7 @@ export function calcHero(c, race, l, qf, by = hero.by[c]) {
     for (const k in b)
       if (n >= k) {
         R.bon.push([name, +k, b[k][0]]);
-        for (const id in b[k][1] || {}) add(id, b[k][1][id], 'Сет: ' + name);
+        for (const id in b[k][1] || {}) add(id, b[k][1][id], 'Сет: ' + name, null, +k);
       }
   };
   for (const k in cnt) apply(SETS[c][k][0], SETS[c][k][5], cnt[k]);
@@ -58,8 +60,10 @@ export function calcHero(c, race, l, qf, by = hero.by[c]) {
   R.sum = sum;
   R.hp = Math.round(((tot('vit') * GAME.HPV + sum('hpf')) * (1 + sum('hp') / 100) * X.k.hp) / 100);
   R.mp = Math.round((tot('spi') * GAME.MPS + sum('mpf')) * (1 + sum('mp') / 100));
-  const rg = 1 + sum('rgn') / 100;
-  R.hpr = R.mpr = ((REGEN_TICK * 100) / (GAME.FULL * 60)) * rg; /* % за одно восстановление */
+  /* % запаса за одно восстановление */
+  const tick = (REGEN_TICK * 100) / (GAME.FULL * 60);
+  R.hpr = tick * (1 + sum('rgn') / 100);
+  R.mpr = tick * (1 + (sum('rgn') + sum('mpr')) / 100);
   R.atk = Math.round(((sum('atk') + sum('dmf') + tot(X.main)) * (1 + sum('dmg') / 100) * X.k.dmg) / 100);
   R.pd = Math.round((sum('pd') * X.k.def) / 100);
   R.md = Math.round((sum('md') * X.k.def) / 100);

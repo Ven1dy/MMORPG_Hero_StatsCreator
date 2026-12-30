@@ -1,0 +1,77 @@
+/* Мои сборки: поле имени, сообщение и текст */
+
+.bldnew {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 26px;
+}
+
+.bldnew label,
+.bldbox label {
+  flex-basis: 100%;
+  color: var(--mute);
+}
+
+.bldnew input,
+.bldren input,
+.bldbox textarea,
+.bldpick select {
+  min-height: 46px;
+  padding: 6px 13px;
+  font: inherit;
+  color: #fff;
+  background: #04090be0;
+  border: 1px solid #c0914c;
+  border-radius: 4px;
+}
+
+.bldnew input {
+  flex: 1 1 250px;
+  max-width: 400px;
+}
+
+.bldnew input::placeholder {
+  color: #9fb0ae;
+}
+
+.bldbox textarea:focus-visible,
+.bldpick select:focus-visible {
+  outline: 3px solid var(--bone);
+  outline-offset: 2px;
+}
+
+.bldmsg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: center;
+  min-height: 46px;
+  margin-top: 8px;
+  color: #ffe3a6;
+}
+
+.bldmsg p,
+.bldmsg button {
+  overflow-wrap: anywhere;
+}
+
+.bldbox {
+  display: grid;
+  gap: 8px;
+  max-width: 760px;
+  margin: 4px 0 12px;
+}
+
+.bldbox textarea {
+  width: 100%;
+  font-size: 15px;
+  resize: vertical;
+}
+
+.bldbox > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}

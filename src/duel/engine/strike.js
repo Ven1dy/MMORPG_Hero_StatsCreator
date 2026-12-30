@@ -1,9 +1,11 @@
 /**
  * Один удар: попадание, парирование, крит, защита, блок.
  */
+import { capped } from '../../character/data/caps.js';
 import { EFFECTS, GAME } from '../../character/data/game.js';
 import { clamp } from '../../core/math.js';
 import { distance, enemyOf, logEvent } from './battle-log.js';
+import { buffTime } from './control.js';
 import { heal, takeDamage } from './health.js';
 import { onHit } from './on-hit.js';
 import { SKILLS, STAFF_RESISTS } from './skills.js';
@@ -19,14 +21,14 @@ export function strike(battle, f, mul, n, x = {}) {
   const mag = a.c === 'm';
   if (e.imm > battle.time) return;
   f.st.hit++;
-  if (!x.sure && battle.random() * 100 >= clamp(A.acc - D.eva, 20, 100)) {
+  if (!x.sure && battle.random() * 100 >= clamp(A.acc - capped('eva', D.eva), 20, 100)) {
     f.st.miss++;
     logEvent(battle, f, 'miss', 0, { n });
     if (d.wp === 3 && d.c === 'a') e.shad = 1;
-    if (d.c === 'a' && d.B.chest) e.inv = battle.time + EFFECTS.bach;
+    if (d.c === 'a' && d.B.chest) e.inv = battle.time + buffTime(e, EFFECTS.bach);
     return;
   }
-  if (d.c === 'w' && a.c === 'w' && e.stun <= battle.time && battle.random() * 100 < D.par) {
+  if (d.c === 'w' && a.c === 'w' && e.stun <= battle.time && battle.random() * 100 < capped('par', D.par)) {
     f.st.par++;
     logEvent(battle, f, 'parry', 0, { n });
     return;
@@ -35,7 +37,7 @@ export function strike(battle, f, mul, n, x = {}) {
   if (mag) v *= 1 + A.el / 100;
   if (mag && a.B.shoulders)
     v *= x.ice ? 1 - EFFECTS.bmsi / 100 : a.wp === 2 || a.wp < 0 ? 1 + EFFECTS.bmsh / 100 : 1;
-  let cr = battle.random() * 100 < A.cr * (1 - Math.min(90, D.res) / 100);
+  let cr = battle.random() * 100 < capped('cr', A.cr) * (1 - capped('res', D.res) / 100);
   if (f.shad && !mag) {
     cr = true;
     f.shad = 0;
@@ -45,7 +47,8 @@ export function strike(battle, f, mul, n, x = {}) {
   }
   f.first = 0;
   if (cr) {
-    v *= A.cd / 100;
+    /* защита от силы крита режет только то, что крит добавляет сверх обычного удара */
+    v *= (A.cd - (Math.max(0, A.cd - 100) * capped('cdres', D.cdres)) / 100) / 100;
     f.st.crit++;
     if (battle.random() * 100 < A.exe) v *= 2;
   }
@@ -53,19 +56,24 @@ export function strike(battle, f, mul, n, x = {}) {
   if (a.wp === 1 && a.c === 'a') v *= 1 + (EFFECTS.a1v / 100) * Math.min(1, distance(battle) / 25);
   if (a.c === 'w' && a.B.bracers) v *= 1 + (EFFECTS.bwbr / 100) * (1 - f.hp / a.hpM);
   if (mag && a.S(1, 4) && f.mp > a.mpM / 2) v *= 1 + EFFECTS.tm1v / 100;
-  let def = (mag ? d.md : d.pd) * (1 - Math.min(80, mag ? A.mpen : A.pen) / 100) * (1 - e.arm / 100);
+  let def = (mag ? d.md : d.pd) * (1 - (mag ? capped('mpen', A.mpen) : capped('pen', A.pen)) / 100) * (1 - e.arm / 100);
   v *= 1 - def / (def + a.K);
-  v *= 1 - Math.min(75, D.tgh) / 100;
-  if (mag) v *= 1 - Math.min(75, D[x.ice ? 'ric' : STAFF_RESISTS[a.wp < 0 ? 2 : a.wp]]) / 100;
+  v *= 1 - capped('tgh', D.tgh) / 100;
+  if (mag) {
+    const resist = x.ice ? 'ric' : STAFF_RESISTS[a.wp < 0 ? 2 : a.wp];
+    v *= 1 - capped(resist, D[resist]) / 100;
+  }
   if (e.g > battle.time) v *= 1 - SKILLS.w.guard[2];
   let bl = 0;
-  if (d.c === 'w' && e.stun <= battle.time && battle.random() * 100 < D.blk) {
-    v *= 1 - GAME.BLK / 100;
+  if (d.c === 'w' && e.stun <= battle.time && battle.random() * 100 < capped('blk', D.blk)) {
+    v *= 1 - Math.min(100, GAME.BLK + capped('blp', D.blp)) / 100;
     bl = 1;
     f.st.blk++;
   }
   v += (A.gd * GAME.PVP) / 100;
+  v *= 1 + A.pvp / 100;
   v = takeDamage(battle, e, v, f, n, { cr, bl, x: x.k });
+  if (A.hph) heal(battle, f, A.hph);
   if (A.ls) heal(battle, f, (v * A.ls) / 100);
   if (A.mst) f.mp = Math.min(a.mpM, f.mp + (v * A.mst) / 100);
   if (D.thr && v > 0) takeDamage(battle, f, (v * D.thr) / 100, e, 'Отражение');

@@ -1,6 +1,6 @@
 /**
  * Указатели: node tools/docs.mjs
- * Собирает docs/INDEX.md и таблицы файлов в README.md каждой папки из первых комментариев файлов.
+ * Собирает карту папок docs/INDEX.md и таблицы файлов в README.md каждой папки из первых комментариев файлов.
  * С ключом --check ничего не пишет, только сообщает, что указатель устарел.
  */
 import { existsSync, writeFileSync } from 'node:fs';
@@ -49,16 +49,21 @@ function folderIndex(home) {
   return ['', ...parts].join('\n');
 }
 
+/* Первое предложение README: зачем папка. Ссылки убираются, их адреса верны только внутри самой папки */
+const purposeOf = home => {
+  const text = read(`${home}/README.md`).match(/^# .+\n+([^\n#<][^\n]*(?:\n[^\n#<][^\n]*)*)/)?.[1] ?? '';
+  return text.replace(/\n/g, ' ').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').split(/(?<=[.!?])\s(?![а-яa-z])/)[0];
+};
+
+/* Карта папок. Списки файлов живут только в README папок, здесь они не повторяются */
 function wholeIndex() {
-  const out = ['# Указатель файлов', '', 'Собирается командой `npm run docs` из первых комментариев файлов. Руками не правится.', ''];
-  const sorted = [...homes].sort();
-  out.push('## Папки', '', ...sorted.map(h => `${'  '.repeat(h.split('/').length - 2)}- [${titleOf(h)}](../${h}/README.md): \`${h}\``), '');
-  const groups = [['src', files.filter(f => !homeOf(f.path))], ...sorted.map(h => [h, files.filter(f => homeOf(f.path) === h)])];
-  for (const [home, list] of groups) {
-    if (!list.length) continue;
-    out.push(`## ${home === 'src' ? 'Корень src' : titleOf(home)}`, '', '| Файл | Что внутри | Строк |', '| --- | --- | ---: |');
-    out.push(...list.map(f => `| [${posix.relative(home, f.path)}](../${f.path}) | ${cell(f.title)} | ${f.lines} |`), '');
-  }
+  const out = ['# Карта папок', '', 'Собирается командой `npm run docs` из README папок. Руками не правится. Список файлов с пояснениями лежит в README нужной папки.', ''];
+  const depth = h => homes.filter(p => h.startsWith(p + '/')).length;
+  /* Подпапка идет сразу за своей папкой: сравниваем по частям пути */
+  const sorted = [...homes].sort((a, b) => (a + '/' < b + '/' ? -1 : 1));
+  out.push(...sorted.map(h => `${'  '.repeat(depth(h))}- [${titleOf(h)}](../${h}/README.md) \`${h}\`: ${purposeOf(h)}`), '');
+  const loose = files.filter(f => !homeOf(f.path));
+  if (loose.length) out.push('## Файлы в корне src', '', '| Файл | Что внутри |', '| --- | --- |', ...loose.map(f => `| [${posix.basename(f.path)}](../${f.path}) | ${cell(f.title)} |`), '');
   return out.join('\n');
 }
 

@@ -1,9 +1,10 @@
 /**
  * Мастерская, вкладка «Общие».
  */
-import { addField } from '../fields.js';
+import { FIELDS, addField } from '../fields.js';
+import { CAPS } from '../../character/data/caps.js';
 import { GAME } from '../../character/data/game.js';
-import { BASE_STATS } from '../../character/data/secondary.js';
+import { BASE_STATS, SECONDARY } from '../../character/data/secondary.js';
 
 /* Вкладка «Общие» */
 export function addBaseFields() {
@@ -13,6 +14,8 @@ export function addBaseFields() {
   addField('perlv', 'base', 'Статы', 'Очков за уровень', GAME, 'PERLV');
   addField('rk', 'base', 'Вещи', 'Прибавка за каждый ранг', GAME, 'RK', { u: '%' });
   addField('nl', 'base', 'Вещи', 'Доп. характеристик, не больше', GAME, 'NL', { mn: 0, mx: 4 });
+  addField('same', 'base', 'Вещи', 'Одинаковых характеристик на вещах, не больше', GAME, 'SAME', { mn: 1, mx: 21 });
+  FIELDS.at(-1).int = 1;
   addField('wd', 'base', 'Вещи', 'Урон оружия', GAME, 'WD', { u: '%', st: 5 });
   addField('death', 'base', 'Вещи', 'Прочности за смерть', GAME, 'DEATH', { mn: 1 });
   addField('full', 'base', 'Восстановление', 'С нуля до полного', GAME, 'FULL', { u: 'мин', mn: 1 });
@@ -28,4 +31,16 @@ export function addBaseFields() {
   });
   addField('run', 'base', 'Бой', 'Скорость бега', GAME, 'RUN', { u: 'м/с', st: 0.5, mn: 1 });
   addField('gap', 'base', 'Бой', 'Расстояние на старте', GAME, 'GAP', { u: 'м', mn: 2, mx: 24 });
+  addCapFields();
+}
+
+/* Пределы: больше этого числа характеристика в бою не считается */
+export function addCapFields() {
+  for (const id in CAPS)
+    addField('cap.' + id, 'base', 'Пределы в бою', SECONDARY[id][0], CAPS, id, {
+      u: '%',
+      st: 5,
+      mx: 100,
+      note: id === 'blp' ? 'сверх основы блока' : undefined,
+    });
 }

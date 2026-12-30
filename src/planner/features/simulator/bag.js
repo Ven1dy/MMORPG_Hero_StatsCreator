@@ -36,7 +36,7 @@ export const renderWorn = () => {
               <img class="pi" src="img/planner/s-${ghostIcon(k)}.webp" alt="${slotName(k)}, пусто">
             </div>`;
       })
-      .join('') + '<a class="btn" href="#gear">Все 57 слотов</a>';
+      .join('') + '<a class="btn" href="#gear">Все 46 слотов</a>';
   $('pw').textContent = Object.values(state.worn).reduce((a, x) => a + (x ? itemPower(x) : 0), 0);
 };
 

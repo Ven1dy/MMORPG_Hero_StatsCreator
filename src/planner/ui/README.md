@@ -20,8 +20,8 @@
 | [hero-figure/style.css](hero-figure/style.css) | Фигура героя в надетых вещах: зал, слои, спутники | 68 |
 | [hero-figure/view.js](hero-figure/view.js) | Герой в надетой экипировке: слои брони, оружие в руках и зал за спиной. | 45 |
 | [icon.js](icon.js) | Иконка вида вещи и ячейка с рамкой по качеству. | 18 |
-| [materials/apply.js](materials/apply.js) | Фоны разделов. Рисуются в браузере, картинок для них нет. | 16 |
-| [materials/noise.js](materials/noise.js) | Шум для фонов: одинаковый при каждом запуске. | 38 |
+| [materials/apply.js](materials/apply.js) | Фоны разделов. Рисуются в браузере, картинок для них нет. | 31 |
+| [materials/noise.js](materials/noise.js) | Шум для фонов: одинаковый при каждом запуске. | 41 |
 | [materials/tiles.js](materials/tiles.js) | Плитки фонов: кладка, плита, доски, пергамент, ткань. | 92 |
 | [pick.css](pick.css) | Ряд маленьких кнопок с иконками | 22 |
 | [quality-gem.js](quality-gem.js) | Камень качества. | 34 |

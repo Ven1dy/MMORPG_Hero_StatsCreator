@@ -12,11 +12,15 @@
 
 <!-- index:start -->
 
+## Папки внутри
+
+- [3D-модель героя](model/README.md)
+
 ## Файлы
 
 | Файл | Что внутри | Строк |
 | --- | --- | ---: |
-| [create.js](create.js) | Сцена персонажа: запуск. Сцен две: на странице персонажа и для снимков арены. | 77 |
+| [create.js](create.js) | Сцена персонажа: запуск. Сцен две: на странице персонажа и для снимков арены. | 81 |
 | [hall/air.js](hall/air.js) | Туман у пола и искры в воздухе. | 42 |
 | [hall/banners.js](hall/banners.js) | Знамена. | 101 |
 | [hall/braziers.js](hall/braziers.js) | Жаровни. | 64 |
@@ -32,9 +36,9 @@
 | [hall/windows.js](hall/windows.js) | Витраж и узкие окна. | 55 |
 | [hero/cloak.js](hero/cloak.js) | Плащ. | 34 |
 | [hero/companions.js](hero/companions.js) | Питомец, скакун, дух. | 80 |
-| [hero/figure.js](hero/figure.js) | Герой: тело, кисть поверх оружия, проявление. | 57 |
+| [hero/figure.js](hero/figure.js) | Герой на сцене: картинка с глубиной или 3D-модель, проявление и смена. | 122 |
 | [hero/fist-points.js](hero/fist-points.js) | Где у обликов кисти рук: туда вставляется оружие. | 50 |
-| [hero/hold-weapon.js](hero/hold-weapon.js) | Оружие и щит в руках. | 36 |
+| [hero/hold-weapon.js](hero/hold-weapon.js) | Оружие и щит в руках. | 81 |
 | [hero/load-look.js](hero/load-look.js) | Загрузка картинок облика из папки c. | 35 |
 | [hero/planes.js](hero/planes.js) | Общие пластины: из них выдавливаются герой и спутники. | 9 |
 | [hero/relief-shader.js](hero/relief-shader.js) | Вставки в шейдер рельефа. | 36 |
@@ -54,20 +58,23 @@
 | [kit/textures.js](kit/textures.js) | Общие текстуры: рисуются один раз при загрузке. | 97 |
 | [kit/three.js](kit/three.js) | Библиотека three.js r152. Файлы сцены подключаются после ее загрузки. | 5 |
 | [kit/tube.js](kit/tube.js) | Трубка с переменным радиусом. | 37 |
-| [paint.js](paint.js) | Цвет класса и яркость по качеству. | 27 |
+| [paint.js](paint.js) | Цвет класса и яркость по качеству. | 30 |
 | [photo/arena.js](photo/arena.js) | Снимки для арены: герой без фона и пустой зал. | 119 |
 | [photo/film.js](photo/film.js) | Съемка сцены на обычный холст. | 55 |
-| [photo/thumbs.js](photo/thumbs.js) | Миниатюры оружия и крыльев. | 97 |
+| [photo/thumbs.js](photo/thumbs.js) | Миниатюры оружия и крыльев. | 101 |
 | [render/bloom.js](render/bloom.js) | Свечение и сборка кадра. | 39 |
 | [render/burst.js](render/burst.js) | Вспышка при смене. | 69 |
-| [render/frame.js](render/frame.js) | Кадр: движение и слои. | 80 |
-| [render/input.js](render/input.js) | Мышь и перетаскивание. | 49 |
+| [render/compile.js](render/compile.js) | Подготовка шейдеров нового героя без остановки кадров: видеокарта собирает их параллельно, прошлый герой стоит на сцене. | 100 |
+| [render/frame.js](render/frame.js) | Кадр: движение и слои. | 90 |
+| [render/input.js](render/input.js) | Мышь и перетаскивание. | 60 |
 | [render/loop.js](render/loop.js) | Цикл анимации: работает, только пока сцена видна. | 38 |
+| [render/open.js](render/open.js) | Первый показ сцены: шейдеры зала, вещей и героя собираются одной пачкой, до этого кадры не рисуются. | 18 |
 | [render/post.js](render/post.js) | Холсты и материалы для обработки кадра. | 60 |
 | [render/shaders.js](render/shaders.js) | Шейдеры свечения и сборки кадра. | 73 |
-| [render/size.js](render/size.js) | Размер холста и место героя. | 44 |
-| [show-look.js](show-look.js) | Показать набор: сравнить с прошлым и перестроить только изменившееся. | 106 |
-| [stage.js](stage.js) | Все поля сцены. Объект stage передается первым параметром в функции сцены. | 68 |
+| [render/shadow.js](render/shadow.js) | Тень героя на нем самом: ключевой свет, одна карта теней на кадр. Включается только для модели. | 51 |
+| [render/size.js](render/size.js) | Размер холста и место героя. | 47 |
+| [show-look.js](show-look.js) | Показать набор: сравнить с прошлым и перестроить только изменившееся. | 141 |
+| [stage.js](stage.js) | Все поля сцены. Объект stage передается первым параметром в функции сцены. | 82 |
 | [weapons/bows/falcon-gaze.js](weapons/bows/falcon-gaze.js) | Лук «Взор сокола». g - куда строить, c - цвет. | 51 |
 | [weapons/bows/forest-whisper.js](weapons/bows/forest-whisper.js) | Лук «Шепот леса». g - куда строить, c - цвет. | 68 |
 | [weapons/bows/moon-shadow.js](weapons/bows/moon-shadow.js) | Лук «Лунная тень». g - куда строить, c - цвет. | 60 |

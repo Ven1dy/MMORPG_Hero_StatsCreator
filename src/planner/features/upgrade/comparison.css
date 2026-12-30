@@ -62,6 +62,10 @@
   text-align: right;
 }
 
+.diff .worse {
+  color: #ff8d7c;
+}
+
 .diff .st {
   font-size: 20px;
   padding-block: 10px;

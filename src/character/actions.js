@@ -3,9 +3,14 @@
  */
 import { ENDGAME_QUALITY, MAX_LEVEL } from './data/game.js';
 import { SET_SLOTS } from './data/slots.js';
+import { buildsActions } from './features/builds/actions.js';
+import { gearTableActions } from './features/gear-table/view.js';
+import { itemPropsActions } from './features/item-props/actions.js';
+import { bindItemProps } from './features/item-props/preview.js';
+import { statWorthActions } from './features/stat-worth/actions.js';
 import { renderCharacter } from './render.js';
 import { hero, slotQuality } from './state.js';
-import { view } from './view-state.js';
+import { togglePin } from './ui/tip.js';
 import { $ } from '../core/dom.js';
 
 /* Включить концовку игры: 50 уровень и не ниже Legendary на этих слотах */
@@ -20,7 +25,6 @@ export const actions = {
   /* класс */ cls(x) {
     hero.cls = x;
     hero.qs = {};
-    view.selectedStat = '';
     if (hero.sel === 'off' && x !== 'w') hero.sel = 'weapon';
   },
   /* раса */ race(x) {
@@ -29,16 +33,13 @@ export const actions = {
   /* выбранный слот */ sel(x) {
     hero.sel = x;
   },
-  /* характеристика с пояснением */ st(x) {
-    view.selectedStat = x;
-  },
   /* качество всего шмота */ q(x) {
     hero.q = +x;
     hero.qs = {};
   },
-  /* качество одной вещи */ iq(x) {
-    hero.qs[hero.sel] = +x;
-    if (+x === hero.q) delete hero.qs[hero.sel];
+  /* качество одной вещи */ iq(x, slot) {
+    hero.qs[slot] = +x;
+    if (+x === hero.q) delete hero.qs[slot];
   },
   /* вид оружия, -1 обычное */ wp(x) {
     hero.by[hero.cls].wp = +x;
@@ -75,6 +76,11 @@ export const actions = {
   /* кнопка «Включить» под вещью */ end() {
     enableEndgame([...SET_SLOTS, 'weapon']);
   },
+  /* действия разделов лежат в их папках */
+  ...itemPropsActions,
+  ...gearTableActions,
+  ...statWorthActions,
+  ...buildsActions,
 };
 
 /* Экран перерисовывается целиком, поэтому фокус возвращается на ту же кнопку */
@@ -88,16 +94,19 @@ export function onCharacterClick(e) {
   const b = e.target.closest('[data-c]');
   if (!b) return;
   const v = b.dataset.c,
-    [k, x, y] = v.split(':'),
+    [k, ...args] = v.split(':'),
     host = b.parentElement.closest('[id]')?.id;
-  actions[k]?.(x, y);
+  actions[k]?.(...args);
   renderCharacter();
   restoreFocus(v, host);
+  /* щелчок по слоту вокруг героя закрепляет карточку вещи, detail 0 - нажатие с клавиатуры */
+  if (b.dataset.tip?.startsWith('item:')) togglePin(b.dataset.tip, e.detail === 0);
   if (k === 'set' && !$('cstage').contains(b)) $('cstage').scrollIntoView({ behavior: 'smooth' });
 }
 
 export function bindCharacterEvents() {
   $('char').addEventListener('click', onCharacterClick);
+  bindItemProps(actions);
   $('clv').addEventListener('input', e => {
     hero.lv = +e.target.value;
     renderCharacter();

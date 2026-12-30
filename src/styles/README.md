@@ -14,7 +14,7 @@
 
 | Файл | Что внутри | Строк |
 | --- | --- | ---: |
-| [band.css](band.css) | Раздел страницы: отступы, свет и золотая кромка сверху | 35 |
+| [band.css](band.css) | Раздел страницы: отступы, свет и золотая кромка сверху | 34 |
 | [buttons.css](buttons.css) | Кнопки: литые пластины | 72 |
 | [footer.css](footer.css) | Подвал с указанием авторов | 14 |
 | [frame.css](frame.css) | Каменная панель в золотой раме | 42 |
@@ -24,6 +24,6 @@
 | [range.css](range.css) | Ползунок | 47 |
 | [reset.css](reset.css) | Основа страницы | 59 |
 | [scrollbar.css](scrollbar.css) | Полоса прокрутки | 32 |
-| [tokens.css](tokens.css) | Цвета и общие переменные | 17 |
+| [tokens.css](tokens.css) | Цвета и общие переменные | 18 |
 | [typography.css](typography.css) | Заголовки и подписи | 55 |
 <!-- index:end -->

@@ -1,12 +1,18 @@
 /**
- * Здоровье: лечение и потеря.
+ * Здоровье: лечение, щиты и потеря.
  */
 import { EFFECTS } from '../../character/data/game.js';
 import { logEvent } from './battle-log.js';
+import { buffTime } from './control.js';
 
-/* n - откуда лечение: 'reg' это обычное восстановление, его в журнале нет */
+/* Во сколько раз щит на бойце крепче обычного */
+export const shieldPower = f => 1 + f.d.v.shp / 100;
+
+/* n - откуда лечение: 'reg' это обычное восстановление, его в журнале нет
+   и исходящее лечение его не усиливает */
 export function heal(battle, f, v, n) {
   v *= 1 + f.d.v.heal / 100;
+  if (n !== 'reg') v *= 1 + f.d.v.hout / 100;
   const b = f.hp;
   f.hp = Math.min(f.d.hpM, f.hp + v);
   if (n === 'reg') f.st.reg += f.hp - b;
@@ -30,7 +36,7 @@ export function takeDamage(battle, e, v, f, n, x = {}) {
   if (v >= e.hp && e.d.c === 'w' && e.d.B.chest && !e.used) {
     e.used = 1;
     v = Math.max(0, e.hp - 1);
-    e.imm = battle.time + EFFECTS.bwch;
+    e.imm = battle.time + buffTime(e, EFFECTS.bwch);
     logEvent(battle, e, 'buff', 0, { n: 'Неуязвимость' });
   }
   e.hp -= v;

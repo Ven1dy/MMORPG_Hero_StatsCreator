@@ -14,16 +14,23 @@ import { qualityGem } from '../../ui/quality-gem.js';
 import { $ } from '../../../core/dom.js';
 import { formatNumber } from '../../../core/text.js';
 
+/* Код строки вещи -> код характеристики героя в подсказке */
+const TIP_ID = { pd: 'PD', md: 'MD', wsp: 'WSP' };
+
+const ATTACK_ID = { w: 'ATKW', a: 'ATKA', m: 'ATKM' };
+
+const tipId = id => (id === 'atk' ? ATTACK_ID[hero.cls] : TIP_ID[id] || id);
+
 export function renderGrowth() {
   const s = hero.sel,
     it = QUALITY.map((_, q) => buildItem(hero.cls, s, hero.lv, q)),
     cur = slotQuality(s),
     rows = [],
-    get = (f, n, u = '', cl = '') => rows.push([n, it.map(f), u, cl]);
-  for (const [i, x] of it[0].base.entries()) get(o => o.base[i][2], x[1], '', 'bs');
-  for (const k of Object.keys(CLASSES[hero.cls].s)) get(o => o.a[k], STATS[k].n, '', 'at');
+    get = (id, f, n, u = '', cl = '') => rows.push([n, it.map(f), u, cl, tipId(id)]);
+  for (const [i, x] of it[0].base.entries()) get(x[0], o => o.base[i][2], x[1], '', 'bs');
+  for (const k of Object.keys(CLASSES[hero.cls].s)) get(k, o => o.a[k], STATS[k].n, '', 'at');
   for (const [id] of it[10].sec)
-    get(o => o.sec.find(x => x[0] === id)?.[1], SECONDARY[id][0], unitOf(id), 'sec');
+    get(id, o => o.sec.find(x => x[0] === id)?.[1], SECONDARY[id][0], unitOf(id), 'sec');
   $('gname').textContent = `${SLOT_BY_ID[s][1]}, ${hero.lv} уровень`;
   $('gsl').innerHTML = slotsFor(hero.cls)
     .map(
@@ -40,8 +47,8 @@ export function renderGrowth() {
     <tbody>
       ${rows
         .map(
-          ([n, v, u, cl]) => `<tr class="${cl}">
-              <th class="name">${n}</th>
+          ([n, v, u, cl, id]) => `<tr class="${cl}">
+              <th class="name" data-tip="stat:${id}" tabindex="0">${n}</th>
               ${v.map((x, i) => `<td class="${i === cur ? 'cur' : ''}${v[i - 1] === undefined && x !== undefined && i && cl === 'sec' ? ' new' : ''}" style="--c:${QUALITY[i][1]}">${x === undefined ? '' : (cl === 'sec' ? '+' : '') + formatNumber(x) + u}</td>`).join('')}
             </tr>`,
         )
