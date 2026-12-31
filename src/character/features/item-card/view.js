@@ -11,6 +11,8 @@ import { variantChips } from './variants.js';
 import { chosenSpecial } from '../../rules/specials.js';
 import { hero } from '../../state.js';
 import { totals } from '../../totals.js';
+import { lookButton } from '../../../item3d/button.js';
+import { heroModel } from '../../../item3d/match.js';
 import { itemImage } from '../../ui/item-image.js';
 import { qualityGem } from '../../ui/quality-gem.js';
 
@@ -56,6 +58,7 @@ export function itemCardHtml(slot, pinned) {
   const it = totals.items.find(x => x.s === slot);
   if (!it) return '';
   return `${headHtml(it, pinned)}
+    ${lookButton(heroModel(it, hero.by[it.c]))}
     ${pinned ? pinnedControls(it).join('') : ''}
     ${numbersHtml(it, pinned)}
     ${effectHtml(it)}

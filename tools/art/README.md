@@ -23,6 +23,6 @@
 ## Где что править
 
 - Модели вещей: `src/stage3d/forge`, материалы качеств - `TIERS` в `tiers.js`, список видов - `index.js`. Звери: `src/stage3d/beasts`. Доспех: `src/stage3d/model`.
-- Наклон вещи на рисунке: `forge/forge.js`. Части доспеха и их поворот: `PIECES` в `forge/suit.js`.
+- Наклон вещи на рисунке: `forge/forge.js`. Части доспеха: `SUIT_PIECES` в `src/item3d/kinds.js`, их поворот на рисунке: `POSES` в `forge/suit.js`.
 - Кадр и свет снимка: `forge/shoot.js`. Набор вещей на портретах: `forge/portraits.js`.
 - Мастерские: сцена в `src/stage3d/workshop`, размер снимка в `forge/workshops.js`.

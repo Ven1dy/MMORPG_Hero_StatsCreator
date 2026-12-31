@@ -11,6 +11,7 @@
 - Место питомца и скакуна: `PLACES` в `hero/companions.js`. Наклон оружия в руке: `hero/hold-weapon.js`.
 - Зверь - генератор: `yield` между частями. Функция из `BEASTS` с аргументами `g, k` строит его сразу, `growBeast(имя, g, k, rest)` - с паузами.
 - Мастерские ремесел: `workshop/`, своя легкая сцена без зала и героя.
+- Просмотр одной модели на помосте: `viewer/`. Им пользуются окно вещи и боссы.
 - Новые крылья: файл в `wings/` и строка в `wings/index.js`.
 - Свет, колонны, окна: `hall/`. Свечение и размер кадра: `render/`.
 - Первый показ: `render/open.js` открывает сцену, когда готовы зал, герой, оружие и щит. Крылья, питомец, скакун и дух (`LATE` в `stage.js`) строятся после этого в `hero/late.js`.
@@ -24,6 +25,7 @@
 - [Живая арена](arena/README.md)
 - [3D-модель героя](model/README.md)
 - [Движение героя](motion/README.md)
+- [Просмотр 3D-модели](viewer/README.md)
 - [3D-мастерские ремесел](workshop/README.md)
 
 ## Файлы
@@ -202,5 +204,5 @@
 
 ## Нужна для
 
-[Первый экран героя](../character/features/hero-screen/README.md), [Показ боя](../duel/features/arena/README.md), [3D-предмет первого экрана](../planner/features/hero/scene3d/README.md), [Детали интерфейса планировщика](../planner/ui/README.md), [Эффекты 3D-боя](arena/fx/README.md)
+[Первый экран героя](../character/features/hero-screen/README.md), [Показ боя](../duel/features/arena/README.md), [Окно вещи в 3D](../item3d/README.md), [3D-предмет первого экрана](../planner/features/hero/scene3d/README.md), [Детали интерфейса планировщика](../planner/ui/README.md), [Эффекты 3D-боя](arena/fx/README.md)
 <!-- index:end -->

@@ -9,6 +9,7 @@ import { bindGraphics } from './core/graphics-picker.js';
 import { onFirstShow, openTab } from './core/tabs.js';
 import { startDuel } from './duel/start.js';
 import { startPlanner } from './planner/start.js';
+import { bindItemWindow } from './item3d/window.js';
 import { loadStage } from './stage3d/load.js';
 
 /* Ссылка на сборку меняет адрес, поэтому разбирается раньше остальных */
@@ -21,6 +22,7 @@ if (openTab() === 'char') warm();
 else addEventListener('load', () => (window.requestIdleCallback ?? setTimeout)(warm));
 
 bindGraphics();
+bindItemWindow();
 startPlanner();
 startCharacter();
 startBalance();

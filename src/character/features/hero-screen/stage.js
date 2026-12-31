@@ -11,6 +11,7 @@ import { totals } from '../../totals.js';
 import { ARMOR_SLOTS, BOSS_COLOR, accentColor } from '../../ui/hero-look.js';
 import { view } from '../../view-state.js';
 import { $ } from '../../../core/dom.js';
+import { onCover } from '../../../core/cover.js';
 import { afterFrame } from '../../../core/tabs.js';
 import { loadStage } from '../../../stage3d/load.js';
 import { warmCanvas } from '../../../core/webgl.js';
@@ -65,6 +66,7 @@ export async function bootStage() {
     view.stage = null;
   }
   if (!view.stage) return;
+  onCover(view.stage.pause);
   updateStage();
   if (await view.stage.ready()) $('cstage').classList.add('on');
 }

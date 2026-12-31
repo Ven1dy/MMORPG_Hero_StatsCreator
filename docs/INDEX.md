@@ -38,6 +38,7 @@
   - [Правила боя словами](../src/duel/features/rulebook/README.md) `src/duel/features/rulebook`: Пояснение, как считается бой.
   - [Проверка на тысячах боев](../src/duel/features/tests/README.md) `src/duel/features/tests`: Доля побед, средняя длина боя, из чего сложился урон, журнал последних запусков.
   - [Мастерская](../src/duel/features/workshop/README.md) `src/duel/features/workshop`: Правка всех чисел игры с поиском, вкладками и возвратом к исходным.
+- [Окно вещи в 3D](../src/item3d/README.md) `src/item3d`: Кнопка "Посмотреть в 3D" и окно с моделью вещи: вращение, масштаб, лента из одиннадцати качеств.
 - [Планировщик](../src/planner/README.md) `src/planner`: Основная страница из девяти разделов: качество, источники, путь, симулятор, персонаж, возвышение, профессии, решения и вопросы.
   - [Данные планировщика](../src/planner/data/README.md) `src/planner/data`: Числа, имена и тексты без логики.
   - [Раздел «Решено»](../src/planner/features/decisions/README.md) `src/planner/features/decisions`: Знамена с принятыми решениями.
@@ -57,6 +58,7 @@
     - [Эффекты 3D-боя](../src/stage3d/arena/fx/README.md) `src/stage3d/arena/fx`: След клинка, снаряды, вспышки попаданий, щиты и состояния бойцов на живой арене.
   - [3D-модель героя](../src/stage3d/model/README.md) `src/stage3d/model`: Герой из кода: тело, доспехи трех классов, плащ, материалы и текстуры.
   - [Движение героя](../src/stage3d/motion/README.md) `src/stage3d/motion`: Скелет и позы трех классов для живого боя.
+  - [Просмотр 3D-модели](../src/stage3d/viewer/README.md) `src/stage3d/viewer`: Одна модель на круглом помосте: вращение мышью и пальцем, масштаб, медленный оборот.
   - [3D-мастерские ремесел](../src/stage3d/workshop/README.md) `src/stage3d/workshop`: Кузница, бронная и стол ювелира.
 - [Общие стили](../src/styles/README.md) `src/styles`: Цвета, шрифты, кнопки, рамки, меню.
 - [Автотесты](../tests/README.md) `tests`: Проверяют расчеты без браузера: героя, вещи, бой, планировщик и мастерскую.

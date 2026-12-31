@@ -6,12 +6,14 @@ import { ITEMS } from '../../data/items.js';
 import { MAIN_STAT } from '../../data/props.js';
 import { QUALITY } from '../../data/quality.js';
 import { EXISTING_COUNT, SLOT_ABOUT } from '../../data/slot-info.js';
-import { slotFamily, slotName } from '../../data/slots.js';
+import { SPECIAL_FAMILIES, ghostIcon, slotFamily, slotName } from '../../data/slots.js';
 import { kindsOf } from '../../rules/make-item.js';
 import { upgradeNames } from '../../rules/names.js';
 import { itemPower } from '../../rules/power.js';
 import { state } from '../../state.js';
-import { cellLook, itemIcon } from '../../ui/icon.js';
+import { artIcon, cellLook, itemIcon } from '../../ui/icon.js';
+import { lookButton } from '../../../item3d/button.js';
+import { plannerModel } from '../../../item3d/match.js';
 
 /* Справка о слоте: что надето, что есть в сумке, какие виды бывают */
 export const slotInfo = k => {
@@ -20,18 +22,20 @@ export const slotInfo = k => {
     have = EXISTING_COUNT[f] || 0,
     b = state.bag.filter(x => ITEMS[x.t].s === f),
     T = w && ITEMS[w.t],
-    kn = kindsOf(f);
+    kn = kindsOf(f),
+    /* у особых предметов рисунок зависит от места, как в ячейке слота */
+    art = SPECIAL_FAMILIES.includes(f) ? ghostIcon(k) : T?.art;
   return `<h3>${slotName(k)}</h3>
     <p>${SLOT_ABOUT[f]}</p>
     ${
       w
         ? `<div class="sum" style="--c:${QUALITY[w.q].c}">
-            <span ${cellLook(w.q)}>${itemIcon(T, w.q)}<small>${w.l}</small></span><span><b>${w.n}</b><span class="small">${QUALITY[w.q].n}, ${MAIN_STAT[T.k].toLowerCase()} ${itemPower(w)}</span></span>
+            <span ${cellLook(w.q)}>${artIcon(art, w.q)}<small>${w.l}</small></span><span><b>${w.n}</b><span class="small">${QUALITY[w.q].n}, ${MAIN_STAT[T.k].toLowerCase()} ${itemPower(w)}</span></span>
           </div>`
         : '<p class="small">Слот пустой.</p>'
     }
     <div class="pbtn">
-      <button class="btn main" data-gtry="1">${w ? 'Примерить другую' : 'Примерить вещь'}</button>${w ? '<button class="btn" data-goff="1">Снять</button>' : ''}${w && w.q < 10 ? `<button class="btn" data-gup="1">${upgradeNames()[2]}</button>` : ''}
+      <button class="btn main" data-gtry="1">${w ? 'Примерить другую' : 'Примерить вещь'}</button>${w ? '<button class="btn" data-goff="1">Снять</button>' : ''}${w && w.q < 10 ? `<button class="btn" data-gup="1">${upgradeNames()[2]}</button>` : ''}${w ? lookButton(plannerModel(w, T, art), 'btn') : ''}
     </div>
     ${
       b.length

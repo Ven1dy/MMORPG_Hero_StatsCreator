@@ -15,6 +15,11 @@
 @import "./styles/footer.css";
 @import "./styles/motion.css";
 
+/* окно вещи в 3D */
+@import "./item3d/button.css";
+@import "./item3d/style.css";
+@import "./item3d/stage.css";
+
 /* планировщик */
 @import "./planner/ui/slot.css";
 @import "./planner/ui/hero-figure/style.css";

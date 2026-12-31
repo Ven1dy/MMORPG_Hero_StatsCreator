@@ -147,5 +147,5 @@
 
 ## Нужна для
 
-[3D-сцена героя](../README.md), [Живая арена](../arena/README.md), [Движение героя](../motion/README.md), [3D-мастерские ремесел](../workshop/README.md)
+[Окно вещи в 3D](../../item3d/README.md), [3D-сцена героя](../README.md), [Живая арена](../arena/README.md), [Движение героя](../motion/README.md), [3D-мастерские ремесел](../workshop/README.md)
 <!-- index:end -->
