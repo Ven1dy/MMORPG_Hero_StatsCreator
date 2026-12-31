@@ -48,13 +48,14 @@
   - [Раздел «Открытые вопросы»](../src/planner/features/questions/README.md) `src/planner/features/questions`: Вопросы с вариантами ответа и итог для копирования.
   - [Раздел «Путь 1-50»](../src/planner/features/road/README.md) `src/planner/features/road`: Карта уровней на пергаменте, ползунок уровня и полосы силы вещей.
   - [Раздел «Симулятор лута»](../src/planner/features/simulator/README.md) `src/planner/features/simulator`: Добыча вещей из шести источников, сумка, карточка вещи, разбор и продажа.
-  - [Раздел «Источники»](../src/planner/features/sources/README.md) `src/planner/features/sources`: Таблица: какое качество откуда падает, и пояснение к выбранному источнику.
+  - [Раздел «Источники»](../src/planner/features/sources/README.md) `src/planner/features/sources`: Таблица: какое качество откуда падает, пояснение к выбранному источнику и мировые боссы: 3D-модель и вещи каждого.
   - [Раздел «Возвышение»](../src/planner/features/upgrade/README.md) `src/planner/features/upgrade`: Мастер улучшает любую вещь до Celestial: выбор вещи, цена, сравнение «было и стало».
   - [Правила планировщика](../src/planner/rules/README.md) `src/planner/rules`: Расчеты без экрана: сила вещи, шансы дропа, цена крафта и улучшения, очки, задания и шедевры ремесел, обработка вещей.
   - [Детали интерфейса планировщика](../src/planner/ui/README.md) `src/planner/ui`: Кусочки, которые нужны нескольким разделам: камень качества, иконка вещи, ячейка, фигура героя, фоны.
 - [3D-сцена героя](../src/stage3d/README.md) `src/stage3d`: Зал, герой, оружие, крылья и спутники на Three.js.
   - [Живая арена](../src/stage3d/arena/README.md) `src/stage3d/arena`: 3D-сцена боя на вкладке «Арена»: зал, два героя в своих вещах, камера, свет и эффекты.
     - [Эффекты 3D-боя](../src/stage3d/arena/fx/README.md) `src/stage3d/arena/fx`: След клинка, снаряды, вспышки попаданий, щиты и состояния бойцов на живой арене.
+  - [Мировые боссы](../src/stage3d/bosses/README.md) `src/stage3d/bosses`: Четыре 3D-модели: Гидра, Сердце Вулкана, Небесный Кит, Дракон.
   - [3D-модель героя](../src/stage3d/model/README.md) `src/stage3d/model`: Герой из кода: тело, доспехи трех классов, плащ, материалы и текстуры.
   - [Движение героя](../src/stage3d/motion/README.md) `src/stage3d/motion`: Скелет и позы трех классов для живого боя.
   - [Просмотр 3D-модели](../src/stage3d/viewer/README.md) `src/stage3d/viewer`: Одна модель на круглом помосте: вращение мышью и пальцем, масштаб, медленный оборот.

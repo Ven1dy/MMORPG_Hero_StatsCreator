@@ -7,6 +7,7 @@ import { SOURCES } from '../../data/sources.js';
 import { isDraft, qualityRange } from '../../rules/power.js';
 import { state } from '../../state.js';
 import { qualityGem } from '../../ui/quality-gem.js';
+import { renderBosses } from './bosses.js';
 
 /* Таблица источников и пояснение под ней */
 export function renderSources() {
@@ -32,4 +33,5 @@ export function renderSources() {
         <button class="btn main" data-try="1">Попробовать в симуляторе</button>
       </div>`;
   }).join('');
+  renderBosses();
 }

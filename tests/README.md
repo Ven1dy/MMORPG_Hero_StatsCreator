@@ -78,6 +78,7 @@
 | [helpers/hero.js](helpers/hero.js) | Герой для тестов: сброс состояния вкладки героя и расчет без лишних аргументов. | 15 |
 | [helpers/snapshot.js](helpers/snapshot.js) | Контрольные числа: сравнение расчета с tests/snapshots/<имя>.json и осознанное обновление этих файлов. | 55 |
 | [helpers/temporary.js](helpers/temporary.js) | Временная подмена данных и случая: после проверки прежние значения возвращаются. | 30 |
+| [planner/bosses.test.js](planner/bosses.test.js) | Мировые боссы раздела "Источники": имена совпадают с вещами героя, каждая имморталка показана один раз, снимки на месте. | 39 |
 | [planner/cell.test.js](planner/cell.test.js) | Нажатие на ячейку с вещью: атрибут рамки не мешает действию кнопки. | 21 |
 | [planner/craft.test.js](planner/craft.test.js) | Крафт, улучшение у мастера, разбор и продажа: цены, пределы и контрольные числа. | 102 |
 | [planner/masterpiece.test.js](planner/masterpiece.test.js) | Задания веток, книга мастера, шедевры и ремесла в старых сохранениях. | 96 |

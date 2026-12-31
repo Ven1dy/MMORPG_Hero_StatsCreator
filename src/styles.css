@@ -25,6 +25,7 @@
 @import "./planner/features/sources/details.css";
 @import "./planner/features/sources/cells.css";
 @import "./planner/features/sources/style.css";
+@import "./planner/features/sources/bosses.css";
 @import "./planner/features/road/style.css";
 @import "./planner/features/road/power.css";
 @import "./planner/features/simulator/item-card.css";
