@@ -10,6 +10,9 @@ const CELL = 0.018;
 /* Слепки не видны: материал нужен только картам теней, чтобы узнать сторону граней */
 const MATERIAL = new T.MeshBasicMaterial({ side: T.DoubleSide });
 
+/* Сколько вершин или граней обрабатывается между паузами */
+const PORTION = 6144;
+
 const STILL = new T.Matrix4(),
   M = new T.Matrix4(),
   P = new T.Vector3();
@@ -39,12 +42,17 @@ function makeCloud(skinned) {
     return n;
   }
   return {
-    add(g, m) {
+    /* Генератор: останавливается после каждой порции, чтобы вызвавший мог сделать паузу */
+    *add(g, m) {
       const all = g.attributes.position.count,
         size = g.index?.count ?? all,
         to = new Int32Array(all);
-      for (let i = 0; i < all; i++) to[i] = vertex(g, i, m);
+      for (let i = 0; i < all; i++) {
+        if (i % PORTION === PORTION - 1) yield;
+        to[i] = vertex(g, i, m);
+      }
       for (let i = 0; i + 2 < size; i += 3) {
+        if (i % PORTION === 0) yield;
         const [a, b, c] = [0, 1, 2].map(j => to[g.index ? g.index.array[i + j] : i + j]);
         if (a === b || b === c || a === c) continue;
         const low = Math.min(a, b, c),
@@ -112,8 +120,7 @@ export async function castFigure(figure, isSolid, rest) {
     else o.layers.enable(SHADOW);
   });
   for (const o of list) {
-    cloud.add(o.geometry, STILL);
-    await rest();
+    for (const _ of cloud.add(o.geometry, STILL)) await rest();
   }
   if (!list.length) return;
   const solid = list.filter(o => isSolid(o.material));
@@ -122,9 +129,10 @@ export async function castFigure(figure, isSolid, rest) {
   if (solid.length) figure.add(skinnedMesh(exact(solid), list[0], SOLID));
 }
 
-/* Предмет или крыло: слепок в осях root. skip - часть, которую показывают не всегда */
-export function castPart(root, { all = false, skip } = {}) {
-  const cloud = makeCloud(false);
+/* Предмет или крыло: слепок в осях root. skip - часть, которую показывают не всегда, rest - пауза между порциями */
+export async function castPart(root, { all = false, skip, rest } = {}) {
+  const cloud = makeCloud(false),
+    list = [];
   root.updateMatrixWorld(true);
   const home = root.matrixWorld.clone().invert(),
     m = new T.Matrix4();
@@ -132,14 +140,15 @@ export function castPart(root, { all = false, skip } = {}) {
     if (!o.visible || o === skip || o.userData.fx) return;
     if (o.isMesh && (all || o.castShadow) && !o.isSkinnedMesh) {
       M.multiplyMatrices(home, o.matrixWorld);
-      if (!o.isInstancedMesh) cloud.add(o.geometry, M);
+      if (!o.isInstancedMesh) list.push([o.geometry, M.clone()]);
       else
         for (let i = 0; i < o.count; i++) {
           o.getMatrixAt(i, m);
-          cloud.add(o.geometry, m.premultiply(M));
+          list.push([o.geometry, m.clone().premultiply(M)]);
         }
     }
     o.children.forEach(walk);
   })(root);
+  for (const [g, at] of list) for (const _ of cloud.add(g, at)) await rest();
   root.add(hidden(new T.Mesh(cloud.geometry(), MATERIAL), SHADOW));
 }

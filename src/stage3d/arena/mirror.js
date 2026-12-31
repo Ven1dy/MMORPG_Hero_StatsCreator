@@ -3,6 +3,7 @@
  */
 import { color } from '../kit/math.js';
 import { T } from '../kit/three.js';
+import { warm } from '../render/warm.js';
 
 /* Лампы комнаты: [ширина, высота, какой цвет описания, сила, место] */
 const LAMPS = [
@@ -14,6 +15,16 @@ const LAMPS = [
   [6, 14, 'tint', 1.5, [-15, -1, -9]],
   [6, 14, 'tint', 1.5, [15, 2, -9]],
 ];
+
+/* Собрать шейдеры генератора отражений до первого makeMirror: иначе он ждет их сборки и останавливает страницу.
+   Материал размытия генератор создает сам, когда выделяет холсты размера 256, как в fromScene */
+export function warmMirror(stage) {
+  const { pmrem } = stage,
+    basic = side => new T.MeshBasicMaterial({ side });
+  pmrem._setSize(256);
+  pmrem._allocateTargets().dispose();
+  return warm(stage, [pmrem._blurMaterial, basic(T.DoubleSide), basic(T.BackSide)], stage.post.target);
+}
 
 /* m - поле mirror описания арены. Возвращает холст с окружением, его удаляет тот, кто вызвал */
 export function makeMirror(stage, m) {

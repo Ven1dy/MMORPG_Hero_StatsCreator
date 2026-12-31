@@ -3,6 +3,8 @@
  */
 import { castFigure } from './casters.js';
 import { isSolid } from './depth.js';
+import { rehearse } from './rehearse.js';
+import { weighAhead } from './weigh.js';
 import { PART_NAMES, buildParts } from './parts.js';
 import { addGlow } from '../kit/glow.js';
 import { addMesh } from '../kit/shapes.js';
@@ -87,18 +89,22 @@ function clear({ rig, figure, parts }) {
 async function newBody(s, look) {
   const { stage } = s,
     u = revealUniforms(look.color, look.q),
+    rest = breather(),
     gone = () => stage.dead || s.want !== look,
     figure = await buildHero({ cls: look.cls, gear: look.armor, u, uniforms: stage.uniforms, gone });
   if (gone()) return dispose(figure);
   castShadows(figure);
   calmMetal(figure);
+  await weighAhead(figure, rest);
   const next = { rig: rigHero(figure, look.cls), parts: {} };
-  wearParts(next, buildParts(stage, look, PART_NAMES), look);
+  await rest();
+  wearParts(next, await buildParts(stage, look, PART_NAMES, rest), look);
   figure.userData.u = u;
   await compileAhead(stage, figure);
   await uploadTextures(stage, figure);
   /* Слепки добавляются после сборки шейдеров: сами они на экран не выводятся */
-  await castFigure(figure, isSolid, breather());
+  await castFigure(figure, isSolid, rest);
+  await rehearse(stage, figure, rest);
   if (gone()) return clear({ ...next, figure });
   clear(s);
   Object.assign(s, next, { figure });
@@ -108,10 +114,10 @@ async function newBody(s, look) {
 
 async function newParts(s, look, names) {
   const { stage } = s,
-    parts = buildParts(stage, look, names),
+    parts = await buildParts(stage, look, names, breather()),
     crate = new T.Group();
   crate.add(...Object.values(parts).filter(Boolean));
-  if (crate.children.length) await compileAhead(stage, crate).then(() => uploadTextures(stage, crate));
+  if (crate.children.length) await compileAhead(stage, crate).then(() => uploadTextures(stage, crate)).then(() => rehearse(stage, crate, breather()));
   if (stage.dead || s.want !== look) return dispose(crate);
   const old = names.map(k => s.parts[k]);
   wearParts(s, parts, look);

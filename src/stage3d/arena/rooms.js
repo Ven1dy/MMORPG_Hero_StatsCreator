@@ -5,6 +5,7 @@ import { applyFloor } from './floor.js';
 import { applyLight } from './lights.js';
 import { makeMirror } from './mirror.js';
 import { tuneArena } from './quality.js';
+import { rehearse } from './rehearse.js';
 import { buildRoom, clearRoom } from './themes/build.js';
 import { themeOf } from './themes/index.js';
 import { T } from '../kit/three.js';
@@ -39,6 +40,7 @@ export async function openRoom(stage, id) {
   skipShadow(room.hall);
   await compileAhead(stage, room.hall);
   if (!gone()) await uploadTextures(stage, room.hall);
+  if (!gone()) await rehearse(stage, room.hall, breather());
   if (gone()) {
     room.map.dispose();
     clearRoom(room);

@@ -11,6 +11,8 @@ import { addFloor } from './floor.js';
 import { VISIBLE } from './layers.js';
 import { addArenaLights } from './lights.js';
 import { tuneArena } from './quality.js';
+import { warmMirror } from './mirror.js';
+import { rehearse } from './rehearse.js';
 import { openRoom, paintRoom } from './rooms.js';
 import { fitArena } from './size.js';
 import { clearRoom } from './themes/build.js';
@@ -19,6 +21,7 @@ import { onGraphics } from '../../core/graphics.js';
 import { makeRenderer } from '../create.js';
 import { dispose } from '../kit/dispose.js';
 import { T } from '../kit/three.js';
+import { breather } from '../render/breather.js';
 import { compileAhead } from '../render/compile.js';
 import { restPace } from '../render/pace.js';
 import { warmPost, warmShadow } from '../render/warm.js';
@@ -41,7 +44,6 @@ export function createArena(canvas, { room, onLost } = {}) {
   stage.view3d = makeCamera();
   addArenaLights(stage);
   addFloor(stage);
-  paintRoom(stage, themeOf(room));
   stage.fx = makeFx(stage.scene);
   tuneArena(stage);
   const redraw = () => stage.lastView && drawArena(stage, stage.lastView, 0),
@@ -57,16 +59,25 @@ export function createArena(canvas, { room, onLost } = {}) {
     stage.dead = true;
     onLost?.();
   });
+  /* Свет, туман и отражения комнаты: до них шейдеры зала и героев собирать нельзя */
+  const painted = warmMirror(stage)
+    .catch(e => console.warn(e))
+    .then(() => stage.dead || paintRoom(stage, themeOf(room)));
   /* Шейдеры зала, эффектов, теней и обработки кадра собираются, пока строятся герои */
-  let place = openRoom(stage, room).catch(e => console.warn(e));
+  let place = painted.then(() => openRoom(stage, room)).catch(e => console.warn(e));
   const shaders = Promise.all([
-    compileAhead(stage, stage.scene, stage.scene),
     ...warmPost(stage),
-    warmShadow(stage),
-    warmShadow(stage, T.SkinnedMesh),
-    warmDepth(stage),
+    painted.then(() =>
+      Promise.all([
+        compileAhead(stage, stage.scene, stage.scene),
+        warmShadow(stage),
+        warmShadow(stage, T.SkinnedMesh),
+        warmDepth(stage),
+      ]),
+    ),
   ]).catch(e => console.warn(e));
-  let dressing = Promise.resolve();
+  let dressing = painted,
+    rehearsal = null;
   return {
     /* Герои строятся по очереди: заготовки материалов у сборки общие */
     set(looks) {
@@ -75,12 +86,13 @@ export function createArena(canvas, { room, onLost } = {}) {
     },
     async ready() {
       await Promise.all([shaders, dressing]);
+      await (rehearsal ??= rehearse(stage, stage.scene, breather()));
       /* Пока строилась одна арена, могли выбрать другую */
       for (let last; last !== place; ) await (last = place);
       return !stage.dead && !!stage.room && stage.slots.every(s => s.rig);
     },
     async setRoom(id) {
-      const next = openRoom(stage, id).catch(e => console.warn(e));
+      const next = painted.then(() => openRoom(stage, id)).catch(e => console.warn(e));
       place = next;
       const ok = !!(await next);
       if (ok) {
