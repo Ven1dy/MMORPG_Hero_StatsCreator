@@ -50,7 +50,7 @@
 | [duel/engine-rules.test.js](duel/engine-rules.test.js) | Устройство движка: случай только от зерна, без экрана, повтор боя, журнал не влияет на исход. | 97 |
 | [duel/equal-sides.test.js](duel/equal-sides.test.js) | Равенство сторон: место старта, первый ход и доля побед не зависят от того, кто первый в списке. | 45 |
 | [duel/fight-bounds.test.js](duel/fight-bounds.test.js) | Границы боя: здоровье, мана, щит, поле, предел 180 с и учет урона и лечения. | 67 |
-| [duel/known-errors.test.js](duel/known-errors.test.js) | Известные ошибки движка. Пока ошибка есть, тест помечен todo и не мешает проверке; исправил - убери пометку. | 41 |
+| [duel/fixed-errors.test.js](duel/fixed-errors.test.js) | Исправленные ошибки движка: тесты следят, чтобы они не вернулись. | 51 |
 | [duel/recovery.test.js](duel/recovery.test.js) | Восстановление, лечение от ударов, отражение и превращение героя в бойца. | 87 |
 | [duel/sets.test.js](duel/sets.test.js) | Особенности сетов в бою: срабатывают на своем пороге вещей и не срабатывают без одной вещи. | 132 |
 | [duel/skills-mage.test.js](duel/skills-mage.test.js) | Умения мага, цена заклинаний и проверка, что все умения встречаются в боях с арены. | 119 |

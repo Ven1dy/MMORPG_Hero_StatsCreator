@@ -44,7 +44,7 @@ export function actWarrior(battle, f) {
   if (isReady(battle, f, 'heavy') && battle.time >= f.atkT - 0.1 && payMana(battle, f, k.heavy[3])) {
     startCooldown(battle, f, 'heavy', k.heavy[1]);
     strike(battle, f, k.heavy[2], k.heavy[0], { k: 'heavy' });
-    if (a.tr && f.store > 0) {
+    if (a.tr && f.store > 0 && f.hp > 0) {
       takeDamage(battle, e, (f.store * EFFECTS.tw) / 100, f, 'Ярость Гидры');
       f.store = 0;
     }

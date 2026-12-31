@@ -16,6 +16,7 @@ export function chooseAction(battle, f) {
       const q = f.cast;
       f.cast = null;
       q.f();
+      if (f.hp <= 0) return;
     } else return;
   }
   if (e.inv > battle.time && c !== 'w') return;

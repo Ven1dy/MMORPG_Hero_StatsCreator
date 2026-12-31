@@ -1,10 +1,11 @@
 /**
- * Известные ошибки движка. Пока ошибка есть, тест помечен todo и не мешает проверке; исправил - убери пометку.
+ * Исправленные ошибки движка: тесты следят, чтобы они не вернулись.
  */
 import { arenaFighter, placeAt, plainFighter, playOut, startBattle } from './battle.js';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { EFFECTS, GAME } from '../../src/character/data/game.js';
+import { stepFighter } from '../../src/duel/engine/step.js';
 import { strike } from '../../src/duel/engine/strike.js';
 
 test('яд и огонь в журнале - урон с пометкой dot', () => {
@@ -15,7 +16,7 @@ test('яд и огонь в журнале - урон с пометкой dot', 
   assert.ok(poison.every(r => r.k === 'dmg' && r.x === 'dot'), `вид записи: ${poison[0].k}, пометка: ${poison[0].x}`);
 });
 
-test('убитый отражением не оживает от лечения за крит', { todo: 'on-hit.js лечит бойца, у которого здоровье уже кончилось' }, () => {
+test('убитый отражением не оживает от лечения за крит', () => {
   const battle = startBattle(arenaFighter('w', '1', 1), arenaFighter('m', '2', 2), 1431);
   const f = battle.fighters[0];
   let hp = f.hp;
@@ -26,14 +27,23 @@ test('убитый отражением не оживает от лечения 
   assert.ok(f.hp <= 0, `после смерти здоровье ${f.hp}`);
 });
 
-test('убитый отражением не бьет второй раз', { todo: 'strike.js не проверяет здоровье нападающего перед двойным ударом' }, () => {
+test('убитый отражением не бьет второй раз', () => {
   const battle = placeAt(startBattle(plainFighter('w', { v: { dbl: 100 }, hp: 10 }), plainFighter('a', { v: { thr: 50 } })), 2);
   strike(battle, battle.fighters[0], 1, 'Проверка');
   assert.ok(battle.fighters[0].hp <= 0);
   assert.equal(battle.log.filter(r => r.i === 0).length, 1);
 });
 
-test('Мантия пепла ослабляет и ледяную стрелу', { todo: 'strike.js смотрит только на ледяную волну, посох "Сердце зимы" не ослаблен' }, () => {
+test('убитый отражением во время чтения ничего больше не делает', () => {
+  const battle = placeAt(startBattle(plainFighter('m', { hp: 10 }), plainFighter('w', { v: { thr: 50 } })), 4);
+  const f = battle.fighters[0];
+  f.cast = { t: 0, n: 'Проверка', f: () => strike(battle, f, 1, 'Проверка') };
+  stepFighter(battle, f);
+  assert.ok(f.hp <= 0);
+  assert.equal(battle.log.filter(r => r.i === 0).length, 1);
+});
+
+test('Мантия пепла ослабляет и ледяную стрелу', () => {
   const battle = placeAt(startBattle(plainFighter('m', { wp: 1, boss: ['shoulders'] }), plainFighter('w')), 15);
   strike(battle, battle.fighters[0], 1, 'Ледяная стрела');
   const want = 1000 * (GAME.PVP / 100) * (1 - EFFECTS.bmsi / 100);

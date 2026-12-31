@@ -9,8 +9,9 @@ import { buffTime } from './control.js';
 export const shieldPower = f => 1 + f.d.v.shp / 100;
 
 /* n - откуда лечение: 'reg' это обычное восстановление, его в журнале нет
-   и исходящее лечение его не усиливает */
+   и исходящее лечение его не усиливает. Погибшего лечение не поднимает */
 export function heal(battle, f, v, n) {
+  if (f.hp <= 0) return;
   v *= 1 + f.d.v.heal / 100;
   if (n !== 'reg') v *= 1 + f.d.v.hout / 100;
   const b = f.hp;

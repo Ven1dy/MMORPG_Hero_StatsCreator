@@ -8,17 +8,19 @@ import { distance, enemyOf, logEvent } from './battle-log.js';
 import { buffTime } from './control.js';
 import { heal, takeDamage } from './health.js';
 import { onHit } from './on-hit.js';
-import { SKILLS, STAFF_RESISTS } from './skills.js';
+import { SKILLS, STAFF_RESISTS, STAFF_SPELLS } from './skills.js';
 
-/* один удар: попадание, парирование, блок, крит, защита */
+/* один удар: попадание, парирование, блок, крит, защита. Погибший, например от отражения, больше не бьет */
 export function strike(battle, f, mul, n, x = {}) {
   const e = enemyOf(battle, f),
     a = f.d,
     d = e.d,
     A = a.v,
     D = d.v;
-  if (e.hp <= 0) return;
-  const mag = a.c === 'm';
+  if (f.hp <= 0 || e.hp <= 0) return;
+  const mag = a.c === 'm',
+    /* ледяное заклинание: волна или стрела посоха льда */
+    cold = x.ice || n === STAFF_SPELLS[1];
   if (e.imm > battle.time) return;
   f.st.hit++;
   if (!x.sure && battle.random() * 100 >= clamp(A.acc - capped('eva', D.eva), 20, 100)) {
@@ -36,7 +38,7 @@ export function strike(battle, f, mul, n, x = {}) {
   let v = ((a.atk * mul * GAME.PVP) / 100) * (0.92 + battle.random() * 0.16);
   if (mag) v *= 1 + A.el / 100;
   if (mag && a.B.shoulders)
-    v *= x.ice ? 1 - EFFECTS.bmsi / 100 : a.wp === 2 || a.wp < 0 ? 1 + EFFECTS.bmsh / 100 : 1;
+    v *= cold ? 1 - EFFECTS.bmsi / 100 : a.wp === 2 || a.wp < 0 ? 1 + EFFECTS.bmsh / 100 : 1;
   let cr = battle.random() * 100 < capped('cr', A.cr) * (1 - capped('res', D.res) / 100);
   if (f.shad && !mag) {
     cr = true;
