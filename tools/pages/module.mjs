@@ -86,6 +86,7 @@ export function wrapModule(file, original, { deps, names }, { idOf, live, worker
   code = code
     .replace(/\bimport\('([^']+)'\)/g, (_, to) => `__load(${idOf(resolveImport(file, to))})`)
     .replace(/new URL\('([^']+)', import\.meta\.url\)/g, (_, to) => `new URL(${JSON.stringify(workerUrl(resolveImport(file, to)))}, import.meta.url)`);
+  if (/\bimport\(|\bimport\.meta\b(?!\.url\))/.test(code)) throw new Error(`${file}: незнакомый вид import() или import.meta`);
   const getters = [...exported].map(([name, value]) => `get ${name}() { return ${value}; }`).join(', ');
   const body = `${locals.length ? `let ${locals.join(', ')};\n` : ''}__init({ __proto__: null, ${getters} }, () => { ${links.join(' ')} });\nyield;\n${code}`;
   /* import.meta есть только у модулей, для проверки синтаксиса он заменен */

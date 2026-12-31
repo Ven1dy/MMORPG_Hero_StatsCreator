@@ -65,9 +65,9 @@ test('стили: все правила на месте, картинки дос
 test('стили: порядок файлов сохраняется, адреса пересчитываются от папки сборки', () => {
   const texts = {
     'src/styles.css': '/* список */\n@import "./b/one.css";\n@import "./two.css";\n',
-    'src/b/one.css': '/* раз */\n.one { background: url("../../img/a.svg"), url(#t1), url(data:x), url(x.png); }\n',
-    'src/two.css': '.two { mask: url(\'../img/b.svg\'); }',
+    'src/b/one.css': '/* раз */\n.one { background: url("../../pic/a.svg"), url(#t1), url(data:x), url(x.png); }\n',
+    'src/two.css': '.two { mask: url(\'../pic/b.svg\'); }',
   };
-  assert.equal(joinStyles(f => texts[f]), '.one { background: url("../img/a.svg"), url(#t1), url(data:x), url("../src/b/x.png"); }\n.two { mask: url("../img/b.svg"); }\n');
+  assert.equal(joinStyles(f => texts[f]), '.one { background: url("../pic/a.svg"), url(#t1), url(data:x), url("../src/b/x.png"); }\n.two { mask: url("../pic/b.svg"); }\n');
   assert.throws(() => joinStyles(() => '@import "./a.css" print;\n'), /ничего быть не должно/);
 });
