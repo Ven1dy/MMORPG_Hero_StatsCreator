@@ -22,6 +22,20 @@ export function addFog(stage) {
   }
 }
 
+/* Пыль, которая светится в лучах витража */
+export function addDust(stage) {
+  const dust = addMotes(stage.uniforms, stage.hall, {
+    n: 90,
+    size: 0.03,
+    at: () => [random(3.4, -3.4), random(5, 0.2), random(-1.8, -8)],
+    rise: [0.5, -0.7, 0.4],
+    speed: 0.05,
+    op: 0.7,
+  });
+  stage.tints.push(c => dust.material.uniforms.c.value.copy(c).lerp(color('#fff3d8'), 0.55));
+  stage.dust = dust;
+}
+
 /* Искры в воздухе перед героем */
 export function addEmbers(stage) {
   const emb = addMotes(stage.uniforms, stage.scene, {

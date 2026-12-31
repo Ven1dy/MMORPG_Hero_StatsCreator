@@ -10,6 +10,11 @@ import { addMotes } from '../kit/motes.js';
 import { addMesh, lathe } from '../kit/shapes.js';
 import { T } from '../kit/three.js';
 
+/* Неровное дрожание огня от -1 до 1: быстрые колебания то сильнее, то слабее */
+const flicker = (t, s) =>
+  (Math.sin(t * 11 + s) * 0.5 + Math.sin(t * 17.3 + s * 2) * 0.35) * (0.6 + 0.4 * Math.sin(t * 1.9 + s)) +
+  Math.sin(t * 3.1 + s * 5) * 0.25;
+
 /* Жаровни с огнем, искрами и дрожащим светом */
 export function addBraziers(stage) {
   for (const s of [1, -1]) {
@@ -49,6 +54,8 @@ export function addBraziers(stage) {
     addGlow('#ff8a30', 3.2, 0.18, [0, 2, 0], g);
     const l = new T.PointLight('#ff8a3c', 1.4, 9, 1.6);
     l.position.set(0, 2.2, 0.4);
+    /* свет, его средняя яркость и место в зале: по ним освещается пол */
+    (stage.fires ??= []).push({ light: l, base: 0.95, at: g.position.clone().add(l.position) });
     l.layers.enableAll();
     g.add(l);
     addMotes(stage.uniforms, g, {
@@ -59,6 +66,6 @@ export function addBraziers(stage) {
       rise: [s * -0.2, 2.2, 0.2],
       speed: 0.28,
     });
-    stage.ticks.add(t => (l.intensity = 0.95 + 0.3 * Math.sin(t * 11 + s) + 0.25 * Math.sin(t * 17.3)));
+    stage.ticks.add(t => (l.intensity = 0.95 + 0.38 * flicker(t, s)));
   }
 }

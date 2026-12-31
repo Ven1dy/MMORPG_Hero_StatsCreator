@@ -12,12 +12,14 @@ import { T } from '../kit/three.js';
 /* Задняя стена, витраж, узкие окна */
 export function addWindows(stage) {
   addMesh(new T.PlaneGeometry(60, 30), metal('#0c161a', 0.1, 0.95), stage.hall, [0, 8, -17.6]);
+  /* Этот же рисунок ложится пятном света на пол: floor-light.js */
+  stage.rose = roseTexture();
   const RW = new T.Group();
   RW.position.set(0, 5.7, -16.8);
   stage.hall.add(RW);
   tinted(
     stage,
-    addMesh(new T.CircleGeometry(4.6, 96), new T.MeshBasicMaterial({ map: roseTexture(), fog: false }), RW)
+    addMesh(new T.CircleGeometry(4.6, 96), new T.MeshBasicMaterial({ map: stage.rose, fog: false }), RW)
       .material,
     0.62,
     0.04,

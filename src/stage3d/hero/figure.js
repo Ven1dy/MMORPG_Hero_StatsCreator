@@ -9,6 +9,8 @@ import { revealUniforms, rimPower } from '../model/materials.js';
 import { startBurst } from '../render/burst.js';
 import { renderOnce } from '../render/loop.js';
 import { compileAhead, uploadTextures } from '../render/compile.js';
+import { HERO, markCasters } from '../render/layers.js';
+import { touchFloor } from '../render/silhouette.js';
 import { castShadows, enableShadow } from '../render/shadow.js';
 
 /* Убрать прошлого героя: trans - растворить навстречу новому, иначе сразу */
@@ -29,7 +31,9 @@ function enterFigure(stage, g, cls, show) {
   stage.figure = g;
   stage.figureCls = cls;
   stage.root.visible = true;
-  setLayer(g, 1);
+  setLayer(g, HERO);
+  markCasters(g);
+  touchFloor(stage);
   stage.root.add(g);
   if (!stage.open) g.userData.u.uD.value = 1;
   else if (show) {

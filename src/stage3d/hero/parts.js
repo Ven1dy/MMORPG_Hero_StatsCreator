@@ -6,11 +6,14 @@ import { placeArms, suitArms } from './hold-weapon.js';
 import { startGrowth } from './late.js';
 import { HELD, SHIELDS } from '../forge/index.js';
 import { forged } from '../forge/forged.js';
-import { dispose } from '../kit/dispose.js';
+import { dispose, setLayer } from '../kit/dispose.js';
 import { breather } from '../render/breather.js';
 import { compileAhead, uploadTextures } from '../render/compile.js';
+import { HERO, markCasters } from '../render/layers.js';
 import { renderOnce } from '../render/loop.js';
-import { skipShadow } from '../render/shadow.js';
+import { castShadows, moveShadow } from '../render/shadow.js';
+import { touchFloor } from '../render/silhouette.js';
+import { warm } from '../render/warm.js';
 import { buildWeapon } from '../weapons/index.js';
 import { buildShield } from '../weapons/shield.js';
 import { buildWings } from '../wings/index.js';
@@ -30,7 +33,7 @@ const BUILDERS = {
   wings(stage, x) {
     const g = buildWings(stage.uniforms, x.k, x.q);
     g.position.set(0, 2.95, -0.5);
-    skipShadow(g);
+    castShadows(g);
     return g;
   },
   spirit: (stage, x) => buildSpirit(stage, x),
@@ -68,8 +71,10 @@ function takePart(stage, k, key) {
 function putPart(stage, k, o, fresh) {
   dispose(stage.parts[k]);
   stage.parts[k] = o;
+  touchFloor(stage);
   if (o) {
-    o.traverse(x => x.layers.set(1));
+    setLayer(o, HERO);
+    if (k !== 'spirit') markCasters(o);
     stage.root.add(o);
     placeArms(stage);
     if (fresh && !stage.calm) startGrowth(o);
@@ -84,7 +89,9 @@ async function replacePart(stage, k, made) {
   const o = await made;
   if (t !== stage.partTokens[k] || stage.dead) return dispose(o);
   const fresh = !stage.parts[k] && !IN_HANDS.includes(k);
+  const moving = moveShadow(o);
   await compileAhead(stage, o)
+    .then(() => moving.length && warm(stage, moving, stage.post.target, true))
     .then(() => uploadTextures(stage, o))
     .catch(e => console.warn(e));
   if (t !== stage.partTokens[k] || stage.dead) return dispose(o);

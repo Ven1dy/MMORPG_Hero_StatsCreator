@@ -65,6 +65,15 @@ export function makeStage(canvas, box, renderer) {
     /* turn - номер кадра: фон и тени обновляются по очереди; fresh - в этом кадре обновить все */
     turn: 0,
     fresh: true,
+    /* fires - жаровни { light, base, at }; floorLight - величины слоя пола, floorMaps - его карты теней; stillAt - сдвиг
+       камеры, для которого нарисован зал; weaponGlow - свечение оружия { color, power }, glowAt - место под ним */
+    fires: [],
+    floorLight: null,
+    floorMaps: null,
+    stillAt: null,
+    weaponGlow: null,
+    glowAt: new T.Vector3(),
+    /* цвет лампы под героем без светящегося оружия */ soft: null,
     leaving: null,
     reveal: 9,
     quad: makeQuad(),

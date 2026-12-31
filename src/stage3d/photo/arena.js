@@ -4,6 +4,7 @@
 import { dispose } from '../kit/dispose.js';
 import { T } from '../kit/three.js';
 import { enqueue, makeFilm, photograph } from './film.js';
+import { LIVE, STILL } from '../render/layers.js';
 import { showLook } from '../show-look.js';
 
 /* Снимок сцены: bg - 1 с фоном, 0 прозрачный */
@@ -103,7 +104,8 @@ export const snapHall = (stage, w, h, z) =>
       c.position.set(0, 2.5, 17);
       c.lookAt(0, 2.7, 0);
       c.updateMatrixWorld();
-      c.layers.set(0);
+      c.layers.set(STILL);
+      c.layers.enable(LIVE);
       const n = stage.scene.fog.near,
         f = stage.scene.fog.far;
       stage.scene.fog.near = 18;
