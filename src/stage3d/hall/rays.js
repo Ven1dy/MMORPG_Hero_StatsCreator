@@ -2,6 +2,7 @@
  * Лучи света от витража: полосы с плывущей пылью.
  */
 import { tinted } from './tinted.js';
+import { canvasTexture } from '../kit/canvas-texture.js';
 import { addMesh } from '../kit/shapes.js';
 import { T } from '../kit/three.js';
 
@@ -62,6 +63,24 @@ function fan() {
   g.setIndex(index);
   return g;
 }
+
+/* Картинка одного луча: нужна живой арене */
+export const rayTexture = () =>
+  canvasTexture(64, 256, g => {
+    const q = g.createLinearGradient(0, 0, 0, 256);
+    q.addColorStop(0, 'rgba(255,255,255,.9)');
+    q.addColorStop(0.7, 'rgba(255,255,255,.18)');
+    q.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = q;
+    g.fillRect(0, 0, 64, 256);
+    g.globalCompositeOperation = 'destination-in';
+    const h = g.createLinearGradient(0, 0, 64, 0);
+    h.addColorStop(0, 'rgba(0,0,0,0)');
+    h.addColorStop(0.5, '#000');
+    h.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = h;
+    g.fillRect(0, 0, 64, 256);
+  });
 
 /* Лучи от витража */
 export function addRays(stage) {
