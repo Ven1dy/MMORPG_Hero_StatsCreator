@@ -8,9 +8,12 @@ import { markSent, waitTurn } from './compile-queue.js';
 
 const ACTIVE_UNIFORMS = 0x8b86;
 
-/* Копия материала с теми же вставками в шейдер */
+/* Копия материала с теми же вставками в шейдер. Величины у копии общие: холсты в них three не копирует */
 function twin(m) {
+  const u = m.uniforms;
+  if (u) m.uniforms = {};
   const c = m.clone();
+  if (u) m.uniforms = c.uniforms = u;
   c.onBeforeCompile = m.onBeforeCompile;
   c.customProgramCacheKey = m.customProgramCacheKey;
   c.defines = m.defines;
@@ -70,6 +73,12 @@ function fill(gl, p) {
   u.map = full.map;
 }
 
+/* У одного материала свой шейдер для копий, для деталей со скелетом и для цвета вершин с прозрачностью */
+const variant = x =>
+  (x.isInstancedMesh ? (x.instanceColor ? 'c' : 'i') : '') +
+  (x.isSkinnedMesh ? 's' : '') +
+  (x.geometry?.attributes.color?.itemSize === 4 ? 'a' : '');
+
 /* Запустить сборку для каждого материала группы o отдельно. Работа идет на копиях материалов. Возвращает эти копии */
 async function start(stage, gl, o, scene, target, rest) {
   const { renderer: r } = stage,
@@ -80,7 +89,7 @@ async function start(stage, gl, o, scene, target, rest) {
     slot = base.children.length;
   o.traverse(x => {
     const m = x.material,
-      key = m && m.uuid + (x.isInstancedMesh ? (x.instanceColor ? 'c' : 'i') : '');
+      key = m && m.uuid + variant(x);
     if (m && !seen.has(key)) (seen.add(key), list.push([x, m]));
   });
   for (const [x, m] of list) {

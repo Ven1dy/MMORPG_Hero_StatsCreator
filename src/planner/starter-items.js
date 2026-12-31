@@ -1,11 +1,11 @@
 /**
  * Вещи для первого запуска и примеры для новых слотов.
  */
-import { ITEMS } from './data/items.js';
 import { slotFamily } from './data/slots.js';
 import { placeItem } from './rules/equip.js';
 import { kindsOf, makeItem } from './rules/make-item.js';
-import { itemProps } from './rules/props.js';
+import { fillShowcase } from './rules/masterpiece.js';
+import { craftedProps } from './rules/props.js';
 import { state } from './state.js';
 
 /* Начальный набор, чтобы сумка и герой не были пустыми */
@@ -30,13 +30,14 @@ export function seedItems() {
     ['quest', 10, 0, 1],
   ].forEach(a => state.bag.push(makeItem(...a)));
   state.sel = state.bag[4].id;
+  fillShowcase();
   addSlotExamples();
 }
 
 /* примеры для слотов из Classic Idle: только в пустые места, один раз */
 export function addSlotExamples() {
   for (const it of [...state.bag, ...Object.values(state.worn)])
-    if (it) it.p = itemProps(ITEMS[it.t].k, it.q, it.t);
+    if (it) it.p = craftedProps(it);
   if (state.g57) return;
   state.g57 = 1;
   [

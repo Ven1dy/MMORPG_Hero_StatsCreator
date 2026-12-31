@@ -3,6 +3,7 @@
  */
 import { makeCamera } from './camera.js';
 import { dressFighter, makeSlot, wantLook } from './fighter.js';
+import { warmDepth } from './depth.js';
 import { drawArena } from './frame.js';
 import { makeFx } from './fx/index.js';
 import { addRoom } from './room.js';
@@ -12,6 +13,7 @@ import { dispose } from '../kit/dispose.js';
 import { T } from '../kit/three.js';
 import { compileAhead } from '../render/compile.js';
 import { restPace } from '../render/pace.js';
+import { warmPost, warmShadow } from '../render/warm.js';
 import { makeStage } from '../stage.js';
 
 /* canvas - холст внутри блока арены. null, если нет WebGL 2. Возвращает:
@@ -38,8 +40,14 @@ export function createArena(canvas, { onLost } = {}) {
     stage.dead = true;
     onLost?.();
   });
-  /* Шейдеры зала и эффектов собираются, пока строятся герои */
-  const room = compileAhead(stage, stage.scene, stage.scene).catch(e => console.warn(e));
+  /* Шейдеры зала, эффектов, теней и обработки кадра собираются, пока строятся герои */
+  const room = Promise.all([
+    compileAhead(stage, stage.scene, stage.scene),
+    ...warmPost(stage),
+    warmShadow(stage),
+    warmShadow(stage, T.SkinnedMesh),
+    warmDepth(stage),
+  ]).catch(e => console.warn(e));
   let dressing = Promise.resolve();
   return {
     /* Герои строятся по очереди: заготовки материалов у сборки общие */

@@ -1,55 +1,69 @@
 /**
- * Кнопки раздела «Колесо профессий».
+ * Кнопки раздела «Профессии».
  */
-import { PROFESSIONS } from '../../data/professions.js';
-import { PRESET_BRANCHES, PRESET_LEVELS } from './presets.js';
-import { craftXp, gainBranchXp } from '../../rules/branches.js';
-import { openedQualities } from '../../rules/craft.js';
-import { raiseCap } from '../../rules/professions.js';
+import { BRANCH_MAX_RANK } from '../../data/branches.js';
+import { PRESETS } from './presets.js';
+import { celebrateTitle, previewTitle } from './workshop.js';
+import { titleStep } from './workshop-look.js';
+import { pickFork, resetBranch } from '../../rules/branches.js';
+import { createMasterpiece, fillShowcase } from '../../rules/masterpiece.js';
+import { practiceItem, practiceRank } from '../../rules/practice.js';
+import { setCraftLevel } from '../../rules/professions.js';
+import { cutStone } from '../../rules/treatments.js';
 import { answer, state } from '../../state.js';
 
 export const professionActions = {
-  /* ступень капа на колесе */ node(v) {
-    const [i, l] = v.split('-').map(Number);
-    state.ps = i;
-    raiseCap(i, l);
+  /* узел дерева: ветка-ранг или ветка-ранг-вариант развилки */ node(v) {
+    const [i, r, o] = v.split('-').map(Number);
+    state.bs[state.ps] = i;
+    state.nd = r;
+    if (o !== undefined) pickFork(state.ps, i, r, o);
   },
   prof(v) {
     state.ps = +v;
   },
+  /* посмотреть мастерскую на другом звании */ room(v) {
+    previewTitle(+v);
+  },
   br(v) {
     state.bs[state.ps] = +v;
   },
-  /* пять крафтов в ветку */ bu(v) {
-    state.bs[state.ps] = +v;
-    const k = state.ps,
-      b = +v,
-      l = state.prof[k].lv;
-    for (let i = 0; i < 5; i++)
-      gainBranchXp(k, b, craftXp(l, Math.min(6, openedQualities(l, state.br[k][b]).at(-1))));
+  /* засчитать ветке одну вещь или вещи до следующего ранга, без цены */ bu(v) {
+    practiceItem(state.ps, +v);
+    state.nd = Math.min(BRANCH_MAX_RANK, state.br[state.ps][+v] + 1);
+  },
+  brk(v) {
+    practiceRank(state.ps, +v);
+    state.nd = Math.max(1, state.br[state.ps][+v]);
+  },
+  /* сбросить ветку */ brz(v) {
+    resetBranch(state.ps, +v);
   },
   pre(v) {
-    const P = PRESET_LEVELS[v];
-    state.prof = PROFESSIONS.map((_, i) => ({ lv: P[i] || (P.length ? 10 : 1), cap: P[i] || 10 }));
-    state.br = structuredClone(PRESET_BRANCHES[v]);
-    state.bx = [
-      [0, 0, 0],
-      [0, 0, 0],
-      [0, 0, 0],
-    ];
+    const P = PRESETS[v];
+    P.lv.forEach((lv, i) => setCraftLevel(i, lv));
+    state.br = structuredClone(P.br);
+    state.bx = P.br.map(() => [0, 0, 0]);
+    state.pk = {};
+    state.bk = {};
+    state.show = P.br.map(() => ({}));
+    fillShowcase();
     state.ps = 0;
   },
-  up(v) {
-    const s = state.prof[state.ps];
-    s.lv = v === '1' ? Math.min(s.cap, s.lv + 1) : s.cap;
+  /* создать шедевр в выбранной ветке */ mp(v) {
+    const step = () => titleStep(state.prof[state.ps].lv),
+      before = step();
+    if (createMasterpiece(state.ps, +v) && step() > before) requestAnimationFrame(celebrateTitle);
   },
-  cap() {
-    raiseCap(state.ps, state.prof[state.ps].cap + 10);
+  /* заточка или подкладка для крафта: ремесло-свойство */ trt(v) {
+    const [k, p] = v.split('-');
+    state.trt[k] = p === '' ? null : +p;
   },
-  back() {
-    const s = state.prof[state.ps];
+  /* огранить камень */ cut(v) {
+    cutStone(v);
+  },
+  /* вернуть очки: шедевры остаются на витрине */ back() {
     if (answer('resp') === 1) state.res.gold -= 500;
-    s.cap = 10;
-    s.lv = Math.min(10, s.lv);
+    setCraftLevel(state.ps, 10);
   },
 };

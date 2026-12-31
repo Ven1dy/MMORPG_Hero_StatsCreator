@@ -13,6 +13,7 @@ import { itemPower } from '../../rules/power.js';
 import { resourceText, salvageReturn, sellPrice } from '../../rules/trade.js';
 import { state } from '../../state.js';
 import { itemIcon } from '../../ui/icon.js';
+import { PROP_FROM, masterWork } from './master-work.js';
 
 /* Карточка выбранной вещи: сила, свойства, что с ней можно сделать */
 export const renderItemCard = () => {
@@ -33,9 +34,9 @@ export const renderItemCard = () => {
         </div>
       </div>
       <p>${MAIN_STAT[T.k]} <b class="big">${p}</b>${on ? ', надето' : w ? `, ${d >= 0 ? 'лучше' : 'хуже'} надетого на ${Math.abs(d)}` : ', слот пустой'}</p>
-      ${it.p?.length ? `<ul class="props">${it.p.map(([i, v]) => `<li>+${v}% ${PROPS[T.k][i]}</li>`).join('')}</ul>` : '<p class="small">Без дополнительных свойств</p>'}
+      ${it.p?.length ? `<ul class="props">${it.p.map(([i, v, from]) => `<li${from ? ` data-from="${from}" title="${PROP_FROM[from]}"` : ''}>+${v}% ${PROPS[T.k][i]}</li>`).join('')}</ul>` : '<p class="small">Без дополнительных свойств</p>'}
       <div class="acts">
-        ${on ? '<button class="btn" data-off="1">Снять</button>' : `<button class="btn main" data-wear="1">Надеть</button><button class="btn" data-salv="1"><i class="ra ra-recycle"></i>Разобрать: ${resourceText(salvageReturn(it)) || '0'}</button><button class="btn" data-sell="1"><i class="ra ra-gold-bar"></i>Продать за ${sellPrice(it)}</button>`}${it.q < 10 ? '<button class="btn" data-toup="1"><i class="ra ra-gem"></i>' + upgradeNames()[2] + '</button>' : ''}</div>`;
+        ${on ? '<button class="btn" data-off="1">Снять</button>' : `<button class="btn main" data-wear="1">Надеть</button><button class="btn" data-salv="1"><i class="ra ra-recycle"></i>Разобрать: ${resourceText(salvageReturn(it)) || '0'}</button><button class="btn" data-sell="1"><i class="ra ra-gold-bar"></i>Продать за ${sellPrice(it)}</button>`}${it.q < 10 ? '<button class="btn" data-toup="1"><i class="ra ra-gem"></i>' + upgradeNames()[2] + '</button>' : ''}</div>${masterWork(it)}`;
   } else {
     C.style.removeProperty('--c');
     C.innerHTML =

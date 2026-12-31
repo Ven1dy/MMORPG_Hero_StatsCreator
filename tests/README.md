@@ -77,7 +77,10 @@
 | [helpers/hero.js](helpers/hero.js) | Герой для тестов: сброс состояния вкладки героя и расчет без лишних аргументов. | 15 |
 | [helpers/snapshot.js](helpers/snapshot.js) | Контрольные числа: сравнение расчета с tests/snapshots/<имя>.json и осознанное обновление этих файлов. | 55 |
 | [helpers/temporary.js](helpers/temporary.js) | Временная подмена данных и случая: после проверки прежние значения возвращаются. | 30 |
-| [planner/craft.test.js](planner/craft.test.js) | Крафт, улучшение у мастера, разбор и продажа: цены, пределы и контрольные числа. | 101 |
+| [planner/craft.test.js](planner/craft.test.js) | Крафт, улучшение у мастера, разбор и продажа: цены, пределы и контрольные числа. | 102 |
+| [planner/masterpiece.test.js](planner/masterpiece.test.js) | Задания веток, книга мастера, шедевры и ремесла в старых сохранениях. | 96 |
 | [planner/power.test.js](planner/power.test.js) | Сила вещи, источники, дроп и свойства планировщика, контрольные числа силы и шансов. | 116 |
-| [planner/progress.test.js](planner/progress.test.js) | Профессии и ветки ремесла: очки, опыт, ранги и лимит. Надевание вещей: места и сумка. | 102 |
+| [planner/progress.test.js](planner/progress.test.js) | Профессии и ветки ремесла: очки, ранги, развилки и лимит. Надевание вещей: места и сумка. | 122 |
+| [planner/treatments.test.js](planner/treatments.test.js) | Заточка, подкладка, камни и именные приемы: заменяют свойство и не меняют силу вещи. | 96 |
+| [planner/workshop.test.js](planner/workshop.test.js) | 3D-мастерская: звание по уровню, шедевры на стене, вещь на рабочем месте, наличие снимков и рисунков. | 71 |
 <!-- index:end -->

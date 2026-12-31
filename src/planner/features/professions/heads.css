@@ -1,0 +1,84 @@
+/* Профессии: лимит рангов и заголовки веток */
+
+.pf-limit {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  align-items: center;
+  font-weight: 700;
+}
+
+.pf-pips {
+  display: flex;
+  gap: 7px;
+  padding-inline: 4px;
+}
+
+.pf-pips i {
+  width: 12px;
+  height: 12px;
+  transform: rotate(45deg);
+  border-radius: 2px;
+  background: #070f12;
+  box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--craft) 60%, #000);
+}
+
+.pf-pips .on {
+  background: radial-gradient(circle at 30% 40%, #fff, var(--craft) 55%);
+  box-shadow: 0 0 9px var(--craft);
+}
+
+.pf-heads {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.pf-heads button {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  padding: 4px 8px;
+  line-height: 1.1;
+  text-align: left;
+  font-weight: 700;
+}
+
+.pf-heads .ic {
+  font-size: 28px;
+  color: var(--craft);
+}
+
+.pf-heads .pi {
+  width: 34px;
+  height: 34px;
+}
+
+.pf-heads small {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  opacity: 0.88;
+}
+
+.pf-heads [aria-pressed=true] {
+  box-shadow: inset 0 0 0 2px var(--craft), 0 0 20px color-mix(in srgb, var(--craft) 50%, transparent);
+}
+
+@media (max-width: 700px) {
+  .pf-heads {
+    gap: 6px;
+  }
+  .pf-heads button {
+    flex-direction: column;
+    gap: 3px;
+    padding: 6px 2px;
+    font-size: 16px;
+    text-align: center;
+  }
+}

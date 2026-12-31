@@ -47,10 +47,6 @@
   font-variant-numeric: lining-nums tabular-nums;
 }
 
-.dl div {
-  grid-template-columns: 92px minmax(0, 1fr) 66px 42px;
-}
-
 .need div {
   grid-template-columns: 104px minmax(0, 1fr) 96px;
 }

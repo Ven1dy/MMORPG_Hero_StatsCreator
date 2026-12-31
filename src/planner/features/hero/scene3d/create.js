@@ -9,6 +9,7 @@ import { bindInput } from './input.js';
 import { showItem } from './show-item.js';
 import { makeView } from './view.js';
 import { T } from '../../../../stage3d/kit/three.js';
+import { compileAhead, uploadTextures } from '../../../../stage3d/render/compile.js';
 
 /* Рисовальщик WebGL или null, если браузер не умеет */
 export function makeRenderer(canvas) {
@@ -30,8 +31,31 @@ export function addLights(view) {
   view.scene.add(key, view.hotLight);
 }
 
+/* Шейдеры предмета и фона собираются в фоне: на странице это время стоит снимок */
+const prepare = async view => {
+  await compileAhead(view, view.scene, view.scene, null);
+  await uploadTextures(view, view.scene);
+};
+
+/* Сменить предмет: новый появляется, когда готовы его шейдеры. Быстрая смена показывает только последний */
+async function changeItem(view) {
+  if (!showItem(view)) return;
+  const turn = ++view.turn;
+  view.root.visible = view.fx.visible = false;
+  try {
+    await prepare(view);
+  } catch (e) {
+    console.warn(e);
+  }
+  if (view.dead || turn !== view.turn) return;
+  view.root.visible = view.fx.visible = true;
+  view.popTime = view.time;
+  view.dustUniforms.uB.value = 0;
+  if (view.calm) drawFrame(view, 0, true);
+}
+
 /* onLost вызывается, если браузер отобрал WebGL. Возвращает {set} или undefined */
-export function bootItemScene(onLost) {
+export async function bootItemScene(onLost) {
   const renderer = makeRenderer($('gl'));
   if (!renderer) return;
   const view = makeView(renderer);
@@ -39,15 +63,18 @@ export function bootItemScene(onLost) {
   addBackdrop(view);
   addLights(view);
   addDust(view);
-  bindInput(view);
   view.canvas.addEventListener('webglcontextlost', () => {
+    view.dead = true;
     view.canvas.classList.remove('on');
     view.host.classList.remove('gl');
     onLost();
   });
   try {
-    resize(view);
     showItem(view);
+    await Promise.all([prepare(view), compileAhead(view, view.backdrop, view.backdrop, view.backdropTarget)]);
+    if (view.dead) return;
+    resize(view);
+    bindInput(view);
     drawFrame(view, 0, true);
   } catch (e) {
     console.warn(e);
@@ -56,5 +83,5 @@ export function bootItemScene(onLost) {
   view.canvas.classList.add('on');
   view.host.classList.add('gl');
   if (!view.calm) requestAnimationFrame(n => drawFrame(view, n));
-  return { set: () => showItem(view) };
+  return { set: () => changeItem(view) };
 }

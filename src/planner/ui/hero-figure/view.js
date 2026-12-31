@@ -50,8 +50,9 @@ async function boot() {
   requested = true;
   try {
     const loading = loadStage();
-    warmCanvas(holder.firstChild);
+    const ready = warmCanvas(holder.firstChild);
     const { createStage } = await loading;
+    await ready;
     scene = createStage(holder.firstChild, holder.lastChild);
   } catch (e) {
     console.warn(e);

@@ -1,57 +1,43 @@
 /**
- * Раздел «Колесо профессий»: очки, бюджет, кнопки.
+ * Раздел «Профессии»: выбор ремесла, 3D-мастерская, путь, дерево, карточки, мастерская и бюджет очков.
  */
 import { $ } from '../../../core/dom.js';
-import { CAP_COST, PROFESSIONS, TOTAL_POINTS } from '../../data/professions.js';
-import { renderProfessionCard } from './card.js';
-import { wheelDisk } from './wheel-disk.js';
-import { professionSpoke, wheelHub } from './wheel.js';
-import { trimBranches } from '../../rules/branches.js';
+import { CAP_COST, CRAFTS, TOTAL_POINTS } from '../../data/professions.js';
+import { craftCard } from './card.js';
+import { nodeCard } from './node-card.js';
+import { PRESETS } from './presets.js';
+import { craftTabs, masterTrack } from './tabs.js';
+import { craftTree } from './tree.js';
+import { workshopPanel } from './mechanics.js';
+import { renderWorkshop } from './workshop.js';
 import { pointsSpent, pointsUsed } from '../../rules/professions.js';
 import { state } from '../../state.js';
-
-export const renderChips = () => {
-  $('chips').innerHTML = PROFESSIONS.map(
-    (p, i) =>
-      `<button data-prof="${i}" style="--c:${p.c}" aria-pressed="${i === state.ps}"><i class="ra ra-${p.i}"></i>${p.n}<b>${state.prof[i].lv}</b></button>`,
-  ).join('');
-};
 
 /* Полоса бюджета очков и готовые наборы */
 export const renderBudget = left => {
   $('ptsl').textContent = `Свободно ${left} из ${TOTAL_POINTS}`;
-  $('ptsn').textContent = `Кап 20, 30, 40, 50: ${CAP_COST.join(', ')} очков`;
-  $('budget').innerHTML = state.prof
-    .map((p, i) => {
-      const v = pointsSpent(p);
-      return v
-        ? `<span style="width:${(v / TOTAL_POINTS) * 100}%;background-color:${PROFESSIONS[i].c}" title="${PROFESSIONS[i].n}: ${v}">${v}</span>`
-        : '';
-    })
-    .join('');
-  $('presets').innerHTML = ['Мастер одного ремесла', 'Два ремесла до 40', 'Всего понемногу', 'Сбросить']
-    .map((t, i) => `<button class="btn" data-pre="${i}">${t}</button>`)
-    .join('');
+  $('ptsn').textContent = `Уровни 20, 30, 40, 50: ${CAP_COST.join(', ')} очков`;
+  $('budget').innerHTML = CRAFTS.map((p, i) => {
+    const v = pointsSpent(state.prof[i]);
+    return v
+      ? `<span style="width:${(v / TOTAL_POINTS) * 100}%;background-color:${p.c}" title="${p.n}: ${v}">${v}</span>`
+      : '';
+  }).join('');
+  $('presets').innerHTML = PRESETS.map((p, i) => `<button class="btn" data-pre="${i}">${p.n}</button>`).join('');
 };
 
-export let diskDrawn = 0;
-
-/* Весь раздел «Колесо профессий» */
+/* Весь раздел «Профессии» */
 export function renderProfessions() {
-  trimBranches();
-  const cx = 430,
-    cy = 400,
-    sm = innerWidth <= 700,
-    w0 = $('wheel'),
-    left = TOTAL_POINTS - pointsUsed();
-  w0.setAttribute('viewBox', sm ? '62 32 736 736' : '20 8 820 792');
-  if (!diskDrawn) {
-    diskDrawn = 1;
-    w0.innerHTML = `<g>${wheelDisk(cx, cy)}</g><g id="whd"></g>`;
-  }
-  renderChips();
-  $('whd').innerHTML =
-    PROFESSIONS.map((p, i) => professionSpoke(p, i, cx, cy, sm)).join('') + wheelHub(cx, cy, left);
+  /* в старых сохранениях могла быть выбрана отложенная профессия */
+  if (!CRAFTS[state.ps]) state.ps = 0;
+  const left = TOTAL_POINTS - pointsUsed();
+  $('prof').style.setProperty('--craft', CRAFTS[state.ps].c);
+  $('pftabs').innerHTML = craftTabs();
+  $('pftrack').innerHTML = masterTrack();
+  $('pftree').innerHTML = craftTree();
+  $('pfnode').innerHTML = nodeCard();
+  $('pcard').innerHTML = craftCard();
+  $('pfshop').innerHTML = workshopPanel();
+  renderWorkshop();
   renderBudget(left);
-  renderProfessionCard(left);
 }

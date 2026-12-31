@@ -1,23 +1,22 @@
 /**
- * Очки профессий и кап.
+ * Очки ремесел, звание мастера и уровень вещей, которые он создает.
  */
-import { CAP_COST, TOTAL_POINTS } from '../data/professions.js';
+import { CAP_COST, CRAFTS, TITLES } from '../data/professions.js';
 import { state } from '../state.js';
 
-/* Сколько очков уже вложено в профессию */
+/* Сколько очков уже вложено в ремесло */
 export const pointsSpent = p => CAP_COST.slice(0, (p.cap - 10) / 10).reduce((a, b) => a + b, 0);
 
-/* Очков вложено во все профессии */
-export const pointsUsed = () => state.prof.reduce((a, p) => a + pointsSpent(p), 0);
+/* Очков вложено в ремесла. Отложенные профессии очков не занимают */
+export const pointsUsed = () => CRAFTS.reduce((a, _, i) => a + pointsSpent(state.prof[i]), 0);
 
-/* Поднять кап до l, пока хватает очков */
-export function raiseCap(i, l) {
-  const s = state.prof[i];
-  let left = TOTAL_POINTS - pointsUsed();
-  while (s.cap < l) {
-    const c = CAP_COST[(s.cap - 10) / 10];
-    if (c > left) break;
-    left -= c;
-    s.cap += 10;
-  }
-}
+/* Звание по уровню ремесла */
+export const titleOf = lv => TITLES.findLast(t => t.lv <= lv);
+
+/* Уровень ремесла: 1, 10, 20 ... 50. cap хранится для очков и старых сохранений */
+export const setCraftLevel = (k, lv) => {
+  state.prof[k] = { lv, cap: Math.max(10, lv) };
+};
+
+/* Самый высокий уровень вещи, которую можно создать. Новичок сразу делает вещи до 10 уровня */
+export const craftLimit = p => Math.max(10, p.lv);

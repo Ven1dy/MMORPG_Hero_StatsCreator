@@ -1,0 +1,82 @@
+/* Профессии: звездное поле, искры и место мастерской */
+
+.pf-sky {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 2px solid #b98842;
+  padding: 14px;
+  background:
+    radial-gradient(1.6px 1.6px at 12% 22%, #fff, transparent),
+    radial-gradient(1.2px 1.2px at 34% 12%, #fffc, transparent),
+    radial-gradient(1.8px 1.8px at 66% 31%, #fff, transparent),
+    radial-gradient(1.2px 1.2px at 89% 17%, #fffb, transparent),
+    radial-gradient(1.4px 1.4px at 33% 55%, #fffa, transparent),
+    radial-gradient(1.6px 1.6px at 68% 66%, #fffc, transparent),
+    radial-gradient(1.2px 1.2px at 6% 63%, #fffa, transparent),
+    radial-gradient(1.4px 1.4px at 95% 52%, #fffb, transparent),
+    radial-gradient(60% 34% at 50% 100%, color-mix(in srgb, var(--craft) 55%, transparent), transparent),
+    radial-gradient(90% 60% at 50% 10%, #274a63, transparent),
+    linear-gradient(180deg, #0a1624, #0a1013);
+  box-shadow: inset 0 0 60px #000c, 0 18px 40px -10px #000c;
+}
+
+.pf-sparks {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.pf-sparks i {
+  position: absolute;
+  bottom: -8px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--craft) 55%, #fff);
+  box-shadow: 0 0 8px 2px var(--craft);
+  opacity: 0;
+  animation: pf-rise 8s linear infinite;
+}
+
+@keyframes pf-rise {
+  10% { opacity: 0.9; }
+  60% { opacity: 0.35; }
+  100% { transform: translate(26px, -620px); opacity: 0; }
+}
+
+.pf-field {
+  position: relative;
+  height: 850px;
+}
+
+.pf-field > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.pf-root {
+  position: absolute;
+  transform: translate(-50%, -58%);
+  display: grid;
+  place-items: center;
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  border: 3px solid #e0b870;
+  background: radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--craft) 60%, #1b2c30), #0a1418 72%);
+  box-shadow: 0 0 44px color-mix(in srgb, var(--craft) 70%, transparent), inset 0 0 18px #000a;
+}
+
+.pf-root .pi {
+  width: 88px;
+  height: 88px;
+}
+
+@media (max-width: 700px) {
+  .pf-sky {
+    padding: 10px 6px;
+  }
+}

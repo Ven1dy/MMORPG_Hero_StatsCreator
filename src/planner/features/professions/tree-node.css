@@ -1,0 +1,118 @@
+/* Профессии: узлы дерева, вершина ветки и линии между ними */
+
+.pf-field path {
+  fill: none;
+  stroke: #4f7480;
+  stroke-width: 2px;
+  stroke-dasharray: 3 7;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.pf-field .next {
+  stroke: color-mix(in srgb, var(--craft) 70%, #fff);
+}
+
+.pf-field .done {
+  stroke: color-mix(in srgb, var(--craft) 60%, #fff);
+  stroke-width: 4px;
+  stroke-dasharray: none;
+  filter: drop-shadow(0 0 1px var(--craft));
+}
+
+.pf-spot {
+  position: absolute;
+  width: 32%;
+  transform: translate(-50%, -28px);
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  pointer-events: none;
+}
+
+.pf-spot > small {
+  max-width: 100%;
+  padding: 0 6px;
+  border-radius: 6px;
+  background: #081218cc;
+  font-size: 15px;
+  line-height: 1.25;
+  text-align: center;
+  color: var(--mute);
+}
+
+.pf-spot.done > small {
+  color: #fff;
+}
+
+.pf-node {
+  pointer-events: auto;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 2px solid #4f7480;
+  background: #0c1a20;
+  color: #9db4b8;
+  font-size: 26px;
+  box-shadow: 0 4px 10px #000a;
+  transition: transform 0.15s, box-shadow 0.2s;
+}
+
+.pf-node:hover {
+  transform: scale(1.1);
+}
+
+.pf-node svg {
+  width: 42px;
+  height: 42px;
+}
+
+.pf-gem.shut svg {
+  filter: grayscale(0.75) brightness(0.55);
+}
+
+.pf-gem.next,
+.pf-crown.next {
+  border-color: transparent;
+  background:
+    linear-gradient(#0c1a20, #0c1a20) padding-box,
+    conic-gradient(var(--craft) var(--part), #33525a 0) border-box;
+  border-width: 4px;
+}
+
+.pf-gem.done {
+  border-color: var(--c);
+  background: radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--c) 45%, #14262c), #0c1a20);
+  box-shadow: 0 0 20px color-mix(in srgb, var(--c) 65%, transparent);
+}
+
+.pf-crown {
+  width: 80px;
+  height: 80px;
+  margin-top: -14px;
+  border: 4px solid #6d5a36;
+  font-size: 40px;
+}
+
+.pf-crown.done {
+  border-color: #ffe2a0;
+  color: #2a1606;
+  background: radial-gradient(circle at 40% 28%, #fff, var(--c) 48%, color-mix(in srgb, var(--craft) 70%, #000));
+  box-shadow: 0 0 34px var(--c), 0 0 70px color-mix(in srgb, var(--craft) 60%, transparent);
+}
+
+.sel .pf-gem,
+.sel .pf-crown,
+.sel .pf-fork {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+
+@media (max-width: 700px) {
+  .pf-spot > small {
+    font-size: 13px;
+    padding: 0 2px;
+  }
+}

@@ -6,6 +6,7 @@ import { runLoot } from './loot.js';
 import { salvage, sell } from './sell-salvage.js';
 import { addLog } from '../../log.js';
 import { findItem, takeOff, wearItem, wornSlot } from '../../rules/equip.js';
+import { insertStone, sharpen } from '../../rules/treatments.js';
 import { state } from '../../state.js';
 
 export const simulatorActions = {
@@ -44,6 +45,12 @@ export const simulatorActions = {
   bulk(v) {
     const l = state.bag.filter(x => x.q < 3);
     v === 'salv' ? salvage(l) : sell(l);
+  },
+  /* работа мастера: заточить оружие, вставить камень */ sh(v) {
+    sharpen(findItem(state.sel), +v);
+  },
+  ins(v) {
+    insertStone(findItem(state.sel), v);
   },
   gather() {
     state.res.ore += 300;

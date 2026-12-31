@@ -4,40 +4,30 @@
 import { $ } from '../core/dom.js';
 import { onFirstShow } from '../core/tabs.js';
 import { readJson } from '../core/storage.js';
-import { PROFESSIONS, TOTAL_POINTS } from './data/professions.js';
+import { PROFESSIONS } from './data/professions.js';
 import { QUALITY } from './data/quality.js';
 import { SLOTS } from './data/slots.js';
 import { bindPlanner } from './events.js';
 import { loadItemScene } from './features/hero/item-scene.js';
-import { readGlyphs } from './features/professions/glyphs.js';
-import { renderProfessions } from './features/professions/view.js';
 import { drawMap } from './features/road/map/view.js';
 import { renderAll } from './render.js';
 import { refreshNames } from './rules/names.js';
-import { pointsUsed } from './rules/professions.js';
+import { emptyCraftFields, fixCrafts } from './rules/old-saves.js';
 import { mountPlanner } from './shell.js';
 import { addSlotExamples, seedItems } from './starter-items.js';
 import { STORAGE_KEY, freshState, replaceState, state } from './state.js';
 import { mixColor } from './ui/color.js';
 import { applyMaterials, applyPlannerMaterials } from './ui/materials/apply.js';
 
-/* Градиенты камней качества и профессий */
+/* Градиенты камней качества */
 export function renderGradients() {
-  $('gd').innerHTML =
-    QUALITY.map(
-      (q, i) => `<linearGradient id="t${i}" x2=".8" y2="1">
-          <stop stop-color="${mixColor(q.c, '#ffffff', 0.85)}"/>
-          <stop offset=".5" stop-color="${mixColor(q.c, '#ffffff', 0.15)}"/>
-          <stop offset="1" stop-color="${mixColor(q.c, '#000000', 0.35)}"/>
-        </linearGradient>`,
-    ).join('') +
-    PROFESSIONS.map(
-      (p, i) => `<radialGradient id="p${i}" cx=".36" cy=".28" r=".8">
-          <stop stop-color="${mixColor(p.c, '#ffffff', 0.75)}"/>
-          <stop offset=".45" stop-color="${p.c}"/>
-          <stop offset="1" stop-color="${mixColor(p.c, '#000000', 0.5)}"/>
-        </radialGradient>`,
-    ).join('');
+  $('gd').innerHTML = QUALITY.map(
+    (q, i) => `<linearGradient id="t${i}" x2=".8" y2="1">
+        <stop stop-color="${mixColor(q.c, '#ffffff', 0.85)}"/>
+        <stop offset=".5" stop-color="${mixColor(q.c, '#ffffff', 0.15)}"/>
+        <stop offset="1" stop-color="${mixColor(q.c, '#000000', 0.35)}"/>
+      </linearGradient>`,
+  ).join('');
 }
 
 /* рваный край пергамента */
@@ -60,13 +50,8 @@ export function loadState() {
     return;
   }
   const f = freshState();
-  replaceState({ ...f, ...s, res: { ...f.res, ...s.res } });
-  /* сохранение со старым бюджетом: лишние капы снимаются с последних профессий */
-  for (let i = state.prof.length - 1; i >= 0 && pointsUsed() > TOTAL_POINTS; i--)
-    while (state.prof[i].cap > 10 && pointsUsed() > TOTAL_POINTS) {
-      state.prof[i].cap -= 10;
-      state.prof[i].lv = Math.min(state.prof[i].lv, state.prof[i].cap);
-    }
+  replaceState({ ...f, ...emptyCraftFields(), ...s, res: { ...f.res, ...s.res } });
+  fixCrafts(s);
   for (const [a, b] of [
     ['ring', 'ring1'],
     ['ear', 'ear1'],
@@ -82,13 +67,7 @@ export function loadState() {
 /* Первый показ планировщика: разделы, их фоны и 3D-предмет */
 function openPlanner() {
   tornEdge();
-  readGlyphs();
   renderAll();
-  /* Значки профессий берутся из шрифта, а он мог еще не загрузиться */
-  document.fonts.ready.then(() => {
-    readGlyphs();
-    renderProfessions();
-  });
   new ResizeObserver(() => drawMap()).observe($('map').parentElement);
   /* тяжелое - после первой отрисовки */
   setTimeout(() => {

@@ -19,13 +19,14 @@ const comparisonTitle = (it, nx) =>
 /* Разница со знаком; меньше нуля - красным */
 const signedDiff = (d, unit = '') => `<em class="${d < 0 ? 'worse' : ''}">${d < 0 ? '' : '+'}${d}${unit}</em>`;
 
-/* it - вещь сейчас, nx - она же в выбранном качестве. По строке на свойство, пропавшие тоже видны */
+/* it - вещь сейчас, nx - она же в выбранном качестве. По строке на место свойства, пропавшие тоже видны.
+   Сверка идет по месту: заточка может повторить свойство, которое у вещи уже есть */
 export function renderComparison(it, nx) {
   const same = nx.q === it.q,
     T = ITEMS[it.t],
     now = it.p || [],
     next = nx.p || [],
-    ids = [...new Set([...now, ...next].map(x => x[0]))],
+    places = Array.from({ length: Math.max(now.length, next.length) }, (_, i) => i),
     a = itemPower(it),
     b = itemPower(nx);
   const row = (n, o, v, d, k = '') => `<div class="${k}">
@@ -39,11 +40,11 @@ export function renderComparison(it, nx) {
               <path d="M2 13h20V3l20 17-20 17V27H2z" fill="url(#gold)" stroke="#1b0f04" stroke-width="1.500"/>
             </svg>${comparisonSide(nx)}</div>`
     }
-    <div class="diff">${row(MAIN_STAT[T.k], a, b, signedDiff(b - a), 'st')}${ids
+    <div class="diff">${row(MAIN_STAT[T.k], a, b, signedDiff(b - a), 'st')}${places
       .map(i => {
-        const o = now.find(x => x[0] === i),
-          v = next.find(x => x[0] === i)?.[1] ?? 0,
-          n = PROPS[T.k][i];
+        const o = now[i],
+          v = next[i]?.[1] ?? 0,
+          n = PROPS[T.k][(o ?? next[i])[0]];
         return row(
           n[0].toUpperCase() + n.slice(1),
           o ? `+${o[1]}%` : null,

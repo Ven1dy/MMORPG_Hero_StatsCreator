@@ -33,12 +33,6 @@
   transition: width 0.25s;
 }
 
-.xp em {
-  position: absolute;
-  inset: 0 0 0 auto;
-  background: repeating-linear-gradient(135deg, #345b64 0 5px, #0d1d21 5px 11px);
-}
-
 .pbtn {
   display: flex;
   flex-wrap: wrap;

@@ -1,0 +1,100 @@
+/* Профессии: мастерская с обработкой и камнями, витрина шедевров */
+
+.pf-shop {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 24px 40px;
+  padding-top: 24px;
+  border-top: 2px solid color-mix(in srgb, var(--craft) 40%, #26393e);
+}
+
+.pf-shop p {
+  margin: 6px 0 12px;
+}
+
+.pf-stones {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 10px;
+}
+
+.pf-stone {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 12px;
+  border-radius: 9px;
+  border: 1px solid color-mix(in srgb, var(--g) 45%, #26393e);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--g) 18%, #0c1a1e), #0c1a1e 70%);
+}
+
+.pf-stone > i {
+  font-size: 40px;
+  text-align: center;
+  color: var(--g);
+  filter: drop-shadow(0 0 8px color-mix(in srgb, var(--g) 60%, transparent));
+}
+
+.pf-stone div > * {
+  display: block;
+  line-height: 1.25;
+}
+
+.pf-stone.off > i {
+  opacity: 0.4;
+  filter: none;
+}
+
+.pf-stone small {
+  color: var(--mute);
+}
+
+.pf-show {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+  padding-bottom: 12px;
+  border-bottom: 8px solid #6d4a24;
+}
+
+.pf-show div {
+  display: grid;
+  justify-items: center;
+  align-content: end;
+  gap: 2px;
+  min-height: 130px;
+  color: var(--mute);
+}
+
+.pf-show .on {
+  color: #fff;
+  background: radial-gradient(60% 45% at 50% 38%, color-mix(in srgb, var(--c) 50%, transparent), transparent);
+}
+
+.pf-show .pi {
+  width: min(84px, 100%);
+  aspect-ratio: 1;
+  height: auto;
+}
+
+.pf-show i {
+  font-size: 40px;
+  opacity: 0.35;
+}
+
+.pf-show b {
+  font: 400 24px/1 Forum, "Palatino Linotype", serif;
+}
+
+.pf-show small {
+  font-size: 14px;
+}
+
+@media (max-width: 980px) {
+  .pf-shop {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

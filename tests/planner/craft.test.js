@@ -33,20 +33,21 @@ test('редкости открываются уровнем профессии 
     }
 });
 
-test('цена крафта: растет с качеством и уровнем, ранг ветки дает скидку 5%', () => {
+test('цена крафта: растет с качеством и уровнем, множитель ветки меняет только ресурсы', () => {
   for (const k of [0, 1, 2, 3]) {
     const raw = baseCost(k, 40);
     assert.ok(Math.abs(raw.ore + raw.hide + raw.ess - 50) <= 1, `семейство ${k}: сумма ${JSON.stringify(raw)}`);
     for (let q = 1; q < 10; q++)
       for (const id of ['ore', 'hide', 'ess', 'gold', 'heart', 'bossh']) {
-        assert.ok(craftCost(k, 40, q + 1, 0)[id] >= craftCost(k, 40, q, 0)[id], `${id}, качество ${q + 1}`);
-        assert.ok(craftCost(k, 50, q, 0)[id] >= craftCost(k, 40, q, 0)[id], `${id}, уровень`);
+        assert.ok(craftCost(k, 40, q + 1)[id] >= craftCost(k, 40, q)[id], `${id}, качество ${q + 1}`);
+        assert.ok(craftCost(k, 50, q)[id] >= craftCost(k, 40, q)[id], `${id}, уровень`);
       }
   }
-  assert.equal(craftCost(0, 40, 10, 0).gold, 1750);
-  assert.equal(craftCost(0, 40, 10, 1).gold, Math.round(1750 * 0.95));
-  assert.equal(craftCost(0, 40, 10, 2).ore, 1400);
-  assert.equal(craftCost(0, 40, 10, 3).ore, Math.round(1400 * 0.95));
+  const full = craftCost(0, 40, 10),
+    thrift = craftCost(0, 40, 10, 0.95);
+  assert.deepEqual([full.gold, full.ore], [1750, 1400]);
+  assert.equal(thrift.ore, Math.round(1400 * 0.95));
+  for (const id of ['gold', 'heart', 'bossh']) assert.equal(thrift[id], full[id], id);
 });
 
 test('улучшение: качество только вверх, вещь сильнее, цена складывается из шагов', () => {
@@ -83,7 +84,7 @@ test('разбор дешевле крафта, лучшее качество п
     for (const t of [0, 5, 10]) {
       const it = make('dun', 45, q, t),
         back = salvageReturn(it),
-        cost = craftCost([0, 1, 2][[0, 5, 10].indexOf(t)], 45, q, 7);
+        cost = craftCost([0, 1, 2][[0, 5, 10].indexOf(t)], 45, q, 0.95);
       for (const k of ['ore', 'hide', 'ess']) assert.ok(back[k] <= cost[k], `качество ${q}: ${k} ${back[k]} из ${cost[k]}`);
       assert.ok(back.cry <= CRYSTAL_COST[q]);
       if (q) assert.ok(sellPrice(it) > sellPrice({ ...it, q: q - 1 }));
@@ -94,7 +95,7 @@ test('контрольные цены крафта, улучшения, разб
   const out = {};
   for (const q of [1, 4, 7, 10]) {
     const it = make('dun', 50, q, 0);
-    out[QUALITY[q].n] = { Крафт: craftCost(0, 50, q, 0), Разбор: salvageReturn(it), Продажа: sellPrice(it) };
+    out[QUALITY[q].n] = { Крафт: craftCost(0, 50, q), Разбор: salvageReturn(it), Продажа: sellPrice(it) };
   }
   out['Улучшение меча 50 уровня от Broken до Celestial'] = upgradeCost(make('dun', 50, 0, 0), 10);
   snapshot('planner-prices', out);

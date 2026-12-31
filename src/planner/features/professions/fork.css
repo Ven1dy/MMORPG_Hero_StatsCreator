@@ -1,0 +1,53 @@
+/* Профессии: развилка дерева из двух половин */
+
+.pf-fork {
+  display: flex;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 32px;
+  border: 2px solid #4f7480;
+  background: #0a161be6;
+}
+
+.pf-half {
+  width: 46px;
+  height: 46px;
+  font-size: 23px;
+}
+
+.pf-fork.next {
+  border-color: transparent;
+  background:
+    linear-gradient(#0a161b, #0a161b) padding-box,
+    linear-gradient(90deg, var(--craft) var(--part), #33525a 0) border-box;
+  border-width: 4px;
+}
+
+.pf-fork.done {
+  border-color: color-mix(in srgb, var(--craft) 70%, #fff);
+}
+
+.pf-half.on {
+  border-color: #fff3cf;
+  color: #1a0f04;
+  background: radial-gradient(circle at 38% 28%, #fff, var(--craft) 60%);
+  box-shadow: 0 0 18px var(--craft);
+}
+
+.pf-fork.ask {
+  animation: pf-ask 1.6s ease-in-out infinite;
+}
+
+@keyframes pf-ask {
+  50% { box-shadow: 0 0 26px 4px var(--craft); }
+}
+
+@media (max-width: 700px) {
+  .pf-half {
+    width: 44px;
+    height: 44px;
+  }
+  .pf-fork {
+    gap: 0;
+  }
+}

@@ -23,4 +23,10 @@ export const rollIndex = w => {
   return w.findLastIndex(x => x > 0);
 };
 
+/* Руда, кожа и эссенция за обычный данж: вместе на одну вещь Common того же уровня */
+export const dungeonResources = l => {
+  const n = Math.round((10 + l) / 3);
+  return { ore: n, hide: n, ess: n };
+};
+
 export const MOB_CHANCES = [0.5, 1, 2];

@@ -125,20 +125,9 @@
   }
 }
 
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-/* Покачивание и вращение рисунков: колесо профессий, мастер возвышения */
+/* Покачивание рисунков */
 .bob {
   animation: bob 5s ease-in-out infinite;
-}
-
-.spin {
-  animation: spin 60s linear infinite;
-  transform-origin: 300px 280px;
 }
 
 @media (max-width: 700px) {

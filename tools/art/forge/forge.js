@@ -1,9 +1,10 @@
 /**
- * Что снимать: вещь по имени рисунка, карточка крупно, портрет героя, лист проб.
+ * Что снимать: вещь по имени рисунка, карточка крупно, портрет героя, мастерская, лист проб.
  */
 import { portrait } from './portraits.js';
 import { shoot } from './shoot.js';
 import { SUITS, suitPiece } from './suit.js';
+import { workshop } from './workshops.js';
 import { QUALITY } from '../../../src/character/data/quality.js';
 import { WEAPONS } from '../../../src/character/data/weapons.js';
 import { wingsKind } from '../../../src/planner/data/hero-models.js';
@@ -55,6 +56,7 @@ window.card = async (kind, i) => {
 };
 
 window.portrait = portrait;
+window.workshop = workshop;
 window.KINDS = [...Object.keys(MODELS), ...SUITS, 'wings', ...[0, 1, 2, 3, 4].map(i => 'wings' + i), 'w-weapon', 'a-weapon', 'm-weapon'];
 
 /* Лист проб: виды по строкам, по столбцам качества или повороты yaws в градусах */

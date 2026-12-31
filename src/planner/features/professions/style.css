@@ -1,45 +1,24 @@
-/* Профессии: колесо, бюджет очков и список на телефоне */
+/* Профессии: фон раздела, колонки и бюджет очков */
 
 #prof {
+  --craft: #ff8f33;
   background-color: #15292d;
   --light:
-    radial-gradient(44% 620px at 28% 50%, #5fd3e038, transparent),
-    radial-gradient(50% 460px at 90% 4%, #ffb65a33, transparent),
+    radial-gradient(50% 700px at 28% 46%, color-mix(in srgb, var(--craft) 26%, transparent), transparent),
+    radial-gradient(50% 460px at 90% 4%, #ffb65a26, transparent),
     linear-gradient(180deg, #070f1280, #070f12b8);
 }
 
 .pg {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-  gap: 24px 44px;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 24px 40px;
   margin-top: 26px;
   align-items: start;
 }
 
-#wheel {
-  position: sticky;
-  top: 78px;
-  width: 100%;
-  display: block;
-  overflow: visible;
-}
-
-#wheel g[role=button] {
-  cursor: pointer;
-  outline: none;
-}
-
-#wheel g[role=button]:hover .hit {
-  stroke: #fff;
-}
-
-#wheel g[role=button]:focus-visible .hit {
-  stroke: var(--bone);
-  stroke-width: 3;
-}
-
-#wheel text {
-  font-family: "Alegreya Sans", sans-serif;
+.pg .baghead {
+  margin-top: 30px;
 }
 
 .budget {
@@ -68,58 +47,11 @@
   display: flex;
   flex-wrap: wrap;
   gap: 7px;
-  margin-top: 18px;
+  margin-top: 14px;
 }
 
-.chips {
-  display: none;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 7px;
-  margin-top: 18px;
-}
-
-.chips button {
-  min-height: 48px;
-  padding: 4px 12px;
-  display: flex;
-  gap: 10px;
-  align-items: center;
-}
-
-.chips i {
-  color: var(--c);
-  font-size: 25px;
-}
-
-.chips b {
-  margin-left: auto;
-}
-
-.chips [aria-pressed=true] {
-  background: linear-gradient(180deg, color-mix(in srgb, var(--c) 60%, #fff), var(--c) 48%, color-mix(in srgb, var(--c) 78%, #000) 53%, var(--c));
-  color: #0b1517;
-  font-weight: 700;
-  text-shadow: none;
-}
-
-.chips [aria-pressed=true] i {
-  color: #0b1517;
-}
-
-@media (max-width: 860px) {
-  #wheel {
-    position: static;
-  }
+@media (max-width: 980px) {
   .pg {
     grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-@media (max-width: 700px) {
-  .chips {
-    display: grid;
-  }
-  #wheel g[data-node] text {
-    display: none;
   }
 }

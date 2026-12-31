@@ -56,8 +56,9 @@ export async function bootStage() {
     const loading = loadStage();
     /* Сначала страница показывает снимок героя */
     await Promise.race([afterFrame(), loading]);
-    warmCanvas($('cgl'));
+    const ready = warmCanvas($('cgl'));
     const { createStage } = await loading;
+    await ready;
     view.stage = createStage($('cgl'), $('cbox'));
   } catch (e) {
     console.warn(e);

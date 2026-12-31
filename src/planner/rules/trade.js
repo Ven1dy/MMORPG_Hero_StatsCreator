@@ -3,12 +3,15 @@
  */
 import { COST_MULTIPLIER, CRYSTAL_COST } from '../data/craft-costs.js';
 import { ITEMS } from '../data/items.js';
+import { RESOURCES } from '../data/resources.js';
+import { branchBonus, branchOf } from './branches.js';
 import { baseCost } from './craft.js';
 import { crystalNames } from './names.js';
 
 export const salvageReturn = it => {
-  const c = baseCost(ITEMS[it.t].k, it.l),
-    f = 0.3 * COST_MULTIPLIER[it.q];
+  const T = ITEMS[it.t],
+    c = baseCost(T.k, it.l),
+    f = (T.k < 3 ? branchBonus(T.k, branchOf(T, it.w)).salvage : 0.3) * COST_MULTIPLIER[it.q];
   return {
     ore: Math.round(c.ore * f),
     hide: Math.round(c.hide * f),
@@ -18,6 +21,12 @@ export const salvageReturn = it => {
 };
 
 export const sellPrice = it => Math.round((it.l + 4) * [0.5, 1, 2, 4, 7, 12, 20, 35, 60, 110, 200][it.q]);
+
+/* Цена строкой: все ресурсы вместе с золотом, Ядрами и Сердцами */
+export const costText = cost =>
+  RESOURCES.filter(([k]) => cost[k])
+    .map(([k, n]) => `${n.toLowerCase()} ${cost[k]}`)
+    .join(', ');
 
 export const resourceText = r =>
   [

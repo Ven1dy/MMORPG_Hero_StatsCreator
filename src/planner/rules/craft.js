@@ -26,14 +26,15 @@ export const baseCost = (k, l) => {
   ][k];
 };
 
-export const craftCost = (k, l, q, b) => {
+/* res - множитель ресурсов от развилки ветки. Золото, Ядра и Сердца он не меняет */
+export const craftCost = (k, l, q, res = 1) => {
   const c = baseCost(k, l),
-    f = COST_MULTIPLIER[q] * (b > 2 ? 0.95 : 1);
+    f = COST_MULTIPLIER[q] * res;
   for (const i in c) c[i] = Math.round(c[i] * f);
   return {
     ...c,
     heart: CORE_COST[q],
     bossh: HEART_COST[q],
-    gold: Math.round((10 + l) * COST_MULTIPLIER[q] * (b > 0 ? 0.95 : 1)),
+    gold: Math.round((10 + l) * COST_MULTIPLIER[q]),
   };
 };

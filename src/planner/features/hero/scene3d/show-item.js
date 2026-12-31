@@ -1,9 +1,8 @@
 /**
- * Показ предмета: материалы, свет, круги и осколки вокруг.
+ * Сборка предмета: материалы, свет, круги и осколки вокруг.
  */
 import { QUALITY } from '../../../data/quality.js';
 import { makeEnvironment } from './environment.js';
-import { drawFrame } from './frame.js';
 import { buildAmulet } from './items/amulet.js';
 import { buildShield } from './items/shield.js';
 import { buildSword } from './items/sword.js';
@@ -41,14 +40,13 @@ export function addRing(view, i) {
   view.spinners.push([r, 'z', i ? -0.22 : 0.26]);
 }
 
-/* Показать предмет: kind - 0 меч, 1 щит, 2 амулет; q - качество */
+/* Собрать предмет: kind - 0 меч, 1 щит, 2 амулет; q - качество. false - он уже на сцене */
 export function showItem(view) {
   const q = state.q,
     kind = state.kind,
     c = QUALITY[q].c,
     id = q + '/' + kind;
-  if (id === view.shown) return;
-  const jump = view.shown !== '';
+  if (id === view.shown) return false;
   view.shown = id;
   view.color = new T.Color(c);
   if (view.item) {
@@ -87,9 +85,5 @@ export function showItem(view) {
       view.spinners.push([g, 'orb', (i * TAU) / ((q - 6) * 4), i % 2 ? 2.9 : 3.35]);
     }
   if (q > 7) for (let i = 0; i < Math.min(2, q - 7); i++) addRing(view, i);
-  if (jump) {
-    view.popTime = view.time;
-    view.dustUniforms.uB.value = 0;
-  }
-  if (view.calm) drawFrame(view, 0, true);
+  return true;
 }

@@ -2,6 +2,7 @@
  * Проход глубины перед основным: у героя много слоев одежды, закрытые слои после него не закрашиваются.
  */
 import { T } from '../kit/three.js';
+import { warm } from '../render/warm.js';
 
 /* Слой для этого прохода. Основной проход рисует все слои */
 const LAYER = 3;
@@ -15,6 +16,10 @@ const MATERIAL = new T.MeshBasicMaterial({
   polygonOffsetFactor: 1,
   polygonOffsetUnits: 4,
 });
+
+/* Собрать шейдеры прохода до первого кадра: для обычных деталей и для деталей со скелетом */
+export const warmDepth = stage =>
+  Promise.all([T.Mesh, T.SkinnedMesh].map(Kind => warm(stage, [MATERIAL], stage.post.target, true, false, Kind)));
 
 /* Годятся только сплошные двусторонние материалы из model/materials.js. Плащ пропускается: его двигает ветер,
    а изнанка у него отдельная, поэтому его глубина не совпала бы с основным проходом */

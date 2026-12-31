@@ -8,10 +8,14 @@ import { QUALITY } from '../../data/quality.js';
 import { RESOURCES } from '../../data/resources.js';
 import { QUEST_LEVELS } from '../../data/sources.js';
 import { addLog } from '../../log.js';
-import { branchOf, branchRank, craftXp, gainBranchXp, isRelevantLevel } from '../../rules/branches.js';
+import { BRANCH_MAX_RANK } from '../../data/branches.js';
+import { branchBonus, branchOf, countItem } from '../../rules/branches.js';
 import { craftCost, pickQuality } from '../../rules/craft.js';
-import { MOB_CHANCES, dropOdds, rollIndex } from '../../rules/drop.js';
+import { MOB_CHANCES, dropOdds, dungeonResources, rollIndex } from '../../rules/drop.js';
 import { makeItem } from '../../rules/make-item.js';
+import { craftLimit } from '../../rules/professions.js';
+import { craftedProps } from '../../rules/props.js';
+import { chosenTreatment } from '../../rules/treatments.js';
 import { answer, state } from '../../state.js';
 
 /* Только что полученные вещи: в сумке они вспыхивают */
@@ -36,15 +40,18 @@ export const LOOT = {
     const L = state.lv,
       it = makeItem('dun', randomInt(Math.max(1, L - 2), L), rollIndex(dropOdds('dun', L)));
     state.res.cry += randomInt(1, 2);
+    const got = dungeonResources(L);
+    for (const k in got) state.res[k] += got[k];
     return it;
   },
   craft() {
     const T = ITEMS[state.ci],
       p = state.prof[T.k],
-      l = Math.min(state.cl, p.lv),
-      rk = branchRank(state.ci, state.cw),
-      q = pickQuality(p.lv, rk),
-      c = craftCost(T.k, l, q, rk),
+      l = Math.min(state.cl, craftLimit(p)),
+      b = branchOf(T, state.cw),
+      bonus = branchBonus(T.k, b),
+      q = pickQuality(p.lv, state.br[T.k][b]),
+      c = craftCost(T.k, l, q, bonus.res),
       no = RESOURCES.filter(([k]) => c[k] > state.res[k]);
     if (no.length)
       return {
@@ -52,9 +59,12 @@ export const LOOT = {
       };
     for (const k in c) state.res[k] -= c[k];
     const it = makeItem('craft', l, q, state.ci, state.cw);
-    if (rk > 5) it.r = randomInt(95, 110) / 100;
-    if (isRelevantLevel(l, p)) gainBranchXp(T.k, branchOf(T, state.cw), craftXp(l, it.q));
-    if (p.lv < p.cap) p.lv++;
+    it.r = randomInt(...bonus.spread) / 100;
+    const tr = chosenTreatment(T.k, b);
+    if (tr !== undefined) it.tr = tr;
+    if (state.br[T.k][b] >= BRANCH_MAX_RANK) it.tc = 1;
+    it.p = craftedProps(it);
+    countItem(it);
     return it;
   },
   hard() {

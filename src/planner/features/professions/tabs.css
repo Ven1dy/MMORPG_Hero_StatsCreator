@@ -1,0 +1,99 @@
+/* Профессии: три мастерские */
+
+.pf-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 26px;
+}
+
+.pf-tab {
+  position: relative;
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: center;
+  min-height: 118px;
+  padding: 10px 18px 10px 12px;
+  text-align: left;
+  border-radius: 12px;
+  border: 2px solid #3f5f66;
+  background:
+    radial-gradient(120px 100px at 58px 60%, color-mix(in srgb, var(--c) 40%, transparent), transparent),
+    linear-gradient(180deg, #1c3a42, #0c1a1e);
+  box-shadow: inset 0 1px 0 #a9dbe040, 0 8px 18px #000a;
+  transition: border-color 0.2s, box-shadow 0.2s, filter 0.15s;
+}
+
+.pf-tab:hover {
+  filter: brightness(1.15);
+}
+
+.pf-tab[aria-pressed=true] {
+  border-color: var(--c);
+  box-shadow:
+    inset 0 1px 0 #fff6,
+    0 0 0 1px color-mix(in srgb, var(--c) 40%, #000),
+    0 0 34px color-mix(in srgb, var(--c) 45%, transparent),
+    0 8px 18px #000a;
+}
+
+.pf-tab-art .pi {
+  width: 92px;
+  height: 92px;
+  filter: drop-shadow(0 6px 8px #000b);
+}
+
+.pf-tab-text > * {
+  display: block;
+}
+
+.pf-tab-text small,
+.pf-tab-lv small {
+  font-size: 15px;
+  color: var(--mute);
+}
+
+.pf-tab-text b {
+  font: 400 30px/1.1 Forum, "Palatino Linotype", serif;
+}
+
+.pf-tab-text em {
+  font-style: normal;
+  font-weight: 700;
+  color: var(--c);
+}
+
+.pf-tab-lv {
+  font: 400 42px/1 Forum, "Palatino Linotype", serif;
+  text-align: center;
+}
+
+.pf-tab-lv small {
+  display: block;
+  font-family: "Alegreya Sans", sans-serif;
+}
+
+@media (max-width: 860px) {
+  .pf-tab {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 2px;
+    padding: 8px 4px;
+    text-align: center;
+  }
+  .pf-tab-art .pi {
+    width: 58px;
+    height: 58px;
+  }
+  .pf-tab-text b {
+    font-size: 21px;
+  }
+  .pf-tab-text small,
+  .pf-tab-lv small {
+    display: none;
+  }
+  .pf-tab-lv {
+    font-size: 26px;
+  }
+}

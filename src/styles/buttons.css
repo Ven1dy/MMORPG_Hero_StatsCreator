@@ -4,8 +4,10 @@
 .srcs button,
 .pick button,
 .wt button,
-.chips button,
-.br button {
+.pf-heads button,
+.pf-choice button,
+.pf-chips button,
+.pf-kinds button {
   border-radius: 7px;
   border: 1px solid #0a1518;
   background: linear-gradient(180deg, #38646e, #1f434c 48%, #163239 52%, #1c3e46);
@@ -32,8 +34,10 @@
 .srcs button:hover,
 .pick button:hover,
 .wt button:hover,
-.chips button:hover,
-.br button:hover:not(:disabled) {
+.pf-heads button:hover,
+.pf-choice button:hover:not(:disabled),
+.pf-chips button:hover:not(:disabled),
+.pf-kinds button:hover {
   filter: brightness(1.25);
 }
 
@@ -44,7 +48,7 @@
 }
 
 .btn:disabled,
-.br button:disabled {
+.pf-choice button:disabled {
   opacity: 0.5;
   filter: saturate(0.4);
 }

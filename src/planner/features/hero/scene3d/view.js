@@ -43,6 +43,8 @@ export function makeView(renderer) {
     hotLight: new T.PointLight('#fff', 3, 14, 1.4),
     /* что показано и когда появилось */
     shown: '',
+    /* номер смены предмета */ turn: 0,
+    /* браузер отобрал WebGL */ dead: false,
     popTime: -9,
     time: 0,
     power: 0.6,

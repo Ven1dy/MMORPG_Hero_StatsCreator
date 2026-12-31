@@ -9,6 +9,7 @@ import { resumeLoop } from '../loop.js';
 import { bootPhotoStage, loadSprites } from '../photo-stage.js';
 import { $ } from '../../../../core/dom.js';
 import { loadThree } from '../../../../core/three.js';
+import { warmCanvas } from '../../../../core/webgl.js';
 import { duel } from '../../../state.js';
 import { fighterVisual } from '../../../ui/look.js';
 
@@ -51,9 +52,11 @@ export async function bootLive() {
   live.fail = fail;
   loadSprites();
   try {
+    const canvas = document.createElement('canvas'),
+      ready = warmCanvas(canvas);
     await loadThree();
-    const { createArena } = await import('../../../../stage3d/arena/index.js'),
-      canvas = document.createElement('canvas');
+    const { createArena } = await import('../../../../stage3d/arena/index.js');
+    await ready;
     canvas.id = 'dgl';
     canvas.setAttribute('aria-hidden', 'true');
     $('dview').prepend(canvas);

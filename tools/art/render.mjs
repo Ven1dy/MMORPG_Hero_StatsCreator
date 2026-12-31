@@ -1,6 +1,6 @@
 /**
  * Рисунки вещей и портреты из 3D-моделей: node tools/art/render.mjs [виды через запятую] [качества через запятую]
- * Виды: имена рисунков, cards - карточки оружия и крыльев, portraits - герои. Без аргументов снимается все.
+ * Виды: имена рисунков, cards - карточки оружия и крыльев, portraits - герои, workshops - мастерские. Без аргументов снимается все.
  * Нужны Chrome и запущенный npm start. Адрес сервера можно сменить: SITE=http://localhost:5190
  * Лист проб вместо файлов: SHEET=путь.png, одна вещь со всех сторон: YAW=0,90,180,270, размер клетки: CELL=300
  */
@@ -21,7 +21,7 @@ const save = async (name, code) => {
 };
 try {
   await page.ready('window.forgeReady');
-  const kinds = process.argv[2]?.split(',') ?? [...(await page.run('KINDS')), 'cards', 'portraits'];
+  const kinds = process.argv[2]?.split(',') ?? [...(await page.run('KINDS')), 'cards', 'portraits', 'workshops'];
   const qs = process.argv[3]?.split(',').map(Number) ?? [...Array(11).keys()];
   if (SHEET) await save(SHEET, `sheet(${JSON.stringify(kinds)},${JSON.stringify(qs)},${CELL},${YAW ? `[${YAW}]` : null})`);
   else
@@ -32,6 +32,9 @@ try {
       } else if (kind === 'portraits') {
         for (const c of 'wam')
           for (let i = 0; i < 5; i++) await save(`hero/${c}${i + 1}`, `portrait('${c}',${i})`);
+      } else if (kind === 'workshops') {
+        for (let k = 0; k < 3; k++)
+          for (let i = 0; i < 5; i++) await save(`workshop/${k}-${i}`, `workshop(${k},${i})`);
       } else for (const q of qs) await save(`gear/icon/${kind}-${q}`, `forge('${kind}',${q})`);
     }
 } finally {

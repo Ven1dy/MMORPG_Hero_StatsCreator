@@ -1,0 +1,90 @@
+/* Профессии: полоса пути 1-50, звания и камни редкостей */
+
+.pf-track {
+  position: relative;
+  margin: 24px 18px 0;
+}
+
+.pf-track .xp {
+  margin: 4px 0;
+}
+
+.pf-titles,
+.pf-gems {
+  position: relative;
+  height: 26px;
+}
+
+.pf-gems {
+  height: 58px;
+}
+
+.pf-titles span,
+.pf-gems span {
+  position: absolute;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  color: var(--mute);
+  opacity: 0.65;
+}
+
+.pf-titles [data-first] {
+  transform: none;
+}
+
+.pf-titles span:last-child {
+  transform: translateX(-100%);
+}
+
+.pf-titles .on,
+.pf-gems .on {
+  color: #fff;
+  opacity: 1;
+}
+
+.pf-titles .now {
+  color: var(--craft);
+  font-weight: 800;
+}
+
+.pf-gems span {
+  text-align: center;
+  filter: saturate(0.35);
+}
+
+.pf-gems .on {
+  filter: none;
+}
+
+.pf-gems i {
+  display: flex;
+  justify-content: center;
+}
+
+.pf-gems span:last-child {
+  transform: translateX(-100%);
+  text-align: right;
+}
+
+.pf-gems svg {
+  display: block;
+  width: 34px;
+  height: 34px;
+}
+
+.pf-gems small {
+  font-size: 15px;
+}
+
+@media (max-width: 860px) {
+  .pf-titles span:not(.now) {
+    display: none;
+  }
+  .pf-gems svg {
+    width: 26px;
+    height: 26px;
+  }
+  .pf-gems svg + svg {
+    margin-left: -16px;
+  }
+}

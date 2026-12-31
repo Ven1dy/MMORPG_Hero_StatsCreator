@@ -34,7 +34,7 @@ i.ra {
 #srcinfo i,
 .ban i,
 .pcard header > i,
-.chips i {
+.pf-choice i {
   filter: url(#emb);
 }
 

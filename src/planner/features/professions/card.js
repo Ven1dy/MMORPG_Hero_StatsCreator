@@ -1,52 +1,74 @@
 /**
- * Карточка профессии: уровень, кап, возврат очков.
+ * Карточка ремесла: шедевр на следующую ступень и возврат очков.
  */
-import { $ } from '../../../core/dom.js';
 import { plural } from '../../../core/text.js';
+import { BRANCHES } from '../../data/branches.js';
 import { UNLOCK_LEVEL } from '../../data/craft-costs.js';
-import { CAP_COST, PROFESSIONS } from '../../data/professions.js';
+import { ITEMS } from '../../data/items.js';
+import { CRAFTS } from '../../data/professions.js';
 import { QUALITY } from '../../data/quality.js';
-import { branchList, perkList, rarityList } from './branches.js';
+import {
+  branchKinds,
+  hasMasterpiece,
+  masterpieceBlocks,
+  masterpieceCost,
+  masterpieceKind,
+  nextMasterpiece,
+  stepPoints,
+} from '../../rules/masterpiece.js';
+import { titleOf } from '../../rules/professions.js';
+import { costText } from '../../rules/trade.js';
 import { answer, state } from '../../state.js';
+import { itemIcon } from '../../ui/icon.js';
 
-/* Карточка выбранной профессии */
-export function renderProfessionCard(left) {
-  const i = state.ps,
-    p = PROFESSIONS[i],
-    s = state.prof[i],
-    st = (s.cap - 10) / 10,
-    need = CAP_COST[st],
-    rs = answer('resp');
-  const canBack = s.cap > 10 && (rs === 0 || state.res.gold >= 500);
-  const craft = p.k !== undefined;
-  $('pcard').innerHTML = `<header style="--c:${p.c}">
+/* Что даст ступень: звание и редкости */
+const stepGain = m => {
+  const open = QUALITY.filter((_, q) => UNLOCK_LEVEL[q] > m.from && UNLOCK_LEVEL[q] <= m.to).map(x => x.n),
+    title = titleOf(m.to);
+  return [title !== titleOf(m.from) ? `звание "${title.n}"` : '', open.length ? `${open.length > 1 ? 'редкости' : 'редкость'} ${open.join(', ')}` : '']
+    .filter(Boolean)
+    .join(', ');
+};
+
+/* Выбор вида вещи и ее цена. Для ступени со старым шедевром не нужны */
+const pieceBlock = (k, i, m) =>
+  hasMasterpiece(k, m)
+    ? '<p>Шедевр этой ступени уже на витрине, нужны только очки.</p>'
+    : `<div class="pf-kinds">
+      ${branchKinds(k, i)
+        .map(
+          t =>
+            `<button data-ci="${t}" aria-pressed="${t === masterpieceKind(k, i)}" aria-label="${ITEMS[t].n}" title="${ITEMS[t].n}">${itemIcon(ITEMS[t], m.q)}</button>`,
+        )
+        .join('')}
+    </div>
+    <p>Шедевр: ${ITEMS[masterpieceKind(k, i)].n.toLowerCase()}, ${QUALITY[m.q].n}, ${m.l} уровень. Ветка "${BRANCHES[k][i]}".<br>Цена: ${costText(masterpieceCost(k, i))}.</p>`;
+
+const stepBlock = (k, i, m) => {
+  const need = stepPoints(m),
+    blocks = masterpieceBlocks(k, i);
+  return `<p>Уровень ${m.to} дает: ${stepGain(m)}.</p>
+    ${pieceBlock(k, i, m)}
+    ${blocks.length ? `<ul class="pf-blocks">${blocks.map(b => `<li>${b}</li>`).join('')}</ul>` : ''}
+    <div class="pbtn">
+      <button class="btn main" data-mp="${i}" ${blocks.length ? 'disabled' : ''}>${hasMasterpiece(k, m) ? 'Вернуть' : 'Создать шедевр:'} уровень ${m.to}${need ? ` за ${need} ${plural(need, 'очко', 'очка', 'очков')}` : ', без очков'}</button>`;
+};
+
+/* Карточка выбранного ремесла */
+export const craftCard = () => {
+  const k = state.ps,
+    p = CRAFTS[k],
+    s = state.prof[k],
+    m = nextMasterpiece(k),
+    paid = answer('resp') === 1,
+    canBack = s.lv > 10 && (!paid || state.res.gold >= 500);
+  return `<header style="--c:${p.c}">
       <i class="ra ra-${p.i}"></i>
       <div>
         <h3>${p.n}: ${s.lv} уровень</h3>
         <p class="small">${p.d}</p>
       </div>
     </header>
-    <div class="xp" style="--c:${p.c}">
-      <span style="width:${s.lv * 2}%"></span><em style="width:${100 - s.cap * 2}%"></em>
-    </div>
-    <p>
-      ${
-        s.lv >= s.cap
-          ? s.cap < 50
-            ? `Кап ${s.cap}: опыт не идет, нужно ${need} очков.${
-                p.k !== undefined
-                  ? ` Кап ${s.cap + 10} открывает ${QUALITY.filter(
-                      (_, q) => UNLOCK_LEVEL[q] > s.cap && UNLOCK_LEVEL[q] <= s.cap + 10,
-                    )
-                      .map(x => x.n)
-                      .join(', ')}${s.cap >= 20 ? ' при нужном ранге ветки' : ''}.`
-                  : ''
-              }`
-            : 'Вершина профессии.'
-          : `Кап ${s.cap}, осталось ${s.cap - s.lv} ${plural(s.cap - s.lv, 'уровень', 'уровня', 'уровней')}.`
-      }
-    </p>
-    <div class="pbtn">
-      <button class="btn" data-up="1" ${s.lv >= s.cap ? 'disabled' : ''}>+1 уровень</button><button class="btn" data-up="9" ${s.lv >= s.cap ? 'disabled' : ''}>Качать до капа</button>${s.cap < 50 ? `<button class="btn main" data-cap="1" ${left < need ? 'disabled' : ''}>${left < need ? `Нужно ${need}, есть ${left}` : `Кап ${s.cap + 10} за ${need} ${plural(need, 'очко', 'очка', 'очков')}`}</button>` : ''}${`<button class="btn" data-back="1" ${canBack ? '' : 'disabled'}>Вернуть очки${rs === 1 ? ': 500 золота' : ''}</button>`}
-    </div>${craft ? branchList(p) + perkList(p) + rarityList(p, s) : ''}`;
-}
+    ${m ? stepBlock(k, state.bs[k], m) : '<p>Вершина ремесла: все шедевры созданы.</p><div class="pbtn">'}<button class="btn" data-back="1" ${canBack ? '' : 'disabled'}>Вернуть очки${paid ? ': 500 золота' : ''}</button>
+    </div>`;
+};

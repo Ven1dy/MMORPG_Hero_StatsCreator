@@ -5,9 +5,10 @@ import { $ } from '../../../core/dom.js';
 import { ITEMS } from '../../data/items.js';
 import { QUALITY } from '../../data/quality.js';
 import { RESOURCES } from '../../data/resources.js';
-import { branchRank } from '../../rules/branches.js';
+import { branchBonus, branchOf, branchRank } from '../../rules/branches.js';
 import { craftCost, pickQuality } from '../../rules/craft.js';
 import { dropOdds } from '../../rules/drop.js';
+import { craftLimit } from '../../rules/professions.js';
 import { state } from '../../state.js';
 
 /* Цена крафта и сколько ресурсов есть */
@@ -16,10 +17,11 @@ export const renderCraftPrice = () => {
     p = state.prof[T.k],
     rk = branchRank(state.ci, state.cw),
     q = pickQuality(p.lv, rk),
-    c = craftCost(T.k, Math.min(state.cl, p.lv), q, rk);
+    { res } = branchBonus(T.k, branchOf(T, state.cw)),
+    c = craftCost(T.k, Math.min(state.cl, craftLimit(p)), q, res);
   $('chance').className = 'odds chance need';
   $('chance').innerHTML =
-    `<b>Цена ${QUALITY[q].n}: есть и нужно${rk ? `. Ветка: золото${rk > 2 ? ' и ресурсы' : ''} -5%` : ''}</b>` +
+    `<b>Цена ${QUALITY[q].n}: есть и нужно${res < 1 ? '. Ветка: ресурсы -5%' : ''}</b>` +
     RESOURCES.filter(([k]) => c[k])
       .map(
         ([

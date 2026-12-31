@@ -1,0 +1,148 @@
+/* Профессии: 3D-мастерская ремесла и кнопки званий */
+
+.pf-room {
+  position: relative;
+  height: clamp(270px, 30vw, 440px);
+  margin-top: 16px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 2px solid color-mix(in srgb, var(--craft) 55%, #2a3c40);
+  background: #0a1114;
+  box-shadow:
+    0 0 40px color-mix(in srgb, var(--craft) 22%, transparent),
+    0 12px 26px #000b;
+}
+
+.pf-room img,
+.pf-room canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pf-room canvas {
+  opacity: 0;
+  transition: opacity 0.6s;
+}
+
+.pf-room.on canvas {
+  opacity: 1;
+}
+
+.pf-room::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(0deg, #050a0cd9, #050a0c66 74px, transparent 130px);
+  box-shadow: inset 0 0 60px #000a;
+}
+
+/* новое звание */
+.pf-room.rise {
+  animation: pf-title-flash 1.8s ease-out;
+}
+
+@keyframes pf-title-flash {
+  0% {
+    border-color: #fff;
+    box-shadow: 0 0 0 0 var(--craft), 0 0 120px 30px var(--craft);
+    filter: brightness(2.2) saturate(1.3);
+  }
+}
+
+.pf-room-cap {
+  position: absolute;
+  z-index: 1;
+  left: 20px;
+  right: 20px;
+  bottom: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 14px;
+  text-shadow: 0 2px 6px #000;
+  pointer-events: none;
+}
+
+.pf-room-cap b {
+  font: 400 30px/1.1 Forum, "Palatino Linotype", serif;
+}
+
+.pf-room-cap em {
+  font-style: normal;
+  font-weight: 700;
+  font-size: 19px;
+  color: var(--craft);
+}
+
+.pf-room-cap span {
+  margin-left: auto;
+  font-size: 16px;
+}
+
+.pf-room-steps {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.pf-room-step {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 6px;
+  font-size: 17px;
+  font-weight: 700;
+  border-radius: 8px;
+  border: 1px solid #4f7078;
+  background: linear-gradient(180deg, #21424b, #10242a);
+  transition: border-color 0.2s, filter 0.15s;
+}
+
+.pf-room-step small {
+  font-weight: 400;
+  font-size: 15px;
+  color: var(--mute);
+}
+
+.pf-room-step:hover {
+  filter: brightness(1.15);
+}
+
+.pf-room-step.ahead {
+  border-style: dashed;
+}
+
+.pf-room-step[aria-pressed=true] {
+  border-color: var(--craft);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--craft) 38%, #16292e), #10242a);
+}
+
+@media (max-width: 860px) {
+  .pf-room-cap span {
+    margin-left: 0;
+    width: 100%;
+    font-size: 15px;
+  }
+  .pf-room-steps {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .pf-room-step {
+    grid-column: span 2;
+    flex-wrap: wrap;
+    align-content: center;
+    gap: 0 6px;
+    line-height: 1.2;
+    padding: 6px 4px;
+    font-size: 16px;
+  }
+  .pf-room-step:nth-child(n + 4) {
+    grid-column: span 3;
+  }
+}

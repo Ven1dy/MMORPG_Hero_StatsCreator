@@ -44,18 +44,8 @@ export function onPlannerClick(e) {
   if (f && document.activeElement !== f) f.focus({ preventScroll: true });
 }
 
-/* Узлы колеса - не настоящие кнопки, Enter и пробел нажимают их вручную */
-export function onPlannerKey(e) {
-  const g = e.target.closest?.('g[role=button]');
-  if (g && (e.key === 'Enter' || e.key === ' ')) {
-    e.preventDefault();
-    g.dispatchEvent(new MouseEvent('click', { bubbles: true }));
-  }
-}
-
 export function bindPlanner() {
   document.addEventListener('click', onPlannerClick);
-  document.addEventListener('keydown', onPlannerKey);
   bindRoad();
   bindSimulator();
   bindQuestions();
