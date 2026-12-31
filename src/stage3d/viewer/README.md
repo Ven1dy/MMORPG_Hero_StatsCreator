@@ -37,5 +37,5 @@
 
 ## Нужна для
 
-[Окно вещи в 3D](../../item3d/README.md)
+[Окно вещи в 3D](../../item3d/README.md), [Раздел «Источники»](../../planner/features/sources/README.md)
 <!-- index:end -->

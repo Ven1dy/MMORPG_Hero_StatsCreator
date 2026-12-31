@@ -3,11 +3,11 @@
  */
 import { dice } from './pet-mesh.js';
 
-/* Клинья по куску шкуры base из pet-mesh.js.
+/* Клинья по куску шкуры base из pet-mesh.js. Генератор: останавливается каждые 400 точек, готовые клинья - итог последнего шага.
    len(p, n) - длина пряди в точке, 0 - прядей нет; flow(p, n) - куда лежит шерсть;
    gap - шаг в долях длины, lift - насколько прядь отстает от тела (число или функция), wide - полуширина в долях длины,
    root и tip - яркость корня и кончика, bulge - высота гребня, blunt - тупой конец у пера и чешуи */
-export function strands(base, { len, flow, gap = 0.5, lift = 0.2, wide = 0.2, root = 0.68, tip = 1.25, bulge = 0.1, blunt = 0, seed = 1, wild = 0.45 }) {
+export function* strandSteps(base, { len, flow, gap = 0.5, lift = 0.2, wide = 0.2, root = 0.68, tip = 1.25, bulge = 0.1, blunt = 0, seed = 1, wild = 0.45 }) {
   const { pos, nor, col, skin } = base,
     n = pos.length / 3,
     roll = dice(seed),
@@ -29,6 +29,7 @@ export function strands(base, { len, flow, gap = 0.5, lift = 0.2, wide = 0.2, ro
     return true;
   };
   for (let s = 0, i = 0; s < n; s++, i = (i + jump) % n) {
+    if (s % 400 === 399) yield;
     const p = [pos[i * 3], pos[i * 3 + 1], pos[i * 3 + 2]],
       m = [nor[i * 3], nor[i * 3 + 1], nor[i * 3 + 2]],
       size = len(p, m);
@@ -72,6 +73,14 @@ export function strands(base, { len, flow, gap = 0.5, lift = 0.2, wide = 0.2, ro
     }
   }
   return out;
+}
+
+/* Все клинья сразу, без остановок */
+export function strands(base, look) {
+  const work = strandSteps(base, look);
+  let step = work.next();
+  while (!step.done) step = work.next();
+  return step.value;
 }
 
 /* Убрать пряди там, где лежит снаряжение: keep(точка корня) -> оставить ли */

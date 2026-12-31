@@ -1,6 +1,7 @@
 /**
- * Что снимать: вещь по имени рисунка, карточка крупно, портрет героя, мастерская, лист проб.
+ * Что снимать: вещь по имени рисунка, карточка крупно, портрет героя, мастерская, мировой босс, лист проб.
  */
+import { boss } from './bosses.js';
 import { face, portrait } from './portraits.js';
 import { shoot } from './shoot.js';
 import { SUITS, suitPiece } from './suit.js';
@@ -58,6 +59,7 @@ window.card = async (kind, i) => {
 window.portrait = portrait;
 window.face = face;
 window.workshop = workshop;
+window.boss = boss;
 window.KINDS = [...Object.keys(MODELS), ...SUITS, 'wings', ...[0, 1, 2, 3, 4].map(i => 'wings' + i), 'w-weapon', 'a-weapon', 'm-weapon'];
 
 /* Лист проб: виды по строкам, по столбцам качества или повороты yaws в градусах */
