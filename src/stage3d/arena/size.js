@@ -3,6 +3,9 @@
  */
 import { DETAIL } from '../render/size.js';
 
+/* Сглаживание краев по ступени эффектов: на встроенной видеокарте четыре пробы вместо двух стоят 2 мс кадра */
+const SAMPLES = [2, 2, 4];
+
 /* Предел точек экрана на точку страницы по ступеням: на плотном экране последняя ступень не дороже, чем на обычном */
 const DENSE = [1.5, 1.25, 1, 0.7];
 
@@ -10,7 +13,8 @@ const DENSE = [1.5, 1.25, 1, 0.7];
 export function fitArena(stage) {
   const { width, height } = stage.host.getBoundingClientRect();
   if (width < 2 || height < 2) return false;
-  const [detail, samples] = DETAIL[stage.detail],
+  const [detail, best] = DETAIL[stage.detail],
+    samples = Math.min(best, SAMPLES[stage.effects]),
     d = Math.min((devicePixelRatio || 1) * detail, DENSE[stage.detail]),
     w = Math.round(width * d),
     h = Math.round(height * d),

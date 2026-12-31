@@ -43,8 +43,8 @@ export function placeCamera(stage, c, dt) {
     Math.cos(angle) * far,
   );
   stage.camera.lookAt(v.x + Math.sin(n * 0.91) * s * 0.5, middle, 0);
-  stage.scene.fog.near = far + 5;
-  stage.scene.fog.far = far + 32;
+  stage.scene.fog.near = far + stage.fogAt[0];
+  stage.scene.fog.far = far + stage.fogAt[1];
   stage.camera.far = far + 50;
   stage.camera.near = clamp(far - 9, 0.5, 20);
   stage.camera.updateProjectionMatrix();

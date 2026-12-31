@@ -1,40 +1,19 @@
 /**
  * Боец на арене: сборка модели, превращение в подвижную, оружие, щит и крылья.
  */
-import { markSolid } from './depth.js';
+import { castFigure } from './casters.js';
+import { isSolid } from './depth.js';
+import { PART_NAMES, buildParts } from './parts.js';
 import { addGlow } from '../kit/glow.js';
 import { addMesh } from '../kit/shapes.js';
 import { T } from '../kit/three.js';
 import { dispose } from '../kit/dispose.js';
-import { suitArms } from '../hero/hold-weapon.js';
 import { buildHero } from '../model/index.js';
 import { revealUniforms } from '../model/materials.js';
 import { rigHero } from '../motion/index.js';
+import { breather } from '../render/breather.js';
 import { compileAhead, uploadTextures } from '../render/compile.js';
-import { castShadows, skipShadow } from '../render/shadow.js';
-import { buildWeapon } from '../weapons/index.js';
-import { buildShield } from '../weapons/shield.js';
-import { buildWings } from '../wings/index.js';
-
-/* Часть -> постройка по ее описанию */
-const PARTS = {
-  weapon: (stage, x, cls) => {
-    const g = buildWeapon(stage.uniforms, cls, x.i, x.c, x.q);
-    suitArms(g);
-    return g;
-  },
-  shield(stage, x) {
-    const g = buildShield(x.c, x.q);
-    suitArms(g);
-    return g;
-  },
-  wings(stage, x) {
-    const g = buildWings(stage.uniforms, x.k, x.q);
-    g.position.set(0, 2.95, -0.5);
-    skipShadow(g);
-    return g;
-  },
-};
+import { castShadows } from '../render/shadow.js';
 
 /* Место бойца: root ставится в точку боя, mark - круг цвета бойца под ногами */
 export function makeSlot(stage, i) {
@@ -45,7 +24,7 @@ export function makeSlot(stage, i) {
       root,
       [0, 0.015, 0],
     ),
-    halo = addGlow('#fff', 3, 0.1, [0, 0.1, 0], root);
+    halo = addGlow('#fff', 2.6, 0.035, [0, 0.1, 0], root);
   stage.scene.add(root);
   root.visible = false;
   return { stage, i, root, mark, halo, figure: null, rig: null, look: null, want: null, parts: {}, keys: {} };
@@ -58,9 +37,6 @@ function calmMetal(g) {
   done.forEach(m => (m.envMapIntensity *= 0.72));
 }
 
-const buildParts = (stage, look, names) =>
-  Object.fromEntries(names.map(k => [k, look[k] ? PARTS[k](stage, look[k], look.cls) : null]));
-
 /* Отдать части ригу и вспомнить, что надето. Крылья отдаются только новые: rig.wear сдвигает их место к суставу груди */
 function wearParts(s, parts, look) {
   Object.assign(s.parts, parts);
@@ -70,7 +46,7 @@ function wearParts(s, parts, look) {
 
 const keysOf = look => ({
   body: JSON.stringify([look.cls, look.armor]),
-  ...Object.fromEntries(Object.keys(PARTS).map(k => [k, JSON.stringify([look.cls, look[k]])])),
+  ...Object.fromEntries(PART_NAMES.map(k => [k, JSON.stringify([look.cls, look[k]])])),
 });
 
 /* Заказать облик. Герой другого класса убирается сразу: его движения бойцу уже не подходят */
@@ -84,7 +60,7 @@ export function wantLook(s, look) {
 export async function dressFighter(s) {
   const { stage, want: look } = s,
     keys = keysOf(look),
-    names = Object.keys(PARTS).filter(k => keys[k] !== s.keys[k]);
+    names = PART_NAMES.filter(k => keys[k] !== s.keys[k]);
   if (stage.dead) return;
   try {
     if (keys.body !== s.keys.body || !s.rig) await newBody(s, look);
@@ -115,13 +91,14 @@ async function newBody(s, look) {
     figure = await buildHero({ cls: look.cls, gear: look.armor, u, uniforms: stage.uniforms, gone });
   if (gone()) return dispose(figure);
   castShadows(figure);
-  markSolid(figure);
   calmMetal(figure);
   const next = { rig: rigHero(figure, look.cls), parts: {} };
-  wearParts(next, buildParts(stage, look, Object.keys(PARTS)), look);
+  wearParts(next, buildParts(stage, look, PART_NAMES), look);
   figure.userData.u = u;
   await compileAhead(stage, figure);
   await uploadTextures(stage, figure);
+  /* Слепки добавляются после сборки шейдеров: сами они на экран не выводятся */
+  await castFigure(figure, isSolid, breather());
   if (gone()) return clear({ ...next, figure });
   clear(s);
   Object.assign(s, next, { figure });

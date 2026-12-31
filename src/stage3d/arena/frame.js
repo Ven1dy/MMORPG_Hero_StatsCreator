@@ -4,6 +4,8 @@
 import { graphics } from '../../core/graphics.js';
 import { placeCamera } from './camera.js';
 import { drawDepth } from './depth.js';
+import { drawFireShadow } from './fire-shadow.js';
+import { updateFloor } from './floor.js';
 import { aimLight } from './lights.js';
 import { fitArena } from './size.js';
 import { applyBloom } from '../render/bloom.js';
@@ -38,7 +40,7 @@ export function drawArena(stage, view, dt) {
   /* В спокойном режиме зал, крылья и огонь стоят */
   if (!stage.calm) stage.time += dt;
   stage.uniforms.t.value = stage.time;
-  stage.ticks.forEach(f => f(stage.time));
+  stage.room?.ticks.forEach(f => f(stage.time));
   stage.slots.forEach((s, i) => {
     const { x, turn, pose } = view.fighters[i];
     s.root.position.x = x;
@@ -51,7 +53,9 @@ export function drawArena(stage, view, dt) {
   stage.fx.update({ time: view.time, dt, log: view.log, shots: view.shots, actors: actorsOf(stage, view), calm: stage.calm });
   placeCamera(stage, view.camera, dt);
   aimLight(stage);
+  updateFloor(stage);
   const r = stage.renderer;
+  if (stage.fire) drawFireShadow(stage);
   r.setRenderTarget(stage.post.target);
   r.clear();
   drawDepth(stage);
