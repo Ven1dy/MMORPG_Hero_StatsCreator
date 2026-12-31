@@ -85,4 +85,5 @@
 | [planner/progress.test.js](planner/progress.test.js) | Профессии и ветки ремесла: очки, ранги, развилки и лимит. Надевание вещей: места и сумка. | 122 |
 | [planner/treatments.test.js](planner/treatments.test.js) | Заточка, подкладка, камни и именные приемы: заменяют свойство и не меняют силу вещи. | 96 |
 | [planner/workshop.test.js](planner/workshop.test.js) | 3D-мастерская: звание по уровню, шедевры на стене, вещь на рабочем месте, наличие снимков и рисунков. | 71 |
+| [viewer/fit.test.js](viewer/fit.test.js) | Просмотр 3D-модели: помост под модель и камера, с которой она видна целиком. | 34 |
 <!-- index:end -->
