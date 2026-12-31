@@ -8,8 +8,10 @@ import { forgetSuits } from './materials.js';
 import { mergeByMaterial } from './merge.js';
 import { settleGroup } from './proportion.js';
 import { bakeShade } from './shade.js';
+import { mapsReady } from './textures.js';
 import { setLayer } from '../kit/dispose.js';
 import { T } from '../kit/three.js';
+import { breather } from '../render/breather.js';
 
 /* Доспех грузится, только когда герой этого класса на сцене */
 const ARMOR = {
@@ -18,20 +20,28 @@ const ARMOR = {
   m: () => import('./mage/index.js').then(m => m.buildMage),
 };
 
-/* Отдать управление браузеру, чтобы сборка не держала кадр */
-const pause = () => new Promise(r => setTimeout(r, 0));
+/* Выполнить постройку по шагам: steps - генератор, rest - пауза между шагами. Возвращает его итог */
+async function finish(steps, rest) {
+  for (;;) {
+    const { done, value } = steps.next();
+    if (done) return value;
+    await rest();
+  }
+}
 
 /* cls - класс, gear - вещи по слотам { q, accent }, u - величины проявления, uniforms - { t, px } сцены,
    renderer - для затенения щелей, gone() - сборку уже сменила другая. Рюкзак доспех кладет в группу с именем back */
 export async function buildHero({ cls, gear, u, uniforms, renderer, gone }) {
-  const armor = await ARMOR[cls]();
-  await warmBody(cls, pause);
+  const shapes = warmBody(cls),
+    pause = breather(),
+    armor = await ARMOR[cls]();
   forgetSuits(u);
   const hero = new T.Group(),
     o = { cls, gear, u, uniforms },
-    body = buildBody(o),
-    raw = armor(o),
+    raw = await finish(armor(o), pause),
     pack = raw.getObjectByName('back');
+  await shapes;
+  const body = buildBody(o);
   await pause();
   pack?.removeFromParent();
   const suitOf = settleGroup(mergeByMaterial(raw)),
@@ -48,6 +58,7 @@ export async function buildHero({ cls, gear, u, uniforms, renderer, gone }) {
   hero.userData.tick = raw.userData.tick || [];
   setLayer(hero, 1);
   await pause();
+  await mapsReady();
   if (renderer) await bakeShade(renderer, hero, gone);
   return hero;
 }

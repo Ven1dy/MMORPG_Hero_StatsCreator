@@ -49,6 +49,7 @@ export const snapHero = (stage, z, yaw = 0, { w: wide, h: high, tall, y } = AREN
   enqueue(
     stage,
     async () => {
+      stage.photo = true;
       showLook(stage, { ...z, pet: null, mount: null, spirit: null });
       for (let i = 0; i < 200 && !stage.failed && !isReady(stage, z); i++) await new Promise(r => setTimeout(r, 60));
       if (!stage.figure || stage.dead) return null;

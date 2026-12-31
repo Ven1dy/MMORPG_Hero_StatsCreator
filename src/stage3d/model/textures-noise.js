@@ -1,7 +1,6 @@
 /**
  * Поля высот для текстур доспеха: шум, ячейки и линии на квадрате, который повторяется без шва.
  */
-import { clamp } from '../../core/math.js';
 
 /* Сторона текстуры в точках */
 export const SIZE = 256;
@@ -12,10 +11,10 @@ export const seeded = s => () => {
   return s / 4294967296;
 };
 
-/* Поле высот: f(u, v) от 0 до 1 по обеим осям */
+/* Поле высот: f(u, v, i) от 0 до 1 по обеим осям, i - номер точки в готовых сетках */
 export function field(f) {
   const a = new Float32Array(SIZE * SIZE);
-  for (let y = 0, i = 0; y < SIZE; y++) for (let x = 0; x < SIZE; x++, i++) a[i] = f(x / SIZE, y / SIZE);
+  for (let y = 0, i = 0; y < SIZE; y++) for (let x = 0; x < SIZE; x++, i++) a[i] = f(x / SIZE, y / SIZE, i);
   return a;
 }
 
@@ -38,41 +37,9 @@ export function noise(nx, ny, seed) {
   };
 }
 
-/* Несколько октав шума, итог от 0 до 1 */
-export function cloud(n, octaves, seed) {
-  const f = Array.from({ length: octaves }, (_, k) => noise(n << k, n << k, seed + k * 17)),
-    sum = 2 - 2 ** (1 - octaves);
-  return (u, v) => f.reduce((s, g, k) => s + g(u, v) / 2 ** k, 0) / sum;
-}
-
-/* Ячейки: [расстояние до ближнего центра, до второго], в долях ячейки */
-export function cells(n, seed) {
-  const r = seeded(seed),
-    p = Float32Array.from({ length: n * n * 2 }, r),
-    out = [0, 0];
-  return (u, v) => {
-    const x = u * n,
-      y = v * n,
-      i = Math.floor(x),
-      j = Math.floor(y);
-    let a = 9,
-      b = 9;
-    for (let dy = -1; dy < 2; dy++)
-      for (let dx = -1; dx < 2; dx++) {
-        const k = (((i + dx + n) % n) + ((j + dy + n) % n) * n) * 2,
-          d = Math.hypot(i + dx + p[k] - x, j + dy + p[k + 1] - y);
-        if (d < a) ((b = a), (a = d));
-        else if (d < b) b = d;
-      }
-    out[0] = a;
-    out[1] = b;
-    return out;
-  };
-}
-
 /* Рисунок белым по черному на холсте: f(ctx, сторона). Рисуется девять раз, поэтому край сходится */
 export function drawn(f, blur = 1) {
-  const c = document.createElement('canvas');
+  const c = globalThis.document ? document.createElement('canvas') : new OffscreenCanvas(SIZE, SIZE);
   c.width = c.height = SIZE;
   const g = c.getContext('2d', { willReadFrequently: true });
   g.fillStyle = '#000';
@@ -94,19 +61,24 @@ export function drawn(f, blur = 1) {
   return a;
 }
 
+/* Байт из доли: дробная часть отбрасывается */
+const byte = x => (x < 0 ? 0 : x > 1 ? 255 : x * 255);
+
 /* Упаковать: наклон по двум осям в R и G, шероховатость в B, оттенок в A. Середина 0,5 ничего не меняет */
 export function pack(height, rough, tone, gain) {
   const N = SIZE,
-    o = new Uint8Array(N * N * 4),
-    b = x => clamp(x, 0, 1) * 255;
-  for (let y = 0, i = 0; y < N; y++)
+    o = new Uint8Array(N * N * 4);
+  for (let y = 0, i = 0; y < N; y++) {
+    const up = ((y + 1) % N) * N,
+      down = ((y + N - 1) % N) * N;
     for (let x = 0; x < N; x++, i++) {
       const dx = height[y * N + ((x + 1) % N)] - height[y * N + ((x + N - 1) % N)],
-        dy = height[((y + 1) % N) * N + x] - height[((y + N - 1) % N) * N + x];
-      o[i * 4] = b(0.5 + dx * gain);
-      o[i * 4 + 1] = b(0.5 + dy * gain);
-      o[i * 4 + 2] = b(rough(i));
-      o[i * 4 + 3] = b(tone(i));
+        dy = height[up + x] - height[down + x];
+      o[i * 4] = byte(0.5 + dx * gain);
+      o[i * 4 + 1] = byte(0.5 + dy * gain);
+      o[i * 4 + 2] = byte(rough(i));
+      o[i * 4 + 3] = byte(tone(i));
     }
+  }
   return o;
 }

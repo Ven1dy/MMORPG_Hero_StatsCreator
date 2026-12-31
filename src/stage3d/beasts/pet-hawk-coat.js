@@ -91,10 +91,12 @@ function boulder() {
 }
 
 let saved;
-export function hawkCoat() {
+/* Между частями шкуры - yield: постройку можно растянуть на несколько кадров */
+export function* hawkCoat() {
   if (saved) return saved;
-  const skin = paint(sculpt(fBody, [-0.2, 0.34, -0.26, 0.2, 1.04, 0.24], 0.032), coat, [0.8, 0, 0.7, 1], fBody),
-    small = strands(skin, {
+  const skin = paint(sculpt(fBody, [-0.2, 0.34, -0.26, 0.2, 1.04, 0.24], 0.032), coat, [0.8, 0, 0.7, 1], fBody);
+  yield;
+  const small = strands(skin, {
       len: ([x, y, z]) => (Math.abs(y - 0.855) < 0.02 || y < 0.41 ? 0 : 0.062 + step(0.75, 0.55, y) * 0.022),
       flow: ([x, y, z]) => [x * 0.6, -1, z < 0 ? -0.35 : 0.05],
       gap: 0.5,
@@ -103,10 +105,12 @@ export function hawkCoat() {
       blunt: 1,
       wild: 0.15,
       root: 0.6,
-    }),
-    skull = paint(sculpt(fHead, [-0.11, -0.08, -0.11, 0.11, 0.13, 0.15], 0.0155), face, FUR, fHead),
+    });
+  yield;
+  const skull = paint(sculpt(fHead, [-0.11, -0.08, -0.11, 0.11, 0.13, 0.15], 0.0155), face, FUR, fHead),
     crown = strands(skull, { len: ([, , z]) => (z > 0.06 ? 0 : 0.036), flow: ([x]) => [x * 3, -0.25, -1], gap: 0.45, lift: 0.16, wide: 0.32, blunt: 1, seed: 4 }),
     tail = fan(7, { at: [-0.05, 0.46, -0.16], dir: [-0.34, -1, -0.55], L: 0.36, w: 0.036 }, { at: [0.05, 0.46, -0.16], dir: [0.34, -1, -0.55], L: 0.36, w: 0.036 }, [0, 0.4, -0.9], barred(RUST, DARK, CREAM, 3), { bend: -0.05 }),
     eyes = k => pair(s => eye(fHead, [s * 0.3, 0.022, 0.14], [-s * 0.94, 0, -0.34], 0.0185, k.g > 2 ? glow(k.c, 3) : glow('#e8a010', 0.7), [s * 0.72, 0, 0.7], { c: DARK, low: 0.95, tilt: 0.5 }, 0.5));
+  yield;
   return (saved = { body: [skin, tail, pair(talon), boulder()], hair: small, head: [skull, crown, beak()], eyes, fBody, fHead });
 }

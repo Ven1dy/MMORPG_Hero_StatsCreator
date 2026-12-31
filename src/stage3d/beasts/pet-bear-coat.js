@@ -72,10 +72,12 @@ const face = ([x, y, z], [, ny]) => {
 };
 
 let saved;
-export function bearCoat() {
+/* Между частями шкуры - yield: постройку можно растянуть на несколько кадров */
+export function* bearCoat() {
   if (saved) return saved;
-  const skin = paint(sculpt(fBody, [-0.44, -0.03, -0.92, 0.44, 1.36, 0.96], 0.058), coat, p => [0.9, 0, 1, 1 - step(0.45, 0.7, p[1])], fBody),
-    hair = strands(skin, {
+  const skin = paint(sculpt(fBody, [-0.44, -0.03, -0.92, 0.44, 1.36, 0.96], 0.058), coat, p => [0.9, 0, 1, 1 - step(0.45, 0.7, p[1])], fBody);
+  yield;
+  const hair = strands(skin, {
       len: ([x, y, z], n) => {
         const collar = (y - 0.98) * 0.2 + (z - 0.58) * 0.98;
         if (y < 0.15 || Math.abs(collar) < 0.045) return 0;
@@ -86,8 +88,9 @@ export function bearCoat() {
       gap: 0.53,
       lift: ([, y]) => 0.08 + step(0.3, 0.7, y) * 0.13,
       wide: 0.23,
-    }),
-    muzzle = paint(sculpt(fHead, [-0.26, -0.25, -0.16, 0.26, 0.24, 0.47], 0.027), face, FUR, fHead),
+    });
+  yield;
+  const muzzle = paint(sculpt(fHead, [-0.26, -0.25, -0.16, 0.26, 0.24, 0.47], 0.027), face, FUR, fHead),
     cheeks = strands(muzzle, {
       len: ([x, y, z]) => (z > 0.27 || (z > 0.15 && Math.abs(x) < 0.14 && y < 0.09) ? 0 : 0.062 + step(0.16, 0.02, z) * 0.05),
       flow: ([x, y]) => [x * 3.5, y > 0.08 ? 0.05 : -0.5, -0.9],
@@ -103,5 +106,6 @@ export function bearCoat() {
       }),
     ),
     eyes = k => pair(s => eye(fHead, [s * 0.32, 0.045, 0.45], [-s * 0.68, 0, -0.73], 0.026, k.g > 2 ? glow(k.c, 3) : rgb('#6b3a14'), [s * 0.5, 0.0, 0.86], { c: BLACK, low: 1.0, tilt: 0.3 }, 0.4));
+  yield;
   return (saved = { body: [skin, claws], hair, head: [muzzle, cheeks, ears, nose([0, -0.03, 0.428], [0.047, 0.035, 0.026])], eyes, fBody });
 }

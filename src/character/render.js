@@ -2,6 +2,7 @@
  * Перерисовка вкладки: пересчет героя и вызов всех разделов.
  */
 import { CLASSES } from './data/classes.js';
+import { renderBestItem } from './features/best-item/view.js';
 import { renderBossItems } from './features/boss-items/view.js';
 import { renderBuilds } from './features/builds/view.js';
 import { renderClassCompare } from './features/class-compare/view.js';
@@ -24,6 +25,7 @@ import { recalc } from './totals.js';
 import { heroLook } from './ui/hero-look.js';
 import { refreshTips } from './ui/tip.js';
 import { $ } from '../core/dom.js';
+import { afterFrame } from '../core/tabs.js';
 
 /* Числа игры поменялись: обновить тексты и пересчитать экран */
 export function refreshCharacter() {
@@ -31,29 +33,49 @@ export function refreshCharacter() {
   renderCharacter();
 }
 
-export function renderSections() {
-  renderItemProps();
-  renderGearTable();
-  renderStatWorth();
-  renderBuilds();
-  renderWeapons();
-  renderSets();
-  renderBossItems();
-  renderCompanions();
-  renderFiveStats();
-  renderSecondaryList();
-  renderGrowth();
-  renderClassCompare();
-  renderRegen();
-}
+/* Разделы под экраном героя, по порядку на странице */
+const SECTIONS = [
+  renderItemProps,
+  renderGearTable,
+  renderStatWorth,
+  renderBestItem,
+  renderBuilds,
+  renderWeapons,
+  renderSets,
+  renderBossItems,
+  renderCompanions,
+  renderFiveStats,
+  renderSecondaryList,
+  renderGrowth,
+  renderClassCompare,
+  renderRegen,
+];
 
-export function renderCharacter() {
+export const renderSections = () => SECTIONS.forEach(f => f());
+
+/* Экран героя: снимок, слоты и панель характеристик */
+function renderScreen() {
   recalc();
   $('cimg').src = `img/hero/${CLASSES[hero.cls].looks[heroLook()]}.webp`;
   renderHeroScreen();
   renderStatsPanel();
+}
+
+export function renderCharacter() {
+  renderScreen();
   renderSections();
   updateStage();
   saveHero();
   refreshTips();
+}
+
+/* Первый показ вкладки: разделы ниже экрана героя рисуются после первого кадра, по одному */
+export async function openCharacter() {
+  renderScreen();
+  saveHero();
+  await afterFrame();
+  for (const f of SECTIONS) {
+    f();
+    await new Promise(r => setTimeout(r, 0));
+  }
 }

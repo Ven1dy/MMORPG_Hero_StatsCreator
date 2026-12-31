@@ -3,6 +3,7 @@
  */
 import { $ } from '../../../core/dom.js';
 import { arena } from './arena-state.js';
+import { drawFrame } from './draw-frame.js';
 import { drawStill } from './draw-still.js';
 
 /* Перо холста арены */
@@ -19,7 +20,9 @@ export function resizeArena() {
   canvas.width = arena.width * d;
   canvas.height = arena.height * d;
   pen.setTransform(d, 0, 0, d, 0, 0);
-  drawStill();
+  /* Новый размер стирает холст: на паузе и после боя кадр рисуется снова */
+  if (arena.fighters) drawFrame(0);
+  else drawStill();
 }
 
 export function bindCanvas() {

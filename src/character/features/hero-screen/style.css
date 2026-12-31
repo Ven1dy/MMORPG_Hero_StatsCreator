@@ -14,7 +14,7 @@
   height: 100%;
   z-index: -1;
   opacity: 0;
-  transition: opacity 1s;
+  transition: opacity 0.6s;
 }
 
 /* Справа зал закрыт панелью характеристик: лишние точки не рисуются */
@@ -103,8 +103,13 @@
   margin-left: 6px;
 }
 
+/* Снимок гаснет, когда модель под ним уже проявилась */
 .stage.on #cimg {
-  display: none;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.5s 0.35s,
+    visibility 0s 0.85s;
 }
 
 @media (max-width: 1180px) {

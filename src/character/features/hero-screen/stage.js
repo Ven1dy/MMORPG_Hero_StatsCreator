@@ -11,7 +11,9 @@ import { totals } from '../../totals.js';
 import { ARMOR_SLOTS, BOSS_COLOR, accentColor } from '../../ui/hero-look.js';
 import { view } from '../../view-state.js';
 import { $ } from '../../../core/dom.js';
-import { loadThree } from '../../../core/three.js';
+import { afterFrame } from '../../../core/tabs.js';
+import { loadStage } from '../../../stage3d/load.js';
+import { warmCanvas } from '../../../core/webgl.js';
 
 /* Что надето: слот -> качество и цвет сета или босса, если вещь его дает */
 function armorLook() {
@@ -51,8 +53,11 @@ export async function bootStage() {
   if (view.stageRequested) return;
   view.stageRequested = true;
   try {
-    await loadThree();
-    const { createStage } = await import('../../../stage3d/create.js');
+    const loading = loadStage();
+    /* Сначала страница показывает снимок героя */
+    await Promise.race([afterFrame(), loading]);
+    warmCanvas($('cgl'));
+    const { createStage } = await loading;
     view.stage = createStage($('cgl'), $('cbox'));
   } catch (e) {
     console.warn(e);

@@ -1,25 +1,34 @@
 /**
- * Общие текстуры доспеха. Каждая рисуется один раз при первом обращении и живет до закрытия страницы:
+ * Общие текстуры доспеха. Каждая рисуется один раз после первого обращения и живет до закрытия страницы:
  * dispose ее не трогает.
  */
-import { MAKERS } from './textures-makers.js';
+import { offload } from './offload.js';
 import { SIZE } from './textures-noise.js';
 import { T } from '../kit/three.js';
 
-const cache = {};
+const cache = {},
+  drawing = new Set();
 
-/* Общая текстура поверхности по имени */
+/* Общая текстура поверхности по имени. Рисунок появляется в ней позже, см. mapsReady */
 export function surfaceTexture(name) {
   if (cache[name]) return cache[name];
-  const t = new T.DataTexture(MAKERS[name](), SIZE, SIZE, T.RGBAFormat);
+  const t = new T.DataTexture(null, SIZE, SIZE, T.RGBAFormat);
   t.wrapS = t.wrapT = T.RepeatWrapping;
   t.minFilter = T.LinearMipmapLinearFilter;
   t.magFilter = T.LinearFilter;
   t.generateMipmaps = true;
   t.anisotropy = 4;
-  t.needsUpdate = true;
+  const job = offload('map', name).then(bytes => {
+    t.image.data = bytes;
+    t.needsUpdate = true;
+    drawing.delete(job);
+  });
+  drawing.add(job);
   return (cache[name] = t);
 }
+
+/* Обещание: все запрошенные рисунки готовы */
+export const mapsReady = () => Promise.all(drawing);
 
 /* Сколько раз рисунок ложится на единицу мира и как сильно меняет наклон, шероховатость, оттенок и ребра */
 export const SURFACES = {

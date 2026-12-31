@@ -50,6 +50,9 @@ function fist(k) {
   return (fists[k] = sculpt(blend(forms, grooves), [x - 0.24, y - 0.24, z - 0.3, x + 0.24, y + 0.3, z + 0.26], 0.0122));
 }
 
+/* Вылепить кулаки заранее, каждый отдельным шагом сборки: это самая долгая часть перчаток */
+export const moldFists = SIDES.map(([k]) => () => void fist(k));
+
 export function buildGloves(to, m) {
   for (const [k, side] of SIDES) {
     const f = arm(k, side);

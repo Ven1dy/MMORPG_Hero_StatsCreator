@@ -71,7 +71,7 @@ function patch(o, [u0, v0, u1, v1], nu, nv, lift = 0) {
 }
 
 /* Ветер: чем ниже, тем сильнее; назад дальше, чем вперед, чтобы не задеть ноги */
-function windy(m, time) {
+export function windy(m, time) {
   const f = m.onBeforeCompile;
   m.onBeforeCompile = s => {
     f(s);

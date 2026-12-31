@@ -2,7 +2,7 @@
  * Показ вкладки по адресу #duel.
  */
 import { resizeArena } from './features/arena/canvas.js';
-import { bootPhotoStage } from './features/arena/photo-stage.js';
+import { bootLive } from './features/arena/live/boot.js';
 import { pauseFight } from './features/arena/playback.js';
 import { runTests } from './features/tests/run.js';
 
@@ -20,7 +20,7 @@ export function routeDuel() {
   scrollTo(0, 0);
   requestAnimationFrame(() => {
     resizeArena();
-    bootPhotoStage();
+    bootLive();
     if (first) {
       first = false;
       runTests();

@@ -12,35 +12,11 @@ const STEP = 0.04,
 /* Самая дальняя точка назад в каждой клетке */
 function relief(parts) {
   const a = new Float32Array(NX * NY),
-    put = (x, y, z) => {
-      const i = Math.round((x - X0) / STEP),
-        j = Math.round(y / STEP);
-      if (i >= 0 && j >= 0 && i < NX && j < NY && z < a[j * NX + i]) a[j * NX + i] = z;
+    walk = o => {
+      if (o.material?.transparent) return;
+      if (o.isMesh && !o.isInstancedMesh) press(a, placed(o), o.geometry.index?.array);
+      o.children.forEach(walk);
     };
-  const walk = o => {
-    if (o.material?.transparent) return;
-    if (o.isMesh && !o.isInstancedMesh) {
-      const p = placed(o),
-        ix = o.geometry.index?.array,
-        n = ix ? ix.length : p.length / 3;
-      for (let k = 0; k < n; k += 3) {
-        const A = (ix ? ix[k] : k) * 3,
-          B = (ix ? ix[k + 1] : k + 1) * 3,
-          C = (ix ? ix[k + 2] : k + 2) * 3;
-        if (p[A + 2] > 0 && p[B + 2] > 0 && p[C + 2] > 0) continue;
-        /* Крупный треугольник отмечает все клетки, которые накрывает */
-        const s = Math.min(24, Math.ceil(Math.max(gap(p, A, B), gap(p, B, C), gap(p, C, A)) / STEP));
-        for (let i = 0; i <= s; i++)
-          for (let j = 0; j <= s - i; j++) {
-            const e = i / s,
-              f = j / s,
-              g = 1 - e - f;
-            put(p[A] * g + p[B] * e + p[C] * f, p[A + 1] * g + p[B + 1] * e + p[C + 1] * f, p[A + 2] * g + p[B + 2] * e + p[C + 2] * f);
-          }
-      }
-    }
-    o.children.forEach(walk);
-  };
   for (const o of parts) {
     o.updateMatrixWorld(true);
     walk(o);
@@ -48,7 +24,41 @@ function relief(parts) {
   return a;
 }
 
-const gap = (p, a, b) => Math.hypot(p[a] - p[b], p[a + 1] - p[b + 1], p[a + 2] - p[b + 2]);
+/* Отпечатать в клетках a треугольники с вершинами p. ix - номера вершин, без них вершины идут подряд */
+function press(a, p, ix) {
+  const n = ix ? ix.length : p.length / 3;
+  for (let k = 0; k < n; k += 3) {
+    const A = (ix ? ix[k] : k) * 3,
+      B = (ix ? ix[k + 1] : k + 1) * 3,
+      C = (ix ? ix[k + 2] : k + 2) * 3,
+      az = p[A + 2],
+      bz = p[B + 2],
+      cz = p[C + 2];
+    if (az > 0 && bz > 0 && cz > 0) continue;
+    const ax = p[A],
+      ay = p[A + 1],
+      bx = p[B],
+      by = p[B + 1],
+      cx = p[C],
+      cy = p[C + 1],
+      /* Крупный треугольник отмечает все клетки, которые накрывает */
+      s = Math.min(24, Math.ceil(Math.sqrt(Math.max(gap(ax - bx, ay - by, az - bz), gap(bx - cx, by - cy, bz - cz), gap(cx - ax, cy - ay, cz - az))) / STEP));
+    for (let i = 0; i <= s; i++)
+      for (let j = 0; j <= s - i; j++) {
+        const e = i / s,
+          f = j / s,
+          g = 1 - e - f,
+          z = az * g + bz * e + cz * f;
+        /* Спереди плаща нет: клетки хранят только z меньше нуля */
+        if (!(z < 0)) continue;
+        const u = Math.round((ax * g + bx * e + cx * f - X0) / STEP),
+          v = Math.round((ay * g + by * e + cy * f) / STEP);
+        if (u >= 0 && v >= 0 && u < NX && v < NY && z < a[v * NX + u]) a[v * NX + u] = z;
+      }
+  }
+}
+
+const gap = (x, y, z) => x * x + y * y + z * z;
 
 const STILL = new T.Matrix4();
 

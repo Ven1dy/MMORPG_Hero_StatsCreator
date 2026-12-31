@@ -1,6 +1,7 @@
 /**
  * Слияние деталей: все сетки с одним материалом становятся одной. Заодно скругляет вид граней у выдавленных форм.
  */
+import { copyPlaced } from './copy.js';
 import { setLayer } from '../kit/dispose.js';
 import { T } from '../kit/three.js';
 
@@ -48,7 +49,7 @@ export function softNormals(geometry, angle = 50) {
       const c = (face[t] * face[u] + face[t + 1] * face[u + 1] + face[t + 2] * face[u + 2]) / (size[t] * size[u]);
       if (c >= limit) ((x += face[u]), (y += face[u + 1]), (z += face[u + 2]));
     }
-    const l = Math.hypot(x, y, z) || 1;
+    const l = Math.sqrt(x * x + y * y + z * z) || 1;
     n[v * 3] = x / l;
     n[v * 3 + 1] = y / l;
     n[v * 3 + 2] = z / l;
@@ -106,9 +107,7 @@ function mergeMeshes(list, home, material) {
     /* Цвет вершин и UV нужны не всем: пустой цвет - белый */
     color = material.vertexColors && new Float32Array(count * 3).fill(1),
     uv = (material.map || material.alphaMap) && new Float32Array(count * 2),
-    ix = new Uint32Array(tris),
-    v = new T.Vector3(),
-    nm = new T.Matrix3();
+    ix = new Uint32Array(tris);
   let a = 0,
     b = 0;
   for (const { g, m } of parts) {
@@ -119,16 +118,10 @@ function mergeMeshes(list, home, material) {
       pos.set(p.array, a * 3);
       nor.set(n.array, a * 3);
       for (let i = a * 3; i < (a + n.count) * 3; i += 3) {
-        const l = Math.hypot(nor[i], nor[i + 1], nor[i + 2]);
+        const l = Math.sqrt(nor[i] ** 2 + nor[i + 1] ** 2 + nor[i + 2] ** 2);
         if (l > 0 && Math.abs(l - 1) > 1e-3) ((nor[i] /= l), (nor[i + 1] /= l), (nor[i + 2] /= l));
       }
-    } else {
-      nm.getNormalMatrix(m);
-      for (let i = 0; i < p.count; i++) {
-        v.fromBufferAttribute(p, i).applyMatrix4(m).toArray(pos, (a + i) * 3);
-        v.fromBufferAttribute(n, i).applyMatrix3(nm).normalize().toArray(nor, (a + i) * 3);
-      }
-    }
+    } else copyPlaced(g, m, pos, nor, a);
     if (color && g.attributes.color) color.set(g.attributes.color.array, a * 3);
     if (uv && g.attributes.uv) uv.set(g.attributes.uv.array, a * 2);
     const from = g.index?.array;

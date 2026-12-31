@@ -50,7 +50,7 @@ function numberRow({ id, name, from, to, unit }) {
     </tr>`;
 }
 
-function compareTable(A, B) {
+export function compareTable(A, B) {
   const main = [
       ['', 'Сила героя', x => x.pow, ''],
       ...MAIN_ROWS,

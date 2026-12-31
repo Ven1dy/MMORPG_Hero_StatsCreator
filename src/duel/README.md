@@ -36,5 +36,9 @@
 
 ## Берет из
 
-[Вкладка «Герой»](../character/README.md), [Данные героя](../character/data/README.md), [Расчет героя](../character/rules/README.md), [Детали интерфейса героя](../character/ui/README.md), [Общее ядро](../core/README.md)
+[Вкладка «Герой»](../character/README.md), [Данные героя](../character/data/README.md), [Расчет героя](../character/rules/README.md), [Детали интерфейса героя](../character/ui/README.md), [Общее ядро](../core/README.md), [Живой 3D-бой](features/arena/live/README.md)
+
+## Нужна для
+
+[Живой 3D-бой](features/arena/live/README.md)
 <!-- index:end -->

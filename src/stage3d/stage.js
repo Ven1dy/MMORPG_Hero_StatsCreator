@@ -7,6 +7,9 @@ import { T } from './kit/three.js';
 import { makePace } from './render/pace.js';
 import { makePost, makeQuad } from './render/post.js';
 
+/* Части, без которых сцена уже открывается, в порядке появления */
+export const LATE = ['wings', 'pet', 'mount', 'spirit'];
+
 /* Все поля сцены */
 export function makeStage(canvas, box, renderer) {
   const uniforms = { t: { value: 0 }, px: { value: 900 } };
@@ -33,6 +36,11 @@ export function makeStage(canvas, box, renderer) {
     /* из какого описания собрана каждая часть; partCls - под чьи руки сделаны оружие и щит */
     partKeys: {},
     partCls: '',
+    /* крылья, дух и звери ждут открытия сцены: late - кто еще ждет, made - уже построенные; photo - сцена только
+       для снимков, ждать нечего */
+    late: new Set(LATE),
+    made: {},
+    photo: false,
     /* свет и вспышка */
     rimLights: [0, 1].map(() => new T.PointLight('#fff', 2.6, 9, 1.5)),
     underLight: new T.PointLight('#fff', 1.1, 5, 1.6),

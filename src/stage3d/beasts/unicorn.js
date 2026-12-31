@@ -26,15 +26,17 @@ export function whiteCoat([x, y, z], c, { n, open }) {
   return { r: 0.66 };
 }
 
-export function unicorn(g, k) {
+export function* unicorn(g, k) {
   const bag = makeBag(),
-    s = horseSkin('unicorn', whiteCoat, { pose: POSE }),
+    s = yield* horseSkin('unicorn', whiteCoat, { pose: POSE }),
     tint = new T.Color(k.c),
     root = new T.Color('#5f6684'),
     tip = new T.Color('#b9bdd2').lerp(tint, k.q < 2 ? 0 : 0.28),
     HAIR = { root, tip, r: 0.36, e: k.g > 2 ? 0.12 : 0 };
   bag.skin(s.skin);
+  yield;
   const q = dress(bag, s.f, k, { at: HORSE.head, crest: null, croup: null, face: { z0: 0.3, z1: 0.68, gemAt: 0.36, spikeLength: 0 } });
+  yield;
   for (const l of POSE.legs) {
     hoof(bag, k.q > 1 ? { ...q.trim, r: 0.3 } : paint('#6f6a72', 0.4), l.foot, l.a, l.w * 1.12);
     feather(bag, l.j[2], l.foot, { root, tip });

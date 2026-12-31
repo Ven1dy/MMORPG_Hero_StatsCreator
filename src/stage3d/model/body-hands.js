@@ -2,8 +2,7 @@
  * Кисти в перчатках: кулак вокруг древка и свободная рука мага.
  */
 import { LIMB, RIG } from './rig.js';
-import { sculpt } from './sculpt.js';
-import { blend, blob, chain } from './sculpt-forms.js';
+import { blob, chain } from './sculpt-forms.js';
 import { vec3 } from '../kit/math.js';
 
 /* Наклон древка в кисти: куда смотрит верх оружия. Те же углы в hero/hold-weapon.js */
@@ -82,8 +81,8 @@ function relaxed(s, wrist) {
   return forms;
 }
 
-/* Кисть класса cls, сторона s: r правая, l левая */
-export function handShape(cls, s) {
+/* Кисть класса cls, сторона s: r правая, l левая. Ответ - задание forms из jobs.js */
+export function handJob(cls, s) {
   const w = RIG.wrist[s],
     e = RIG.elbow[s],
     up = w.map((v, i) => v + (e[i] - v) * 0.2),
@@ -99,5 +98,5 @@ export function handShape(cls, s) {
       ),
     ],
     [x, y, z] = RIG.fist[s];
-  return sculpt(blend(forms), [x - 0.24, y - 0.24, z - 0.36, x + 0.24, y + 0.36, z + 0.26], 0.012);
+  return { forms, box: [x - 0.24, y - 0.24, z - 0.36, x + 0.24, y + 0.36, z + 0.26], h: 0.012 };
 }

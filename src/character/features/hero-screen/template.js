@@ -12,6 +12,7 @@ export const stageTemplate = `<section class="stage" id="cstage">
           <p id="cdesc">
           </p>
           <p class="pw0">Сила героя <b id="cpow"></b>
+            <button class="bllshare" type="button" id="bllhere" data-c="bll:here:top"><span>Скопировать ссылку</span></button><span class="bllhide" id="bllnote" role="status"></span>
           </p>
         </header>
         <div class="hb">

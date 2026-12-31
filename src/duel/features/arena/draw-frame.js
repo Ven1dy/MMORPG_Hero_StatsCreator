@@ -5,7 +5,7 @@ import { clamp, lerp } from '../../../core/math.js';
 import { STEP } from '../../engine/step.js';
 import { arena } from './arena-state.js';
 import { keepApart, moveCamera } from './camera.js';
-import { floorY, heroHeight, pen } from './canvas.js';
+import { floorY, heroHeight, pen, toScreenX } from './canvas.js';
 import { drawEffects } from './draw-effects.js';
 import { drawHero } from './draw-hero.js';
 import { drawNumbers } from './draw-numbers.js';
@@ -13,6 +13,8 @@ import { drawRoom } from './draw-room.js';
 import { drawShots, drawSlashes } from './draw-shots.js';
 import { playEvents } from './fight-events.js';
 import { updateHud } from './hud.js';
+import { drawLive } from './live/show.js';
+import { live } from './live/state.js';
 import { duel } from '../../state.js';
 
 /* Состояние обоих бойцов в секунду t, между кадрами плавно */
@@ -51,15 +53,16 @@ export function strikePoses(h) {
   return o;
 }
 
-/* Один кадр боя */
+/* Один кадр боя: живые герои, а без них снимки */
 export function drawFrame(dt) {
   const real = frameAt(arena.time);
+  if (live.on && drawLive(real, dt)) return;
   moveCamera(real, dt);
   drawRoom();
   const s = keepApart(real),
     h = heroHeight() * 1.18,
     y0 = floorY() - h * 0.5;
-  playEvents(s, h);
+  playEvents(s);
   const o = strikePoses(h);
   pen.save();
   if (arena.shake > 0) {
@@ -78,6 +81,6 @@ export function drawFrame(dt) {
   drawShots(s, h, y0);
   drawEffects(s, h, y0);
   pen.restore();
-  drawNumbers(s, h);
+  drawNumbers(i => ({ x: toScreenX(s[i][0]), y: floorY() - h * 0.72, h }));
   updateHud(real, arena.fighters);
 }

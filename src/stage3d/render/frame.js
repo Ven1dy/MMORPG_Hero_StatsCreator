@@ -2,6 +2,7 @@
  * Кадр: движение и слои.
  */
 import { clamp } from '../../core/math.js';
+import { growPart } from '../hero/late.js';
 import { dispose } from '../kit/dispose.js';
 import { TAU, vec3 } from '../kit/math.js';
 import { applyBloom, drawQuad } from './bloom.js';
@@ -107,8 +108,10 @@ export function drawFrame(stage, dt) {
   stage.uniforms.t.value = stage.time;
   for (const f of stage.ticks) f(stage.time);
   for (const k in stage.parts) {
-    const t = stage.parts[k]?.userData.tick;
-    t && t.forEach(f => f(stage.time, dt));
+    const p = stage.parts[k];
+    if (!p) continue;
+    p.userData.tick?.forEach(f => f(stage.time, dt));
+    growPart(p, dt);
   }
   stage.figure?.userData.tick?.forEach(f => f(stage.time, dt));
   /* Дыхание: грудь модели расширяется в шейдере */

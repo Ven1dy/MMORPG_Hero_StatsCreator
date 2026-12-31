@@ -13,6 +13,8 @@ export const arena = {
   /* Сколько секунд боя уже показано */
   time: 0,
   playing: false,
+  /* Секунд показано после конца боя, а до боя - в покое. Нужны живым героям */
+  idle: 0,
   over: false,
   frameId: 0,
   lastFrameAt: 0,
@@ -27,3 +29,6 @@ export const arena = {
   /* Сколько записей журнала уже показано */
   shownEvents: 0,
 };
+
+/* Секунда показа: после конца боя она идет дальше */
+export const shownTime = () => arena.time + (arena.over ? arena.idle : 0);

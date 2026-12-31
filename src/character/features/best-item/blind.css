@@ -1,0 +1,27 @@
+/* Что надеть лучше: вещи, чью особенность оценка не считает, и подпись закрытых */
+
+.bi-lock {
+  max-width: 150px;
+  font-size: 15px;
+  color: #ffb14d;
+}
+
+.bi-blind {
+  margin-top: 18px;
+}
+
+.bi-blind summary {
+  padding: 11px 2px;
+  font-size: 19px;
+  color: #ffe9bd;
+  cursor: pointer;
+}
+
+.bi-blind .bi-note {
+  margin: 0 0 12px;
+}
+
+.bi-blind .bi-g b {
+  font-size: 17px;
+  color: #ffb14d;
+}

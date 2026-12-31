@@ -1,0 +1,88 @@
+/* Мои сборки: полоса «Сборка по ссылке» и кнопка ссылки под именем героя */
+
+.bll {
+  display: grid;
+  gap: 8px;
+  padding: 14px max(16px, var(--side));
+  background: linear-gradient(180deg, #1d3f47, #0b1a1e);
+  border-bottom: 2px solid #c0914c;
+}
+
+.bll h2 {
+  margin: 0;
+  font-size: clamp(22px, 2vw, 30px);
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.bll h2 b {
+  font-weight: 400;
+  color: #ffe3a6;
+}
+
+.bll:focus-visible {
+  outline-offset: -4px;
+}
+
+.bllmsg {
+  color: #ffe3a6;
+  overflow-wrap: anywhere;
+}
+
+.bllmsg:empty {
+  margin-top: -8px;
+}
+
+.bllwarn {
+  color: #ffc9a3;
+}
+
+.bllact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  align-items: center;
+}
+
+.bllhas {
+  padding: 0 6px;
+  font-weight: 700;
+  color: #8be07a;
+}
+
+.bllcmp {
+  max-height: min(60vh, 560px);
+  overflow: auto;
+}
+
+.bllshare {
+  min-height: 34px;
+  margin-left: 14px;
+  padding: 3px 13px;
+  font-size: 15.5px;
+  border: 1px solid #6d8b91;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #1f434ce6, #0f262ce6);
+}
+
+.bllshare:hover {
+  filter: brightness(1.25);
+}
+
+.bllhide {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+@media (max-width: 760px) {
+  .bllact .btn {
+    flex: 1 1 100%;
+  }
+  .bllshare {
+    min-height: 44px;
+    margin-left: 8px;
+  }
+}

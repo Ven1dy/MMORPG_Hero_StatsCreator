@@ -17,11 +17,13 @@ const SPEC = {
   size: 0.72,
 };
 
-export function fox(g, k) {
-  const { body, hair, head, tail, eyes, fBody } = foxCoat(),
-    m = coatMaterial(11),
-    gear = harness(k, fBody, SPEC),
-    trunk = addMesh(assemble([body, shear(hair, gear.bare), gear.parts]), m, g),
+export function* fox(g, k) {
+  const { body, hair, head, tail, eyes, fBody } = yield* foxCoat(),
+    m = coatMaterial(11);
+  yield;
+  const gear = harness(k, fBody, SPEC);
+  yield;
+  const trunk = addMesh(assemble([body, shear(hair, gear.bare), gear.parts]), m, g),
     skull = addMesh(assemble([head, eyes(k)]), m, g, HEAD),
     brush = addMesh(assemble([tail]), m, g, TAIL);
   g.userData.tick = [

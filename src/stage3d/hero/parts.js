@@ -1,12 +1,14 @@
 /**
  * Части вокруг героя: оружие, щит, крылья, дух, питомец, скакун. Перестраивается только изменившаяся.
  */
-import { buildCompanion, buildSpirit } from './companions.js';
+import { buildCompanion, buildSpirit, growCompanion } from './companions.js';
 import { placeArms, suitArms } from './hold-weapon.js';
+import { startGrowth } from './late.js';
 import { HELD, SHIELDS } from '../forge/index.js';
 import { forged } from '../forge/forged.js';
 import { dispose } from '../kit/dispose.js';
-import { compileAhead } from '../render/compile.js';
+import { breather } from '../render/breather.js';
+import { compileAhead, uploadTextures } from '../render/compile.js';
 import { renderOnce } from '../render/loop.js';
 import { skipShadow } from '../render/shadow.js';
 import { buildWeapon } from '../weapons/index.js';
@@ -40,39 +42,68 @@ const BUILDERS = {
    чтобы их шейдеры собрались вместе с остальными, место в руках они получат вместе с героем */
 const IN_HANDS = ['weapon', 'shield'];
 
-function putPart(stage, k, o) {
+/* Из какого описания собрана часть k. Оружие и щит зависят и от класса */
+export function partKey(look, k) {
+  const x = look[k];
+  return x ? JSON.stringify(IN_HANDS.includes(k) ? [look.cls, x] : x) : '';
+}
+
+const makePart = (stage, k) => BUILDERS[k](stage, stage.look[k], stage.look.cls);
+
+/* Построить часть k, не останавливая кадры. Звери самые долгие, они строятся с паузами */
+export const makePartSoftly = async (stage, k) =>
+  k === 'pet' || k === 'mount' ? growCompanion(stage, stage.look[k], k, breather()) : makePart(stage, k);
+
+/* Взять часть, построенную заранее в late.js, или построить. На открытой сцене возвращает обещание */
+function takePart(stage, k, key) {
+  const made = stage.made[k];
+  delete stage.made[k];
+  if (made?.key === key) return made.o;
+  dispose(made?.o);
+  if (!key) return null;
+  return stage.open ? makePartSoftly(stage, k) : makePart(stage, k);
+}
+
+/* fresh - часть появляется впервые, на пустом месте */
+function putPart(stage, k, o, fresh) {
   dispose(stage.parts[k]);
   stage.parts[k] = o;
   if (o) {
     o.traverse(x => x.layers.set(1));
     stage.root.add(o);
     placeArms(stage);
+    if (fresh && !stage.calm) startGrowth(o);
   }
   renderOnce(stage);
 }
 
 /* На открытой сцене прошлая часть стоит, пока шейдеры новой не готовы, поэтому кадры не замирают */
-async function replacePart(stage, k, o) {
+async function replacePart(stage, k, made) {
   const t = (stage.partTokens[k] = (stage.partTokens[k] || 0) + 1);
-  if (!o || !stage.open) return putPart(stage, k, o);
-  await compileAhead(stage, o).catch(e => console.warn(e));
+  if (!made || !stage.open) return putPart(stage, k, made);
+  const o = await made;
   if (t !== stage.partTokens[k] || stage.dead) return dispose(o);
-  putPart(stage, k, o);
+  const fresh = !stage.parts[k] && !IN_HANDS.includes(k);
+  await compileAhead(stage, o)
+    .then(() => uploadTextures(stage, o))
+    .catch(e => console.warn(e));
+  if (t !== stage.partTokens[k] || stage.dead) return dispose(o);
+  putPart(stage, k, o, fresh);
 }
 
-/* Привести части к набору stage.look */
+/* Привести части к набору stage.look. Крылья, дух и звери ждут открытия сцены, если она не для снимков */
 export function syncParts(stage) {
   const { look } = stage;
   for (const k in BUILDERS) {
+    if (stage.late.has(k) && !stage.photo) continue;
     const held = IN_HANDS.includes(k),
-      x = look[k],
-      key = x ? JSON.stringify(held ? [look.cls, x] : x) : '';
+      key = partKey(look, k);
     if (held && stage.open && stage.figureCls !== look.cls) continue;
     if (key === (stage.partKeys[k] || '')) continue;
     /* Меч воина в руках мага не показывается даже на время сборки */
     if (held && stage.parts[k] && stage.partCls !== look.cls) putPart(stage, k, null);
     stage.partKeys[k] = key;
-    replacePart(stage, k, x ? BUILDERS[k](stage, x, look.cls) : null);
+    replacePart(stage, k, takePart(stage, k, key)).catch(e => console.warn(e));
   }
   if (stage.figureCls === look.cls) stage.partCls = look.cls;
 }

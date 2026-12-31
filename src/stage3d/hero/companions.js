@@ -1,7 +1,7 @@
 /**
  * Питомец, скакун и дух рядом с героем: 3D-модели зверей и духов качества вещи.
  */
-import { BEASTS } from '../beasts/index.js';
+import { BEASTS, growBeast } from '../beasts/index.js';
 import { SPIRITS } from '../forge/index.js';
 import { tier } from '../forge/tiers.js';
 import { addGlow } from '../kit/glow.js';
@@ -18,10 +18,22 @@ const PLACES = {
 
 /* x - { k: имя зверя, q: качество }, role - pet или mount */
 export function buildCompanion(stage, x, role) {
-  const g = new T.Group(),
-    k = tier(x.q),
+  const g = new T.Group();
+  BEASTS[x.k](g, tier(x.q));
+  return settle(stage, g, x, role);
+}
+
+/* То же с паузами rest(): открытая сцена продолжает рисовать кадры */
+export async function growCompanion(stage, x, role, rest) {
+  const g = new T.Group();
+  await growBeast(x.k, g, tier(x.q), rest);
+  return settle(stage, g, x, role);
+}
+
+/* Поставить готового зверя на место и добавить свечение качества */
+function settle(stage, g, x, role) {
+  const k = tier(x.q),
     { at, turn, glow } = PLACES[role];
-  BEASTS[x.k](g, k);
   skipShadow(g);
   g.position.set(...at);
   g.rotation.y = turn;

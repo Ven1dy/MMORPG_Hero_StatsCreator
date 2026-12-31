@@ -8,6 +8,8 @@ import { keepApart, moveCamera } from './camera.js';
 import { drawHero } from './draw-hero.js';
 import { drawRoom } from './draw-room.js';
 import { renderHud } from './hud.js';
+import { drawLive } from './live/show.js';
+import { live } from './live/state.js';
 import { buildFighter } from '../../rules/fighter.js';
 import { duel } from '../../state.js';
 
@@ -21,15 +23,19 @@ export const restFrame = () => {
 };
 
 /* Арена без боя: бойцы стоят и смотрят друг на друга */
-export function drawStill() {
+export function drawStill(dt = 0) {
   if (arena.fighters || !arena.width) return;
+  /* В покое меняются только живые герои, полоски остаются */
+  if (dt && live.on && drawLive(null, dt)) return;
   const s = restFrame();
   arena.cameraX = (s[0][0] + s[1][0]) / 2;
   moveCamera(s, 0);
-  drawRoom();
-  const o = keepApart(s);
-  drawHero(0, o[0], 1);
-  drawHero(1, o[1], 1);
+  if (!live.on || !drawLive(null, 0)) {
+    drawRoom();
+    const o = keepApart(s);
+    drawHero(0, o[0], 1);
+    drawHero(1, o[1], 1);
+  }
   renderHud(
     s,
     duel.f.map(f => buildFighter(f)),

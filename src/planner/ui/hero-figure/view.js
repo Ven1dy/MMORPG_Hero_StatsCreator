@@ -2,7 +2,8 @@
  * 3D-герой в надетых вещах. Сцена одна на два раздела: ее холст стоит в том блоке, который виден лучше.
  */
 import { bestQuality, wornLook } from './look.js';
-import { loadThree } from '../../../core/three.js';
+import { loadStage } from '../../../stage3d/load.js';
+import { warmCanvas } from '../../../core/webgl.js';
 
 /* Блоки разделов: имя -> { el, seen - видимая доля } */
 const places = new Map();
@@ -48,8 +49,9 @@ async function boot() {
   if (requested) return;
   requested = true;
   try {
-    await loadThree();
-    const { createStage } = await import('../../../stage3d/create.js');
+    const loading = loadStage();
+    warmCanvas(holder.firstChild);
+    const { createStage } = await loading;
     scene = createStage(holder.firstChild, holder.lastChild);
   } catch (e) {
     console.warn(e);

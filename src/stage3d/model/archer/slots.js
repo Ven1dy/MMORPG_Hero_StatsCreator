@@ -22,17 +22,18 @@ function concat(list, m) {
   for (const g of list) {
     keys.forEach((k, i) => g.attributes[k] && data[i].set(g.attributes[k].array, a * SIZES[k]));
     const n = g.attributes.position.count,
-      from = g.index ? Uint32Array.from(g.index.array) : Uint32Array.from({ length: n }, (_, i) => i);
-    for (let i = 0; i < from.length; i++) ix[b + i] = a + from[i];
+      from = g.index?.array,
+      size = from ? from.length : n;
+    for (let i = 0; i < size; i++) ix[b + i] = a + (from ? from[i] : i);
     a += n;
-    b += from.length;
+    b += size;
   }
   keys.forEach((k, i) => out.setAttribute(k, new T.BufferAttribute(data[i], SIZES[k])));
   return out.setIndex(new T.BufferAttribute(ix, 1));
 }
 
 /* Построить форму: сетки по ключам палитры и список extras - сияние и подвижные детали, они без памяти */
-function shapeOf(builders, m) {
+function* shapeOf(builders, m) {
   const raw = new T.Group(),
     extras = [],
     x = {
@@ -40,18 +41,21 @@ function shapeOf(builders, m) {
       glow: (size, power, at) => extras.push((to, p) => addGlow(p.gem.color, size, power, at, to)),
     },
     names = new Map(Object.entries(m).map(([k, v]) => [v, k]));
-  for (const build of builders) build(raw, m, x);
+  for (const build of builders) {
+    build(raw, m, x);
+    yield;
+  }
   const sets = new Map();
   for (const { material, geometry } of raw.children) sets.has(material) ? sets.get(material).push(geometry) : sets.set(material, [geometry]);
   return { extras, parts: [...sets].map(([mat, list]) => [names.get(mat), concat(list, mat)]) };
 }
 
-/* Группа вещи: slot - имя, item - { q, accent }, tick - список анимаций героя */
-export function buildSlot(slot, builders, item, u, tick) {
+/* Группа вещи: slot - имя, item - { q, accent }, tick - список анимаций героя. Делает паузу после каждой детали */
+export function* buildSlot(slot, builders, item, u, tick) {
   const m = palette(item, u),
     key = slot + item.q,
     to = new T.Group(),
-    shape = made.get(key) || shapeOf(builders, m);
+    shape = made.get(key) || (yield* shapeOf(builders, m));
   /* Недавние формы стоят в конце, лишние старые выбывают */
   made.delete(key);
   made.set(key, shape);

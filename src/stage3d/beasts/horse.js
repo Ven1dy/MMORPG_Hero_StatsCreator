@@ -29,16 +29,18 @@ function coat([x, y, z], c, { n }) {
   return { r: 0.72 };
 }
 
-export function horse(g, k) {
+export function* horse(g, k) {
   const bag = makeBag(),
-    s = horseSkin('horse', coat),
+    s = yield* horseSkin('horse', coat),
     HOOF = paint('#1b1512', 0.35);
   bag.skin(s.skin);
   for (const l of HORSE.legs) {
     hoof(bag, HOOF, l.foot, l.a, l.w * 1.1);
     feather(bag, l.j[2], l.foot, HAIR);
   }
+  yield;
   const q = dress(bag, s.f, k, { at: HORSE.head, crest: CREST });
+  yield;
   eyes(bag, HORSE.head, { glow: k.g > 2 && q.lit });
   ears(bag, HORSE.head, '#4a2110', '#0c0807');
   mane(bag, s.f, CREST, { ...HAIR, n: 38 });

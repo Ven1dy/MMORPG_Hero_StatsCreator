@@ -7,7 +7,7 @@ import { buildBoots } from './boots.js';
 import { buildBracers } from './bracers.js';
 import { buildCrown } from './crown.js';
 import { buildCuirass } from './cuirass.js';
-import { buildGloves } from './gloves.js';
+import { buildGloves, moldFists } from './gloves.js';
 import { buildHood } from './hood.js';
 import { buildJacket } from './jacket.js';
 import { buildMantle } from './mantle.js';
@@ -24,17 +24,18 @@ const SLOTS = {
   shoulders: [buildShoulders],
   chest: [buildJacket, buildSleeves, buildCuirass],
   bracers: [buildBracers],
-  hands: [buildGloves],
+  hands: [...moldFists, buildGloves],
   belt: [buildBelt],
   legs: [buildSkirt, buildTrousers],
   feet: [buildBoots],
   back: [buildQuiver],
 };
 
-export function buildArcher({ gear, u }) {
+/* Строит по детали за шаг, итог - группа доспеха */
+export function* buildArcher({ gear, u }) {
   const g = new T.Group(),
     tick = [];
-  for (const [slot, builders] of Object.entries(SLOTS)) if (gear[slot]) g.add(buildSlot(slot, builders, gear[slot], u, tick));
+  for (const [slot, builders] of Object.entries(SLOTS)) if (gear[slot]) g.add(yield* buildSlot(slot, builders, gear[slot], u, tick));
   g.userData.tick = tick;
   return g;
 }

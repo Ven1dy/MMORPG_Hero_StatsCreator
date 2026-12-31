@@ -11,7 +11,7 @@ const CHECK = process.argv.includes('--check');
 const START = '<!-- index:start -->';
 const END = '<!-- index:end -->';
 
-const all = listFiles('src');
+const all = ['src', 'tests'].flatMap(listFiles);
 const files = all
   .filter(f => /\.(js|css)$/.test(f))
   .map(path => {
@@ -27,9 +27,9 @@ const titleOf = home => read(`${home}/README.md`).match(/^# (.+)/)?.[1] ?? home;
 const cell = text => text.replace(/\|/g, '\\|');
 const link = (from, home) => `[${titleOf(home)}](${posix.relative(from, home)}/README.md)`;
 
-/* Связи между папками считаются по импортам */
+/* Связи между папками считаются по импортам. Тесты не в счет: они берут что-то почти из каждой папки */
 const uses = new Map(homes.map(h => [h, new Set()]));
-for (const f of files)
+for (const f of files.filter(f => !f.path.startsWith('tests/')))
   for (const i of f.imports) {
     const from = homeOf(f.path);
     const to = homeOf(i.file);

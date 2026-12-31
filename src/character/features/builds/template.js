@@ -11,6 +11,7 @@ export const buildsTemplate = `<section class="band cband">
         <label for="bldname">Имя новой сборки</label>
         <input id="bldname" type="text" maxlength="${NAME_LENGTH}" autocomplete="off" placeholder="Например, танк для рейда">
         <button class="btn main" type="submit" data-c="bld:save">Сохранить то, что надето</button>
+        <button class="btn" type="button" data-c="bll:here:form">Скопировать ссылку на героя</button>
         <button class="btn" type="button" data-c="bld:paste">Вставить из текста</button>
       </form>
       <div class="bldmsg">
@@ -18,7 +19,7 @@ export const buildsTemplate = `<section class="band cband">
         <button class="btn" type="button" id="bldundo" data-c="bld:undo" hidden>Отменить</button>
       </div>
       <div class="bldbox" id="bldbox" hidden>
-        <label for="bldta">Текст сборки</label>
+        <label for="bldta" id="bldtal">Текст сборки</label>
         <textarea id="bldta" rows="4" spellcheck="false"></textarea>
         <div>
           <button class="btn main" type="button" id="bldapply" data-c="bld:apply">Добавить сборку</button>

@@ -18,11 +18,13 @@ const SPEC = {
   size: 1.6,
 };
 
-export function bear(g, k) {
-  const { body, hair, head, eyes, fBody } = bearCoat(),
-    m = coatMaterial(5.5),
-    gear = harness(k, fBody, SPEC),
-    trunk = addMesh(assemble([body, shear(hair, gear.bare), gear.parts]), m, g),
+export function* bear(g, k) {
+  const { body, hair, head, eyes, fBody } = yield* bearCoat(),
+    m = coatMaterial(5.5);
+  yield;
+  const gear = harness(k, fBody, SPEC);
+  yield;
+  const trunk = addMesh(assemble([body, shear(hair, gear.bare), gear.parts]), m, g),
     skull = addMesh(assemble([head, eyes(k)]), m, g, HEAD);
   g.userData.tick = [
     t => {

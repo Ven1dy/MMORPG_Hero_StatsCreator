@@ -18,18 +18,21 @@ const SPEC = {
   size: 0.7,
 };
 
-export function wyvern(g, k) {
-  const { body, hair, head, eyes, fBody } = wyvernCoat(),
-    m = coatMaterial(3.2),
-    gear = harness(k, fBody, SPEC),
-    trunk = addMesh(assemble([body, shear(hair, gear.bare), gear.parts]), m, g),
-    skull = addMesh(assemble([head, eyes(k)]), m, g, HEAD),
-    wings = [1, -1].map(s => {
-      const at = [s * SHOULDER[0], SHOULDER[1], SHOULDER[2]],
-        w = addMesh(assemble([wyvernWing(s, k)]), m, g, at);
-      w.geometry.translate(...at.map(v => -v));
-      return w;
-    });
+export function* wyvern(g, k) {
+  const { body, hair, head, eyes, fBody } = yield* wyvernCoat(),
+    m = coatMaterial(3.2);
+  yield;
+  const gear = harness(k, fBody, SPEC);
+  yield;
+  const trunk = addMesh(assemble([body, shear(hair, gear.bare), gear.parts]), m, g),
+    skull = addMesh(assemble([head, eyes(k)]), m, g, HEAD);
+  yield;
+  const wings = [1, -1].map(s => {
+    const at = [s * SHOULDER[0], SHOULDER[1], SHOULDER[2]],
+      w = addMesh(assemble([wyvernWing(s, k)]), m, g, at);
+    w.geometry.translate(...at.map(v => -v));
+    return w;
+  });
   g.userData.tick = [
     t => {
       trunk.scale.x = 1 + Math.sin(t * 1.8) * 0.009;

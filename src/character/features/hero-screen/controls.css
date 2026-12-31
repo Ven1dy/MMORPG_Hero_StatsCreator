@@ -38,18 +38,22 @@
   touch-action: pan-y;
   display: grid;
   place-items: center;
+  container-type: size;
 }
 
 #cbox:active {
   cursor: grabbing;
 }
 
+/* Снимок стоит там же и того же размера, что модель на сцене: --fig - высота героя по правилу из stage3d/render/size.js,
+   множители - отличие кадра снимка от кадра сцены */
 #cimg {
+  --fig: min(100cqh, 116cqw);
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+  height: calc(var(--fig) * 1.034);
+  aspect-ratio: 2/3;
   object-fit: contain;
+  translate: 0 calc(var(--fig) * 0.025);
   filter: drop-shadow(0 14px 20px #000);
 }
 

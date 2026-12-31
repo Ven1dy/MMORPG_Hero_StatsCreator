@@ -46,45 +46,60 @@ export function tilt(f, c, a) {
   });
 }
 
-function join(list, px, y, z) {
+/* Числа формы подряд: k, вырез, отражение, s, cx, охват R, X, Y, Z, место x, y, z, затем квадрат длины капсулы
+   (0 у эллипсоида) и пять чисел вида */
+const STEP = 18;
+const row = f => [f.k, +f.cut, +f.mir, f.s, f.cx, f.R, f.X, f.Y, f.Z, f.x, f.y, f.z, f.l, ...(f.l ? [f.u, f.v, f.w, f.ra, f.dr] : [f.a, f.b, f.e, f.co, f.si])];
+
+/* Срастить формы с местами ids в массиве n */
+function join(n, ids, px, y, z) {
   let d = 9;
-  for (let i = 0; i < list.length; i++) {
-    const f = list[i],
-      k = f.k,
-      m = f.mir && px < 0 ? -px : px,
-      far = (f.cut ? k - d : d + k) / f.s + f.R;
+  for (let i = 0; i < ids.length; i++) {
+    const o = ids[i],
+      k = n[o],
+      cut = n[o + 1] === 1,
+      s = n[o + 3],
+      m = px < 0 && n[o + 2] === 1 ? -px : px,
+      far = (cut ? k - d : d + k) / s + n[o + 5];
     if (far <= 0) continue;
-    let p = m - f.X,
-      q = y - f.Y,
-      r = z - f.Z;
+    let p = m - n[o + 6],
+      q = y - n[o + 7],
+      r = z - n[o + 8];
     if (p * p + q * q + r * r > far * far) continue;
-    p = f.cx + (m - f.cx) / f.s - f.x;
-    q = y - f.y;
-    r = z - f.z;
+    const cx = n[o + 4],
+      l = n[o + 12],
+      A = n[o + 13],
+      B = n[o + 14],
+      C = n[o + 15];
+    p = cx + (m - cx) / s - n[o + 9];
+    q = y - n[o + 10];
+    r = z - n[o + 11];
     let e;
-    if (f.l) {
-      let t = (p * f.u + q * f.v + r * f.w) / f.l;
+    if (l) {
+      let t = (p * A + q * B + r * C) / l;
       t = t < 0 ? 0 : t > 1 ? 1 : t;
-      const a = p - f.u * t,
-        b = q - f.v * t,
-        c = r - f.w * t;
-      e = Math.sqrt(a * a + b * b + c * c) - f.ra - f.dr * t;
+      const a = p - A * t,
+        b = q - B * t,
+        c = r - C * t;
+      e = Math.sqrt(a * a + b * b + c * c) - n[o + 16] - n[o + 17] * t;
     } else {
-      const a = p / f.a,
-        b = (q * f.co + r * f.si) / f.b,
-        c = (r * f.co - q * f.si) / f.e,
+      const co = n[o + 16],
+        si = n[o + 17],
+        a = p / A,
+        b = (q * co + r * si) / B,
+        c = (r * co - q * si) / C,
         g = Math.sqrt(a * a + b * b + c * c),
-        n = Math.sqrt((a * a) / (f.a * f.a) + (b * b) / (f.b * f.b) + (c * c) / (f.e * f.e));
-      e = n < 1e-6 ? -Math.min(f.a, f.b, f.e) : (g * (g - 1)) / n;
+        w = Math.sqrt((a * a) / (A * A) + (b * b) / (B * B) + (c * c) / (C * C));
+      e = w < 1e-6 ? -Math.min(A, B, C) : (g * (g - 1)) / w;
     }
-    e *= f.s;
-    if (f.cut) {
+    e *= s;
+    if (cut) {
       const h = k - Math.abs(d + e);
-      d = Math.max(d, -e);
+      if (-e > d) d = -e;
       if (h > 0) d += (h * h) / k / 4;
     } else {
       const h = k - Math.abs(d - e);
-      d = Math.min(d, e);
+      if (e < d) d = e;
       if (h > 0) d -= (h * h) / k / 4;
     }
   }
@@ -94,13 +109,26 @@ function join(list, px, y, z) {
 /* Срастить формы в одну функцию. local(x, y, z, r) - та же функция для кубика радиуса r, только с ближними формами */
 export function field(forms) {
   const list = forms.flat(),
-    f = (x, y, z) => join(list, x, y, z);
+    n = new Float64Array(list.length * STEP);
+  list.forEach((f, i) => n.set(row(f), i * STEP));
+  return part(n, Int32Array.from(list, (_, i) => i * STEP));
+}
+
+/* Функция по части форм */
+function part(n, ids) {
+  const f = (x, y, z) => join(n, ids, x, y, z);
+  /* Складок нет: запас при отборе кубов в sculpt() мал */
+  f.loose = 0.004;
   f.local = (x, y, z, r) => {
     const reach = Math.abs(f(x, y, z)) + r * 2.2;
-    return field(
-      list.filter(q => {
-        const m = q.mir ? Math.abs(x) : x;
-        return Math.hypot(m - q.X, y - q.Y, z - q.Z) < q.R + r + (reach + q.k) / q.s;
+    return part(
+      n,
+      ids.filter(o => {
+        const a = (n[o + 2] === 1 ? Math.abs(x) : x) - n[o + 6],
+          b = y - n[o + 7],
+          c = z - n[o + 8],
+          lim = n[o + 5] + r + (reach + n[o]) / n[o + 3];
+        return a * a + b * b + c * c < lim * lim;
       }),
     );
   };

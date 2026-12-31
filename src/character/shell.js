@@ -1,8 +1,10 @@
 /**
  * Каркас вкладки: порядок разделов на странице.
  */
+import { bestItemTemplate } from './features/best-item/template.js';
 import { bossTemplate } from './features/boss-items/template.js';
 import { buildsTemplate } from './features/builds/template.js';
+import { linkTemplate } from './features/builds/link-view.js';
 import { compareTemplate } from './features/class-compare/template.js';
 import { companionsTemplate } from './features/companions/template.js';
 import { statsTemplate } from './features/five-stats/template.js';
@@ -20,10 +22,12 @@ import { $ } from '../core/dom.js';
 
 export function mountCharacter() {
   $('char').innerHTML = [
+    linkTemplate,
     stageTemplate,
     itemPropsTemplate,
     gearTableTemplate,
     statWorthTemplate,
+    bestItemTemplate,
     buildsTemplate,
     weaponsTemplate,
     setsTemplate,

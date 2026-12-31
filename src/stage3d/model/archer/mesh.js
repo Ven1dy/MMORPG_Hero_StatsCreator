@@ -11,16 +11,20 @@ function weld(g) {
     n = g.attributes.normal.array,
     seen = new Map();
   for (let i = 0; i < p.length; i += 3) {
-    const k = ((Math.round(p[i] * 5e3) + 65536) * 131072 + Math.round(p[i + 1] * 5e3) + 65536) * 131072 + Math.round(p[i + 2] * 5e3) + 65536;
-    seen.has(k) ? seen.get(k).push(i) : seen.set(k, [i]);
+    const k = ((Math.round(p[i] * 5e3) + 65536) * 131072 + Math.round(p[i + 1] * 5e3) + 65536) * 131072 + Math.round(p[i + 2] * 5e3) + 65536,
+      had = seen.get(k);
+    /* Список нужен, только когда вершины совпали */
+    if (had === undefined) seen.set(k, i);
+    else if (typeof had === 'number') seen.set(k, [had, i]);
+    else had.push(i);
   }
   for (const ids of seen.values()) {
-    if (ids.length < 2) continue;
+    if (typeof ids === 'number') continue;
     let x = 0,
       y = 0,
       z = 0;
     for (const i of ids) ((x += n[i]), (y += n[i + 1]), (z += n[i + 2]));
-    const l = Math.hypot(x, y, z);
+    const l = Math.sqrt(x * x + y * y + z * z);
     if (l < 0.25 * ids.length) continue;
     ((x /= l), (y /= l), (z /= l));
     for (const i of ids) if (n[i] * x + n[i + 1] * y + n[i + 2] * z > 0.25) ((n[i] = x), (n[i + 1] = y), (n[i + 2] = z));
@@ -51,7 +55,7 @@ export function rowsGeometry(rows, shade) {
       p[k * 3 + 2] = row[j].z;
       uv[k * 2] = us[j];
       uv[k * 2 + 1] = v;
-      if (shade) col.fill(Math.max(0.05, shade(j, i)), k * 3, k * 3 + 3);
+      if (shade) col[k * 3] = col[k * 3 + 1] = col[k * 3 + 2] = Math.max(0.05, shade(j, i));
       if (i === rows.length - 1 || j === n - 1) continue;
       ix[q++] = k;
       ix[q++] = k + 1;

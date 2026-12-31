@@ -116,10 +116,12 @@ const horn = (points, r) =>
   paint(tube(smoothCurve(points), t => r * (1 - t) ** 0.8 + 0.002, 7, 5), p => mix(HORN, TIP, Math.hypot(...p.map((v, i) => v - points[0][i])) * 4.5 - 0.3), [0.38, 0, -0.5, 0]);
 
 let saved;
-export function wyvernCoat() {
+/* Между частями шкуры - yield: постройку можно растянуть на несколько кадров */
+export function* wyvernCoat() {
   if (saved) return saved;
-  const skin = paint(sculpt(fBody, [-0.62, -0.02, -0.58, 0.3, 1.1, 0.32], 0.034), coat, SCALES, fBody),
-    scales = strands(skin, {
+  const skin = paint(sculpt(fBody, [-0.62, -0.02, -0.58, 0.3, 1.1, 0.32], 0.034), coat, SCALES, fBody);
+  yield;
+  const scales = strands(skin, {
       len: ([x, y, z], n) => (belly([x, y, z], n[2]) > 0.3 || y < 0.06 || Math.abs(y - 0.84) < 0.026 ? 0 : 0.045 + step(0.3, 0.55, y) * 0.012),
       flow: ([x, y, z]) => (z < -0.2 || x < -0.3 ? [z * 1.6 - 0.1, -0.35, -x * 1.6 - 0.2] : [x * 0.5, -1, -0.5]),
       gap: 0.71,
@@ -130,8 +132,9 @@ export function wyvernCoat() {
       wild: 0.1,
       root: 0.55,
       tip: 1.4,
-    }),
-    skull = paint(sculpt(fHead, [-0.14, -0.14, -0.1, 0.14, 0.14, 0.34], 0.018), face, SCALES, fHead),
+    });
+  yield;
+  const skull = paint(sculpt(fHead, [-0.14, -0.14, -0.1, 0.14, 0.14, 0.34], 0.018), face, SCALES, fHead),
     horns = pair(s => [
       horn([[s * 0.055, 0.09, 0.0], [s * 0.085, 0.15, -0.08], [s * 0.11, 0.17, -0.19], [s * 0.115, 0.23, -0.28]], 0.026),
       horn([[s * 0.09, 0.02, -0.01], [s * 0.14, 0.03, -0.07], [s * 0.17, 0.07, -0.14]], 0.017),
@@ -140,5 +143,6 @@ export function wyvernCoat() {
     ]),
     claws = pair(s => [-0.36, 0, 0.36].map(a => thorn([s * 0.18 + Math.sin(a) * 0.125, 0.022, 0.09 + Math.cos(a) * 0.13], [Math.sin(a), -0.3, Math.cos(a)], 0.05, 0.014))),
     eyes = k => pair(s => eye(fHead, [s * 0.35, 0.045, 0.25], [-s * 0.93, 0, -0.37], 0.024, k.g > 2 ? glow(k.c, 3) : glow('#ffb01c', 1), [s * 0.74, 0.02, 0.67], { c: DEEP, low: 0.95, tilt: 0.5 }));
+  yield;
   return (saved = { body: [skin, scutes(), crest(), claws], hair: scales, head: [skull, horns], eyes, fBody });
 }

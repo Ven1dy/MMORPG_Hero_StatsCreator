@@ -8,14 +8,14 @@ import { buildHero } from '../model/index.js';
 import { revealUniforms, rimPower } from '../model/materials.js';
 import { startBurst } from '../render/burst.js';
 import { renderOnce } from '../render/loop.js';
-import { compileAhead } from '../render/compile.js';
+import { compileAhead, uploadTextures } from '../render/compile.js';
 import { castShadows, enableShadow } from '../render/shadow.js';
 
 /* Убрать прошлого героя: trans - растворить навстречу новому, иначе сразу */
 function clearFigure(stage, trans) {
   if (stage.leaving) (dispose(stage.leaving), (stage.leaving = null));
   if (!stage.figure) return;
-  if (trans && !stage.calm) {
+  if (trans && stage.open && !stage.calm) {
     stage.leaving = stage.figure;
     const { u } = stage.leaving.userData;
     u.uS.value = -1;
@@ -23,14 +23,16 @@ function clearFigure(stage, trans) {
   } else dispose(stage.figure);
 }
 
-/* Вывести на сцену героя g класса cls. show - проявить снизу вверх */
+/* Вывести на сцену героя g класса cls. show - проявить снизу вверх. До открытия сцены на его месте стоит снимок,
+   поэтому первый герой сразу виден целиком */
 function enterFigure(stage, g, cls, show) {
   stage.figure = g;
   stage.figureCls = cls;
   stage.root.visible = true;
   setLayer(g, 1);
   stage.root.add(g);
-  if (show) {
+  if (!stage.open) g.userData.u.uD.value = 1;
+  else if (show) {
     stage.reveal = stage.calm ? 9 : 0;
     startBurst(stage, 1);
   }
@@ -73,6 +75,7 @@ async function assemble(stage) {
   castShadows(g);
   materialsOf(g).forEach(m => (m.envMapIntensity *= 0.72));
   if (!gone()) await compileAhead(stage, g);
+  if (!gone()) await uploadTextures(stage, g);
   if (gone()) return dispose(g);
   const trans = !same();
   clearFigure(stage, trans);

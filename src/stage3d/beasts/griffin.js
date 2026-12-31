@@ -60,19 +60,22 @@ function lionTail(bag, [x, y, z]) {
   }
 }
 
-export function griffin(g, k) {
+export function* griffin(g, k) {
   const bag = makeBag(),
-    s = griffinSkin(coat),
+    s = yield* griffinSkin(coat),
     q = paintsOf(k),
     put = placeOf(GRIFFIN.head),
     lit = k.g > 2 && q.lit,
     tint = new T.Color(k.c),
     of = (a, b, t = 0) => [new T.Color(a), new T.Color(b).lerp(tint, k.q < 2 ? 0 : t)];
   bag.skin(s.skin);
+  yield;
   plumage(bag, s.f, { line: [[0, 2.6, 0.94], [0, 2.24, 0.8], [0, 1.86, 0.62]], rows: 6, n: 13, tone: (t, c) => c.copy(CREAM).lerp(BROWN, ramp(0.3, 0.75, t)).lerp(GOLD, 0.25 * ramp(0.6, 1, t)) });
+  yield;
   saddle(bag, s.f, q, k, { y: 1.46, z0: 0.12, z1: -0.52, drop: 1.6, foot: 0.84, wide: 0.4 });
   breastStrap(bag, s.f, q, { z: 0.3, y0: 1.46, y1: 1.6 });
   if (k.g > 0) peytral(bag, s.f, q, k, { z: 0.45, y0: 1.56, y1: 1.2, w: 0.6 });
+  yield;
   GRIFFIN.front.forEach(l => talons(bag, l[3], paint(SKIN, 0.45)));
   GRIFFIN.back.forEach(l => lionClaws(bag, l[3]));
   eyes(bag, GRIFFIN.head, { p: [0.135, 0.026, 0.178], r: 0.031, q: paint('#c87a08', 0.08), glow: lit });
@@ -82,6 +85,7 @@ export function griffin(g, k) {
     for (const [i, l] of [0.32, 0.24, 0.18].entries())
       strand(bag, [[0.1, 0.1, 0.03], [0.15 + i * 0.02, 0.2, -0.06], [0.17 + i * 0.05, 0.1 + l, -0.2 - i * 0.04]].map(([a, b, c]) => put([a * x, b, c])), paint(i ? CREAM : BROWN, 0.7), t => ({ r: 0.026 * lockShape(t), w: 0.075 * lockShape(t) }), { n: 4, up: [0, 0.4, 1] });
   lionTail(bag, GRIFFIN.tail);
+  yield;
   const c = { far: of('#1f1108', '#6b431c', 0.16), mid: of('#3a210e', '#8a5c2a', 0.06), near: of('#54300f', '#a87c42') };
   for (const x of [1, -1]) wing(bag, x, WINGS, c, { lit: k.g > 1 && q.lit, size: 1.02 });
   if (k.g > 0) champron(bag, s.f, headRay(GRIFFIN.head, -0.03), q, k, { z0: 0.0, z1: 0.24, gemAt: 0.1, spikeLength: 0.2 });

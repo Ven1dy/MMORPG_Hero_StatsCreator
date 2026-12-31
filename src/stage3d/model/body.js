@@ -1,10 +1,11 @@
 /**
  * Тело героя под доспехом: темная стеганая куртка, штаны, перчатки, сапоги и голова в подшлемнике.
  */
-import { handShape } from './body-hands.js';
-import { bootShape, headShape, legsShape, torsoShape } from './body-torso.js';
-import { settleGeometry } from './proportion.js';
+import { handJob } from './body-hands.js';
 import { wearable } from './materials.js';
+import { offload } from './offload.js';
+import { settleGeometry } from './proportion.js';
+import { shapeFrom } from './sculpt.js';
 import { addMesh } from '../kit/shapes.js';
 import { T } from '../kit/three.js';
 
@@ -15,31 +16,28 @@ const COLORS = {
   m: ['#232538', '#1d1e2c', '#241f26'],
 };
 
-/* Лепка занимает десятки миллисекунд, а форма зависит только от класса: второй раз берем готовую */
-const cache = {};
-
-const shaped = (key, make) => (cache[key] ??= settleGeometry(make()));
-
-/* Части тела класса: [поверхность, форма]. Каждая лепится отдельным вызовом */
+/* Части тела класса: [поверхность, имя формы, задание для offload.js] */
 const partsOf = cls => [
-  ['jacket', () => shaped('torso', torsoShape)],
-  ['trousers', () => shaped('legs', legsShape)],
-  ['hood', () => shaped('head', headShape)],
+  ['jacket', 'torso', ['body', 'torso']],
+  ['trousers', 'legs', ['body', 'legs']],
+  ['hood', 'head', ['body', 'head']],
   ...['r', 'l'].flatMap(s => [
-    ['hide', () => shaped('boot' + s, () => bootShape(s))],
-    ['hide', () => shaped('hand' + cls + s, () => handShape(cls, s))],
+    ['hide', 'boot' + s, ['body', 'boot' + s]],
+    ['hide', 'hand' + cls + s, ['forms', handJob(cls, s)]],
   ]),
 ];
 
-/* Вылепить тело заранее, уступая кадрам: pause - функция ожидания */
-export async function warmBody(cls, pause) {
-  for (const [, make] of partsOf(cls)) {
-    make();
-    await pause();
-  }
-}
+/* Лепка занимает десятки миллисекунд, а форма зависит только от класса: второй раз берем готовую */
+const orders = {},
+  ready = {};
 
-/* cls - класс, u - величины проявления. Доспех надевается сверху */
+/* Вылепить тело заранее. buildBody можно вызывать, когда обещание выполнено */
+export const warmBody = cls =>
+  Promise.all(
+    partsOf(cls).map(([, name, job]) => (orders[name] ??= offload(...job).then(x => (ready[name] = settleGeometry(shapeFrom(x)))))),
+  );
+
+/* cls - класс, u - величины проявления. Доспех надевается сверху. Сначала нужен warmBody */
 export function buildBody({ cls, u }) {
   const g = new T.Group(),
     [jacket, trousers, hide] = COLORS[cls],
@@ -51,6 +49,6 @@ export function buildBody({ cls, u }) {
       hood: std('cloth', '#0e0f12', 0.85),
       hide: std('leather', hide, 0.6),
     };
-  for (const [kind, make] of partsOf(cls)) addMesh(make(), m[kind], g);
+  for (const [kind, name] of partsOf(cls)) addMesh(ready[name], m[kind], g);
   return g;
 }

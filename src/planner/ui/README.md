@@ -17,11 +17,12 @@
 | [color.js](color.js) | Смешивание цветов. | 18 |
 | [hero-figure/look.js](hero-figure/look.js) | Что надето в планировщике, набором для 3D-сцены. | 37 |
 | [hero-figure/style.css](hero-figure/style.css) | 3D-герой в надетых вещах: рамка, холст, снимок на время загрузки | 55 |
-| [hero-figure/view.js](hero-figure/view.js) | 3D-герой в надетых вещах. Сцена одна на два раздела: ее холст стоит в том блоке, который виден лучше. | 86 |
+| [hero-figure/view.js](hero-figure/view.js) | 3D-герой в надетых вещах. Сцена одна на два раздела: ее холст стоит в том блоке, который виден лучше. | 88 |
 | [icon.js](icon.js) | Иконка вида вещи и ячейка с рамкой по качеству. | 18 |
-| [materials/apply.js](materials/apply.js) | Фоны разделов. Рисуются в браузере, картинок для них нет. | 31 |
+| [materials/apply.js](materials/apply.js) | Фоны разделов. Рисуются в браузере, картинок для них нет. | 47 |
 | [materials/noise.js](materials/noise.js) | Шум для фонов: одинаковый при каждом запуске. | 41 |
-| [materials/tiles.js](materials/tiles.js) | Плитки фонов: кладка, плита, доски, пергамент, ткань. | 92 |
+| [materials/tiles.js](materials/tiles.js) | Плитки фонов: кладка, плита, доски, пергамент, ткань. Рисуются и в отдельном потоке, и на странице. | 97 |
+| [materials/worker.js](materials/worker.js) | Рисование фонов в отдельном потоке: страница в это время не останавливается. | 7 |
 | [pick.css](pick.css) | Ряд маленьких кнопок с иконками | 22 |
 | [quality-gem.js](quality-gem.js) | Камень качества. | 34 |
 | [resources.css](resources.css) | Счетчики материалов и золота | 44 |

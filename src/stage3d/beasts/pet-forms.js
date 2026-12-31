@@ -1,46 +1,13 @@
 /**
  * Формы питомцев для лепки поверх sculpt-forms.js и поиск точки на вылепленной поверхности.
  */
+import { EGG, SLAB, capsule } from '../model/sculpt-join.js';
 
 /* Эллипсоид с наклоном вокруг оси x: pitch > 0 поднимает передний край */
-export const egg = (c, r, k = 0.05, pitch = 0) => {
-  const [x, y, z] = c,
-    [a, b, e] = r,
-    co = Math.cos(pitch),
-    si = Math.sin(pitch);
-  return {
-    k,
-    d(px, py, pz) {
-      const v = py - y,
-        w = pz - z,
-        X = (px - x) / a,
-        Y = (v * co - w * si) / b,
-        Z = (w * co + v * si) / e,
-        m = Math.sqrt(X * X + Y * Y + Z * Z),
-        n = Math.sqrt((X / a) ** 2 + (Y / b) ** 2 + (Z / e) ** 2);
-      return n < 1e-6 ? -Math.min(a, b, e) : (m * (m - 1)) / n;
-    },
-  };
-};
+export const egg = (c, r, k = 0.05, pitch = 0) => ({ k, kind: EGG, n: [...c, ...r, Math.cos(pitch), Math.sin(pitch)] });
 
 /* Капсула, сплющенная по x: wide < 1 - узкая и глубокая (грудь, плечо), > 1 - широкая и плоская */
-export const slab = (a, b, ra, rb, k = 0.05, wide = 0.7) => {
-  const u = b[0] - a[0],
-    v = b[1] - a[1],
-    w = b[2] - a[2],
-    l = u * u + v * v + w * w || 1e-9,
-    s = Math.min(1, wide);
-  return {
-    k,
-    d(px, py, pz) {
-      const e = px - a[0],
-        f = py - a[1],
-        g = pz - a[2],
-        t = Math.max(0, Math.min(1, (e * u + f * v + g * w) / l));
-      return (Math.sqrt(((e - u * t) / wide) ** 2 + (f - v * t) ** 2 + (g - w * t) ** 2) - ra - (rb - ra) * t) * s;
-    },
-  };
-};
+export const slab = (a, b, ra, rb, k = 0.05, wide = 0.7) => ({ k, kind: SLAB, n: [...capsule(a, b, ra, rb), wide] });
 
 /* Стопа с четырьмя пальцами: x и z - место, r - полуширина */
 export const paw = (x, z, r = 0.05) => [

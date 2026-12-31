@@ -12,9 +12,9 @@ import { unicorn } from './unicorn.js';
 import { wolf } from './wolf.js';
 import { wyvern } from './wyvern.js';
 
-/* Каждый: f(g, k) кладет зверя в группу g. k - материалы качества из forge/tiers.js.
+/* Каждый: генератор f(g, k), который кладет зверя в группу g. k - материалы качества из forge/tiers.js.
    Лапы на y = 0, морда к +z, высота в единицах сцены: герой 4,2. g.userData.tick - движения */
-export const BEASTS = {
+const STEPS = {
   'wolf-howl': wolf,
   'hawk-emblem': hawk,
   fox,
@@ -26,3 +26,18 @@ export const BEASTS = {
   'stag-head': stag,
   pegasus,
 };
+
+/* Построить зверя целиком: BEASTS[имя](g, k) */
+export const BEASTS = Object.fromEntries(
+  Object.entries(STEPS).map(([name, steps]) => [
+    name,
+    (g, k) => {
+      for (const _ of steps(g, k));
+    },
+  ]),
+);
+
+/* То же по частям: rest() ждет между ними, чтобы страница успела нарисовать кадр */
+export async function growBeast(name, g, k, rest) {
+  for (const _ of STEPS[name](g, k)) await rest();
+}

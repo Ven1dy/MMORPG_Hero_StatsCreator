@@ -17,9 +17,14 @@ import { slotsFor } from '../../state.js';
 
 export const NAME_LENGTH = 40;
 
-/* Имя: одна строка разумной длины */
+/* Имя: одна строка разумной длины. Половина знака, разрезанного пределом длины, убирается */
 export const cleanName = v =>
-  (typeof v === 'string' ? v : '').replace(/\s+/g, ' ').trim().slice(0, NAME_LENGTH).trim();
+  (typeof v === 'string' ? v : '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, NAME_LENGTH)
+    .replace(/[\ud800-\udbff]$/, '')
+    .trim();
 
 const isObject = v => !!v && typeof v === 'object' && !Array.isArray(v);
 

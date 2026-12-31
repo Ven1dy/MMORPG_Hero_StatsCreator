@@ -2,6 +2,7 @@
  * Запуск планировщика.
  */
 import { $ } from '../core/dom.js';
+import { onFirstShow } from '../core/tabs.js';
 import { readJson } from '../core/storage.js';
 import { PROFESSIONS, TOTAL_POINTS } from './data/professions.js';
 import { QUALITY } from './data/quality.js';
@@ -12,6 +13,7 @@ import { readGlyphs } from './features/professions/glyphs.js';
 import { renderProfessions } from './features/professions/view.js';
 import { drawMap } from './features/road/map/view.js';
 import { renderAll } from './render.js';
+import { refreshNames } from './rules/names.js';
 import { pointsUsed } from './rules/professions.js';
 import { mountPlanner } from './shell.js';
 import { addSlotExamples, seedItems } from './starter-items.js';
@@ -77,13 +79,22 @@ export function loadState() {
   addSlotExamples();
 }
 
-/* Фоны и 3D-предмет планировщика готовятся один раз, при первом его показе */
-let opened = false;
+/* Первый показ планировщика: разделы, их фоны и 3D-предмет */
 function openPlanner() {
-  if (opened || /^#(char|duel)$/.test(location.hash)) return;
-  opened = true;
-  applyPlannerMaterials();
-  loadItemScene();
+  tornEdge();
+  readGlyphs();
+  renderAll();
+  /* Значки профессий берутся из шрифта, а он мог еще не загрузиться */
+  document.fonts.ready.then(() => {
+    readGlyphs();
+    renderProfessions();
+  });
+  new ResizeObserver(() => drawMap()).observe($('map').parentElement);
+  /* тяжелое - после первой отрисовки */
+  setTimeout(() => {
+    applyPlannerMaterials();
+    loadItemScene();
+  }, 30);
 }
 
 export function startPlanner() {
@@ -91,18 +102,7 @@ export function startPlanner() {
   bindPlanner();
   loadState();
   renderGradients();
-  tornEdge();
-  readGlyphs();
-  renderAll();
-  addEventListener('load', () => {
-    readGlyphs();
-    renderProfessions();
-  });
-  new ResizeObserver(() => drawMap()).observe($('map').parentElement);
-  /* тяжелое - после первой отрисовки */
-  setTimeout(() => {
-    applyMaterials();
-    openPlanner();
-  }, 30);
-  addEventListener('hashchange', openPlanner);
+  refreshNames();
+  applyMaterials();
+  onFirstShow('planner', openPlanner);
 }

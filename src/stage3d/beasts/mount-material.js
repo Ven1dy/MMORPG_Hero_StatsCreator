@@ -6,7 +6,7 @@ import { random } from '../kit/math.js';
 import { T } from '../kit/three.js';
 
 /* Ворс: короткие волоски вдоль оси v. Рисунок повторяется без шва */
-const coat = canvasTexture(256, 256, (g, w, h) => {
+const drawCoat = () => canvasTexture(256, 256, (g, w, h) => {
   g.fillStyle = '#d2d2d2';
   g.fillRect(0, 0, w, h);
   for (let i = 0; i < 2600; i++) {
@@ -28,8 +28,16 @@ const coat = canvasTexture(256, 256, (g, w, h) => {
       }
   }
 });
-coat.wrapS = coat.wrapT = T.RepeatWrapping;
-coat.anisotropy = 4;
+
+/* Рисуется один раз, с первым скакуном */
+let shared;
+function coatTexture() {
+  if (shared) return shared;
+  shared = drawCoat();
+  shared.wrapS = shared.wrapT = T.RepeatWrapping;
+  shared.anisotropy = 4;
+  return shared;
+}
 
 const HEAD = `
   attribute vec4 part;
@@ -66,6 +74,7 @@ const MOVE = `
 /* o: neck [y, z, длина, размах], wing [x, y, размах], chest [размах, z, ширина] */
 function mountMaterial({ neck = [1.9, 0.6, 1.2, 0.03], wing = [0.3, 2, 0.05], chest = [0.012, 0.2, 0.7] } = {}) {
   const time = { value: 0 },
+    coat = coatTexture(),
     m = new T.MeshStandardMaterial({ map: coat, bumpMap: coat, bumpScale: 0.005, vertexColors: true });
   m.onBeforeCompile = s => {
     Object.assign(s.uniforms, {

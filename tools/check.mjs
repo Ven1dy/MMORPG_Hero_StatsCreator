@@ -3,17 +3,15 @@
  * Ловит то, что обычно ломается при правках: опечатки в импортах, забытые стили,
  * одинаковые классы в разных частях сайта, слишком длинные файлы, пропавшие картинки.
  */
-import { execFile } from 'node:child_process';
 import { existsSync } from 'node:fs';
-import { availableParallelism } from 'node:os';
-import { promisify } from 'node:util';
 import { ROOT, exportsOf, headerOf, importsOf, listFiles, read, resolveImport } from './lib/project.mjs';
+import { syntaxErrors } from './lib/syntax.mjs';
 
 const MAX_LINES = { js: 160, mjs: 160, css: 160, py: 160 };
 const problems = [];
 const problem = (file, text) => problems.push(`${file}: ${text}`);
 
-const files = [...listFiles('src'), ...listFiles('tools')].filter(f => /\.(m?js|css|py)$/.test(f));
+const files = ['src', 'tools', 'tests'].flatMap(listFiles).filter(f => /\.(m?js|css|py)$/.test(f));
 const js = files.filter(f => /\.m?js$/.test(f));
 const py = files.filter(f => f.endsWith('.py'));
 const css = files.filter(f => f.endsWith('.css') && f !== 'src/styles.css');
@@ -61,22 +59,15 @@ for (const [file, source] of sources)
   }
 
 /* Ссылки в документации */
-const docs = [...listFiles('docs'), ...listFiles('src').filter(f => f.endsWith('.md')), 'README.md', 'CLAUDE.md'];
+const docs = [...listFiles('docs'), ...['src', 'tests'].flatMap(listFiles).filter(f => f.endsWith('.md')), 'README.md', 'CLAUDE.md'];
 for (const file of docs)
   for (const m of read(file).matchAll(/\]\((?!https?:)([^)#]+)/g)) {
     const path = resolveImport(file, m[1]);
     if (!existsSync(`${ROOT}/${path}`)) problem(file, `битая ссылка ${m[1]}`);
   }
 
-/* Синтаксис проверяет сам node, по нескольку файлов сразу */
-const run = promisify(execFile);
-const queue = [...js];
-await Promise.all(
-  Array.from({ length: Math.min(8, availableParallelism()) }, async () => {
-    for (let file = queue.pop(); file; file = queue.pop())
-      await run(process.execPath, ['--check', `${ROOT}/${file}`]).catch(e => problem(file, e.stderr.split('\n').slice(0, 5).join(' ')));
-  }),
-);
+/* Синтаксис проверяет сам node */
+for (const [file, text] of syntaxErrors(js.map(f => [f, sources.get(f)]))) problem(file, text);
 
 if (problems.length) {
   console.error(problems.join('\n'));

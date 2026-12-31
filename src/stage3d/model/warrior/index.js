@@ -42,7 +42,8 @@ function piece(slot, q, rich) {
   return ready.get(key);
 }
 
-export function buildWarrior({ gear, u }) {
+/* Строит по слоту за шаг, итог - группа доспеха */
+export function* buildWarrior({ gear, u }) {
   const group = new T.Group();
   group.userData.tick = [];
   const pack = new T.Group();
@@ -55,6 +56,7 @@ export function buildWarrior({ gear, u }) {
       { forms, extra } = piece(slot, q, mats.tier.rich);
     for (const [mat, form] of forms) addMesh(form, mats[mat], slot === 'back' ? pack : group).name = `${slot}-${mat}`;
     for (const fn of extra) fn(group, mats, accent || mats.tier.gem);
+    yield;
   }
   return group;
 }

@@ -47,10 +47,11 @@ export function paint(geo, color, skin = FUR, f = null) {
   for (let i = 0, j = 0; i < n; i += 3, j += 4) {
     const p = [pos[i], pos[i + 1], pos[i + 2]],
       m = [nor[i], nor[i + 1], nor[i + 2]],
-      a = f ? 0.3 + 0.7 * openness(f, ...p, ...m) : 1,
-      c = typeof color === 'function' ? color(p, m) : color;
+      a = f ? 0.3 + 0.7 * openness(f, p[0], p[1], p[2], m[0], m[1], m[2]) : 1,
+      c = typeof color === 'function' ? color(p, m) : color,
+      s = typeof skin === 'function' ? skin(p, m) : skin;
     for (let q = 0; q < 3; q++) col[i + q] = c[q] * a;
-    sk.set(typeof skin === 'function' ? skin(p, m) : skin, j);
+    for (let q = 0; q < 4; q++) sk[j + q] = s[q];
   }
   return { pos, nor, col, skin: sk, ix: geo.index ? geo.index.array : Uint32Array.from({ length: n / 3 }, (_, i) => i) };
 }

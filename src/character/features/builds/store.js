@@ -10,6 +10,8 @@ export const BUILDS_KEY = 'mmo-builds-v1';
 /* Больше сборок не хранится: список и память браузера не бесконечны */
 export const MAX_BUILDS = 60;
 
+export const FULL = `Сохранено уже ${MAX_BUILDS} сборок, больше не помещается. Удали ненужную.`;
+
 /* Что сейчас в разделе, но не сохраняется.
    rename: { id, text } - имя в правке; undo: { was, at } - сборка до удаления или замены; a и b - что сравнивается */
 export const ui = { msg: '', rename: null, undo: null, box: '', a: 'now', b: '' };
@@ -38,6 +40,9 @@ function newId(taken) {
 export const defaultName = b => `${CLASSES[b.cls].n}, ${b.lv} уровень`;
 
 export const builds = load();
+
+/* Содержимое сборки строкой: одинаковые сборки дают одинаковую строку, имя не учитывается */
+export const plain = ({ id, name, ...b }) => JSON.stringify(b);
 
 export const buildById = id => builds.find(x => x.id === id);
 

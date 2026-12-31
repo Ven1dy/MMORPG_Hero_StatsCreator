@@ -3,6 +3,7 @@
  */
 import { TAU } from '../../kit/math.js';
 import { T } from '../../kit/three.js';
+import { copyPlaced } from '../copy.js';
 import { geometry, shell } from './shell.js';
 import { edge, place, strip } from './strip.js';
 
@@ -110,9 +111,7 @@ export function merge(list) {
   }
   const p = new Float32Array(verts * 3),
     nm = new Float32Array(verts * 3),
-    ix = new Uint32Array(count),
-    v = new T.Vector3(),
-    k = new T.Matrix3();
+    ix = new Uint32Array(count);
   let base = 0,
     at = 0;
   for (const [g, m] of list) {
@@ -122,16 +121,11 @@ export function merge(list) {
     if (!m) {
       p.set(a.array, base * 3);
       nm.set(b.array, base * 3);
-    } else {
-      k.getNormalMatrix(m);
-      for (let i = 0; i < a.count; i++) {
-        v.fromBufferAttribute(a, i).applyMatrix4(m).toArray(p, (base + i) * 3);
-        v.fromBufferAttribute(b, i).applyMatrix3(k).normalize().toArray(nm, (base + i) * 3);
-      }
-    }
+    } else copyPlaced(g, m, p, nm, base);
+    const from = g.index?.array;
     for (let i = 0; i < n; i++) {
       const j = flip && i % 3 ? i + 3 - 2 * (i % 3) : i;
-      ix[at + i] = base + (g.index ? g.index.getX(j) : j);
+      ix[at + i] = base + (from ? from[j] : j);
     }
     base += a.count;
     at += n;

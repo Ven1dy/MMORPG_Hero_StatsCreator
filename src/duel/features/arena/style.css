@@ -140,3 +140,13 @@
     animation: none;
   }
 }
+
+/* Живая арена под холстом с числами. До первого кадра ее не видно */
+.stage .dview #dgl {
+  opacity: 0;
+  transition: opacity 0.45s;
+}
+
+.stage .dview.live3d #dgl {
+  opacity: 1;
+}

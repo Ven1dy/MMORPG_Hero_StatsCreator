@@ -65,11 +65,10 @@ export async function loadSprites() {
     });
 }
 
-/* Скрытая сцена для снимков. Не загрузилась - остаются готовые снимки */
+/* Скрытая сцена для снимков. Нужна, только когда живой арены нет. Не загрузилась - остаются готовые снимки */
 export async function bootPhotoStage() {
   if (photo.requested) return;
   photo.requested = true;
-  loadSprites();
   try {
     await loadThree();
     const { createStage } = await import('../../../stage3d/create.js');

@@ -1,29 +1,45 @@
 /**
  * Фоны разделов. Рисуются в браузере, картинок для них нет.
  */
-import { clothTile, parchTile, slateTile, wallTile, woodTile } from './tiles.js';
+import { TILES } from './tiles.js';
 
-/* Стена и сланец нужны всем вкладкам */
-const COMMON = [
-  [wallTile, w => `#src,#prof,#done,#sim,#up,#gear,.cband{background-image:${w}}`],
-  [slateTile, s => `.frame,.plate{background-image:linear-gradient(180deg,rgba(120,190,200,.10),rgba(0,0,0,.28)),${s}}`],
-];
+/* Имя плитки -> стиль с ее картинкой. Стена и сланец нужны всем вкладкам */
+const COMMON = {
+  wall: w => `#src,#prof,#done,#sim,#up,#gear,.cband{background-image:${w}}`,
+  slate: s => `.frame,.plate{background-image:linear-gradient(180deg,rgba(120,190,200,.10),rgba(0,0,0,.28)),${s}}`,
+};
 
 /* Остальное видно только в планировщике */
-const PLANNER = [
-  [parchTile, p => `.sheet,.tome{background-image:${p}}`],
-  [woodTile, w => `#road{background-image:${w}}`],
-  [clothTile, c => `#ask{background-image:${c}}`],
-];
+const PLANNER = {
+  parch: p => `.sheet,.tome{background-image:${p}}`,
+  wood: w => `#road{background-image:${w}}`,
+  cloth: c => `#ask{background-image:${c}}`,
+};
 
-/* Рисование одного фона занимает до секунды, поэтому между ними страница успевает ответить на действия */
+let worker = null;
+
+/* Поток рисования. Браузер не умеет - плитки рисует сама страница */
+function startWorker() {
+  if (worker || !globalThis.OffscreenCanvas) return worker;
+  worker = new Worker(new URL('./worker.js', import.meta.url), { type: 'module' });
+  return worker;
+}
+
+/* Картинка плитки. Поток не запустился или сломался - рисуем здесь */
+const bake = name =>
+  new Promise(ok => {
+    const w = startWorker(),
+      here = () => setTimeout(() => ok(TILES[name]()), 30);
+    if (!w) return here();
+    w.addEventListener('message', e => e.data.name === name && ok(e.data.blob));
+    w.addEventListener('error', here, { once: true });
+    w.postMessage(name);
+  });
+
 async function paint(rules) {
   const st = document.createElement('style');
   document.head.append(st);
-  for (const [tile, rule] of rules) {
-    st.append(rule(tile()));
-    await new Promise(r => setTimeout(r, 30));
-  }
+  for (const name in rules) st.append(rules[name](`url(${URL.createObjectURL(await bake(name))})`));
 }
 
 export const applyMaterials = () => paint(COMMON);

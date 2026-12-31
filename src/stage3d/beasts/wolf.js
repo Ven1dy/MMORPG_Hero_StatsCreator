@@ -19,11 +19,13 @@ const SPEC = {
   ridge: { n: 6, w: 0.048, at: i => [[0, 1.4, 0.2 - i * 0.105], [0, -1, 0]] },
 };
 
-export function wolf(g, k) {
-  const { body, hair, head, tail, eyes, fBody } = wolfCoat(),
-    m = coatMaterial(8),
-    gear = harness(k, fBody, SPEC),
-    trunk = addMesh(assemble([body, shear(hair, gear.bare), gear.parts]), m, g),
+export function* wolf(g, k) {
+  const { body, hair, head, tail, eyes, fBody } = yield* wolfCoat(),
+    m = coatMaterial(8);
+  yield;
+  const gear = harness(k, fBody, SPEC);
+  yield;
+  const trunk = addMesh(assemble([body, shear(hair, gear.bare), gear.parts]), m, g),
     skull = addMesh(assemble([head, eyes(k)]), m, g, HEAD),
     brush = addMesh(assemble([tail]), m, g, TAIL);
   g.userData.tick = [

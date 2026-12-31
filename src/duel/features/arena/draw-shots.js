@@ -2,22 +2,11 @@
  * Дуга меча и все, что летит.
  */
 import { lerp } from '../../../core/math.js';
-import { STAFF_SPELLS } from '../../engine/skills.js';
 import { arena } from './arena-state.js';
 import { pen, toScreenX } from './canvas.js';
 import { drawGlow } from './draw-status.js';
 import { duel } from '../../state.js';
 import { weaponColor } from '../../ui/look.js';
-
-/* Что летит через арену, а не бьет вплотную */
-export const PROJECTILES = new Set([
-  ...STAFF_SPELLS,
-  'Выстрел',
-  'Меткий выстрел',
-  'Метеорит',
-  'Искра',
-  'Огненный дракон',
-]);
 
 /* Дуга меча */
 export function drawSlashes(s, o, h, y0) {

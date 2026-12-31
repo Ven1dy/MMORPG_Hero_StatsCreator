@@ -1,0 +1,139 @@
+/* Что надеть лучше: выбор цели, список замен, полный набор */
+
+.bi-set {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 34px;
+}
+
+.bi-note {
+  margin-top: 14px;
+  color: var(--mute);
+  font-size: 16px;
+}
+
+.bi-state {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: center;
+  min-height: 48px;
+  margin: 10px 0 12px;
+}
+
+.bi-state p {
+  font-size: 17px;
+  color: #ffe9bd;
+}
+
+#bibox .btn {
+  margin: 0;
+}
+
+#biout {
+  min-height: 320px;
+  transition: opacity .15s;
+}
+
+#biout[aria-busy=true] {
+  opacity: .45;
+}
+
+.bi-none {
+  padding: 18px;
+  background: #0a171bcc;
+  box-shadow: inset 0 0 0 1px #c0914c4d;
+}
+
+.bi-list {
+  display: grid;
+  gap: 6px;
+  margin: 0 0 14px;
+  padding: 0;
+  list-style: none;
+}
+
+.bi-r {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) 172px auto;
+  gap: 6px 16px;
+  align-items: center;
+  padding: 9px 14px;
+  background: linear-gradient(90deg, #0d2026f2, #0a171bcc);
+  box-shadow: inset 0 0 0 1px #c0914c4d;
+  line-height: 1.25;
+}
+
+.bi-r img,
+.bi-s img {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+}
+
+.bi-n h4,
+.bi-s h4,
+.bi-cols h4 {
+  margin: 1px 0 3px;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.bi-r s,
+.bi-s s {
+  color: var(--mute);
+  text-decoration: none;
+  font-weight: 400;
+}
+
+.bi-r small {
+  font-size: 14px;
+  color: var(--mute);
+}
+
+.bi-n p {
+  max-width: 78ch;
+  font-size: 15px;
+}
+
+.bi-word {
+  color: #d8c79c;
+}
+
+.bi-n .bi-word {
+  margin-top: 3px;
+}
+
+.bi-g {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.bi-g b {
+  display: block;
+  font-size: 22px;
+}
+
+.bi-up {
+  color: #8be07a;
+}
+
+.bi-down {
+  color: #ff9d8f;
+}
+
+@media (max-width: 760px) {
+  .bi-r {
+    grid-template-columns: 52px minmax(0, 1fr) auto;
+    gap: 8px 12px;
+    padding: 10px;
+  }
+  .bi-n {
+    grid-column: 2/-1;
+  }
+  .bi-r > img {
+    align-self: start;
+  }
+  .bi-g {
+    grid-column: 1/3;
+  }
+}

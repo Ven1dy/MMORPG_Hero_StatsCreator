@@ -4,7 +4,7 @@
 import { addMesh } from '../../kit/shapes.js';
 import { T } from '../../kit/three.js';
 import { RIG, SIDES } from '../rig.js';
-import { blend, bone, chain } from '../sculpt-forms.js';
+import { blend, bone, chain, reshape } from '../sculpt-forms.js';
 import { sculpt } from '../sculpt.js';
 import { noise, pleat, step } from './curves.js';
 import { buckle, jewel, plume, strap } from './details.js';
@@ -37,7 +37,7 @@ function footParts(s) {
     ]),
     box = [a[0] - 0.3, -0.02, a[2] - 0.25, a[0] + 0.45, 0.46, a[2] + 0.62],
     wrinkle = (x, y, z) => 0.007 * Math.sin(y * 58 - z * 34) * Math.exp(-((x - a[0]) ** 2 + (y - 0.2) ** 2 + (z - a[2] - 0.06) ** 2) / 0.018),
-    upper = sculpt((x, y, z) => Math.max(form(x, y, z) + wrinkle(x, y, z), 0.028 - y, y - 0.35), box, 0.03),
+    upper = sculpt(reshape(form, (d, x, y, z) => Math.max(d + wrinkle(x, y, z), 0.028 - y, y - 0.35)), box, 0.03),
     /* Подошва: след стопы, найденный лучами из середины */
     mid = new V(...on(0.45, 0)),
     rim = Array.from({ length: 33 }, (_, i) => {

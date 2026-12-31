@@ -5,8 +5,9 @@
 - [Числа баланса](../src/balance/README.md) `src/balance`: Список чисел, которые можно менять в мастерской, и правки игрока поверх исходных данных.
 - [Вкладка «Герой»](../src/character/README.md) `src/character`: 3D-экран героя: три класса, все характеристики, сеты, вещи с боссов, спутники.
   - [Данные героя](../src/character/data/README.md) `src/character/data`: Классы, расы, оружие, сеты, вещи с боссов, спутники и общие числа игры.
+  - [Раздел «Что надеть лучше»](../src/character/features/best-item/README.md) `src/character/features/best-item`: Лучшая отдельная замена и лучший полный набор под цель: урон, выживание или вместе, против игрока, монстра и босса.
   - [Раздел «Вещи с боссов»](../src/character/features/boss-items/README.md) `src/character/features/boss-items`: Семь имморталок класса и набор из трех частей.
-  - [Раздел «Мои сборки»](../src/character/features/builds/README.md) `src/character/features/builds`: Сохраненные сборки героя: надеть, заменить, скопировать, передать текстом и сравнить две между собой.
+  - [Раздел «Мои сборки»](../src/character/features/builds/README.md) `src/character/features/builds`: Сохраненные сборки героя: надеть, заменить, скопировать, передать ссылкой или текстом и сравнить две между собой.
   - [Раздел «Три класса рядом»](../src/character/features/class-compare/README.md) `src/character/features/class-compare`: Характеристики трех классов в одинаковом шмоте и грубая проверка баланса.
   - [Раздел спутников](../src/character/features/companions/README.md) `src/character/features/companions`: Крылья, питомцы, скакуны и духи.
   - [Раздел «Пять характеристик»](../src/character/features/five-stats/README.md) `src/character/features/five-stats`: Сколько очков дает уровень и сколько шмот.
@@ -23,11 +24,13 @@
   - [Панель характеристик](../src/character/features/stats-panel/README.md) `src/character/features/stats-panel`: Все характеристики игры у любого класса: пять основных чисел, здоровье, мана и группы.
   - [Раздел «Оружие 50 уровня»](../src/character/features/weapons/README.md) `src/character/features/weapons`: Пять видов оружия выбранного класса.
   - [Расчет героя](../src/character/rules/README.md) `src/character/rules`: Очки, сила вещи, сумма характеристик, защита, урон.
+    - [Подбор вещей](../src/character/rules/best/README.md) `src/character/rules/best`: Лучшая отдельная замена и лучший полный набор под цель: урон, выживание или вместе.
   - [Детали интерфейса героя](../src/character/ui/README.md) `src/character/ui`: Иконки, камни качества, рисунки вещей, панели и ячейки, общие для разделов вкладки и арены.
 - [Общее ядро](../src/core/README.md) `src/core`: Мелочи, которыми пользуются все части сайта: доступ к элементам, числа по-русски, запись в браузер, загрузка Three.js.
 - [Вкладка «Арена»](../src/duel/README.md) `src/duel`: Бой один на один, тесты на тысячах боев, карта баланса и мастерская чисел.
   - [Расчет боя](../src/duel/engine/README.md) `src/duel/engine`: Бой двух героев шаг за шагом.
   - [Показ боя](../src/duel/features/arena/README.md) `src/duel/features/arena`: Холст с залом и героями, полоски здоровья, вспышки, числа, кнопки боя.
+    - [Живой 3D-бой](../src/duel/features/arena/live/README.md) `src/duel/features/arena/live`: Журнал боя превращается в позы, места бойцов и положение камеры для сцены из `src/stage3d/arena`.
   - [Карта баланса](../src/duel/features/balance-map/README.md) `src/duel/features/balance-map`: Каждый класс против каждого на шести ступенях игры.
   - [Панели бойцов](../src/duel/features/fighters/README.md) `src/duel/features/fighters`: Выбор класса, расы, вещей и оружия двух бойцов.
   - [Правила боя словами](../src/duel/features/rulebook/README.md) `src/duel/features/rulebook`: Пояснение, как считается бой.
@@ -48,8 +51,12 @@
   - [Правила планировщика](../src/planner/rules/README.md) `src/planner/rules`: Расчеты без экрана: сила вещи, шансы дропа, цена крафта и улучшения, очки профессий.
   - [Детали интерфейса планировщика](../src/planner/ui/README.md) `src/planner/ui`: Кусочки, которые нужны нескольким разделам: камень качества, иконка вещи, ячейка, фигура героя, фоны.
 - [3D-сцена героя](../src/stage3d/README.md) `src/stage3d`: Зал, герой, оружие, крылья и спутники на Three.js.
+  - [Живая арена](../src/stage3d/arena/README.md) `src/stage3d/arena`: 3D-сцена боя на вкладке «Арена»: зал, два героя в своих вещах, камера, свет и эффекты.
+    - [Эффекты 3D-боя](../src/stage3d/arena/fx/README.md) `src/stage3d/arena/fx`: След клинка, снаряды, вспышки попаданий, щиты и состояния бойцов на живой арене.
   - [3D-модель героя](../src/stage3d/model/README.md) `src/stage3d/model`: Герой из кода: тело, доспехи трех классов, плащ, материалы и текстуры.
+  - [Движение героя](../src/stage3d/motion/README.md) `src/stage3d/motion`: Скелет и позы трех классов для живого боя.
 - [Общие стили](../src/styles/README.md) `src/styles`: Цвета, шрифты, кнопки, рамки, меню.
+- [Автотесты](../tests/README.md) `tests`: Проверяют расчеты без браузера: героя, вещи, бой, планировщик и мастерскую.
 
 ## Файлы в корне src
 

@@ -35,13 +35,14 @@ function coat([x, y, z], c, { n }) {
   return { r: 0.78 };
 }
 
-export function stag(g, k) {
+export function* stag(g, k) {
   const bag = makeBag(),
-    s = stagSkin(coat),
+    s = yield* stagSkin(coat),
     q = paintsOf(k),
     put = placeOf(STAG.head),
     lit = k.g > 2 && q.lit;
   bag.skin(s.skin);
+  yield;
   saddle(bag, s.f, q, k, { y: 1.5, z0: 0.24, z1: -0.42, drop: 1.6, foot: 0.86, wide: 0.36 });
   breastStrap(bag, s.f, q, { z: 0.3, y0: 1.5, y1: 1.62, w: 0.06 });
   const ray = bridle(bag, s.f, STAG.head, q, { nose: 0.38, brow: 0.1, back: 0.0, bit: 0.48, axis: -0.03, rein: [0.12, 1.86, 0.2] });
@@ -49,6 +50,7 @@ export function stag(g, k) {
     champron(bag, s.f, ray, q, k, { z0: 0.1, z1: 0.3, gemAt: 0.17, spikeLength: 0 });
     peytral(bag, s.f, q, k, { z: 0.4, y0: 1.58, y1: 1.28, w: 0.55 });
   }
+  yield;
   for (const l of STAG.legs) hoof(bag, paint('#15100d', 0.35), l.foot, l.a, l.w * 1.05, true);
   eyes(bag, STAG.head, { p: [0.083, 0.02, 0.172], r: 0.03, glow: lit });
   ears(bag, STAG.head, '#4a2a14', '#a08a6c', { p: [0.085, 0.05, 0.0], d: [0.23, 0.07, -0.07], w: 0.062 });

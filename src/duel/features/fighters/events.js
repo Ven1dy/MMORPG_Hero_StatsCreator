@@ -3,6 +3,7 @@
  */
 import { ENDGAME_QUALITY, MAX_LEVEL } from '../../../character/data/game.js';
 import { $ } from '../../../core/dom.js';
+import { dressLive } from '../arena/live/boot.js';
 import { loadSprites } from '../arena/photo-stage.js';
 import { clearArena } from '../arena/playback.js';
 import { renderFighters } from './view.js';
@@ -16,6 +17,7 @@ export function onFightersChanged() {
   renderFighters();
   clearArena();
   loadSprites();
+  dressLive();
   dropResult();
   renderReport();
   cancelScheduledTests();

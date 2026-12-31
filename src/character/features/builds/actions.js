@@ -4,7 +4,7 @@
 import { cleanBuild, cleanName } from './clean.js';
 import { buildToText, textToBuilds } from './share.js';
 import {
-  MAX_BUILDS,
+  FULL,
   addBuild,
   buildById,
   freeName,
@@ -15,11 +15,10 @@ import {
   undoLast,
 } from './store.js';
 import { copyText } from './copy.js';
+import { linkActions } from './link-actions.js';
+import { wearBuild } from './wear.js';
 import { currentBuild } from '../../rules/compare.js';
-import { hero } from '../../state.js';
 import { $ } from '../../../core/dom.js';
-
-const FULL = `Сохранено уже ${MAX_BUILDS} сборок, больше не помещается. Удали ненужную.`;
 
 /* После нажатия экран перерисовывается, поэтому фокус ставится чуть позже */
 const focusLater = (find, select) =>
@@ -41,10 +40,7 @@ const commands = {
     done(`Сохранено: ${b.name}.`);
   },
   wear(b) {
-    const { cls, race, lv, q, qs, by } = structuredClone(b);
-    Object.assign(hero, { cls, race, lv, q, qs });
-    hero.by[cls] = by;
-    if (hero.sel === 'off' && cls !== 'w') hero.sel = 'weapon';
+    wearBuild(b);
     ui.msg = `Надето: ${b.name}.`;
   },
   update(b) {
@@ -120,6 +116,7 @@ const commands = {
 const WITH_BUILD = ['wear', 'update', 'copy', 'rename', 'named', 'keep', 'remove', 'share'];
 
 export const buildsActions = {
+  ...linkActions,
   bld(name, id) {
     if (!Object.hasOwn(commands, name)) return;
     const b = buildById(id);

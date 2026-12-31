@@ -1,16 +1,16 @@
 /**
- * Плитки фонов: кладка, плита, доски, пергамент, ткань.
+ * Плитки фонов: кладка, плита, доски, пергамент, ткань. Рисуются и в отдельном потоке, и на странице.
  */
 import { layeredNoise } from './noise.js';
 
-export const TAU = Math.PI * 2;
+const TAU = Math.PI * 2;
 
-/* Нарисовать плитку n x n: hf - высота точки, cf - оттенок. Возвращает url(...) для CSS */
-export const bakeTile = (n, base, k, hf, cf) => {
+/* Нарисовать плитку n x n: hf - высота точки, cf - оттенок. Возвращает обещание с картинкой JPEG */
+const bakeTile = (n, base, k, hf, cf) => {
   const H = new Float32Array(n * n);
   for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) H[y * n + x] = hf(x / n, y / n);
-  const c = document.createElement('canvas');
-  c.width = c.height = n;
+  const off = globalThis.OffscreenCanvas,
+    c = off ? new off(n, n) : Object.assign(document.createElement('canvas'), { width: n, height: n });
   const g = c.getContext('2d'),
     im = g.createImageData(n, n);
   for (let y = 0; y < n; y++)
@@ -23,11 +23,13 @@ export const bakeTile = (n, base, k, hf, cf) => {
       im.data[i * 4 + 3] = 255;
     }
   g.putImageData(im, 0, 0);
-  return `url(${c.toDataURL('image/jpeg', 0.86)})`;
+  return off
+    ? c.convertToBlob({ type: 'image/jpeg', quality: 0.86 })
+    : new Promise(ok => c.toBlob(ok, 'image/jpeg', 0.86));
 };
 
 /* Кладка */
-export const wallTile = () =>
+const wall = () =>
   bakeTile(
     512,
     [21, 44, 49],
@@ -46,7 +48,7 @@ export const wallTile = () =>
   );
 
 /* Плита */
-export const slateTile = () =>
+const slate = () =>
   bakeTile(
     384,
     [25, 52, 58],
@@ -56,7 +58,7 @@ export const slateTile = () =>
   );
 
 /* Доски */
-export const woodTile = () =>
+const wood = () =>
   bakeTile(
     512,
     [74, 45, 27],
@@ -71,7 +73,7 @@ export const woodTile = () =>
   );
 
 /* Пергамент */
-export const parchTile = () =>
+const parch = () =>
   bakeTile(
     512,
     [232, 212, 164],
@@ -81,7 +83,7 @@ export const parchTile = () =>
   );
 
 /* Ткань */
-export const clothTile = () =>
+const cloth = () =>
   bakeTile(
     256,
     [66, 20, 34],
@@ -90,3 +92,6 @@ export const clothTile = () =>
       Math.sin(u * TAU * 64) * 0.05 + Math.sin(v * TAU * 64) * 0.05 + layeredNoise(u, v, 8, 8, 5, 41) * 0.5,
     (u, v, h) => 0.68 + h * 0.75,
   );
+
+/* Имя плитки -> рисование */
+export const TILES = { wall, slate, wood, parch, cloth };

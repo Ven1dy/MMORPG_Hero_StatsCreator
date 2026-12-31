@@ -36,12 +36,15 @@ const PARTS = {
 const shapes = new Map(),
   LIMIT = 36;
 
-function shapeOf(slot, q) {
+function* shapeOf(slot, q) {
   const key = slot + ' ' + q;
   let s = shapes.get(key);
   if (!s) {
     const F = forge(q);
-    PARTS[slot].forEach(add => add(F));
+    for (const add of PARTS[slot]) {
+      add(F);
+      yield;
+    }
     s = F.done();
   }
   shapes.delete(key);
@@ -50,9 +53,9 @@ function shapeOf(slot, q) {
   return s;
 }
 
-/* gear[слот] = { q, accent }, u - величины проявления. Каждый слот - группа с его именем.
+/* Строит по детали за шаг. gear[слот] = { q, accent }, u - величины проявления. Каждый слот - группа с его именем.
    group.userData.tick - функции движения от времени */
-export function buildMage({ gear, u }) {
+export function* buildMage({ gear, u }) {
   const group = new T.Group(),
     tick = [],
     sets = new Map();
@@ -63,7 +66,7 @@ export function buildMage({ gear, u }) {
     if (!sets.has(key)) sets.set(key, wardrobe(item, u));
     const mats = sets.get(key),
       box = new T.Group(),
-      { parts, floats } = shapeOf(slot, item.q);
+      { parts, floats } = yield* shapeOf(slot, item.q);
     box.name = slot;
     for (const [name, g] of parts) {
       const x = new T.Mesh(g, mats[name]);

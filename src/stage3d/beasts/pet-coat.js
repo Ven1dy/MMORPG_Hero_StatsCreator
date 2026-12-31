@@ -36,7 +36,8 @@ function scale(u, v) {
       x = u * 8 - shift,
       dx = x - Math.floor(x) - 0.5,
       dy = y - r - 0.5,
-      d = Math.hypot(dx * 1.5, dy < 0 ? dy * 0.8 : dy * 1.25);
+      e = dy < 0 ? dy * 0.8 : dy * 1.25,
+      d = Math.sqrt(dx * dx * 2.25 + e * e);
     best = Math.max(best, (1 - d * 1.15) * (0.75 - dy * 0.3));
   }
   return Math.max(0, best);

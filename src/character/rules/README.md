@@ -14,11 +14,15 @@
 
 <!-- index:start -->
 
+## Папки внутри
+
+- [Подбор вещей](best/README.md)
+
 ## Файлы
 
 | Файл | Что внутри | Строк |
 | --- | --- | ---: |
-| [calc.js](calc.js) | Расчет героя: сумма вещей, сетов и расы, защита в процентах, урон в секунду. | 94 |
+| [calc.js](calc.js) | Расчет героя: сумма вещей, сетов и расы, защита в процентах, урон в секунду. | 98 |
 | [compare.js](compare.js) | Сравнение героев: расчет сохраненной сборки, примерка изменения и список отличий. | 64 |
 | [durability.js](durability.js) | Прочность: запас растет с уровнем и качеством, починка дорожает. | 9 |
 | [effect-texts.js](effect-texts.js) | Тексты эффектов: подставляет числа из EFFECTS в метки вида {w0v} и обновляет числа в элементах страницы с data-r. | 32 |
@@ -51,5 +55,5 @@
 
 ## Нужна для
 
-[Числа баланса](../../balance/README.md), [Вкладка «Герой»](../README.md), [Раздел «Мои сборки»](../features/builds/README.md), [Раздел «Три класса рядом»](../features/class-compare/README.md), [Раздел «Пять характеристик»](../features/five-stats/README.md), [Раздел «Как растет вещь»](../features/growth/README.md), [Первый экран героя](../features/hero-screen/README.md), [Раздел «Настройка вещи»](../features/item-props/README.md), [Раздел «Восстановление»](../features/regen/README.md), [Раздел «Все доп. характеристики»](../features/secondary-list/README.md), [Раздел «Что выгоднее усилить»](../features/stat-worth/README.md), [Панель характеристик](../features/stats-panel/README.md), [Вкладка «Арена»](../../duel/README.md), [Расчет боя](../../duel/engine/README.md)
+[Числа баланса](../../balance/README.md), [Вкладка «Герой»](../README.md), [Раздел «Что надеть лучше»](../features/best-item/README.md), [Раздел «Мои сборки»](../features/builds/README.md), [Раздел «Три класса рядом»](../features/class-compare/README.md), [Раздел «Пять характеристик»](../features/five-stats/README.md), [Раздел «Как растет вещь»](../features/growth/README.md), [Первый экран героя](../features/hero-screen/README.md), [Раздел «Настройка вещи»](../features/item-props/README.md), [Раздел «Восстановление»](../features/regen/README.md), [Раздел «Все доп. характеристики»](../features/secondary-list/README.md), [Раздел «Что выгоднее усилить»](../features/stat-worth/README.md), [Панель характеристик](../features/stats-panel/README.md), [Вкладка «Арена»](../../duel/README.md), [Расчет боя](../../duel/engine/README.md)
 <!-- index:end -->

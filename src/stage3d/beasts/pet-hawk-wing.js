@@ -20,7 +20,8 @@ const S = [0.09, 0.83, 0.0],
 let arms;
 const arm = () =>
   (arms ??= [1, -1].map(s => {
-    const f = blend([bone(S, E, 0.05, 0.042), bone(E, W, 0.042, 0.032), bone(W, H, 0.032, 0.014)].map(b => ({ ...b, d: (x, y, z) => b.d(x * s, y, z) }))),
+    const [a, b, c, d] = [S, E, W, H].map(([x, y, z]) => [x * s, y, z]),
+      f = blend([bone(a, b, 0.05, 0.042), bone(b, c, 0.042, 0.032), bone(c, d, 0.032, 0.014)]),
       box = s > 0 ? [0, 0.66, -0.17, 0.47, 1.13, 0.08] : [-0.47, 0.66, -0.17, 0, 1.13, 0.08],
       skin = paint(sculpt(f, box, 0.032), BACK, [0.8, 0, 0.7, 1]);
     return [skin, strands(skin, { len: () => 0.066, flow: ([, y]) => [s * 0.45, -1, 0], gap: 0.46, lift: 0.12, wide: 0.36, blunt: 1, wild: 0.2, seed: 3 })];

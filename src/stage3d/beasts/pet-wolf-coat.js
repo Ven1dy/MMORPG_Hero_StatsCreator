@@ -82,11 +82,13 @@ const face = ([x, y, z], [, ny]) => {
 const collarAt = (y, z) => (y - 0.83) * 0.42 + (z - 0.47) * 0.9;
 
 let saved;
-export function wolfCoat() {
+/* Между частями шкуры - yield: постройку можно растянуть на несколько кадров */
+export function* wolfCoat() {
   if (saved) return saved;
   const vertical = p => [0.88, 0, 1, 1 - step(0.45, 0.62, p[1])],
-    skin = paint(sculpt(fBody, [-0.32, -0.02, -0.72, 0.32, 1.12, 0.74], 0.039), coat, vertical, fBody),
-    hair = strands(skin, {
+    skin = paint(sculpt(fBody, [-0.32, -0.02, -0.72, 0.32, 1.12, 0.74], 0.039), coat, vertical, fBody);
+  yield;
+  const hair = strands(skin, {
       len: ([x, y, z], n) => {
         if (Math.abs(collarAt(y, z)) < 0.03) return 0;
         if (collarAt(y, z) > 0) return collarAt(y, z) > 0.07 ? 0.06 : 0;
@@ -97,8 +99,9 @@ export function wolfCoat() {
       flow: ([x, y, z]) => (y < 0.45 ? [0, -1, -0.35] : [0, -0.55 - step(0.3, 0.55, z) * 0.5, -1 + step(0.42, 0.6, z) * 0.7]),
       gap: 0.535,
       lift: ([, y]) => 0.05 + step(0.3, 0.6, y) * 0.17,
-    }),
-    muzzle = paint(sculpt(fHead, [-0.16, -0.17, -0.1, 0.16, 0.17, 0.38], 0.019), face, FUR, fHead),
+    });
+  yield;
+  const muzzle = paint(sculpt(fHead, [-0.16, -0.17, -0.1, 0.16, 0.17, 0.38], 0.019), face, FUR, fHead),
     cheeks = strands(muzzle, {
       len: ([x, y, z]) => (z > 0.2 || (z > 0.12 && y < 0.05) ? 0 : z > 0.09 ? 0.036 : 0.06 + step(0.0, -0.05, y) * 0.035 + step(0.05, 0.1, Math.abs(x)) * 0.03),
       flow: ([x, y]) => [x * 5, -0.35 + (y > 0.05 ? 0.35 : 0), -1],
@@ -108,9 +111,11 @@ export function wolfCoat() {
     ears = pair(s => ear([s * 0.068, 0.105, 0.02], [0.02, s * 0.35, -s * 0.24], 0.053, 0.135, { back: mix(BACK, TAN, 0.3), edge: DARK, inner: mix(DARK, TAN, 0.6) })),
     claws = [[0.108, 0.395], [-0.108, 0.285], [0.112, -0.45], [-0.112, -0.34]].flatMap(([x, z]) =>
       [-0.027, -0.009, 0.011, 0.028].map(d => paint(put(new T.ConeGeometry(0.0075, 0.034, 4, 1, true), [x + d, 0.016, z + 0.068], [1.9, 0, 0]), rgb('#1b1a1c'), BARE)),
-    ),
-    brush = paint(sculpt(fTail, [-0.12, -0.62, -0.38, 0.12, 0.1, 0.12], 0.034), (p, n) => mix(mix(SIDE, BACK, step(-0.3, 0.5, n[2] * -1 + n[1])), DARK, step(-0.38, -0.5, p[1])), [0.88, 0, 1, 1]),
+    );
+  yield;
+  const brush = paint(sculpt(fTail, [-0.12, -0.62, -0.38, 0.12, 0.1, 0.12], 0.034), (p, n) => mix(mix(SIDE, BACK, step(-0.3, 0.5, n[2] * -1 + n[1])), DARK, step(-0.38, -0.5, p[1])), [0.88, 0, 1, 1]),
     plume = strands(brush, { len: p => 0.1 + step(0, -0.2, p[1]) * 0.03, flow: () => [0, -1, -0.45], gap: 0.4, lift: 0.26, seed: 9 }),
     eyes = k => pair(s => eye(fHead, [s * 0.3, 0.032, 0.3], [-s * 0.86, 0, -0.51], 0.0195, k.g > 2 ? glow(k.c, 3) : glow('#d98a1c', 0.55), [s * 0.62, 0.02, 0.8], { c: DARK, low: 0.95, tilt: 0.45 }));
+  yield;
   return (saved = { body: [skin, claws], hair, head: [muzzle, cheeks, ears, nose([0, -0.03, 0.352], [0.024, 0.019, 0.017])], tail: [brush, plume], eyes, fBody });
 }

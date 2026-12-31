@@ -24,11 +24,11 @@ export function stepFighter(battle, f) {
     f.ba = (f.ba || 0) + e.burnD * STEP * (1 - capped('rfi', f.d.v.rfi) / 100);
   if (Math.floor(battle.time) !== Math.floor(battle.time - STEP)) {
     if (f.pa) {
-      takeDamage(battle, f, f.pa, e, 'Яд', { k: 'dot' });
+      takeDamage(battle, f, f.pa, e, 'Яд', { x: 'dot' });
       f.pa = 0;
     }
     if (f.ba) {
-      takeDamage(battle, f, f.ba, e, f.burnBy || 'Огонь', { k: 'dot' });
+      takeDamage(battle, f, f.ba, e, f.burnBy || 'Огонь', { x: 'dot' });
       f.ba = 0;
     }
     if (f.hp <= 0) return;

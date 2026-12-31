@@ -33,18 +33,21 @@ function circlet(k, f) {
   ];
 }
 
-export function hawk(g, k) {
-  const { body, hair, head, eyes, fBody, fHead } = hawkCoat(),
-    m = coatMaterial(11),
-    gear = harness(k, fBody, SPEC),
-    trunk = addMesh(assemble([body, shear(hair, gear.bare), gear.parts]), m, g),
-    skull = addMesh(assemble([head, eyes(k), circlet(k, fHead)]), m, g, HEAD),
-    /* Крыло качается вокруг плеча */
-    wings = [1, -1].map(s => {
-      const w = addMesh(assemble([hawkWing(s, k)]), m, g, [s * 0.09, 0.83, 0]);
-      w.geometry.translate(-s * 0.09, -0.83, 0);
-      return w;
-    });
+export function* hawk(g, k) {
+  const { body, hair, head, eyes, fBody, fHead } = yield* hawkCoat(),
+    m = coatMaterial(11);
+  yield;
+  const gear = harness(k, fBody, SPEC);
+  yield;
+  const trunk = addMesh(assemble([body, shear(hair, gear.bare), gear.parts]), m, g),
+    skull = addMesh(assemble([head, eyes(k), circlet(k, fHead)]), m, g, HEAD);
+  yield;
+  /* Крыло качается вокруг плеча */
+  const wings = [1, -1].map(s => {
+    const w = addMesh(assemble([hawkWing(s, k)]), m, g, [s * 0.09, 0.83, 0]);
+    w.geometry.translate(-s * 0.09, -0.83, 0);
+    return w;
+  });
   g.userData.tick = [
     t => {
       skull.rotation.set(Math.sin(t * 0.8) * 0.05, Math.sin(t * 0.6) * 0.28, 0);
