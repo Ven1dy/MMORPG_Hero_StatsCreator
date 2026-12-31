@@ -11,7 +11,7 @@ import { RACES } from '../../src/character/data/races.js';
 import { SECONDARY, isFlat } from '../../src/character/data/secondary.js';
 import { maxDurability, repairCost } from '../../src/character/rules/durability.js';
 import { buildItem } from '../../src/character/rules/item.js';
-import { levelStats, splitPoints } from '../../src/character/rules/points.js';
+import { itemPoints, levelStats, splitPoints } from '../../src/character/rules/points.js';
 import { isEndgame, qualityMultiplier, secondaryCount, secondaryValue } from '../../src/character/rules/quality.js';
 import { hero, slotsFor } from '../../src/character/state.js';
 
@@ -27,6 +27,21 @@ test('очки делятся без остатка и по долям', () => {
   }
 });
 
+test('очки вещей: остаток округления переходит на следующую вещь, сумма сходится с долями', () => {
+  const share = { a: 22, b: 20, c: 8 },
+    sizes = [3, 1, 7, 4, 3, 3, 12, 5],
+    sum = { a: 0, b: 0, c: 0 };
+  let before = 0;
+  for (const n of sizes) {
+    const o = itemPoints(n, share, before);
+    assert.equal(total(o), n);
+    for (const k in o) sum[k] += o[k];
+    before += n;
+    for (const [k, part] of [['a', 0.44], ['b', 0.4], ['c', 0.16]])
+      assert.ok(Math.abs(sum[k] - before * part) < 1, `после ${before} очков: ${k} ${sum[k]}`);
+  }
+});
+
 test('очков за уровень поровну у всех классов и рас', () => {
   for (const c of CLASS_IDS)
     for (const race of RACES.keys())
@@ -38,7 +53,7 @@ test('качество: множитель, число и размер доп. �
   assert.equal(qualityMultiplier(10), 3);
   assert.deepEqual([0, 1, 2, 3, 4, 5, 6, 10].map(secondaryCount), [0, 0, 1, 2, 3, 4, 4, 4]);
   for (const id in SECONDARY) {
-    assert.equal(secondaryValue(id, 50, 10), isFlat(id) ? Math.round(SECONDARY[id][1]) : Math.round(SECONDARY[id][1] * 10) / 10, id);
+    assert.equal(secondaryValue(id, 50, 10), isFlat(id) && id !== 'hph' ? Math.round(SECONDARY[id][1]) : Math.round(SECONDARY[id][1] * 10) / 10, id);
     for (let q = 2; q < 10; q++)
       assert.ok(secondaryValue(id, 50, q + 1) >= secondaryValue(id, 50, q), `${id}, качество ${q}`);
     if (isFlat(id)) assert.ok(secondaryValue(id, 1, 10) < secondaryValue(id, 50, 10), `${id} растет с уровнем`);
@@ -91,4 +106,9 @@ test('прочность: запас, потеря за смерть, цена �
   withValue(hero, 'dead', 999, () => assert.equal(buildItem('w', 'head', 50, 7).dur, 0));
   assert.deepEqual([repairCost(50, 7, 1), repairCost(20, 0, 1), repairCost(20, 0, 0.5)], [65, 12, 6]);
   assert.equal(repairCost(1, 0, 0.1), 1, 'починка не бывает бесплатной');
+});
+
+test('здоровье за удар растет с уровнем: на 10 уровне строка в несколько раз меньше, чем на 50', () => {
+  assert.ok(secondaryValue('hph', 50, 3) > 3 * secondaryValue('hph', 10, 3));
+  assert.ok(secondaryValue('hph', 10, 3) > 0);
 });

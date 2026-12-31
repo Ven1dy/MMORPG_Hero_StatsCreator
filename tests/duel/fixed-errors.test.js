@@ -17,13 +17,12 @@ test('яд и огонь в журнале - урон с пометкой dot', 
 });
 
 test('убитый отражением не оживает от лечения за крит', () => {
-  const battle = startBattle(arenaFighter('w', '1', 1), arenaFighter('m', '2', 2), 1431);
+  const crit = 1000 * (GAME.PVP / 100) * 2,
+    hp = crit / 2 - 1;
+  const battle = placeAt(startBattle(plainFighter('w', { wp: 1, v: { cr: 100 }, hp }), plainFighter('a', { v: { thr: 50 } })), 2);
   const f = battle.fighters[0];
-  let hp = f.hp;
-  let died = 0;
-  Object.defineProperty(f, 'hp', { get: () => hp, set: v => ((died ||= v <= 0), (hp = v)) });
-  playOut(battle);
-  assert.ok(died, 'в этом бою воин умирает от отражения');
+  assert.ok((crit * EFFECTS.w1v) / 100 > 1, 'лечения хватило бы, чтобы ожить');
+  strike(battle, f, 1, 'Проверка');
   assert.ok(f.hp <= 0, `после смерти здоровье ${f.hp}`);
 });
 

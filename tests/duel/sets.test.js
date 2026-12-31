@@ -18,7 +18,7 @@ const near = (a, b, label) => assert.ok(isNear(a, b), `${label}: ${a}, а нуж
 const wearing = (c, set, n, meters = 2, more = {}) =>
   placeAt(startBattle(plainFighter(c, { sets: { [set]: n }, ...more }), plainFighter('w')), meters);
 
-test('Багровый палач, 4 вещи: крит ускоряет атаку на 4%, до 5 раз, на 5 с', () => {
+test('Багровый палач, 4 вещи: каждый крит ускоряет атаку, до предела и на время', () => {
   const battle = wearing('w', 1, 4, 2, { v: { cr: 100 } });
   const f = battle.fighters[0];
   for (let i = 0; i <= EFFECTS.s1n + 2; i++) {
@@ -42,14 +42,14 @@ test('Страж бури, 5 вещей: перезарядка рывка вд�
   }
 });
 
-test('Хранитель чащи, 6 вещей: раз в 12 с корни на 2 с и яд', () => {
+test('Хранитель чащи, 6 вещей: роща держит и отравляет, раз в срок', () => {
   const battle = wearing('a', 0, 6, 15);
   const e = battle.fighters[1];
-  actAlone(battle, 25, () => {
+  actAlone(battle, EFFECTS.ta0e * 2 + 1, () => {
     if (records(battle, 'ctl').length === 1 && !e.seen) {
       e.seen = 1;
       near(e.root, battle.time + EFFECTS.ta0t, 'корни');
-      near(e.pois.at(-1).d, 100, 'яд: 10% урона в секунду');
+      near(e.pois.at(-1).d, 10 * EFFECTS.ta0p, 'яд в секунду');
     }
   });
   const list = records(battle, 'ctl', 'Живая чаща');
@@ -67,7 +67,7 @@ test('Хранитель чащи, 6 вещей: раз в 12 с корни на
   assert.equal(records(less, 'ctl').length, 0, 'с пятью вещами не работает');
 });
 
-test('Лунная тень, 4 вещи: первый выстрел вдвое сильнее', () => {
+test('Лунная тень, 4 вещи: сильнее только первый выстрел', () => {
   for (const [n, first] of [[4, EFFECTS.ta1v], [3, 1]]) {
     const battle = wearing('a', 1, n);
     for (let i = 0; i < 3; i++) strike(battle, battle.fighters[0], 1, 'Проверка');
@@ -75,34 +75,35 @@ test('Лунная тень, 4 вещи: первый выстрел вдвое 
   }
 });
 
-test('Зимний ястреб, 5 вещей: каждый пятый выстрел отталкивает на 3 м, стреляет на бегу', () => {
+test('Зимний ястреб, 5 вещей: выстрел по счету отталкивает, стреляет на бегу', () => {
   for (const [n, push] of [[5, EFFECTS.ta2m], [4, 0]]) {
     const battle = wearing('a', 2, n, 15, { mp: 0 });
     const [f, e] = battle.fighters;
     const places = new Set([e.x]);
-    actAlone(battle, 5.6, () => void places.add(e.x));
-    assert.equal(f.n, 5);
+    actAlone(battle, 30, () => (places.add(e.x), f.n === EFFECTS.ta2n));
+    assert.equal(f.n, EFFECTS.ta2n);
     assert.deepEqual([...places], push ? [25, 25 + push] : [25], `вещей ${n}`);
     assert.equal(f.x < 10, !!push, 'отходит во время стрельбы');
   }
   const rooted = wearing('a', 2, 5, 15, { mp: 0 });
   rooted.fighters[1].root = 99;
-  actAlone(rooted, 5.6);
+  actAlone(rooted, 30, () => rooted.fighters[0].n === EFFECTS.ta2n);
+  assert.equal(rooted.fighters[0].n, EFFECTS.ta2n);
   assert.equal(rooted.fighters[1].x, 25, 'цель в корнях не сдвигается');
 });
 
-test('Ледяной трон, 6 вещей: ледяная волна бьет дважды', () => {
+test('Ледяной трон, 6 вещей: ледяная волна бьет дважды, второй удар слабее', () => {
   for (const [n, hits] of [[6, 2], [5, 1]]) {
     const battle = wearing('m', 0, n, 3);
     actAlone(battle, 0.05);
     const list = records(battle, 'dmg', 'Ледяная волна');
     assert.equal(list.length, hits, `вещей ${n}`);
-    list.forEach(r => near(r.v, HALF * SKILLS.m.nova[2], 'урон'));
+    list.forEach((r, i) => near(r.v, HALF * SKILLS.m.nova[2] * (i ? EFFECTS.tm0v / 100 : 1), `урон ${i + 1}`));
     assert.equal(records(battle, 'ctl').length, 1, 'заморозка одна');
   }
 });
 
-test('Око пустоты, 4 вещи: при мане выше половины +20% урона и цена в 1.5 раза выше', () => {
+test('Око пустоты, 4 вещи: при мане выше половины урон и цена выше', () => {
   for (const [n, on] of [[4, 1], [3, 0]])
     for (const [mana, half] of [[60000, 1], [40000, 0]]) {
       const battle = wearing('m', 1, n);
@@ -114,7 +115,7 @@ test('Око пустоты, 4 вещи: при мане выше половин
     }
 });
 
-test('Пепельный жрец, 5 вещей: заклинание поджигает землю, 12% урона в секунду, волна не поджигает', () => {
+test('Пепельный жрец, 5 вещей: заклинание поджигает землю, волна не поджигает', () => {
   for (const [n, x, burns] of [[5, {}, 1], [4, {}, 0], [5, { ice: 1 }, 0]]) {
     const battle = wearing('m', 2, n);
     const e = battle.fighters[1];

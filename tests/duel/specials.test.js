@@ -67,6 +67,7 @@ test('Разгон: умение усиливает один следующий 
 
 test('Разгон: двойной шар усилен весь, заклинание посоха само заряд не дает', () => {
   const battle = pair({ followUp: 40 }, {}, { a: 'm', wp: 2, meters: 20 });
+  battle.fighters[1].cd.dash = 99;
   actAlone(battle, 9);
   const balls = records(battle, 'dmg', 'Огненный шар').map(r => r.v);
   assert.ok(balls.length >= 6, `шаров ${balls.length}`);

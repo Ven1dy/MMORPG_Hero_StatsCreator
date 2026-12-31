@@ -140,3 +140,15 @@ test('лучник: прыжок назад разрывает дистанци�
   actAlone(rooted, 1);
   assert.equal(records(rooted, 'jump').length, 0, 'в корнях не прыгает');
 });
+
+test('лучник: не читает меткий выстрел, пока воин готов сорвать его рывком', () => {
+  const shots = prepare => {
+    const battle = placeAt(startBattle(plainFighter('a'), plainFighter('w')), 15);
+    prepare(battle.fighters[1]);
+    actAlone(battle, 2);
+    return records(battle, 'dmg', SKILLS.a.aim[0]).length;
+  };
+  assert.equal(shots(() => {}), 0, 'рывок готов');
+  assert.equal(shots(e => (e.cd.dash = 9)), 1, 'рывок на перезарядке');
+  assert.equal(shots(e => (e.root = 9)), 1, 'воин в корнях');
+});

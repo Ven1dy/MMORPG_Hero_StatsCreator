@@ -9,10 +9,9 @@ import { heal } from './health.js';
 export const dotDamage = (a, v, fromHit) =>
   v * (1 + a.v.dot / 100) * (fromHit ? 1 : 1 + a.v.pvp / 100);
 
-/* Что срабатывает после попадания: фишки оружия, сетов и имморталок */
-export function onHit(battle, f, e, v, cr, x) {
-  const a = f.d,
-    mag = a.c === 'm';
+/* Что срабатывает после попадания: фишки оружия, сетов и имморталок. resist - стихия заклинания мага */
+export function onHit(battle, f, e, v, cr, resist) {
+  const a = f.d;
   if (cr) {
     if (a.c === 'w' && a.wp === 1) heal(battle, f, (v * EFFECTS.w1v) / 100);
     if (a.c === 'w' && a.S(1, 4)) {
@@ -26,7 +25,8 @@ export function onHit(battle, f, e, v, cr, x) {
     }
   }
   if (a.c === 'a' && a.wp === 0) {
-    e.pois = e.pois.filter(z => z.t > battle.time).slice(-2);
+    const live = e.pois.filter(z => z.t > battle.time);
+    e.pois = [...live.filter(z => z.grove), ...live.filter(z => !z.grove).slice(-2)];
     e.pois.push({ t: battle.time + EFFECTS.a0t, d: dotDamage(a, (v * EFFECTS.a0v) / 100 / EFFECTS.a0t, 1) });
   }
   if (a.c === 'a' && a.wp === 4) e.arm = Math.min(EFFECTS.a4m, e.arm + EFFECTS.a4v);
@@ -34,7 +34,7 @@ export function onHit(battle, f, e, v, cr, x) {
     slow(battle, e, EFFECTS.w4s / 100, 2);
     if (++f.hits % EFFECTS.w4n === 0) stun(battle, e, EFFECTS.w4t, 'Ледяной плен', 1);
   }
-  if (mag && a.S(2, 5) && !x.ice) {
+  if (a.c === 'm' && a.S(2, 5) && resist === 'rfi') {
     f.burnD = dotDamage(a, (a.atk * EFFECTS.tm2v) / 100);
     e.burn = battle.time + 3;
     e.burnBy = 'Горящая земля';

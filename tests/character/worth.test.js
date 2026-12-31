@@ -80,7 +80,7 @@ test('withMore совпадает с полным расчетом при при
       hpShare = 1 + R.sum('hp') / 100;
     near(withMore(R, 'vit', 10).hp, R.hp + 100 * hpShare, 'живучесть');
     near(withMore(R, 'hpf', 100).hp, R.hp + 100 * hpShare, 'здоровье');
-    near(withMore(R, 'dmf', 10).atk, R.atk + 10 * (1 + R.sum('dmg') / 100), 'урон');
+    near(withMore(R, 'dmf', 10).atk, R.atk + (10 * (1 + R.sum('dmg') / 100) * CLASSES[c].k.dmg) / 100, 'урон');
     near(withMore(R, 'cr', 7).v.cr, R.v.cr + 7, 'шанс крита');
     assert.equal(R.v.cr, heroAt(c).v.cr, 'исходный герой не изменился');
   }

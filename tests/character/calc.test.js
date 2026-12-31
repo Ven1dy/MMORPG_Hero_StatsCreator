@@ -26,7 +26,7 @@ test('источники складываются в итог', () => {
       for (const k in R.t) assert.equal(R.t[k], (R.lv[k] || 0) + R.items.reduce((a, x) => a + (x.a[k] || 0), 0), k);
       for (const id in R.src) near(R.sum(id), R.src[id].reduce((a, x) => a + x[1], 0), id);
       assert.equal(R.pow, R.items.reduce((a, x) => a + x.pow, 0));
-      assert.equal(R.atk, Math.round((R.t[X.main] + R.sum('atk') + R.sum('dmf')) * (1 + R.sum('dmg') / 100)));
+      assert.equal(R.atk, Math.round(((R.t[X.main] + R.sum('atk') + R.sum('dmf')) * (1 + R.sum('dmg') / 100) * X.k.dmg) / 100));
       assert.equal(R.hp, Math.round((R.t.vit * 10 + R.sum('hpf')) * (1 + R.sum('hp') / 100)));
       assert.equal(R.mp, Math.round((R.t.spi * 10 + R.sum('mpf')) * (1 + R.sum('mp') / 100)));
     }
@@ -98,7 +98,7 @@ test('ручки класса меняют урон, здоровье и защ�
   for (const c of CLASS_IDS)
     for (const [knob, keys] of [['dmg', ['atk']], ['hp', ['hp']], ['def', ['pd', 'md']]]) {
       const a = heroAt(c),
-        b = withValue(CLASSES[c].k, knob, 200, () => heroAt(c));
+        b = withValue(CLASSES[c].k, knob, CLASSES[c].k[knob] * 2, () => heroAt(c));
       for (const k of MAIN)
         assert.ok(Math.abs(b[k] - a[k] * (keys.includes(k) ? 2 : 1)) <= 1, `${c}, ручка ${knob}: ${k} ${a[k]} -> ${b[k]}`);
     }

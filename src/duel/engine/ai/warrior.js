@@ -5,7 +5,7 @@ import { EFFECTS } from '../../../character/data/game.js';
 import { distance, enemyOf, logEvent } from '../battle-log.js';
 import { buffTime, stun } from '../control.js';
 import { takeDamage } from '../health.js';
-import { attackRate, isReady, move, payMana, startCooldown } from '../resources.js';
+import { attackRate, isReady, move, nextAttack, payMana, startCooldown } from '../resources.js';
 import { SKILLS } from '../skills.js';
 import { useSkill } from '../specials.js';
 import { strike } from '../strike.js';
@@ -35,6 +35,7 @@ export function actWarrior(battle, f) {
     logEvent(battle, f, 'dash', D, { n: k.dash[0] });
     f.x = e.x - dir * 2;
     strike(battle, f, k.dash[3], k.dash[0]);
+    if (a.S(2, 5) && EFFECTS.s2d) strike(battle, f, EFFECTS.s2d / 100, 'Грозовой след', { sure: 1 });
     stun(battle, e, k.dash[5] + (a.B.legs ? EFFECTS.bwle : 0), k.dash[0]);
     f.atkT = battle.time + 0.3;
     return;
@@ -50,12 +51,12 @@ export function actWarrior(battle, f) {
       takeDamage(battle, e, (f.store * EFFECTS.tw) / 100, f, 'Ярость Гидры');
       f.store = 0;
     }
-    f.atkT = battle.time + (1 / attackRate(battle, f)) * 0.7;
+    f.atkT = nextAttack(battle, f, 0.7 / attackRate(battle, f));
     return;
   }
   if (battle.time >= f.atkT) {
     strike(battle, f, k.hit[2] / a.sp, k.hit[0]);
     if (a.B.hands && ++f.n % EFFECTS.bwha === 0) strike(battle, f, k.hit[2] / a.sp, k.hit[0]);
-    f.atkT = battle.time + 1 / attackRate(battle, f);
+    f.atkT = nextAttack(battle, f, 1 / attackRate(battle, f));
   }
 }

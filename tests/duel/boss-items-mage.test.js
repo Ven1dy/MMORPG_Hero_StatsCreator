@@ -20,17 +20,29 @@ const mage = (boss, more = {}) =>
 /* Урон одного удара силой 1 */
 const blow = (battle, x) => (strike(battle, battle.fighters[0], 1, 'Проверка', x), battle.log.at(-1).v);
 
-test('Венец двух солнц: еще один огненный шар, у других посохов нет', () => {
-  for (const [boss, wp, balls] of [[['head'], -1, 2], [['head'], 2, 3], [[], -1, 1], [['head'], 0, 1], [['head'], 4, 1]]) {
+test('Венец двух солнц: с любым посохом летит еще один огненный шар', () => {
+  for (const [boss, wp, balls] of [[['head'], -1, 1], [['head'], 2, 2], [[], -1, 1], [['head'], 0, 1], [['head'], 4, 1]]) {
     const battle = mage(boss, { wp });
     const f = battle.fighters[0];
     f.cd.big = 99;
     actAlone(battle, 4, () => f.balls === 1);
-    assert.equal(records(battle, 'dmg').length, balls, `вещи ${boss}, посох ${wp}`);
+    const list = records(battle, 'dmg');
+    assert.equal(list.length, balls + (boss.length ? 1 : 0), `вещи ${boss}, посох ${wp}`);
+    if (!boss.length) continue;
+    assert.equal(list.at(-1).n, 'Огненный шар');
+    near(list.at(-1).v, (list[0].v * EFFECTS.bmhe) / 100, `шар, посох ${wp}`);
   }
 });
 
-test('Мантия пепла: огонь +50%, ледяная волна -25%, другие стихии без изменений', () => {
+test('Метеорит огненный с любым посохом: мантия усиливает, защита от огня режет', () => {
+  for (const wp of [-1, 0, 1, 2, 3, 4]) {
+    const battle = placeAt(startBattle(plainFighter('m', { wp, boss: ['shoulders'] }), plainFighter('w', { v: { rfi: 20, ric: 10 } })), 15);
+    strike(battle, battle.fighters[0], 1, 'Метеорит');
+    near(battle.log.at(-1).v, HALF * (1 + EFFECTS.bmsh / 100) * 0.8, `посох ${wp}`);
+  }
+});
+
+test('Мантия пепла: огонь сильнее, ледяная волна слабее, другие стихии без изменений', () => {
   for (const wp of [-1, 2]) near(blow(mage(['shoulders'], { wp })), HALF * (1 + EFFECTS.bmsh / 100), 'огонь');
   for (const wp of [0, 3, 4]) near(blow(mage(['shoulders'], { wp })), HALF, `посох ${wp}`);
   near(blow(mage(['shoulders']), { ice: 1 }), HALF * (1 - EFFECTS.bmsi / 100), 'волна');

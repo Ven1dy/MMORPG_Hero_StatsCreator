@@ -51,11 +51,11 @@ test('закалка уменьшает урон на свой процент, �
 test('каждый посох встречает свое сопротивление, ледяная волна - защиту от льда', () => {
   STAFF_RESISTS.forEach((id, wp) => {
     for (const other of STAFF_RESISTS)
-      same(hit({ c: 'm', wp }, { v: { [other]: 40 } }), BASE * (other === id ? 0.6 : 1), `посох ${wp}, ${other}`);
+      same(hit({ c: 'm', wp }, { v: { [other]: 20 } }), BASE * (other === id ? 0.8 : 1), `посох ${wp}, ${other}`);
     same(hit({ c: 'm', wp }, { v: { [id]: 300 } }), BASE * (1 - CAPS[id] / 100), `посох ${wp}, предел`);
-    same(hit({ c: 'm', wp }, { v: { ric: 40 } }, { x: { ice: 1 } }), BASE * 0.6, `посох ${wp}, волна`);
+    same(hit({ c: 'm', wp }, { v: { ric: 20 } }, { x: { ice: 1 } }), BASE * 0.8, `посох ${wp}, волна`);
   });
-  same(hit({ c: 'm' }, { v: { rfi: 40 } }), BASE * 0.6, 'обычный посох - огонь');
+  same(hit({ c: 'm' }, { v: { rfi: 20 } }), BASE * 0.8, 'обычный посох - огонь');
   same(hit({ c: 'w' }, { v: { rfi: 40, ric: 40, rli: 40, rdk: 40, rlt: 40 } }), BASE, 'меч не стихия');
 });
 

@@ -85,3 +85,6 @@ export const CLASSES = {
 };
 
 for (const c in CLASSES) CLASSES[c].k = { dmg: 100, hp: 100, def: 100 };
+
+/* Общий урон лучника ниже: подобран под 45-55% побед в каждой паре классов */
+CLASSES.a.k.dmg = 95;

@@ -64,7 +64,7 @@ test('Цепи берсерка: чем меньше здоровья, тем б
 test('Хватка Гидры: каждый пятый удар двойной', () => {
   for (const [boss, extra] of [[['hands'], 2], [[], 0]]) {
     const battle = wearing('w', boss, 2, { mp: 0 });
-    actAlone(battle, 30, () => battle.fighters[0].atkT > battle.time + 0.9 && battle.time > 9.6);
+    actAlone(battle, 30, () => battle.fighters[0].atkT > battle.time + 0.9 && battle.time > 8.6);
     const list = records(battle, 'dmg', SKILLS.w.hit[0]);
     const times = new Set(list.map(r => r.t));
     assert.equal(times.size, 10);
@@ -104,7 +104,7 @@ test('Ярость Гидры, 3 вещи: мощный удар возвращ�
   assert.equal(records(battle, 'dmg', 'Ярость Гидры').length, 1, 'накопленное тратится один раз');
 });
 
-test('Кожа Гидры: после уклонения невидим 1.5 с, лучник и маг не стреляют', () => {
+test('Кожа Гидры: после уклонения невидим, лучник и маг не стреляют', () => {
   const battle = wearing('a', [], 15, { v: { acc: 0 } }, { c: 'a', boss: ['chest'] });
   battle.random = () => 0.9;
   strike(battle, battle.fighters[0], 1, 'Мимо');
@@ -125,7 +125,7 @@ test('Тройная тетива: меткий выстрел - 3 стрелы 
 });
 
 test('Когти Дракона: крит поджигает на 20% урона за 4 с, защита от огня режет', () => {
-  for (const [boss, cr, rfi, part] of [[['hands'], 100, 0, 1], [['hands'], 100, 50, 0.5], [['hands'], 0, 0, 0], [[], 100, 0, 0]]) {
+  for (const [boss, cr, rfi, part] of [[['hands'], 100, 0, 1], [['hands'], 100, 20, 0.8], [['hands'], 0, 0, 0], [[], 100, 0, 0]]) {
     const battle = wearing('a', boss, 2, { v: { cr } }, { v: { rfi } });
     strike(battle, battle.fighters[0], 1, 'Проверка');
     const hp = battle.fighters[1].hp;

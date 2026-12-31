@@ -19,11 +19,11 @@
 | [badge.js](badge.js) | Плашка «числа изменены» на вкладке героя. | 15 |
 | [fields.js](fields.js) | Список всех чисел игры, которые можно менять, и функция добавления нового. | 36 |
 | [groups/base.js](groups/base.js) | Мастерская, вкладка «Общие». | 46 |
-| [groups/bosses.js](groups/bosses.js) | Мастерская, вкладка «Вещи с боссов». | 57 |
+| [groups/bosses.js](groups/bosses.js) | Мастерская, вкладка «Вещи с боссов». | 58 |
 | [groups/classes.js](groups/classes.js) | Мастерская, вкладка «Классы и расы». | 69 |
 | [groups/effect.js](groups/effect.js) | Помощники для чисел внутри эффектов и бонусов. | 35 |
 | [groups/secondary.js](groups/secondary.js) | Мастерская, вкладка «Доп. характеристики». | 26 |
-| [groups/sets.js](groups/sets.js) | Мастерская, вкладка «Сеты». | 43 |
+| [groups/sets.js](groups/sets.js) | Мастерская, вкладка «Сеты». | 47 |
 | [groups/skills.js](groups/skills.js) | Мастерская, вкладка «Умения». | 93 |
 | [groups/slots.js](groups/slots.js) | Мастерская, вкладка «Что на вещах». | 53 |
 | [groups/specials.js](groups/specials.js) | Мастерская, вкладка «Особые свойства»: числа на Mythic и Celestial и постоянные числа из текста. | 68 |

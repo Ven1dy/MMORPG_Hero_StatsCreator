@@ -33,7 +33,7 @@ function suffer(battle, seconds) {
   }
 }
 
-test('Клятва льва: щит 5% здоровья раз в 20 с, сила щитов увеличивает его', () => {
+test('Клятва льва: щит от здоровья раз в срок, сила щитов увеличивает его', () => {
   const battle = duelOf('w', 0, { v: { shp: 50 } });
   const f = battle.fighters[0];
   actAlone(battle, 50);
@@ -53,7 +53,7 @@ test('щит принимает урон раньше здоровья', () => {
   assert.equal(e.sh, 0);
 });
 
-test('Багровая жатва: крит лечит на 3% урона, обычный удар нет', () => {
+test('Багровая жатва: крит лечит долей урона, обычный удар нет', () => {
   for (const cr of [100, 0]) {
     const battle = duelOf('w', 1, { v: { cr } });
     const f = battle.fighters[0];
@@ -72,7 +72,7 @@ test('Палач королей: урон выше на 25% только ниж�
   near(blow(battle), HALF * (1 + EFFECTS.w3v / 100), 'ниже порога');
 });
 
-test('Ледяное эхо: замедляет на 10%, каждый пятый удар замораживает на 1 с', () => {
+test('Ледяное эхо: замедляет, удар по счету замораживает', () => {
   const battle = duelOf('w', 4);
   const e = battle.fighters[1];
   for (let i = 1; i <= EFFECTS.w4n; i++) {
@@ -84,7 +84,7 @@ test('Ледяное эхо: замедляет на 10%, каждый пяты�
   assert.equal(records(battle, 'ctl', 'Ледяной плен').length, 1);
 });
 
-test('Шепот леса: яд наносит 30% удара за 6 с, до трех сразу, защита от яда режет', () => {
+test('Шепот леса: яд наносит долю удара, до трех сразу, защита от яда режет', () => {
   const poison = (hits, v = {}, own = {}) => {
     const battle = duelOf('a', 0, { v: own }, { v });
     for (let i = 0; i < hits; i++) blow(battle);
@@ -97,11 +97,11 @@ test('Шепот леса: яд наносит 30% удара за 6 с, до т
   about(poison(1), one, 'один');
   about(poison(3), one * 3, 'три');
   about(poison(6), one * 3, 'не больше трех');
-  about(poison(1, { rna: 40 }), one * 0.6, 'защита от яда');
+  about(poison(1, { rna: 20 }), one * 0.8, 'защита от яда');
   about(poison(1, {}, { dot: 50 }), one * 1.5, 'периодический урон');
 });
 
-test('Соколиный взор: до +30% урона на 25 м', () => {
+test('Соколиный взор: урон растет с расстоянием до 25 м', () => {
   for (const [meters, part] of [[0, 0], [12.5, 0.5], [25, 1], [40, 1]])
     near(blow(duelOf('a', 1, {}, {}, meters)), HALF * (1 + (EFFECTS.a1v / 100) * part), `${meters} м`);
 });
@@ -125,7 +125,7 @@ test('Солнечная тетива: снимает по 3% брони, до 1
   }
 });
 
-test('Первое пламя: два шара по 65% урона', () => {
+test('Первое пламя: два шара, каждый слабее одного', () => {
   const battle = duelOf('m', 2, {}, {}, 15);
   battle.fighters[0].cd.big = 99;
   actAlone(battle, 4, () => battle.fighters[0].balls === 1);

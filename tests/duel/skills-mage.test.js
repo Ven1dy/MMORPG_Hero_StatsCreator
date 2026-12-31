@@ -19,6 +19,7 @@ test('маг: метеорит читается, бьет сильно, скор
   const [name, cooldown, power, price, cast] = SKILLS.m.big;
   for (const cs of [100, 200]) {
     const battle = mage(15, { v: { cs } });
+    battle.fighters[1].cd.dash = 999;
     const f = battle.fighters[0];
     let start = 0;
     actAlone(battle, 3, () => (start ||= f.cast ? battle.time : 0) && records(battle, 'dmg', name).length > 0);

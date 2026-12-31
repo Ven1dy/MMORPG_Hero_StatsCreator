@@ -25,7 +25,7 @@ export const WEAPON_EFFECTS = {
     [effect('a0v', 'Яд от урона', PERCENT), effect('a0t', 'Яд длится', { u: 'с', mn: 1 })],
     [effect('a1v', 'Издалека сильнее до', PERCENT)],
     [],
-    [],
+    [effect('a3c', 'Не чаще раза в', { u: 'с', st: 0.5 })],
     [effect('a4v', 'Брони за попадание', PERCENT), effect('a4m', 'Всего не больше', { u: '%', mx: 95 })],
   ],
   m: [

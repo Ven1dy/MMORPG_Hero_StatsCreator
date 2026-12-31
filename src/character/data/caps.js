@@ -17,12 +17,12 @@ export const CAPS = {
   tgh: 75,
   cost: 60,
   stn: 75,
-  rfi: 75,
-  ric: 75,
-  rli: 75,
-  rna: 75,
-  rlt: 75,
-  rdk: 75,
+  rfi: 30,
+  ric: 30,
+  rli: 30,
+  rna: 30,
+  rlt: 30,
+  rdk: 30,
 };
 
 /* Число, которое работает в бою */

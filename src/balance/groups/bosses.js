@@ -23,6 +23,7 @@ export const BOSS_EFFECTS = {
     legs: [effect('bale', 'Обманка держит', SECONDS)],
   },
   m: {
+    head: [effect('bmhe', 'Урон огненного шара', { u: '%', st: 5 })],
     shoulders: [effect('bmsh', 'Урон огнем +', PERCENT), effect('bmsi', 'Урон льдом -', { u: '%', mx: 95 })],
     bracers: [effect('bmbr', 'Мгновенно каждое какое', { mn: 1 })],
     legs: [effect('bmle', 'Урон в ману', { u: '%', mx: 100 })],

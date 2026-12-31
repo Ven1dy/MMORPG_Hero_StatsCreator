@@ -41,31 +41,33 @@
 | [character/calc.test.js](character/calc.test.js) | Расчет героя: источники складываются в итог, защита, рост с уровнем и качеством, смерти, сеты, ручки баланса. | 115 |
 | [character/explain.test.js](character/explain.test.js) | Подсказки характеристик: число равно расчету героя, видимые слагаемые складываются в видимый итог. | 43 |
 | [character/heroes.test.js](character/heroes.test.js) | Контрольные числа героя: итоги трех классов на разных уровнях и качествах, обе расы, доп. характеристики, сравнительная польза. | 75 |
-| [character/item.test.js](character/item.test.js) | Вещь, очки характеристик, качество и прочность: границы и рост. | 94 |
+| [character/item.test.js](character/item.test.js) | Вещь, очки характеристик, качество и прочность: границы и рост. | 114 |
 | [character/props.test.js](character/props.test.js) | Выбор доп. характеристик и типа брони: стандартный набор, ограничения, возврат к стандарту. | 77 |
 | [character/specials-panel.test.js](character/specials-panel.test.js) | Раздел "Настройка вещи": выбор особого свойства, запрет повтора, сброс и панель "Было - стало". | 52 |
 | [character/specials.test.js](character/specials.test.js) | Особые свойства вещей: число по качеству, тексты, запрет повтора, сломанная вещь, id. | 98 |
 | [character/worth.test.js](character/worth.test.js) | Польза характеристик: пределы, рост, согласие оценки с полным расчетом героя. | 96 |
 | [core/core.test.js](core/core.test.js) | Общее ядро: ограничение и смешивание чисел, случайное целое, числа и слова по-русски. | 50 |
 | [duel/battle.js](duel/battle.js) | Бойцы и бой для тестов: настоящие с арены и "чистые" с круглыми числами, на которых формула видна без округлений. | 75 |
-| [duel/boss-items-mage.test.js](duel/boss-items-mage.test.js) | Вещи с боссов мага и список особенностей, которые в бою один на один ничего не меняют. | 112 |
+| [duel/boss-items-mage.test.js](duel/boss-items-mage.test.js) | Вещи с боссов мага и список особенностей, которые в бою один на один ничего не меняют. | 124 |
 | [duel/boss-items.test.js](duel/boss-items.test.js) | Вещи с боссов и тройки: каждая особенность срабатывает в бою и пропадает без вещи. | 154 |
 | [duel/control.test.js](duel/control.test.js) | Контроль: оглушение, заморозка, замедление, корни, 4 секунды защиты после контроля. | 132 |
 | [duel/engine-rules.test.js](duel/engine-rules.test.js) | Устройство движка: случай только от зерна, без экрана, повтор боя, журнал не влияет на исход. | 97 |
 | [duel/equal-sides.test.js](duel/equal-sides.test.js) | Равенство сторон: место старта, первый ход и доля побед не зависят от того, кто первый в списке. | 45 |
 | [duel/fight-bounds.test.js](duel/fight-bounds.test.js) | Границы боя: здоровье, мана, щит, поле, предел 180 с и учет урона и лечения. | 67 |
 | [duel/fighter-specials.test.js](duel/fighter-specials.test.js) | Особые свойства бойца арены: выключены по умолчанию, берутся у героя своего класса, ниже Mythic их нет. | 85 |
-| [duel/fixed-errors.test.js](duel/fixed-errors.test.js) | Исправленные ошибки движка: тесты следят, чтобы они не вернулись. | 51 |
+| [duel/fixed-errors.test.js](duel/fixed-errors.test.js) | Исправленные ошибки движка: тесты следят, чтобы они не вернулись. | 50 |
+| [duel/mage-rules.test.js](duel/mage-rules.test.js) | Правила заклинаний: стихия метеорита, промах волны, доплата Ока пустоты, что поджигает землю. | 47 |
+| [duel/mage-tactics.test.js](duel/mage-tactics.test.js) | Тактика мага против воина: мана на следующую волну и метеорит, который не собьет Рывок. | 50 |
 | [duel/recovery.test.js](duel/recovery.test.js) | Восстановление, лечение от ударов, отражение и превращение героя в бойца. | 87 |
-| [duel/sets.test.js](duel/sets.test.js) | Особенности сетов в бою: срабатывают на своем пороге вещей и не срабатывают без одной вещи. | 132 |
-| [duel/skills-mage.test.js](duel/skills-mage.test.js) | Умения мага, цена заклинаний и проверка, что все умения встречаются в боях с арены. | 119 |
-| [duel/skills-warrior-archer.test.js](duel/skills-warrior-archer.test.js) | Умения воина и лучника: сила, цена, перезарядка, дальность и побочное действие каждого. | 142 |
+| [duel/sets.test.js](duel/sets.test.js) | Особенности сетов в бою: срабатывают на своем пороге вещей и не срабатывают без одной вещи. | 133 |
+| [duel/skills-mage.test.js](duel/skills-mage.test.js) | Умения мага, цена заклинаний и проверка, что все умения встречаются в боях с арены. | 120 |
+| [duel/skills-warrior-archer.test.js](duel/skills-warrior-archer.test.js) | Умения воина и лучника: сила, цена, перезарядка, дальность и побочное действие каждого. | 154 |
 | [duel/snapshot-fights.test.js](duel/snapshot-fights.test.js) | Контрольные числа: длина боя шести пар классов и отдельные бои по seed с уроном каждого умения. Это снимок текущего состояния, а не оценка баланса. Обновить: node tools/test.mjs --update tests/duel | 60 |
 | [duel/snapshot-mirrors.test.js](duel/snapshot-mirrors.test.js) | Контрольные числа: доля побед одинаковых классов с разными сборками на 50 уровне. Это снимок текущего состояния, а не оценка баланса. Обновить: node tools/test.mjs --update tests/duel | 20 |
 | [duel/snapshot-shares.test.js](duel/snapshot-shares.test.js) | Контрольные числа: доля побед разных классов на 50 уровне в трех столбцах карты баланса. Это снимок текущего состояния, а не оценка баланса. Обновить: node tools/test.mjs --update tests/duel | 21 |
 | [duel/specials-body.test.js](duel/specials-body.test.js) | Особые свойства вещей, часть 2: щиты, лечение, мана, скорость атаки. | 156 |
 | [duel/specials-skills.test.js](duel/specials-skills.test.js) | Особые свойства вещей, часть 3: контроль, перезарядка умений, защита издалека и пустой набор свойств. | 151 |
-| [duel/specials.test.js](duel/specials.test.js) | Особые свойства вещей, часть 1: заряды и сила удара, крит, промах, счет умений. | 159 |
+| [duel/specials.test.js](duel/specials.test.js) | Особые свойства вещей, часть 1: заряды и сила удара, крит, промах, счет умений. | 160 |
 | [duel/strike-chance.test.js](duel/strike-chance.test.js) | Шансы одного удара: меткость, уклонение, парирование, блок, крит и их пределы. | 95 |
 | [duel/strike-damage.test.js](duel/strike-damage.test.js) | Сила одного удара: защита, пробивание, стойкость, закалка, сопротивления, блок, крит, прибавки. | 96 |
 | [duel/weapons.test.js](duel/weapons.test.js) | Особенности оружия 50 уровня: каждая срабатывает с тем числом, что в описании. | 149 |

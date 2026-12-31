@@ -15,14 +15,18 @@ export const SET_EFFECTS = {
       effect('s1n', 'Складывается раз', { mn: 1 }),
       effect('s1t', 'Длится', { u: 'с' }),
     ],
-    2: [effect('s2v', 'Рывок готов быстрее на', { u: '%', mx: 95 })],
+    2: [
+      effect('s2v', 'Рывок готов быстрее на', { u: '%', mx: 95 }),
+      effect('s2d', 'След бьет на', PERCENT),
+    ],
   },
   a: {
-    0: [effect('ta0e', 'Роща раз в', { u: 'с', mn: 1 }), effect('ta0t', 'Держит врага', SECONDS)],
+    0: [effect('ta0e', 'Роща раз в', { u: 'с', mn: 1 }), effect('ta0t', 'Держит врага', SECONDS), effect('ta0p', 'Яд рощи в секунду', PERCENT)],
     1: [effect('ta1v', 'Первый выстрел сильнее в', { u: 'раз', st: 0.1 })],
-    2: [effect('ta2n', 'Толкает каждый какой выстрел', { mn: 1 }), effect('ta2m', 'Толкает на', METERS)],
+    2: [effect('ta2n', 'Толкает каждый какой выстрел', { mn: 1 }), effect('ta2m', 'Толкает на', METERS), effect('ta2k', 'Отход при стрельбе', PERCENT)],
   },
   m: {
+    0: [effect('tm0v', 'Второй удар волны', PERCENT)],
     1: [
       effect('tm1v', 'Урон выше на', PERCENT),
       effect('tm1c', 'Мана дороже в', { u: 'раз', st: 0.1, mn: 1 }),

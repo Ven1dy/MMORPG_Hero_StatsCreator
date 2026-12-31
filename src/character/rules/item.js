@@ -9,10 +9,10 @@ import { GAME } from '../data/game.js';
 import { ADJECTIVES, COMMON_NAMES, ENDINGS, ENDING_KIND } from '../data/item-names.js';
 import { SECONDARY } from '../data/secondary.js';
 import { SETS } from '../data/sets.js';
-import { SET_SLOTS, SLOT_BY_ID } from '../data/slots.js';
+import { SET_SLOTS, SLOTS, SLOT_BY_ID } from '../data/slots.js';
 import { COMMON_WEAPON_SPEED, WEAPONS, WEAPON_SPEED } from '../data/weapons.js';
 import { maxDurability, repairCost } from './durability.js';
-import { splitPoints } from './points.js';
+import { exactShare, itemPoints } from './points.js';
 import { armorOf, propsOf } from './props.js';
 import { isEndgame, qualityMultiplier, secondaryCount, secondaryValue } from './quality.js';
 import { itemSpecial } from './specials.js';
@@ -24,14 +24,27 @@ export const commonItemName = (c, s, q) => {
   return ADJECTIVES[q] + ENDINGS[ENDING_KIND[q]][g] + ' ' + n.toLowerCase();
 };
 
+/* Вес слота в очках: у двуручного оружия он больше, щита при нем нет */
+const slotWeight = (c, [s, , w]) => (c === 'w' ? w : s === 'off' ? 0 : s === 'weapon' ? w + 0.8 : w);
+
+/* Сколько очков характеристик у вещи */
+const pointsOf = (W, l, m) => (W ? Math.max(3, Math.round((l * 0.22 * m + 1.2) * W)) : 0);
+
+/* Сколько очков у вещей того же уровня и качества в слотах перед этим. Бижутерия делит очки сама, без округления */
+const pointsBefore = (c, s, l, m) =>
+  SLOTS.slice(0, SLOTS.indexOf(SLOT_BY_ID[s])).reduce(
+    (a, x) => a + (x[3] === 'j' ? 0 : pointsOf(slotWeight(c, x), l, m)),
+    0,
+  );
+
 export function buildItem(c, s, l, q, by = hero.by[c]) {
   const [, sn, w, t] = SLOT_BY_ID[s],
     X = CLASSES[c],
     two = s === 'weapon' && c !== 'w',
-    W = two ? w + 0.8 : w,
+    W = slotWeight(c, SLOT_BY_ID[s]),
     m = qualityMultiplier(q),
     o = { s, c, l, q, sn, base: [], sec: [] };
-  o.a = splitPoints(Math.max(3, Math.round((l * 0.22 * m + 1.2) * W)), X.s);
+  o.a = itemPoints(pointsOf(W, l, m), X.s, pointsBefore(c, s, l, m));
   const p = (l * m + 3) * w;
   if (t === 'w') {
     const ws = isEndgame(l, q) && by.wp >= 0 ? WEAPON_SPEED[c][by.wp] : COMMON_WEAPON_SPEED[c];
@@ -57,8 +70,12 @@ export function buildItem(c, s, l, q, by = hero.by[c]) {
     );
   /* бижутерия: основной стат, а вместо живучести и духа сразу здоровье и мана */
   if (t === 'j') {
-    o.base.push(['hpf', 'Здоровье', o.a.vit * GAME.HPV], ['mpf', 'Мана', o.a.spi * GAME.MPS]);
-    o.a = { [X.main]: o.a[X.main] };
+    const part = k => exactShare(pointsOf(W, l, m), X.s, k);
+    o.base.push(
+      ['hpf', 'Здоровье', Math.round(part('vit') * GAME.HPV)],
+      ['mpf', 'Мана', Math.round(part('spi') * GAME.MPS)],
+    );
+    o.a = { [X.main]: Math.round(part(X.main)) };
   }
   if (t === 'c')
     o.base.push(

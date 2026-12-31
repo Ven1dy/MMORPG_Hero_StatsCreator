@@ -47,6 +47,11 @@ export function attackRate(battle, f) {
 
 /* Секунд на подготовку умения. s - число из умения, speed - скорость атаки или чтения, % */
 export const castTime = (battle, f, s, speed) => (s * 100) / speed / (1 + speedBonus(battle, f));
+/* Когда можно бить снова. Удар выпадает на шаг боя чуть позже срока: этот остаток идет в счет следующей паузы */
+export function nextAttack(battle, f, pause) {
+  const late = battle.time - f.atkT;
+  return (late >= 0 && late < STEP ? f.atkT : battle.time) + pause;
+}
 
 /* Откуда достают стрелы и заклинания. m - дальность из умения */
 export const attackRange = (f, m) => m * (1 + f.d.v.rng / 100);
@@ -55,7 +60,7 @@ export const attackRange = (f, m) => m * (1 + f.d.v.rng / 100);
 export function move(battle, f, dir, m) {
   if (f.root > battle.time) return;
   const slowed = f.slowT > battle.time ? f.slow : 0,
-    s = ((GAME.RUN * f.d.v.ms) / 100) * (1 - slowed) * (m || 1) * STEP;
+    s = ((GAME.RUN * f.d.v.ms) / 100) * (1 - slowed) * (m ?? 1) * STEP;
   f.x = clamp(f.x + dir * s, -12, 32);
   f.run = 1;
 }

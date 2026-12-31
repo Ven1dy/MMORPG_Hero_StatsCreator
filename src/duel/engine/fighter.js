@@ -31,7 +31,7 @@ export function makeFighter(R, by) {
     pd: R.pd,
     md: R.md,
     K: halfDamageDefense(R.l),
-    unit: 30 + R.l * 7 * (1 + R.items[0].q * 0.06),
+    unit: 45 + R.l * 6.6 * (1 + R.items[0].q * 0.06),
   };
 }
 
@@ -53,6 +53,7 @@ export const newFighter = (d, i, random) => ({
   root: 0,
   inv: 0,
   imm: 0,
+  noctl: 0,
   g: 0,
   pois: [],
   burn: 0,

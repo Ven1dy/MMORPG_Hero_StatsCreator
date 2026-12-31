@@ -8,10 +8,11 @@ import { distance, enemyOf, logEvent } from './battle-log.js';
 import { buffTime } from './control.js';
 import { heal, takeDamage } from './health.js';
 import { onHit } from './on-hit.js';
-import { SKILLS, STAFF_RESISTS, STAFF_SPELLS } from './skills.js';
+import { SKILLS, spellResist } from './skills.js';
 import { afterHit, countSkill, enemyMissed, strikePower, sureCrit } from './specials.js';
 
-/* один удар: попадание, парирование, блок, крит, защита. Погибший, например от отражения, больше не бьет */
+/* один удар: попадание, парирование, блок, крит, защита. Погибший, например от отражения, больше не бьет.
+   Возвращает true, если попал */
 export function strike(battle, f, mul, n, x = {}) {
   const e = enemyOf(battle, f),
     a = f.d,
@@ -21,15 +22,17 @@ export function strike(battle, f, mul, n, x = {}) {
   if (f.hp <= 0 || e.hp <= 0) return;
   countSkill(battle, f, n);
   const mag = a.c === 'm',
-    /* ледяное заклинание: волна или стрела посоха льда */
-    cold = x.ice || n === STAFF_SPELLS[1];
+    resist = mag && spellResist(a.wp, n, x.ice);
   if (e.imm > battle.time) return;
   f.st.hit++;
   if (!x.sure && battle.random() * 100 >= clamp(A.acc - capped('eva', D.eva), 20, 100)) {
     f.st.miss++;
     enemyMissed(battle, e);
     logEvent(battle, f, 'miss', 0, { n });
-    if (d.wp === 3 && d.c === 'a') e.shad = 1;
+    if (d.wp === 3 && d.c === 'a' && battle.time >= (e.shadT || 0)) {
+      e.shad = 1;
+      e.shadT = battle.time + EFFECTS.a3c;
+    }
     if (d.c === 'a' && d.B.chest) e.inv = battle.time + buffTime(e, EFFECTS.bach);
     return;
   }
@@ -41,7 +44,7 @@ export function strike(battle, f, mul, n, x = {}) {
   let v = ((a.atk * mul * GAME.PVP) / 100) * (0.92 + battle.random() * 0.16);
   if (mag) v *= 1 + A.el / 100;
   if (mag && a.B.shoulders)
-    v *= cold ? 1 - EFFECTS.bmsi / 100 : a.wp === 2 || a.wp < 0 ? 1 + EFFECTS.bmsh / 100 : 1;
+    v *= resist === 'ric' ? 1 - EFFECTS.bmsi / 100 : resist === 'rfi' ? 1 + EFFECTS.bmsh / 100 : 1;
   let cr = battle.random() * 100 < capped('cr', A.cr) * (1 - capped('res', D.res) / 100);
   if (f.shad && !mag) {
     cr = true;
@@ -61,14 +64,11 @@ export function strike(battle, f, mul, n, x = {}) {
   if (a.wp === 3 && a.c === 'w' && e.hp < (d.hpM * EFFECTS.w3t) / 100) v *= 1 + EFFECTS.w3v / 100;
   if (a.wp === 1 && a.c === 'a') v *= 1 + (EFFECTS.a1v / 100) * Math.min(1, distance(battle) / 25);
   if (a.c === 'w' && a.B.bracers) v *= 1 + (EFFECTS.bwbr / 100) * (1 - f.hp / a.hpM);
-  if (mag && a.S(1, 4) && f.mp > a.mpM / 2) v *= 1 + EFFECTS.tm1v / 100;
+  if (mag && a.S(1, 4) && (x.rich ?? f.mp > a.mpM / 2)) v *= 1 + EFFECTS.tm1v / 100;
   let def = (mag ? d.md : d.pd) * (1 - (mag ? capped('mpen', A.mpen) : capped('pen', A.pen)) / 100) * (1 - e.arm / 100);
   v *= 1 - def / (def + a.K);
   v *= 1 - capped('tgh', D.tgh) / 100;
-  if (mag) {
-    const resist = x.ice ? 'ric' : STAFF_RESISTS[a.wp < 0 ? 2 : a.wp];
-    v *= 1 - capped(resist, D[resist]) / 100;
-  }
+  if (mag) v *= 1 - capped(resist, D[resist]) / 100;
   if (e.g > battle.time) v *= 1 - SKILLS.w.guard[2];
   let bl = 0;
   if (d.c === 'w' && e.stun <= battle.time && battle.random() * 100 < capped('blk', D.blk)) {
@@ -84,6 +84,7 @@ export function strike(battle, f, mul, n, x = {}) {
   if (A.ls) heal(battle, f, (v * A.ls) / 100);
   if (A.mst) f.mp = Math.min(a.mpM, f.mp + (v * A.mst) / 100);
   if (D.thr && v > 0) takeDamage(battle, f, (v * D.thr) / 100, e, 'Отражение');
-  onHit(battle, f, e, v, cr, x);
+  onHit(battle, f, e, v, cr, resist);
   if (!x.dbl && battle.random() * 100 < A.dbl) strike(battle, f, mul, n, { ...x, dbl: 1 });
+  return true;
 }

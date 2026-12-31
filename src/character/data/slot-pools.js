@@ -13,7 +13,7 @@ export const CLASS_STATS = {
 
 export const SLOT_POOLS = {
   weapon: 'sp cr dmf cd',
-  off: 'blk res hpf rfi',
+  off: 'blk res tgh rfi',
   head: 'cr hpf acc cdr',
   shoulders: 'cd df pn rfi',
   chest: 'hpf res tgh pve',
@@ -22,7 +22,7 @@ export const SLOT_POOLS = {
   belt: 'hpf cdr tgh rna',
   legs: 'hpf df rli pn',
   feet: 'ms df tgh rdk',
-  cloak: 'res rlt eva rdk',
+  cloak: 'res rlt eva hpf',
   back: 'luck mpf xp hpf',
   wings: 'ms cd cr cdr',
   neck: 'gd exe mst stn',

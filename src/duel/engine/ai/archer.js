@@ -6,10 +6,18 @@ import { clamp } from '../../../core/math.js';
 import { distance, enemyOf, logEvent } from '../battle-log.js';
 import { controlTime, slow } from '../control.js';
 import { dotDamage } from '../on-hit.js';
-import { attackRange, attackRate, castTime, isReady, move, payMana, startCooldown } from '../resources.js';
+import { attackRange, attackRate, castTime, isReady, move, nextAttack, payMana, startCooldown } from '../resources.js';
 import { SKILLS } from '../skills.js';
 import { ignoresControl } from '../specials.js';
 import { strike } from '../strike.js';
+
+/* Успеет ли воин рывком сорвать умение, которое читается seconds секунд */
+function dashCanInterrupt(battle, f, e, seconds) {
+  if (e.d.c !== 'w' || distance(battle) <= SKILLS.w.hit[1] + 1) return false;
+  const end = battle.time + seconds,
+    ready = e.dash2 ? 0 : e.cd.dash || 0;
+  return Math.max(ready, e.root, e.stun, f.noctl || 0) < end;
+}
 
 export function actArcher(battle, f) {
   const e = enemyOf(battle, f),
@@ -33,20 +41,25 @@ export function actArcher(battle, f) {
     move(battle, f, dir);
     return;
   }
-  if (a.S(2, 5) && D < 20) move(battle, f, f.x - dir * 2 > -12 && f.x - dir * 2 < 32 ? -dir : 0, 0.5);
+  if (a.S(2, 5) && D < 20) move(battle, f, f.x - dir * 2 > -12 && f.x - dir * 2 < 32 ? -dir : 0, EFFECTS.ta2k / 100);
   if (a.S(0, 6) && battle.time >= f.treeT) {
     f.treeT = battle.time + EFFECTS.ta0e;
     const held = !ignoresControl(battle, e);
     if (held) e.root = battle.time + controlTime(f, EFFECTS.ta0t);
-    e.pois.push({ t: battle.time + 4, d: dotDamage(a, a.atk * 0.1), raw: 1 });
+    e.pois.push({ t: battle.time + 4, grove: 1, d: dotDamage(a, (a.atk * EFFECTS.ta0p) / 100), raw: 1 });
     if (held) logEvent(battle, f, 'ctl', 2, { n: 'Живая чаща' });
   }
-  if (isReady(battle, f, 'aim') && battle.time >= f.atkT - 0.1 && payMana(battle, f, k.aim[3])) {
+  const read = castTime(battle, f, k.aim[4], a.v.as);
+  if (
+    isReady(battle, f, 'aim') &&
+    battle.time >= f.atkT - 0.1 &&
+    !dashCanInterrupt(battle, f, e, read) &&
+    payMana(battle, f, k.aim[3])
+  ) {
     startCooldown(battle, f, 'aim', k.aim[1]);
-    const ct = castTime(battle, f, k.aim[4], a.v.as);
-    f.atkT = battle.time + ct + 0.25;
+    f.atkT = battle.time + read + 0.25;
     f.cast = {
-      t: battle.time + ct,
+      t: battle.time + read,
       n: k.aim[0],
       f: () => {
         if (a.B.bracers)
@@ -65,6 +78,6 @@ export function actArcher(battle, f) {
     if (a.S(2, 5) && f.n % EFFECTS.ta2n === 0 && e.root <= battle.time) {
       e.x = clamp(e.x + dir * EFFECTS.ta2m, -12, 32);
     }
-    f.atkT = battle.time + 1 / attackRate(battle, f);
+    f.atkT = nextAttack(battle, f, 1 / attackRate(battle, f));
   }
 }
