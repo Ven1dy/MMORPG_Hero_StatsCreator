@@ -17,7 +17,7 @@ function twin(m) {
 }
 
 /* Сцена только из света и героя o: остальные материалы сборка не трогает */
-function ghost(stage, o) {
+export function ghost(stage, o) {
   const s = new T.Scene();
   s.fog = stage.scene.fog;
   s.environment = stage.scene.environment;

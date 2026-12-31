@@ -6,7 +6,7 @@ import { $, assetUrl } from '../../../core/dom.js';
 import { formatFixed, formatNumber } from '../../../core/text.js';
 import { arena } from './arena-state.js';
 import { duel } from '../../state.js';
-import { fighterColor, fighterName, fighterVisual } from '../../ui/look.js';
+import { fighterColor, fighterLook, fighterName } from '../../ui/look.js';
 
 /* Полоски здоровья и маны над ареной */
 export function renderHud(s, m) {
@@ -16,7 +16,7 @@ export function renderHud(s, m) {
         const f = duel.f[i],
           hp = Math.max(0, s[i][1]);
         return `<div class="hb0 h${i}" style="--c:${fighterColor(f)}">
-            <span class="hf" style="--im:url(${assetUrl(`img/character/${fighterVisual(f).look}.webp`)})"></span>
+            <span class="hf" style="--im:url(${assetUrl(`img/hero/${fighterLook(f)}.webp`)})"></span>
             <div>
               <b>${fighterName(i)}<small>${RACES[f.race][0].toLowerCase()}</small></b><i class="hp"><u></u><s></s><em></em></i><i class="mp"><u></u></i>
             </div>

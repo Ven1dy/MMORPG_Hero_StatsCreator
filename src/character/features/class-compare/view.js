@@ -24,7 +24,7 @@ export function classCards(A) {
     const X = CLASSES[x.c],
       l = hero.q < 3 ? 0 : hero.q < 6 ? 1 : 2;
     return `<article class="tc" style="--c:${X.c}" aria-current="${x.c === hero.cls}">
-        <img src="img/character/${X.looks[l]}.webp" alt="${X.n}" loading="lazy">
+        <img src="img/hero/${X.looks[l]}.webp" alt="${X.n}" loading="lazy">
         <div>
           <h3>${X.n}</h3>
           <p class="tst">

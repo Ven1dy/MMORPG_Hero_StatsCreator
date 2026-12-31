@@ -9,7 +9,7 @@ import { renderCompanions } from './features/companions/view.js';
 import { renderFiveStats } from './features/five-stats/view.js';
 import { renderGearTable } from './features/gear-table/view.js';
 import { renderGrowth } from './features/growth/view.js';
-import { loadThumbnails, updateStage } from './features/hero-screen/stage.js';
+import { updateStage } from './features/hero-screen/stage.js';
 import { renderHeroScreen } from './features/hero-screen/view.js';
 import { renderItemProps } from './features/item-props/view.js';
 import { renderRegen } from './features/regen/view.js';
@@ -49,13 +49,11 @@ export function renderSections() {
 
 export function renderCharacter() {
   recalc();
-  const [l] = heroLook();
-  $('cimg').src = `img/character/${CLASSES[hero.cls].looks[l]}.webp`;
+  $('cimg').src = `img/hero/${CLASSES[hero.cls].looks[heroLook()]}.webp`;
   renderHeroScreen();
   renderStatsPanel();
   renderSections();
   updateStage();
-  loadThumbnails();
   saveHero();
   refreshTips();
 }

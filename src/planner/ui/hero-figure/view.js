@@ -1,45 +1,86 @@
 /**
- * Герой в надетой экипировке: слои брони, оружие в руках и зал за спиной.
+ * 3D-герой в надетых вещах. Сцена одна на два раздела: ее холст стоит в том блоке, который виден лучше.
  */
-import { ARMOR_LAYERS, BARE_LAYERS } from '../../data/hero-layers.js';
-import { ITEMS } from '../../data/items.js';
-import { QUALITY } from '../../data/quality.js';
-import { state } from '../../state.js';
-import { heldStyle, isShield, shieldStyle } from './held.js';
+import { bestQuality, wornLook } from './look.js';
+import { loadThree } from '../../../core/three.js';
 
-/* Порядок брони снизу вверх. У пустых мест из BARE видно тело */
-const ORDER = ['feet', 'legs', 'hands', 'chest', 'belt', 'bracers', 'shoulders', 'head'];
-const BARE = { feet: 'base-feet', hands: 'base-hands', head: 'base-head' };
+/* Блоки разделов: имя -> { el, seen - видимая доля } */
+const places = new Map();
 
-const place = ([x, y, w]) => `left:${x}%;top:${y}%;width:${w}%`;
-const layer = (file, style, cls = '') => `<img${cls && ` class="${cls}"`} src="img/gear/body/${file}.webp" alt="" style="${style}">`;
-const icon = (w, style, cls) => `<img class="${cls}" src="img/gear/icon/${ITEMS[w.t].art}-${w.q}.webp" alt="" style="${light(w)};${style}">`;
+let holder = null;
+let scene = null;
+let requested = false;
+let current = '';
 
-/* Свечение вещи: с качества Magic и сильнее с каждой ступенью */
-const light = w => `--c:${QUALITY[w.q].c};--gl:${w.q < 3 ? 0 : 1 + w.q * 0.5}`;
+/* Снимок модели на время загрузки и для браузера без WebGL 2 */
+const portrait = () => {
+  const q = bestQuality();
+  return `<img class="still" src="img/hero/w${q < 3 ? 1 : q < 6 ? 2 : 3}.webp" alt="">`;
+};
 
-const armor = (k, w, cls) =>
-  w ? layer(`${k}-${w.q}`, place(ARMOR_LAYERS[k][w.q]), cls) : BARE[k] ? layer(BARE[k], place(BARE_LAYERS[BARE[k]]), cls) : '';
-
-/* Оружие в кулаке: поверх рукояти еще раз рисуется кисть */
-function weapon(W) {
-  const w = W.weapon;
-  if (!w) return '';
-  const { art } = ITEMS[w.t];
-  return isShield(art) ? icon(w, shieldStyle(art), 'arm') : icon(w, heldStyle(art, w.q), 'arm') + armor('hands', W.hands, 'fist');
+function makeHolder() {
+  holder = document.createElement('div');
+  holder.className = 'hero3d';
+  holder.innerHTML = '<canvas aria-hidden="true"></canvas><div class="grab"></div>';
 }
 
-const medal = (w, side) => (w ? `<span class="med" style="${light(w)};${side}:3%">${icon(w, '', '')}</span>` : '');
+/* Прошлый блок запоминает кадр: пока холст в другом разделе, в нем стоит эта картинка */
+function leaveStill() {
+  const el = places.get(current)?.el,
+    source = holder.firstChild;
+  if (!el || !scene || !holder.classList.contains('on')) return;
+  scene._step(1, 0);
+  const c = document.createElement('canvas');
+  c.className = 'still';
+  c.width = source.width;
+  c.height = source.height;
+  c.getContext('2d').drawImage(source, 0, 0);
+  el.replaceChildren(c);
+}
 
-export function heroFigure() {
-  const W = state.worn,
-    best = Math.max(-1, ...Object.values(W).map(x => x?.q ?? -1)),
-    glow = best < 0 ? '#e8b45c' : QUALITY[best].c;
-  return `<div class="hall" style="--c:${glow};--k:${best < 0 ? 0.25 : 0.35 + best * 0.06}"><img src="img/gear/hall.webp" alt=""><i></i></div>
-    <div class="hc">
-      ${W.wings ? layer('wings-' + W.wings.q, light(W.wings), 'aura wing') : ''}${W.cloak ? layer('cloak-' + W.cloak.q, light(W.cloak), 'aura cape') : ''}
-      ${layer('base', place(BARE_LAYERS.base))}${ORDER.map(k => armor(k, W[k])).join('')}
-      ${weapon(W)}${W.off ? icon(W.off, shieldStyle(ITEMS[W.off.t].art), 'arm') : ''}${W.spirit ? icon(W.spirit, 'left:-12%;top:3%;width:27%', 'arm bob') : ''}
-    </div>
-    ${best > 4 ? `<div class="sparks" style="--c:${glow}">${'<b></b>'.repeat(6)}</div>` : ''}${medal(W.pet, 'left')}${medal(W.mount, 'right')}`;
+function moveTo(name) {
+  if (current !== name) leaveStill();
+  current = name;
+  places.get(name).el.append(holder);
+}
+
+async function boot() {
+  if (requested) return;
+  requested = true;
+  try {
+    await loadThree();
+    const { createStage } = await import('../../../stage3d/create.js');
+    scene = createStage(holder.firstChild, holder.lastChild);
+  } catch (e) {
+    console.warn(e);
+  }
+  if (!scene) return;
+  scene.set(wornLook());
+  if (await scene.ready()) holder.classList.add('on');
+}
+
+const watcher = new IntersectionObserver(
+  list => {
+    for (const x of list)
+      for (const p of places.values()) if (p.el === x.target) p.seen = x.isIntersecting ? x.intersectionRatio || 0.001 : 0;
+    const [name, best] = [...places].sort((a, b) => b[1].seen - a[1].seen)[0];
+    if (!best.seen) return;
+    if (name !== current) moveTo(name);
+    boot();
+  },
+  { rootMargin: '200px 0px', threshold: [0, 0.25, 0.5, 0.75, 1] },
+);
+
+/* Показать героя в блоке el раздела name. Вызывается после каждой смены вещей */
+export function showHero(name, el) {
+  if (!holder) makeHolder();
+  const p = places.get(name);
+  if (p?.el !== el) {
+    if (p) watcher.unobserve(p.el);
+    el.innerHTML = portrait();
+    places.set(name, { el, seen: p?.seen ?? 0 });
+    watcher.observe(el);
+    if (current === name) el.append(holder);
+  }
+  scene?.set(wornLook());
 }

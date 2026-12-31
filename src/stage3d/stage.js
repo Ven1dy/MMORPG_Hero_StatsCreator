@@ -4,6 +4,7 @@
 import { reducedMotion } from '../core/motion.js';
 import { color } from './kit/math.js';
 import { T } from './kit/three.js';
+import { makePace } from './render/pace.js';
 import { makePost, makeQuad } from './render/post.js';
 
 /* Все поля сцены */
@@ -29,6 +30,9 @@ export function makeStage(canvas, box, renderer) {
     parts: {},
     /* номер последней замены каждой части: опоздавшая замена отбрасывается */
     partTokens: {},
+    /* из какого описания собрана каждая часть; partCls - под чьи руки сделаны оружие и щит */
+    partKeys: {},
+    partCls: '',
     /* свет и вспышка */
     rimLights: [0, 1].map(() => new T.PointLight('#fff', 2.6, 9, 1.5)),
     underLight: new T.PointLight('#fff', 1.1, 5, 1.6),
@@ -42,16 +46,16 @@ export function makeStage(canvas, box, renderer) {
     /* что показано: look - набор, figure - герой, leaving - прошлый герой, пока растворяется */
     look: null,
     loadToken: 0,
-    /* сколько моделей героя собирается: миниатюры ждут, пока не станет 0 */
+    /* сколько моделей героя собирается: снимки ждут, пока не станет 0 */
     building: 0,
+    /* figureCls - класс модели на сцене; failed - модель собрать не вышло; shadow - тень ключевого света */
     figure: null,
-    figureLook: '',
-    /* figureModel - на сцене 3D-модель, а не картинка; figureCls - ее класс; shadow - тень ключевого света,
-       shadowTurn - в этом кадре карта теней снимается заново */
-    figureModel: false,
     figureCls: '',
+    failed: false,
     shadow: null,
-    shadowTurn: false,
+    /* turn - номер кадра: фон и тени обновляются по очереди; fresh - в этом кадре обновить все */
+    turn: 0,
+    fresh: true,
     leaving: null,
     reveal: 9,
     quad: makeQuad(),
@@ -59,6 +63,9 @@ export function makeStage(canvas, box, renderer) {
     width: 0,
     height: 0,
     distance: 15,
+    /* detail - ступень четкости из size.js; pace - счет времени кадров */
+    detail: 0,
+    pace: makePace(),
     visible: true,
     /* open - шейдеры готовы, кадры рисуются */
     open: false,

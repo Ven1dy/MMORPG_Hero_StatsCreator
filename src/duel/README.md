@@ -31,10 +31,10 @@
 | [start.js](start.js) | Запуск вкладки «Арена». | 41 |
 | [state.js](state.js) | Настройки арены, которые хранятся в браузере. | 29 |
 | [style.css](style.css) | Вкладка «Арена»: показ вкладки и сетка | 74 |
-| [ui/look.js](ui/look.js) | Имя, цвета и облик бойца. | 48 |
+| [ui/look.js](ui/look.js) | Имя, цвета и облик бойца. | 46 |
 | [ui/toggle.css](ui/toggle.css) | Переключатель «да / нет» | 54 |
 
 ## Берет из
 
-[Вкладка «Герой»](../character/README.md), [Данные героя](../character/data/README.md), [Расчет героя](../character/rules/README.md), [Общее ядро](../core/README.md)
+[Вкладка «Герой»](../character/README.md), [Данные героя](../character/data/README.md), [Расчет героя](../character/rules/README.md), [Детали интерфейса героя](../character/ui/README.md), [Общее ядро](../core/README.md)
 <!-- index:end -->

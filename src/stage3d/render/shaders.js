@@ -2,6 +2,14 @@
  * Шейдеры свечения и сборки кадра.
  */
 
+/* Копия картинки как есть */
+export const COPY_SHADER = `
+  uniform sampler2D a;
+  void main() {
+    gl_FragColor=texture2D(a,v);
+  }
+`;
+
 /* Яркие места кадра, в четыре раза меньше */
 export const EXTRACT_SHADER = `
   uniform sampler2D a;
@@ -43,16 +51,16 @@ export const ACES = `
 /* Сборка кадра: картинка, три слоя свечения, виньетка, зерно */
 export const FINAL_SHADER = `
   uniform sampler2D a,b,c,d;
-  uniform float t,k,mid,wide;
+  uniform float t,k,mid,wide,span;
   ${ACES}
   void main() {
     vec3 x=texture2D(a,v).rgb;
     x+=(texture2D(b,v).rgb*.5+texture2D(c,v).rgb*.42+texture2D(d,v).rgb*.5)*k;
     /* по бокам лежат панели интерфейса: там темнее и спокойнее */
-    float s=wide*smoothstep(.16,.42,abs(v.x-mid));
+    float s=wide*smoothstep(.16,.42,abs(v.x-mid)*span);
     x*=1.-.78*s;
     x=mix(x,vec3(dot(x,vec3(.3,.6,.1))),s*.25);
-    x*=1.-.42*pow(length((v-vec2(mid,.52))*vec2(.9,1.15))*1.25,2.4);
+    x*=1.-.42*pow(length((v-vec2(mid,.52))*vec2(.9*span,1.15))*1.25,2.4);
     x=ac(x*.98);
     x=gm(x);
     x+=(fract(sin(dot(gl_FragCoord.xy+fract(t)*91.,vec2(12.9898,78.233)))*43758.5453)-.5)*.022;

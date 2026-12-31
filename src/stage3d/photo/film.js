@@ -31,6 +31,7 @@ export function photograph(stage, { w, h, a, o, tone }, s, c, color, alpha) {
   stage.renderer.setClearColor(color, alpha);
   stage.renderer.setRenderTarget(a);
   stage.renderer.clear();
+  if (stage.shadow) stage.renderer.shadowMap.needsUpdate = true;
   stage.renderer.render(s, c);
   drawPass(stage, tone, o);
   const buf = new Uint8Array(w * h * 4);

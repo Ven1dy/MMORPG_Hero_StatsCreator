@@ -48,9 +48,14 @@
 #art {
   width: 100%;
   height: clamp(430px, 64vh, 640px);
-  display: block;
-  overflow: visible;
+  display: grid;
+  place-items: center;
   pointer-events: none;
+}
+
+#art .pi {
+  width: auto;
+  height: 70%;
 }
 
 .what {
@@ -126,6 +131,7 @@
   }
 }
 
+/* Покачивание и вращение рисунков: колесо профессий, мастер возвышения */
 .bob {
   animation: bob 5s ease-in-out infinite;
 }
@@ -133,11 +139,6 @@
 .spin {
   animation: spin 60s linear infinite;
   transform-origin: 300px 280px;
-}
-
-.spin.back {
-  animation-duration: 90s;
-  animation-direction: reverse;
 }
 
 @media (max-width: 700px) {

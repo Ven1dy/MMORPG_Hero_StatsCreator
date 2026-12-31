@@ -7,7 +7,7 @@ import { QUALITY } from '../data/quality.js';
 export const svgIcon = p => `<svg viewBox="0 0 64 64" aria-hidden="true">${p}</svg>`;
 
 /* Рисунок вещи нужного качества */
-export const artIcon = (name, q) => `<img class="pi" src="img/gear/icon/${name}-${q}.webp" alt="">`;
+export const artIcon = (name, q = 1, alt = '') => `<img class="pi" src="img/gear/icon/${name}-${q}.webp" alt="${alt}">`;
 
 /* it - вид вещи, q - качество. В списках видов качества нет: там показана вещь Common */
 export const itemIcon = (it, q = 1) =>

@@ -25,9 +25,8 @@ export const withoutFog = (stage, f) => {
   }
 };
 
-/* Герой готов к съемке: облик и плащ загружены */
-export const isReady = (stage, z) =>
-  stage.figure && stage.figureLook === z.look && (!z.cloak || stage.parts.cloak);
+/* Герой готов к съемке: модель нужного класса собрана */
+export const isReady = (stage, z) => stage.figure && stage.figureCls === z.cls && !stage.building;
 
 /* Проявление закончено, вспышки нет, все покачивания в одной позе */
 export function freeze(stage) {
@@ -36,27 +35,27 @@ export function freeze(stage) {
     stage.leaving = null;
   }
   stage.reveal = 9;
-  stage.figure.userData.m.forEach(m => {
-    m.userData.u.uD.value = 1;
-    m.userData.u.uS.value = 1;
-  });
+  stage.figure.userData.u.uD.value = stage.figure.userData.u.uS.value = 1;
   stage.flash.material.opacity = 0;
   stage.uniforms.t.value = 3;
   for (const k in stage.parts) (stage.parts[k]?.userData.tick || []).forEach(f => f(3, 0));
 }
 
-/* Герой без фона для арены: тело и крылья отдельными картинками */
-export const snapHero = (stage, z, yaw = 0) =>
+/* Кадр арены: размер снимка, высота кадра и его середина в единицах сцены */
+const ARENA_VIEW = { w: 900, h: 720, tall: 5, y: 2.05 };
+
+/* Герой без фона: тело и крылья отдельными картинками */
+export const snapHero = (stage, z, yaw = 0, { w: wide, h: high, tall, y } = ARENA_VIEW) =>
   enqueue(
     stage,
     async () => {
       showLook(stage, { ...z, pet: null, mount: null, spirit: null });
-      for (let i = 0; i < 120 && !isReady(stage, z); i++) await new Promise(r => setTimeout(r, 60));
+      for (let i = 0; i < 200 && !stage.failed && !isReady(stage, z); i++) await new Promise(r => setTimeout(r, 60));
       if (!stage.figure || stage.dead) return null;
       freeze(stage);
-      const c = new T.PerspectiveCamera(20, 1.25, 0.1, 60);
-      c.position.set(0, 2.05, 14.2);
-      c.lookAt(0, 2.05, 0);
+      const c = new T.PerspectiveCamera(20, wide / high, 0.1, 60);
+      c.position.set(0, y, tall / 2 / Math.tan((10 * Math.PI) / 180));
+      c.lookAt(0, y, 0);
       c.updateMatrixWorld();
       c.layers.set(1);
       stage.root.scale.set(1, 1, 1);
@@ -66,12 +65,12 @@ export const snapHero = (stage, z, yaw = 0) =>
       return withoutFog(stage, () => {
         const o = {};
         if (w) w.visible = false;
-        o.body = takeShot(stage, 900, 720, c);
+        o.body = takeShot(stage, wide, high, c);
         if (w) {
           w.visible = true;
           const hid = stage.root.children.filter(x => x !== w && x.visible);
           hid.forEach(x => (x.visible = false));
-          o.wings = takeShot(stage, 900, 720, c);
+          o.wings = takeShot(stage, wide, high, c);
           hid.forEach(x => (x.visible = true));
         }
         return o;
@@ -90,7 +89,6 @@ export const snapHall = (stage, w, h, z) =>
         wings: null,
         weapon: null,
         shield: null,
-        cloak: null,
         pet: null,
         mount: null,
         spirit: null,

@@ -1,13 +1,12 @@
 /**
  * Сцена персонажа: запуск.
- * Сцен две: на странице персонажа и для снимков арены.
+ * Сцен три: на странице персонажа, в планировщике и для снимков арены.
  */
 import { addEmbers } from './hall/air.js';
 import { addHall } from './hall/index.js';
 import { addLights } from './hall/lights.js';
 import { T } from './kit/three.js';
 import { snapHall, snapHero } from './photo/arena.js';
-import { makeThumbs } from './photo/thumbs.js';
 import { addBurst } from './render/burst.js';
 import { drawFrame } from './render/frame.js';
 import { bindInput } from './render/input.js';
@@ -39,7 +38,7 @@ export function makeRenderer(canvas) {
 }
 
 /* canvas - холст, box - блок страницы, под которым стоит герой. null, если нет WebGL 2.
-   set(набор) - показать, ready() - после первого set: обещание, что сцена готова к показу, thumbs - миниатюры, snap и room - снимки для арены, pause - остановить */
+   set(набор) - показать, ready() - после первого set: обещание, что сцена готова к показу, snap и room - снимки для арены, pause - остановить */
 export function createStage(canvas, box) {
   const renderer = makeRenderer(canvas);
   if (!renderer) return null;
@@ -63,14 +62,13 @@ export function createStage(canvas, box) {
   return {
     set: look => showLook(stage, look),
     ready: () => (opening ??= openStage(stage)),
-    thumbs: (kind, cls, colors) => makeThumbs(stage, kind, cls, colors),
-    snap: (look, yaw) => snapHero(stage, look, yaw),
+    snap: (look, yaw, view) => snapHero(stage, look, yaw, view),
     room: (w, h, look) => snapHall(stage, w, h, look),
     pause(p) {
       stage.paused = !!p;
       wake(stage);
     },
-    /* для проверок */ _ready: () => !!stage.figure && stage.figureLook === stage.look.look,
+    /* для проверок */ _ready: () => !!stage.figure && stage.figureCls === stage.look.cls && !stage.building,
     _step(n, dt) {
       for (let i = 0; i < n; i++) {
         stage.time += dt;

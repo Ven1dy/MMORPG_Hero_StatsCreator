@@ -1,11 +1,10 @@
 /**
  * Мышь и перетаскивание.
  */
-import { clamp } from '../../core/math.js';
 import { renderOnce, wake } from './loop.js';
 import { resize } from './size.js';
 
-/* Мышь сдвигает камеру, перетаскивание крутит героя: картинку до 0,54 радиана, модель по кругу, вне экрана сцена стоит */
+/* Мышь сдвигает камеру, перетаскивание крутит героя по кругу, вне экрана сцена стоит */
 export function bindInput(stage) {
   stage.host.addEventListener('pointermove', e => {
     const r = stage.host.getBoundingClientRect();
@@ -14,9 +13,8 @@ export function bindInput(stage) {
       stage.mouseY = 1 - ((e.clientY - r.top) / r.height) * 2;
     }
     if (stage.drag !== null) {
-      stage.yawSpeed = (e.clientX - stage.drag) * (stage.figureModel ? 0.0085 : 0.0052);
+      stage.yawSpeed = (e.clientX - stage.drag) * 0.0085;
       stage.yaw += stage.yawSpeed;
-      if (!stage.figureModel) stage.yaw = clamp(stage.yaw, -0.54, 0.54);
       stage.drag = e.clientX;
       renderOnce(stage);
     }

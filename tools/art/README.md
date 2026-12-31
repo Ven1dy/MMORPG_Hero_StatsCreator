@@ -1,23 +1,26 @@
-# Рисунки вещей и слои героя
+# Рисунки вещей и портреты
 
-Скрипты, которые создают `img/gear`: иконки вещей для 11 качеств, слои брони на герое, фон фигуры. Сайту они не нужны, запускаются только при смене рисунков.
+Иконки вещей `img/gear/icon`, карточки оружия и портреты героев `img/hero` - снимки 3D-моделей из `src/stage3d`. Рисованных картинок нет: меняется модель, потом рисунок снимается заново. Сайту эти скрипты не нужны.
 
-Нужны Python 3 с `numpy`, `scipy`, `Pillow`, Node 22 или новее, Chrome и запущенный `npm start`.
+Нужны Node 22 или новее, Chrome и запущенный `npm start`.
 
 | Команда | Что создает |
 | --- | --- |
-| `python tools/art/armor.py [качества]` | слои и иконки брони из обликов `img/character`, места слоев в `layers.json` |
-| `node tools/art/render.mjs [виды] [качества]` | оружие и щиты из 3D-моделей `forge/`, точки хвата в `grips.json` |
-| `node tools/art/render.mjs wings 7` | крылья дракона для Mythic, запускать до `painted.py` |
-| `python tools/art/painted.py [имена] [качества]` | украшения, особые предметы, спутники, плащи, крылья: раскраска серых рисунков `img/planner` |
-| `node tools/art/hall.mjs` | фон фигуры `img/gear/hall.webp` из 3D-зала |
-| `node tools/art/layout.mjs` | переносит `layers.json` и `grips.json` в `src/planner/data/hero-layers.js` |
+| `node tools/art/render.mjs` | все иконки в 11 качествах, карточки и портреты |
+| `node tools/art/render.mjs sword,helmet 3,7` | только эти виды и качества |
+| `node tools/art/render.mjs cards` | карточки именного оружия и крыльев `img/hero/weapon-*`, `wings-*` |
+| `node tools/art/render.mjs portraits` | герои в полный рост `img/hero/w1.webp` и другие |
 
-Качества и имена перечисляются через запятую, у `armor.py` качества через пробел. Без аргументов создается все. Проверить вид, не меняя файлы: `SHEET=лист.png node tools/art/render.mjs sword,axe 1,4,7`.
+Посмотреть вид, не меняя файлы: `SHEET=лист.png node tools/art/render.mjs sword,axe 1,4,7`. Одна вещь со всех сторон: `SHEET=лист.png YAW=0,90,180,270 CELL=300 node tools/art/render.mjs sword 7`.
+
+## Имена рисунков
+
+- Доспех воина: `helmet`, `body` и другие. У лучника с приставкой `a-`, у мага с `m-`.
+- Оружие класса: `w-weapon`, `a-weapon`, `m-weapon`. Крылья: `wings0` - `wings4` по номеру вида, `wings` - крылья планировщика.
+- Питомцы, скакуны и духи: имя из `src/character/data/companions.js`, духи `spirit-0` - `spirit-4`.
 
 ## Где что править
 
-- Рисованные вещи: цвета металла и камня - `METAL` и `QUALITY` в `palette.py`, места камней - `GEMS` в `gems.py`, раскраска по видам - `trinkets.py`, плащи и крылья - `garments.py`. `painted.py` только запускает раскраску и сохраняет файлы.
-- Материалы оружия: `TIERS` в `forge/tiers.js`. Формы: `forge/blades.js`, `forge/ranged.js`, `forge/magic.js`, `forge/guns.js`, `forge/shields.js`. Именное оружие высоких качеств: `forge/named.js`.
-- Облик брони для качества: `LOOKS` в `looks.py`. Нарезка на слои: `armor.py`. Границы слотов: `SLOTS` в `poses.py`.
-- Поворот и размер оружия в руке: `POSE` в `src/planner/ui/hero-figure/held.js`.
+- Модели вещей: `src/stage3d/forge`, материалы качеств - `TIERS` в `tiers.js`, список видов - `index.js`. Звери: `src/stage3d/beasts`. Доспех: `src/stage3d/model`.
+- Наклон вещи на рисунке: `forge/forge.js`. Части доспеха и их поворот: `PIECES` в `forge/suit.js`.
+- Кадр и свет снимка: `forge/shoot.js`. Набор вещей на портретах: `forge/portraits.js`.

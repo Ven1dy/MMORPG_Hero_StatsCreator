@@ -6,14 +6,14 @@ import { ITEMS } from '../../data/items.js';
 import { SPECIAL_FAMILIES, ghostIcon, slotFamily, slotName } from '../../data/slots.js';
 import { slotInfo } from './slot-info.js';
 import { state } from '../../state.js';
-import { heroFigure } from '../../ui/hero-figure/view.js';
+import { showHero } from '../../ui/hero-figure/view.js';
 import { artIcon, cellLook, itemIcon } from '../../ui/icon.js';
 
 /* Кнопка одного слота */
 export const slotCell = k => {
   const w = state.worn[k],
     n = slotName(k);
-  return `<button class="gs" data-gs="${k}" aria-pressed="${k === state.gs}" aria-label="${n}: ${w ? w.n : 'пусто'}">${w ? `<span ${cellLook(w.q)}>${SPECIAL_FAMILIES.includes(slotFamily(k)) ? artIcon(ghostIcon(k), w.q) : itemIcon(ITEMS[w.t], w.q)}<small>${w.l}</small></span>` : `<span class="slot gh"><img class="pi" src="img/planner/s-${ghostIcon(k)}.webp" alt=""></span>`}${SPECIAL_FAMILIES.includes(slotFamily(k)) ? '' : n}</button>`;
+  return `<button class="gs" data-gs="${k}" aria-pressed="${k === state.gs}" aria-label="${n}: ${w ? w.n : 'пусто'}">${w ? `<span ${cellLook(w.q)}>${SPECIAL_FAMILIES.includes(slotFamily(k)) ? artIcon(ghostIcon(k), w.q) : itemIcon(ITEMS[w.t], w.q)}<small>${w.l}</small></span>` : `<span class="slot gh">${artIcon(ghostIcon(k))}</span>`}${SPECIAL_FAMILIES.includes(slotFamily(k)) ? '' : n}</button>`;
 };
 
 export const slotCells = a => a.map(slotCell).join('');
@@ -24,9 +24,10 @@ export function renderBodySlots() {
     `<div class="col">${slotCells(['shoulders', 'bracers', 'hands', 'legs', 'weapon'])}</div>
       <div class="mid">
         <div class="top">${slotCells(['wings', 'head', 'chest'])}</div>
-        <div class="fig" role="img" aria-label="Герой в надетой экипировке">${heroFigure()}</div>
+        <div class="fig" role="img" aria-label="Герой в надетой экипировке"></div>
       </div>
       <div class="col">${slotCells(['cloak', 'back', 'belt', 'feet', 'off'])}</div>`;
+  showHero('gear', $('pd').querySelector('.fig'));
   $('jw').innerHTML = slotCells(['neck', 'ear1', 'ear2', 'ring1', 'ring2']);
   $('cp').innerHTML = slotCells(['spirit', 'pet', 'mount']);
 }

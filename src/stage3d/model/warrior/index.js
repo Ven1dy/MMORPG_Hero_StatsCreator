@@ -49,6 +49,7 @@ export function buildWarrior({ gear, u }) {
   pack.name = 'back';
   group.add(pack);
   for (const slot of Object.keys(SLOTS)) {
+    if (!gear[slot]) continue;
     const { q, accent } = gear[slot],
       mats = armorSuit(q, u, accent),
       { forms, extra } = piece(slot, q, mats.tier.rich);

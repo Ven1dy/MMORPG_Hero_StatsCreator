@@ -5,10 +5,10 @@ import { $ } from '../../../core/dom.js';
 import { loadThree } from '../../../core/three.js';
 import { renderHero } from './view.js';
 
-/* 3D-сцена первого экрана: {set} после запуска, null - показывается рисованный предмет */
+/* 3D-сцена первого экрана: {set} после запуска, null - показывается снимок предмета */
 export let itemScene = null;
 
-/* Three.js грузится после текста. Без WebGL остается рисованный предмет */
+/* Three.js грузится после текста. Без WebGL остается снимок предмета */
 export async function loadItemScene() {
   try {
     await loadThree();

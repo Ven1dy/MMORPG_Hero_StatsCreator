@@ -1,130 +1,78 @@
 /**
- * Съемка вещи на прозрачном фоне. Свет, камера и поза общие для всех видов.
+ * Что снимать: вещь по имени рисунка, карточка крупно, портрет героя, лист проб.
  */
-import * as blades from './blades.js';
-import * as guns from './guns.js';
-import * as magic from './magic.js';
-import { NAMED, named } from './named.js';
-import * as ranged from './ranged.js';
-import * as shields from './shields.js';
-import { T } from './parts.js';
-import { TIERS, tier } from './tiers.js';
-import { dispose } from '../../../src/stage3d/kit/dispose.js';
-import { makeFilm, photograph } from '../../../src/stage3d/photo/film.js';
-import { makeQuad } from '../../../src/stage3d/render/post.js';
-import { boundsOf } from '../../../src/stage3d/photo/thumbs.js';
+import { portrait } from './portraits.js';
+import { shoot } from './shoot.js';
+import { SUITS, suitPiece } from './suit.js';
+import { QUALITY } from '../../../src/character/data/quality.js';
+import { WEAPONS } from '../../../src/character/data/weapons.js';
+import { wingsKind } from '../../../src/planner/data/hero-models.js';
+import { BEASTS } from '../../../src/stage3d/beasts/index.js';
+import { forged } from '../../../src/stage3d/forge/forged.js';
+import { FRONT, HELD } from '../../../src/stage3d/forge/index.js';
+import { T } from '../../../src/stage3d/kit/three.js';
+import { buildWeapon } from '../../../src/stage3d/weapons/index.js';
 import { buildWings } from '../../../src/stage3d/wings/index.js';
 
-const renderer = new T.WebGLRenderer({ canvas: document.getElementById('gl'), alpha: false });
-renderer.autoClear = false;
-const stage = { renderer, pmrem: new T.PMREMGenerator(renderer) };
-stage.quad = makeQuad();
+const MODELS = { ...HELD, ...FRONT, ...BEASTS };
+const uniforms = { t: { value: 3 }, px: { value: 900 } };
+/* Наклон оружия класса на рисунке */
+const LEAN = { w: -0.62, a: -0.32, m: -0.5 };
 
-/* Что отражается в металле: светлая студия с цветной подсветкой снизу. Считается один раз на качество */
-const rooms = {};
-function room(q) {
-  if (rooms[q]) return rooms[q];
-  const s = new T.Scene(),
-    panel = (w, h, c, k, p) => {
-      const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color: new T.Color(c).multiplyScalar(k), side: T.DoubleSide }));
-      m.position.set(...p);
-      m.lookAt(0, 0, 0);
-      s.add(m);
-    };
-  s.add(new T.Mesh(new T.SphereGeometry(30, 24, 16), new T.MeshBasicMaterial({ color: '#59636b', side: T.BackSide })));
-  panel(14, 18, '#fff0d8', 3.2, [-14, 9, 10]);
-  panel(4, 22, '#d5eaff', 4, [15, 3, 8]);
-  panel(24, 6, '#ffffff', 2.4, [0, 17, 4]);
-  panel(10, 24, '#0b0e12', 1, [6, 0, 20]);
-  panel(26, 8, TIERS[q][3], 0.8, [0, -13, 6]);
-  return (rooms[q] = stage.pmrem.fromScene(s, 0.03).texture);
-}
-
-const MODELS = { ...blades, ...ranged, ...magic, ...guns, ...shields };
-const FRONT = new Set(Object.keys(shields).concat('discs'));
-/* Крылья: [постройка, цвет] для высоких качеств */
-const WINGS = { 6: 4, 7: 1, 8: 3, 9: 2, 10: 3 };
-export const KINDS = Object.keys(MODELS);
-
-function light(s, c) {
-  for (const [p, i, cl] of [
-    [[-5, 7, 8], 1.5, '#fff0d8'],
-    [[7, 0, 5], 0.45, '#a9d0ff'],
-    [[4, 6, -7], 2.2, c],
-    [[-6, -3, -5], 1.2, c],
-  ]) {
-    const l = new T.DirectionalLight(cl, i);
-    l.position.set(...p);
-    s.add(l);
-  }
-}
-
-window.forge = (kind, q, w = 320, h = w) => {
-  const k = tier(q),
-    s = new T.Scene(),
-    r = new T.Group();
-  s.environment = room(q);
-  light(s, k.c);
-  let g = new T.Group();
-  if (kind === 'wings') g = buildWings({ t: { value: 3 } }, WINGS[q] ?? 0, q);
-  else if (NAMED[kind]?.[q]) g = named(kind, k);
-  else MODELS[kind](g, k);
-  g.traverse(x => {
-    if (x.userData.fx || x.isPoints || x.isSprite) x.visible = false;
-  });
-  (g.userData.tick || []).forEach(f => f(3));
-  r.add(g);
-  if (kind !== 'wings') {
-    r.rotation.y = FRONT.has(kind) ? -0.28 : 0;
-    r.rotation.x = FRONT.has(kind) ? 0.1 : 0;
-    if (!FRONT.has(kind)) {
-      g.rotation.z -= Math.PI / 4;
-      g.rotation.y = 0.35;
-      g.rotation.order = 'ZYX';
-    }
-  }
-  s.add(r);
-  r.updateMatrixWorld(true);
-  const bb = boundsOf(r, g, false),
-    m = bb.getCenter(new T.Vector3()),
-    z = bb.getSize(new T.Vector3()),
-    c = new T.PerspectiveCamera(16, w / h, 0.1, 80),
-    half = Math.max(z.y, (z.x * h) / w) * 0.525,
-    d = half / Math.tan((8 * Math.PI) / 180) + z.z / 2;
-  c.position.set(m.x, m.y, m.z + d);
-  c.lookAt(m);
-  c.updateMatrixWorld();
-  const film = makeFilm(w * 2, h * 2, 0.95),
-    big = photograph(stage, film, s, c, '#000', 0),
-    out = document.createElement('canvas');
-  film.dispose();
-  out.width = w;
-  out.height = h;
-  const x = out.getContext('2d');
-  x.imageSmoothingQuality = 'high';
-  // темный контур и контраст: вещь читается на фоне любого цвета
-  x.filter = `contrast(1.16) saturate(1.12) drop-shadow(0 0 ${w / 260}px #05080a) drop-shadow(0 0 ${w / 260}px #05080a)`;
-  x.drawImage(big, 0, 0, w, h);
-  const o = new T.Vector3().applyMatrix4(g.matrixWorld).project(c);
-  dispose(r);
-  return { url: out.toDataURL('image/webp', 0.86), grip: [(o.x + 1) / 2, (1 - o.y) / 2], unit: h / (half * 2) / w };
+const weapon = (cls, i, c, q) => {
+  const g = buildWeapon(uniforms, cls, i, c, q);
+  g.rotation.set(0, 0.3, LEAN[cls]);
+  return g;
 };
-/* Лист проб: виды по строкам, качества по столбцам */
-window.sheet = async (kinds, qs, c = 130) => {
+
+/* [вещь, поворот y, наклон x] */
+async function build(kind, q) {
+  if (SUITS.includes(kind)) return suitPiece(kind, q);
+  const own = kind.match(/^([wam])-weapon$/),
+    wings = kind.match(/^wings(\d?)$/);
+  if (own) return [weapon(own[1], 0, QUALITY[q][1], q), 0, 0];
+  if (wings) return [buildWings(uniforms, wings[1] ? +wings[1] : wingsKind(q), q), 0, 0];
+  const g = forged(MODELS, kind, q);
+  if (BEASTS[kind]) return [g, 0.62, 0.12];
+  if (FRONT[kind] || kind === 'discs') return [g, -0.28, 0.1];
+  g.rotation.set(0.12, 0.35, g.rotation.z - Math.PI / 4);
+  return [g, 0, 0];
+}
+
+/* Рисунок вещи. yaw - довернуть, чтобы осмотреть со всех сторон */
+window.forge = async (kind, q, size = 192, yaw = 0) => {
+  const [g, y, x] = await build(kind, q),
+    r = new T.Group();
+  r.rotation.set(x, y + yaw, 0);
+  return shoot(r, g, { q, w: size, h: size });
+};
+
+/* Карточки оружия класса и крыльев */
+window.card = async (kind, i) => {
+  const wings = kind === 'wings',
+    g = wings ? buildWings(uniforms, i, 8) : weapon(kind, i, WEAPONS[kind][i][1], 7);
+  return shoot(new T.Group(), g, wings ? { q: 8, w: 480, h: 360 } : { q: 7, w: 360, h: 480, staff: kind === 'm' });
+};
+
+window.portrait = portrait;
+window.KINDS = [...Object.keys(MODELS), ...SUITS, 'wings', ...[0, 1, 2, 3, 4].map(i => 'wings' + i), 'w-weapon', 'a-weapon', 'm-weapon'];
+
+/* Лист проб: виды по строкам, по столбцам качества или повороты yaws в градусах */
+window.sheet = async (kinds, qs, c = 130, yaws = null) => {
   const o = document.createElement('canvas'),
-    x = o.getContext('2d');
-  o.width = qs.length * c;
+    x = o.getContext('2d'),
+    cells = yaws ? yaws.map(y => [qs[0], y]) : qs.map(q => [q, 0]);
+  o.width = cells.length * c;
   o.height = kinds.length * c;
   x.fillStyle = '#162a2e';
   x.fillRect(0, 0, o.width, o.height);
   for (const [j, k] of kinds.entries())
-    for (const [i, q] of qs.entries()) {
+    for (const [i, [q, y]] of cells.entries()) {
       const im = new Image();
-      im.src = window.forge(k, q, c - 6).url;
+      im.src = await window.forge(k, q, c - 6, (y * Math.PI) / 180);
       await im.decode();
       x.drawImage(im, i * c + 3, j * c + 3);
     }
   return o.toDataURL('image/png');
 };
-window.KINDS = KINDS;
 window.forgeReady = true;

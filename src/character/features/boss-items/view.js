@@ -17,7 +17,7 @@ export function renderBossItems() {
     SET_SLOTS.map(s => {
       const v = BOSS_ITEMS[c][s],
         on = b.k[s] === 'b';
-      return `<button class="bc${v[3] ? ' tri' : ''}" data-c="k:${s}:${on ? '0' : 'b'}" aria-pressed="${on}"><span class="cs" style="--c:#ff5560"><img src="${slotImage(s)}" alt=""></span><span><b>${v[0]}</b><small>${v[1]}${v[3] ? '. Часть набора' : ''}</small><span>${v[2]}</span></span></button>`;
+      return `<button class="bc${v[3] ? ' tri' : ''}" data-c="k:${s}:${on ? '0' : 'b'}" aria-pressed="${on}"><span class="cs" style="--c:#ff5560"><img src="${slotImage(s, 7)}" alt=""></span><span><b>${v[0]}</b><small>${v[1]}${v[3] ? '. Часть набора' : ''}</small><span>${v[2]}</span></span></button>`;
     }).join('') +
     `<div class="bc trio">
         <span class="cs" style="--c:#ffc34d">${icon('@crown')}</span><span><b>${BOSS_TRIO[c][0]}</b><small>Боссовый набор: шлем, перчатки и сапоги. Надето ${totals.tr} из 3</small>

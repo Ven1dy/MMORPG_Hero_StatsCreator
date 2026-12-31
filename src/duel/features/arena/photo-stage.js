@@ -5,7 +5,7 @@ import { $ } from '../../../core/dom.js';
 import { loadThree } from '../../../core/three.js';
 import { drawStill } from './draw-still.js';
 import { duel } from '../../state.js';
-import { fighterVisual } from '../../ui/look.js';
+import { fighterLook, fighterVisual } from '../../ui/look.js';
 
 export const photo = {
   /* Вторая 3D-сцена: не показывается, а снимает героев для арены */
@@ -23,8 +23,8 @@ export const snapshots = {};
 /* Что рисовать для левого и правого бойца */
 export const sprites = [null, null];
 
-/* Плоская картинка вместо снимка, пока 3D не загрузился */
-export const plainSprite = f =>
+/* Готовый снимок модели из img/hero, пока сцена собирает бойца в его вещах */
+export const readySprite = f =>
   new Promise(ok => {
     const im = new Image();
     im.onload = () => {
@@ -37,24 +37,25 @@ export const plainSprite = f =>
       ok({ body: c });
     };
     im.onerror = () => ok(null);
-    im.src = `img/character/${fighterVisual(f).look}.webp`;
+    im.src = `img/hero/${fighterLook(f)}.webp`;
   });
 
-/* Снять обоих бойцов. Сначала плоская картинка, потом 3D-снимок. Хранится не больше 14 снимков */
+/* Снять обоих бойцов. До снимка в своих вещах стоит готовый. Хранится не больше 14 снимков */
 export async function loadSprites() {
   const me = (photo.wantedPair = JSON.stringify([duel.f.map(fighterVisual)]));
   for (const i of [0, 1]) {
     const v = fighterVisual(duel.f[i]),
       k = JSON.stringify(v) + i;
     if (!snapshots[k]) {
-      if (!photo.stage) snapshots['p' + k] ??= await plainSprite(duel.f[i]);
+      sprites[i] = snapshots['p' + k] ??= await readySprite(duel.f[i]);
+      drawStill();
       if (photo.stage) {
         const o = await photo.stage.snap(v, i ? -0.36 : 0.36);
         if (o) snapshots[k] = o;
       }
     }
     if (photo.wantedPair !== me) return;
-    sprites[i] = snapshots[k] || snapshots['p' + k] || (await plainSprite(duel.f[i]));
+    sprites[i] = snapshots[k] || snapshots['p' + k] || (await readySprite(duel.f[i]));
     drawStill();
   }
   const ks = Object.keys(snapshots);
@@ -64,7 +65,7 @@ export async function loadSprites() {
     });
 }
 
-/* Скрытая сцена для снимков. Не загрузилась - остаются плоские картинки */
+/* Скрытая сцена для снимков. Не загрузилась - остаются готовые снимки */
 export async function bootPhotoStage() {
   if (photo.requested) return;
   photo.requested = true;

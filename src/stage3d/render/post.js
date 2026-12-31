@@ -2,7 +2,7 @@
  * Холсты и материалы для обработки кадра.
  */
 import { T } from '../kit/three.js';
-import { BLUR_SHADER, EXTRACT_SHADER, FINAL_SHADER } from './shaders.js';
+import { BLUR_SHADER, COPY_SHADER, EXTRACT_SHADER, FINAL_SHADER } from './shaders.js';
 
 export const makeTarget = (s = 0) =>
   new T.WebGLRenderTarget(4, 4, {
@@ -37,13 +37,16 @@ export function makeQuad() {
   return { mesh, scene, camera: new T.OrthographicCamera(-1, 1, 1, -1, 0, 1) };
 }
 
-/* Холсты и материалы свечения. shared.t - время для зерна */
+/* Холсты и материалы свечения. back - фон кадра, target - кадр целиком. shared.t - время для зерна */
 export function makePost(shared) {
   const target = makeTarget(4),
+    back = makeTarget(4),
     blurs = [0, 1, 2].map(() => [makeTarget(), makeTarget()]);
   return {
     target,
+    back,
     blurs,
+    copy: screenMaterial(COPY_SHADER, { a: { value: back.texture } }),
     extract: screenMaterial(EXTRACT_SHADER, { a: { value: null }, p: { value: new T.Vector2() } }),
     blur: screenMaterial(BLUR_SHADER, { a: { value: null }, p: { value: new T.Vector2() } }),
     final: screenMaterial(FINAL_SHADER, {
@@ -55,6 +58,7 @@ export function makePost(shared) {
       k: { value: 1 },
       mid: { value: 0.5 },
       wide: { value: 1 },
+      span: { value: 1 },
     }),
   };
 }

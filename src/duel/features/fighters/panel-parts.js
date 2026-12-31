@@ -14,7 +14,7 @@ import { buildFighter, isFighterEndgame, levelQuality } from '../../rules/fighte
 import { duel } from '../../state.js';
 
 export const classButtons = (i, f) => `<div class="ccls">
-    ${CLASS_IDS.map(c => `<button class="ccl" data-d="${i}:c:${c}" aria-pressed="${c === f.c}" style="--c:${CLASSES[c].c};--im:url(${assetUrl(`img/character/${CLASSES[c].face}.webp`)})"><span><b>${CLASSES[c].n}</b></span></button>`).join('')}
+    ${CLASS_IDS.map(c => `<button class="ccl" data-d="${i}:c:${c}" aria-pressed="${c === f.c}" style="--c:${CLASSES[c].c};--im:url(${assetUrl(`img/hero/${CLASSES[c].face}.webp`)})"><span><b>${CLASSES[c].n}</b></span></button>`).join('')}
   </div>`;
 
 export const raceButtons = (i, f) => `<div class="race">

@@ -22,8 +22,8 @@ export const heroTemplate = `<section id="hero" class="band" style="padding-bloc
           </div>
         </div>
         <div id="artw">
-          <svg id="art" viewBox="0 0 600 560" role="img" aria-label="Предмет выбранного качества">
-          </svg>
+          <div id="art" role="img" aria-label="Предмет выбранного качества">
+          </div>
         </div>
       </div>
       <div class="ladder" id="ladder">

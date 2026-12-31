@@ -130,6 +130,7 @@
 
 .slot.gh .pi {
   opacity: 0.42;
+  filter: grayscale(1);
   width: 66%;
   height: 66%;
 }

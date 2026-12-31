@@ -2,6 +2,8 @@
  * Цикл анимации: работает, только пока сцена видна.
  */
 import { drawFrame } from './frame.js';
+import { keepPace, restPace } from './pace.js';
+import { resize } from './size.js';
 
 /* Без анимаций кадр рисуется только по событию */
 export function renderOnce(stage) {
@@ -23,6 +25,11 @@ export function animate(stage, n) {
   stage.raf = 0;
   if (!isLive(stage)) return;
   const dt = Math.min(0.05, (n - stage.last) / 1000 || 0.016);
+  const next = keepPace(stage.pace, stage.detail, n - stage.last);
+  if (next !== stage.detail) {
+    stage.detail = next;
+    resize(stage);
+  }
   stage.last = n;
   stage.time += dt;
   if (stage.look) drawFrame(stage, dt);
@@ -33,6 +40,7 @@ export function animate(stage, n) {
 export const wake = stage => {
   if (isLive(stage) && !stage.raf) {
     stage.last = performance.now();
+    restPace(stage.pace);
     stage.raf = requestAnimationFrame(x => animate(stage, x));
   }
 };

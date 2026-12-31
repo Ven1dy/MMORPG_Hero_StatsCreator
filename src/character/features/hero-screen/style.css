@@ -17,6 +17,13 @@
   transition: opacity 1s;
 }
 
+/* Справа зал закрыт панелью характеристик: лишние точки не рисуются */
+@media (min-width: 1181px) {
+  .stage canvas {
+    width: 45%;
+  }
+}
+
 .stage.on canvas {
   opacity: 1;
 }
@@ -28,7 +35,7 @@
   z-index: -1;
   pointer-events: none;
   background:
-    linear-gradient(90deg, #04090b99, transparent 11% 29%, #04090be0 50%),
+    linear-gradient(90deg, #04090b99, transparent 11% 29%, #04090b 44%),
     linear-gradient(0deg, #04090bcc, transparent 22%);
 }
 

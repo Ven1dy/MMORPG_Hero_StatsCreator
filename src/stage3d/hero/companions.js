@@ -1,80 +1,57 @@
 /**
- * Питомец, скакун, дух.
+ * Питомец, скакун и дух рядом с героем: 3D-модели зверей и духов качества вещи.
  */
-import { SQUARE_PLANE } from './planes.js';
-import { reliefMaterial } from './relief.js';
+import { BEASTS } from '../beasts/index.js';
+import { SPIRITS } from '../forge/index.js';
+import { tier } from '../forge/tiers.js';
 import { addGlow } from '../kit/glow.js';
-import { glowing } from '../kit/materials.js';
-import { color, random, vec3 } from '../kit/math.js';
+import { random, vec3 } from '../kit/math.js';
 import { addMotes } from '../kit/motes.js';
-import { addMesh } from '../kit/shapes.js';
 import { T } from '../kit/three.js';
+import { skipShadow } from '../render/shadow.js';
 
-/* Питомец или скакун призраком рядом с героем */
-export function buildCompanion(stage, t, kind) {
+/* Место и поворот: питомец впереди у ног, скакун за плечом */
+const PLACES = {
+  pet: { at: [1.5, 0, 0.95], turn: -0.5, glow: [1.5, 0.45] },
+  mount: { at: [-1.95, 0, -1.35], turn: 0.62, glow: [3.4, 1] },
+};
+
+/* x - { k: имя зверя, q: качество }, role - pet или mount */
+export function buildCompanion(stage, x, role) {
   const g = new T.Group(),
-    pet = kind === 'pet',
-    h = pet ? 1.15 : 2.7,
-    c = color(stage.look.color).lerp(color('#fff'), 0.12);
-  const m = reliefMaterial(stage.uniforms, t, {
-    c,
-    ghost: pet ? 0.9 : 0.26,
-    h: pet ? 0.32 : 0.16,
-    rim: pet ? 1.1 : 0.8,
-    metal: 0.1,
-    rough: 0.4,
-  });
-  const x = addMesh(SQUARE_PLANE, m, g);
-  x.scale.set(h, h, 1);
-  g.position.set(...(pet ? [1.55, h / 2 + 0.02, 1.05] : [-1.95, h / 2 + 0.12, -1.25]));
-  g.rotation.y = pet ? -0.2 : 0.28;
-  addGlow(c, pet ? [1.5, 0.5] : [3.2, 1], pet ? 0.55 : 0.3, [0, -h / 2 + 0.05, 0.05], g);
-  addGlow(c, pet ? 1.8 : 4, pet ? 0.16 : 0.1, [0, 0, -0.1], g);
-  addMotes(stage.uniforms, g, {
-    n: pet ? 26 : 44,
-    c: stage.look.color,
-    size: 0.05,
-    at: () => [random(h * 0.45, -h * 0.45), random(h * 0.3, -h * 0.5), random(0.2, -0.1)],
-    rise: [0, 0.7, 0],
-    speed: 0.25,
-    op: 0.8,
-  });
-  const y = g.position.y,
-    s = random(9);
-  g.userData.tick = [
-    t => {
-      g.position.y = y + Math.sin(t * 1.2 + s) * 0.03;
-    },
-  ];
+    k = tier(x.q),
+    { at, turn, glow } = PLACES[role];
+  BEASTS[x.k](g, k);
+  skipShadow(g);
+  g.position.set(...at);
+  g.rotation.y = turn;
+  if (x.q > 1) {
+    addGlow(k.c, glow, 0.08 + x.q * 0.02, [0, 0.04, 0], g);
+    addMotes(stage.uniforms, g, {
+      n: 6 + x.q * 3,
+      c: k.c,
+      size: 0.045,
+      at: () => [random(glow[0] * 0.3, -glow[0] * 0.3), random(glow[0] * 0.5, 0), random(0.4, -0.4)],
+      rise: [0, 0.6, 0],
+      speed: 0.25,
+      op: 0.6,
+    });
+  }
   return g;
 }
 
-/* Дух-огонек кружит у плеча */
-export function buildSpirit(stage, c) {
+/* Дух кружит у плеча. x - { k: номер духа, q: качество } */
+export function buildSpirit(stage, x) {
   const g = new T.Group(),
-    p = vec3(1.18, 4.0, 0.25);
+    k = tier(x.q),
+    p = vec3(1.18, 3.95, 0.35);
+  SPIRITS[x.k](g, k);
+  skipShadow(g);
+  g.scale.setScalar(0.42);
   g.position.copy(p);
-  addMesh(new T.IcosahedronGeometry(0.085, 3), glowing(c, 1.7), g);
-  addGlow(c, 1.0, 0.5, [0, 0, 0], g);
-  addGlow('#fff', 0.3, 0.5, [0, 0, 0.05], g);
-  addMotes(stage.uniforms, g, { n: 46, c, size: 0.06, at: () => [0, 0, 0], orb: 0.42, op: 0.9 });
-  addMotes(stage.uniforms, g, {
-    n: 34,
-    c,
-    size: 0.075,
-    at: () => [random(0.05, -0.05), -0.05, 0],
-    rise: [0.25, -1.0, -0.1],
-    speed: 0.5,
-    op: 0.8,
+  addMotes(stage.uniforms, g, { n: 20 + x.q * 3, c: k.c, size: 0.06, at: () => [0, 0, 0], orb: 1, op: 0.8 });
+  (g.userData.tick ??= []).push(t => {
+    g.position.set(p.x + Math.sin(t * 0.7) * 0.14, p.y + Math.sin(t * 1.3) * 0.09, p.z + Math.cos(t * 0.7) * 0.16);
   });
-  g.userData.tick = [
-    t => {
-      g.position.set(
-        p.x + Math.sin(t * 0.7) * 0.16,
-        p.y + Math.sin(t * 1.3) * 0.1,
-        p.z + Math.cos(t * 0.7) * 0.2,
-      );
-    },
-  ];
   return g;
 }

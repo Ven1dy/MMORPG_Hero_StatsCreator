@@ -1,52 +1,67 @@
 /**
- * Оружие и щит в руках.
+ * Оружие и щит в руках: место, наклон и размер.
  */
-import { fistPoints, imageToScene } from './fist-points.js';
 import { vec3 } from '../kit/math.js';
 import { grip } from '../model/body-hands.js';
 import { castShadows } from '../render/shadow.js';
 
-/* Во сколько раз оружие меньше в руках модели: рядом с настоящим доспехом прежнее закрывало торс */
-const SIZE = { w: 0.78, a: 0.8, m: 0.86 };
+/* Именное оружие класса: [наклон x, y, z, размер, рука] */
+const OWN = {
+  w: [-0.05, 0.25, 0.4, 0.78, 'r'],
+  a: [0, -0.2, -0.05, 0.8, 'l'],
+  m: [0, 0, 0.05, 0.84, 'r'],
+};
 
-/* Оружие в правую руку, щит и лук - в левую */
-export function placeWeapon(stage) {
-  const w = stage.parts.weapon,
-    s = stage.parts.shield,
-    model = !!stage.look.armor,
-    f = fistPoints(stage.figureLook || stage.look.look);
-  /* После смены класса прежнее оружие остается на месте, пока новое готовится */
-  if (w?.userData.cls === stage.look.cls) {
-    holdWeapon(stage, w, f);
-    if (model) fitWeapon(stage.look.cls, w);
-  }
-  if (s) {
-    const [x, y] = imageToScene(...f[1]);
-    s.position.set(x + 0.2, y + 0.12, 0.72);
-    s.rotation.set(0.02, 0.34, -0.06);
-    s.scale.setScalar(0.86);
-    if (model) {
-      s.position.copy(grip('w', 'l').at).add(SHIELD);
-      s.rotation.set(0.02, 0.62, -0.08);
-      s.scale.setScalar(0.67);
-    }
-  }
-}
+/* То же для вещей кузницы. Стволы и арбалет опущены вперед и вниз, остальное смотрит вверх */
+const FORGED = {
+  sword: [-0.05, 0.25, 0.4, 0.78],
+  dagger: [0.15, 0.3, 0.35, 0.72],
+  saber: [-0.05, 0.25, 0.4, 0.75],
+  rapier: [-0.05, 0.25, 0.38, 0.8],
+  axe: [0, 0.35, 0.44, 0.78],
+  greataxe: [0, 0.3, 0.28, 0.86],
+  hammer: [0, 0.35, 0.3, 0.78],
+  mace: [0, 0.35, 0.3, 0.78],
+  scythe: [0, 0.4, 0.1, 0.92],
+  spear: [0, 0.2, 0.07, 0.95],
+  glaive: [0, 0.3, 0.07, 0.95],
+  javelin: [0, 0.2, 0.12, 0.9],
+  staff: [0, 0, 0.06, 0.92],
+  bow: [0, 0.5, 0.2, 0.8],
+  crossbow: [1.75, 0, 0.25, 0.78],
+  wand: [0, 0.2, 0.32, 0.66],
+  sling: [0, 0.3, 0.3, 0.6],
+  discs: [0, 0.5, 0.1, 0.62],
+  pistol: [1.75, 0, 0.2, 0.76],
+  musket: [1.9, 0, 0.2, 0.8],
+  bombard: [1.75, 0, 0.2, 0.66],
+};
+
+/* Посохи класса сжаты ниже середины: древко опускается, чтобы стоять на полу */
+const FLOOR = { m: 1 };
 
 const SHIELD = vec3(0.2, 0.06, 0.16);
 
-/* У модели кулак сжат вокруг известной точки. Посох опускается вдоль древка, чтобы стоять на полу */
-function fitWeapon(cls, w) {
-  const at = grip(cls, cls === 'a' ? 'l' : 'r').at,
-    k = SIZE[cls];
-  w.position.copy(at);
-  /* Клинок уходит от лица в сторону */
-  if (cls === 'w') w.rotation.z = 0.4;
-  if (cls === 'm') w.position.y = (at.y + 0.03) * k - 0.03;
-  w.scale.setScalar(cls === 'm' ? w.scale.y * k : k);
+/* Поставить оружие и щит в кулаки модели */
+export function placeArms(stage) {
+  const { weapon: w, shield: s } = stage.parts,
+    { weapon } = stage.look,
+    cls = stage.figureCls;
+  if (w && weapon && cls) {
+    const [x, y, z, k, hand = 'r'] = weapon.kind ? FORGED[weapon.kind] : OWN[cls];
+    w.position.copy((grip(cls, hand) ?? grip(cls, 'r')).at);
+    w.rotation.set(x, y, z);
+    w.scale.setScalar(k);
+    if (!weapon.kind && FLOOR[cls]) w.position.y = (w.position.y + 0.03) * k - 0.03;
+  }
+  if (s) {
+    s.position.copy(grip('w', 'l').at).add(SHIELD);
+    s.rotation.set(0.02, 0.62, -0.08);
+    s.scale.setScalar(0.67);
+  }
 }
 
-/* Оружие и щит рядом с моделью: золото матовее, свечение слабее, тени как у доспеха */
+/* Оружие и щит рядом с доспехом: золото матовее, свечение слабее, тени как у доспеха */
 export function suitArms(o) {
   castShadows(o);
   const done = new Set();
@@ -60,22 +75,4 @@ export function suitArms(o) {
       m.envMapIntensity *= 0.7;
     }
   });
-}
-
-export function holdWeapon(stage, w, f) {
-  const c = stage.look.cls,
-    [x, y] = imageToScene(...f[c === 'a' ? 1 : 0]);
-  w.position.set(x, y, c === 'm' ? 0.56 : 0.5);
-  w.rotation.set(c === 'w' ? -0.05 : 0, 0, 0);
-  if (c === 'w') {
-    w.rotation.z = 0.28;
-    w.rotation.y = 0.25;
-  } else if (c === 'm') {
-    w.rotation.z = 0.05;
-    const k = (y + 0.03) / 1.9;
-    w.scale.setScalar(k);
-  } else {
-    w.rotation.z = -0.05;
-    w.rotation.y = -0.2;
-  }
 }

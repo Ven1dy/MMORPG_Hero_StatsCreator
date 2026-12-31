@@ -4,11 +4,11 @@
 import { makeEnvironment } from './hall/environment.js';
 import { color } from './kit/math.js';
 
-/* Перекрасить зал и свет в цвет класса. На металле модели цвет класса заменил бы цвет вещи,
-   поэтому для нее свет и отражения приглушены до нейтральных */
+/* Перекрасить зал и свет в цвет класса. На металле доспеха цвет класса заменил бы цвет вещи,
+   поэтому свет и отражения приглушены до нейтральных */
 export function paintHall(stage, z) {
   const c = color(z.color),
-    soft = z.armor ? c.clone().lerp(color('#8d979e'), 0.65) : c;
+    soft = c.clone().lerp(color('#8d979e'), 0.65);
   stage.tints.forEach(f => f(c));
   stage.rimLights.forEach(l => l.color.copy(soft).lerp(color('#fff'), 0.35));
   stage.underLight.color.copy(soft);
@@ -18,13 +18,12 @@ export function paintHall(stage, z) {
   stage.scene.environment = e.texture;
   stage.environment?.dispose();
   stage.environment = e;
-  stage.figure?.userData.m.forEach(m => m.userData.u.uC.value.copy(c));
+  stage.figure?.userData.u.uC.value.copy(c);
 }
 
-/* Чем выше качество, тем ярче свет и свечение. Металл модели сам отражает лампы, поэтому ей нужно меньше половины */
+/* Чем выше качество, тем ярче свет и свечение. Металл доспеха сам отражает лампы, поэтому свет слабый */
 export const applyQuality = (stage, z) => {
-  const k = z.armor ? 0.42 : 1;
-  stage.rimLights.forEach(l => (l.intensity = (0.8 + z.q * 0.07) * k));
-  stage.underLight.intensity = (0.3 + z.q * 0.05) * k;
-  stage.glowStrength = (0.75 + z.q * 0.045) * k;
+  stage.rimLights.forEach(l => (l.intensity = 0.34 + z.q * 0.03));
+  stage.underLight.intensity = 0.126 + z.q * 0.021;
+  stage.glowStrength = 0.315 + z.q * 0.019;
 };

@@ -12,7 +12,7 @@ export function renderSets() {
   $('sgrid').innerHTML = SETS[c]
     .map(
       (x, i) => `<article class="sc" style="--c:${x[3]}">
-          <img class="hero" src="img/character/${x[2]}.webp" alt="${x[0]}, облик" loading="lazy">
+          <img class="hero" src="img/hero/${x[2]}.webp" alt="${x[0]}, облик" loading="lazy">
           <div>
             <h3>${x[0]}</h3>
             <p>${x[4]}</p>

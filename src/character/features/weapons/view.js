@@ -2,9 +2,8 @@
  * Раздел «Оружие 50 уровня»: пять карточек оружия класса.
  */
 import { WEAPONS, WEAPON_SPEED } from '../../data/weapons.js';
-import { thumbnails } from '../hero-screen/stage.js';
 import { hero } from '../../state.js';
-import { slotImage } from '../../ui/item-image.js';
+import { weaponImage } from '../../ui/item-image.js';
 import { $ } from '../../../core/dom.js';
 import { capitalize, formatNumber } from '../../../core/text.js';
 
@@ -16,7 +15,7 @@ export function renderWeapons() {
       (
         x,
         i,
-      ) => `<button class="wc" style="--c:${x[1]}" data-c="wp:${i}" aria-pressed="${b.wp === i}"><span class="wi">${thumbnails['weapon' + c] ? `<img src="${thumbnails['weapon' + c][i]}" alt="">` : `<img class="ph" src="${slotImage('weapon')}" alt="">`}</span>
+      ) => `<button class="wc" style="--c:${x[1]}" data-c="wp:${i}" aria-pressed="${b.wp === i}"><span class="wi"><img src="${weaponImage(c, i)}" alt="" loading="lazy"></span>
           <h3>${x[0]}</h3>
           <b>${x[2]}</b>
           <p>${x[3]}</p>

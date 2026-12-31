@@ -4,7 +4,9 @@
 import { CLASSES } from '../../character/data/classes.js';
 import { QUALITY } from '../../character/data/quality.js';
 import { SETS } from '../../character/data/sets.js';
+import { SET_SLOTS } from '../../character/data/slots.js';
 import { WEAPONS } from '../../character/data/weapons.js';
+import { ARMOR_SLOTS, BOSS_COLOR } from '../../character/ui/hero-look.js';
 import { DEFAULT_COMPANIONS } from '../data/companions.js';
 import { isFighterEndgame, levelQuality } from '../rules/fighter.js';
 import { duel } from '../state.js';
@@ -18,30 +20,26 @@ export const weaponColor = f =>
 export const fighterColor = f =>
   isFighterEndgame(f) && f.kd >= 0 && f.kd !== 'n' && f.kd !== 'b' ? SETS[f.c][+f.kd][3] : CLASSES[f.c].c;
 
+/* Снимок модели для портрета и до готовности 3D */
+export function fighterLook(f) {
+  const q = levelQuality(f)[1],
+    k = f.kd;
+  if (q < 3) return CLASSES[f.c].looks[0];
+  const set = q >= 6 && isFighterEndgame(f) && k !== 'n' ? (k === 'b' ? 3 : 2 + +k) : 1;
+  return CLASSES[f.c].looks[set];
+}
+
 /* Как боец выглядит: набор для 3D-сцены */
 export function fighterVisual(f) {
-  const X = CLASSES[f.c],
-    q = levelQuality(f)[1],
+  const q = levelQuality(f)[1],
     e = isFighterEndgame(f),
-    k = f.kd;
-  let l = q < 3 ? 0 : 1,
-    ck = q < 3 ? null : X.cloak[0];
-  if (q >= 6) {
-    if (e && k !== 'n' && k !== 'b') {
-      l = 2 + +k;
-      ck = X.cloak[1 + +k];
-    } else if (e && k === 'b') {
-      l = 3;
-      ck = X.cloak[2];
-    }
-  }
+    set = e && f.kd !== 'n' ? (f.kd === 'b' ? BOSS_COLOR : SETS[f.c][+f.kd]?.[3]) : null;
   return {
     cls: f.c,
-    look: X.looks[l],
-    cloak: q >= 3 ? ck || X.cloak[0] : null,
+    armor: Object.fromEntries(ARMOR_SLOTS.map(s => [s, { q, accent: SET_SLOTS.includes(s) ? set ?? null : null }])),
     wings: q >= 1 ? { k: DEFAULT_COMPANIONS[f.c].wings, q } : null,
     weapon: { i: e && f.wp >= 0 ? f.wp : 0, c: weaponColor(f), q },
-    shield: f.c === 'w' ? (e ? fighterColor(f) : QUALITY[q][1]) : null,
+    shield: f.c === 'w' ? { c: e ? fighterColor(f) : QUALITY[q][1], q } : null,
     color: fighterColor(f),
     q,
   };

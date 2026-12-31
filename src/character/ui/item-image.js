@@ -1,22 +1,30 @@
 /**
- * Рисунки слотов и вещей.
+ * Рисунки вещей: снимки 3D-моделей из img/gear/icon и img/hero. Снимает их tools/art/render.mjs.
  */
+import { COMPANIONS } from '../data/companions.js';
 import { SLOT_BY_ID } from '../data/slots.js';
-import { hero } from '../state.js';
+import { hero, slotQuality } from '../state.js';
 
-export const slotImage = (s, c = hero.cls) =>
-  s === 'weapon'
-    ? c === 'w'
-      ? 'img/planner/s-sword.webp'
-      : c === 'a'
-        ? 'img/character/i-bow.webp'
-        : 'img/character/i-staff.webp'
-    : `img/planner/s-${SLOT_BY_ID[s][4]}.webp`;
+/* Доспех воина лежит без приставки: он же показан в планировщике */
+const CLASS_PREFIX = { w: '', a: 'a-', m: 'm-' };
 
-const WEAPON_ICON = { w: 'sword', a: 'bow', m: 'staff' };
+const CLASS_LOOK = ['shoulders', 'bracers', 'hands', 'belt', 'legs', 'feet', 'head', 'chest', 'cloak', 'back'];
 
-/* Рисунок вещи ее качества. У питомцев и скакунов портрет: по нему виден вид */
+/* Модель спутника или крыльев вида i */
+export const companionImage = (s, i, q = 7) =>
+  `img/gear/icon/${s === 'wings' ? `wings${i}` : s === 'spirit' ? `spirit-${i}` : COMPANIONS[s][i][1]}-${q}.webp`;
+
+/* Именное оружие 50 уровня и крылья крупно, для карточек */
+export const weaponImage = (c, i) => `img/hero/weapon-${c}${i}.webp`;
+export const wingsImage = i => `img/hero/wings-${i}.webp`;
+
+/* Вещь слота s качества q у класса c */
+export function slotImage(s, q = slotQuality(s), c = hero.cls) {
+  if (COMPANIONS[s]) return companionImage(s, hero.by[c].co[s], q);
+  if (s === 'weapon') return `img/gear/icon/${c}-weapon-${q}.webp`;
+  return `img/gear/icon/${CLASS_LOOK.includes(s) ? CLASS_PREFIX[c] : ''}${SLOT_BY_ID[s][4]}-${q}.webp`;
+}
+
+/* Надетая вещь */
 export const itemImage = it =>
-  it.s === 'pet' || it.s === 'mount'
-    ? `img/character/p-${it.co[1]}.webp`
-    : `img/gear/icon/${it.s === 'weapon' ? WEAPON_ICON[it.c] : SLOT_BY_ID[it.s][4]}-${it.q}.webp`;
+  it.s === 'weapon' && it.eg && hero.by[it.c].wp >= 0 ? weaponImage(it.c, hero.by[it.c].wp) : slotImage(it.s, it.q, it.c);

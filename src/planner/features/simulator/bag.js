@@ -9,8 +9,8 @@ import { SLOTS, ghostIcon, slotName } from '../../data/slots.js';
 import { newItems } from './loot.js';
 import { itemPower } from '../../rules/power.js';
 import { state } from '../../state.js';
-import { heroFigure } from '../../ui/hero-figure/view.js';
-import { cellLook, itemIcon } from '../../ui/icon.js';
+import { showHero } from '../../ui/hero-figure/view.js';
+import { artIcon, cellLook, itemIcon } from '../../ui/icon.js';
 
 export const renderBag = () => {
   $('bagn').textContent = `${state.bag.length} из 30`;
@@ -33,7 +33,7 @@ export const renderWorn = () => {
         return w
           ? `<button ${cellLook(w.q, w.id === state.sel ? ' sel' : '')} data-it="${w.id}" title="${slotName(k)}: ${w.n}" aria-label="${slotName(k)}: ${w.n}">${itemIcon(ITEMS[w.t], w.q)}<small>${w.l}</small></button>`
           : `<div class="slot gh" title="${slotName(k)}">
-              <img class="pi" src="img/planner/s-${ghostIcon(k)}.webp" alt="${slotName(k)}, пусто">
+              ${artIcon(ghostIcon(k), 1, slotName(k) + ', пусто')}
             </div>`;
       })
       .join('') + '<a class="btn" href="#gear">Все 46 слотов</a>';
@@ -41,5 +41,5 @@ export const renderWorn = () => {
 };
 
 export function renderDoll() {
-  $('doll').innerHTML = heroFigure();
+  showHero('sim', $('doll'));
 }

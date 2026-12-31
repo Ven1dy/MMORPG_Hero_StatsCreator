@@ -2,11 +2,16 @@
  * Свечение и сборка кадра.
  */
 
+/* Материал m на весь текущий холст */
+export const drawQuad = (stage, m) => {
+  stage.quad.mesh.material = m;
+  stage.renderer.render(stage.quad.scene, stage.quad.camera);
+};
+
 /* Проход: материал m рисуется в to, null - на экран */
 export const drawPass = (stage, m, to) => {
-  stage.quad.mesh.material = m;
   stage.renderer.setRenderTarget(to);
-  stage.renderer.render(stage.quad.scene, stage.quad.camera);
+  drawQuad(stage, m);
 };
 
 /* Один шаг размытия: из from в to, x и y - сдвиг */

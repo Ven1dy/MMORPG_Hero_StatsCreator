@@ -1,43 +1,39 @@
 /**
- * Иконки оружия и щитов, драконьи крылья: node tools/art/render.mjs [виды через запятую] [качества через запятую]
+ * Рисунки вещей и портреты из 3D-моделей: node tools/art/render.mjs [виды через запятую] [качества через запятую]
+ * Виды: имена рисунков, cards - карточки оружия и крыльев, portraits - герои. Без аргументов снимается все.
  * Нужны Chrome и запущенный npm start. Адрес сервера можно сменить: SITE=http://localhost:5190
- * Лист проб вместо файлов: SHEET=путь.png
+ * Лист проб вместо файлов: SHEET=путь.png, одна вещь со всех сторон: YAW=0,90,180,270, размер клетки: CELL=300
  */
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { open } from './chrome.mjs';
 
-const ROOT = fileURLToPath(new URL('../..', import.meta.url));
-const OUT = join(ROOT, 'img/gear/icon');
+const ROOT = fileURLToPath(new URL('../../img', import.meta.url));
 const SITE = process.env.SITE ?? 'http://localhost:5173';
-/* Держат в руке: рисунок крупнее, место хвата записывается */
-const HELD = 'sword,dagger,saber,rapier,axe,greataxe,hammer,mace,scythe,spear,glaive,javelin,bow,crossbow,staff,wand,sling,discs,pistol,musket,bombard'.split(',');
-const FLAT = 'tower,buckler,ward,reflector'.split(',');
+const { SHEET, CELL = 130, YAW } = process.env;
 
-const kinds = process.argv[2] ? process.argv[2].split(',') : [...HELD, ...FLAT];
-const qs = process.argv[3] ? process.argv[3].split(',').map(Number) : [...Array(11).keys()];
 const page = await open(`${SITE}/tools/art/forge/forge.html`);
+const save = async (name, code) => {
+  const file = name.includes(':') ? name : join(ROOT, name + '.webp');
+  mkdirSync(dirname(file), { recursive: true });
+  writeFileSync(file, Buffer.from((await page.run(code)).split(',')[1], 'base64'));
+};
 try {
   await page.ready('window.forgeReady');
-  const bytes = url => Buffer.from(url.split(',')[1], 'base64');
-  if (process.env.SHEET) writeFileSync(process.env.SHEET, bytes(await page.run(`sheet(${JSON.stringify(kinds)},${JSON.stringify(qs)},${process.env.CELL ?? 130})`)));
-  else {
-    mkdirSync(OUT, { recursive: true });
-    const list = join(ROOT, 'tools/art/grips.json');
-    const grips = {};
-    for (const kind of kinds)
-      for (const q of qs) {
-        const size = HELD.includes(kind) ? '320' : kind === 'wings' ? '760,620' : '192';
-        const r = await page.run(`forge('${kind}',${q},${size})`);
-        writeFileSync(kind === 'wings' ? join(ROOT, `img/gear/body/wings-${q}.webp`) : join(OUT, `${kind}-${q}.webp`), bytes(r.url));
-        if (HELD.includes(kind)) (grips[kind] ??= {})[q] = [...r.grip, r.unit].map(v => +v.toFixed(3));
-      }
-    // файл общий для параллельных запусков: читаем перед самой записью и меняем только свое
-    const all = existsSync(list) ? JSON.parse(readFileSync(list, 'utf8')) : {};
-    for (const kind in grips) all[kind] = Object.assign(all[kind] ?? [], grips[kind]);
-    writeFileSync(list, JSON.stringify(all));
-  }
+  const kinds = process.argv[2]?.split(',') ?? [...(await page.run('KINDS')), 'cards', 'portraits'];
+  const qs = process.argv[3]?.split(',').map(Number) ?? [...Array(11).keys()];
+  if (SHEET) await save(SHEET, `sheet(${JSON.stringify(kinds)},${JSON.stringify(qs)},${CELL},${YAW ? `[${YAW}]` : null})`);
+  else
+    for (const kind of kinds) {
+      if (kind === 'cards') {
+        for (const k of ['w', 'a', 'm', 'wings'])
+          for (let i = 0; i < 5; i++) await save(`hero/${k === 'wings' ? 'wings-' : 'weapon-' + k}${i}`, `card('${k}',${i})`);
+      } else if (kind === 'portraits') {
+        for (const c of 'wam')
+          for (let i = 0; i < 5; i++) await save(`hero/${c}${i + 1}`, `portrait('${c}',${i})`);
+      } else for (const q of qs) await save(`gear/icon/${kind}-${q}`, `forge('${kind}',${q})`);
+    }
 } finally {
   await page.close();
 }

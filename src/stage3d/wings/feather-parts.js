@@ -23,9 +23,11 @@ export const featherRow = (g, arm, n, t0, t1, a0, a1, l0, l1, z, w, mat, col) =>
     o.rotation.set(-0.06, random(0.1, -0.1), (a - 90) * DEGREE);
     o.scale.set(random(1.08, 0.94), lerp(l0, l1, Math.sin(u * Math.PI * 0.5)) * random(1.04, 0.96), 1);
     o.updateMatrix();
-    m.setMatrixAt(i, o.matrix);
-    m.setColorAt(i, col(u, c));
+    /* Ближние перья первыми: закрытые ими точки видеокарта не считает */
+    m.setMatrixAt(n - 1 - i, o.matrix);
+    m.setColorAt(n - 1 - i, col(u, c));
   }
+  m.renderOrder = 10 - z * 20;
   m.frustumCulled = false;
   g.add(m);
   return m;

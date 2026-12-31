@@ -18,6 +18,11 @@ export function addFloor(stage) {
   );
   top.rotation.x = -Math.PI / 2;
   top.renderOrder = -5;
+  /* Зал рисуется отдельно от героя: этот пол невидим и только закрывает то, что опустилось ниже помоста */
+  const mask = addMesh(new T.CircleGeometry(2.55, 48), new T.MeshBasicMaterial({ colorWrite: false }), stage.scene);
+  mask.rotation.x = -Math.PI / 2;
+  mask.renderOrder = -9;
+  mask.layers.set(3);
   const rc = addMesh(
     new T.CircleGeometry(2.3, 96),
     new T.MeshBasicMaterial({
