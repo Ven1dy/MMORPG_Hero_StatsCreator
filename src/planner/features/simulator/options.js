@@ -63,7 +63,7 @@ export const craftOptions = () => {
         : ''
     }
     <p class="small" style="margin-top:10px">${branchLine(T.k, b, { t: state.ci, w: state.cw, q: cq, l })}</p>
-    <label for="cl" style="margin-top:12px"><span>Уровень вещи</span><b id="clo">${l}</b></label><input type="range" id="cl" min="1" max="${top}" value="${l}">
+    <label for="craftlv" style="margin-top:12px"><span>Уровень вещи</span><b id="clo">${l}</b></label><input type="range" id="craftlv" min="1" max="${top}" value="${l}">
     <p class="small">Вещи до ${top} уровня.${top < 50 ? ' Выше - после шедевра в разделе профессий.' : ''}</p>
     ${TREATMENTS[T.k] ? `<b style="display:block;margin-top:12px">${TREATMENTS[T.k].n}</b>${treatmentChips(T.k, b)}` : ''}
     <b style="display:block;margin-top:12px">Редкость</b>${rarityButtons(p, rk, cq, op)}`;

@@ -13,6 +13,7 @@ export const artIcon = (name, q = 1, alt = '') => `<img class="pi" src="img/gear
 export const itemIcon = (it, q = 1) =>
   it.art ? artIcon(it.art, q) : it.i ? `<i class="ra ra-${it.i} ic"></i>` : `<span class="ic">${svgIcon(it.v)}</span>`;
 
-/* Класс, качество и цвет ячейки с вещью; more - дополнительные классы */
+/* Класс, качество и цвет ячейки с вещью; more - дополнительные классы.
+   Имя data-frame не должно совпадать с именем действия из events.js, иначе нажатие на вещь выполнит его */
 export const cellLook = (q, more = '') =>
-  `class="slot it${q > 5 ? ' hi' : ''}${more}" data-q="${q}" style="--c:${QUALITY[q].c}"`;
+  `class="slot it${q > 5 ? ' hi' : ''}${more}" data-frame="${q}" style="--c:${QUALITY[q].c}"`;

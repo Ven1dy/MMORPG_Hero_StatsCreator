@@ -18,6 +18,10 @@ define('localStorage', {
 });
 define('window', globalThis);
 define('matchMedia', () => ({ matches: false, addEventListener() {}, removeEventListener() {} }));
+define('IntersectionObserver', class {
+  observe() {}
+  disconnect() {}
+});
 define('addEventListener', () => {});
 define('removeEventListener', () => {});
 define('location', { href: 'http://localhost/', origin: 'http://localhost', pathname: '/', search: '', hash: '' });

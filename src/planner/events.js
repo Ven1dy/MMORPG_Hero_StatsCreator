@@ -30,11 +30,14 @@ export const SELECTOR = Object.keys(ACTIONS)
   .map(k => `[data-${k}]`)
   .join();
 
+/* Действие кнопки: [имя, значение]. Кроме него на кнопке могут быть атрибуты для стилей */
+export const actionOf = dataset => Object.entries(dataset).find(([key]) => key in ACTIONS);
+
 export function onPlannerClick(e) {
   const b = e.target.closest(SELECTOR);
   if (!b || b.disabled) return;
   /* фокус после перерисовки возвращается на ту же кнопку */
-  const [key, v] = Object.entries(b.dataset)[0],
+  const [key, v] = actionOf(b.dataset),
     sel = `[data-${key}="${v}"]`,
     host = b.parentElement.closest('[id]')?.id;
   if (ACTIONS[key](v) === false) return;
