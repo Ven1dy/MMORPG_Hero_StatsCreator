@@ -63,3 +63,10 @@
     font-size: 13.5px;
   }
 }
+
+/* На телефоне в шестую часть экрана не помещаются Uncommon и Legendary */
+@media (max-width: 480px) {
+  .ladder {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
