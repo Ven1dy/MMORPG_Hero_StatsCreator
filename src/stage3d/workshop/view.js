@@ -1,6 +1,7 @@
 /**
  * Поля сцены мастерской, свет и кадр со свечением.
  */
+import { graphics } from '../../core/graphics.js';
 import { reducedMotion } from '../../core/motion.js';
 import { T } from '../kit/three.js';
 import { applyBloom } from '../render/bloom.js';
@@ -31,7 +32,7 @@ export function makeView(canvas, host, renderer) {
       quad: makeQuad(),
       post: makePost(shared),
       glowStrength: 1,
-      detail: 0,
+      detail: graphics().best,
       pace: makePace(),
       time: 20,
       turn: 0,

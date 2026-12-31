@@ -18,6 +18,7 @@
 | [buttons.css](buttons.css) | Кнопки: литые пластины | 76 |
 | [footer.css](footer.css) | Подвал с указанием авторов | 14 |
 | [frame.css](frame.css) | Каменная панель в золотой раме | 42 |
+| [graphics.css](graphics.css) | Список "Графика" рядом с 3D-сценами | 30 |
 | [icons.css](icons.css) | Иконки: размер и рельеф | 47 |
 | [motion.css](motion.css) | Отключение анимации по настройке системы | 10 |
 | [nav.css](nav.css) | Меню сверху | 61 |

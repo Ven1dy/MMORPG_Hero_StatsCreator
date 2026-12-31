@@ -1,6 +1,7 @@
 /**
  * Все поля сцены. Объект stage передается первым параметром в функции сцены.
  */
+import { graphics } from '../core/graphics.js';
 import { reducedMotion } from '../core/motion.js';
 import { color } from './kit/math.js';
 import { T } from './kit/three.js';
@@ -72,7 +73,7 @@ export function makeStage(canvas, box, renderer) {
     height: 0,
     distance: 15,
     /* detail - ступень четкости из size.js; pace - счет времени кадров */
-    detail: 0,
+    detail: graphics().best,
     pace: makePace(),
     visible: true,
     /* open - шейдеры готовы, кадры рисуются */

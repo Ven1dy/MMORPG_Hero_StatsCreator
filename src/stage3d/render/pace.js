@@ -24,19 +24,23 @@ export const restPace = p => {
   p.good = 0;
 };
 
-/* ms - время с прошлого кадра, detail - ступень сейчас. Возвращает нужную ступень */
-export function keepPace(p, detail, ms) {
+/* Ступень в пределах выбранной графики */
+export const limitDetail = (detail, { best, worst }) => Math.min(worst, Math.max(best, detail));
+
+/* ms - время с прошлого кадра, detail - ступень сейчас, best и worst - пределы из выбранной графики. Возвращает нужную ступень */
+export function keepPace(p, detail, ms, { best, worst } = { best: 0, worst: LAST }) {
+  if (detail < best || detail > worst) return limitDetail(detail, { best, worst });
   if (p.times.push(ms) < FRAMES) return detail;
   const mid = p.times.sort((a, b) => a - b)[FRAMES >> 1];
   p.times.length = 0;
-  if (mid > SLOW && detail < LAST) {
+  if (mid > SLOW && detail < worst) {
     if (p.tried) p.floor = detail;
     p.good = 0;
     p.tried = false;
     return detail + 1;
   }
   p.good = mid < FAST ? p.good + 1 : 0;
-  if (p.good < RETRY || detail === 0 || detail - 1 <= p.floor) return detail;
+  if (p.good < RETRY || detail === best || detail - 1 <= p.floor) return detail;
   p.good = 0;
   p.tried = true;
   return detail - 1;

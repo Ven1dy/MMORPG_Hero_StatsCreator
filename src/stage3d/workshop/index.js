@@ -1,6 +1,7 @@
 /**
  * 3D-мастерская ремесла: одна сцена на кузницу, бронную и стол ювелира. Комната собирается заново при смене звания.
  */
+import { graphics } from '../../core/graphics.js';
 import { makeRenderer } from '../create.js';
 import { keepPace, restPace } from '../render/pace.js';
 import { changeRoom } from './build.js';
@@ -26,7 +27,7 @@ export function createWorkshop(canvas, host, onLost) {
     if (!live()) return;
     const ms = n - last;
     last = n;
-    const next = view.calm ? view.detail : keepPace(view.pace, view.detail, ms);
+    const next = view.calm ? view.detail : keepPace(view.pace, view.detail, ms, graphics());
     if (next !== view.detail) {
       view.detail = next;
       resize(view);

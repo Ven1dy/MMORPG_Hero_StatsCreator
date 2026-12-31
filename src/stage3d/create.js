@@ -2,6 +2,7 @@
  * Сцена персонажа: запуск.
  * Сцен героя три: на странице персонажа, в планировщике и для снимков арены. Мастерские ремесел: workshop/index.js.
  */
+import { onGraphics, reportCard } from '../core/graphics.js';
 import { addEmbers } from './hall/air.js';
 import { addHall } from './hall/index.js';
 import { addLights } from './hall/lights.js';
@@ -12,6 +13,7 @@ import { drawFrame } from './render/frame.js';
 import { bindInput } from './render/input.js';
 import { wake } from './render/loop.js';
 import { openStage } from './render/open.js';
+import { limitDetail } from './render/pace.js';
 import { skipShadow } from './render/shadow.js';
 import { resize } from './render/size.js';
 import { showLook } from './show-look.js';
@@ -29,6 +31,9 @@ export function makeRenderer(canvas) {
       r.dispose();
       return null;
     }
+    const gl = r.getContext(),
+      info = gl.getExtension('WEBGL_debug_renderer_info');
+    reportCard(String(gl.getParameter(info?.UNMASKED_RENDERER_WEBGL ?? gl.RENDERER)));
     r.autoClear = false;
     r.setClearColor('#020608', 1);
     return r;
@@ -58,6 +63,10 @@ export function createStage(canvas, box) {
     console.warn(e);
     return null;
   }
+  onGraphics(g => {
+    stage.detail = limitDetail(stage.detail, g);
+    resize(stage);
+  });
   let opening;
   return {
     set: look => showLook(stage, look),

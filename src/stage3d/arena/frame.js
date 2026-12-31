@@ -1,6 +1,7 @@
 /**
  * Кадр живой арены: места и позы бойцов, эффекты, камера, свет, обработка картинки.
  */
+import { graphics } from '../../core/graphics.js';
 import { placeCamera } from './camera.js';
 import { drawDepth } from './depth.js';
 import { aimLight } from './lights.js';
@@ -28,7 +29,7 @@ export function drawArena(stage, view, dt) {
   if (stage.dead || !stage.width || stage.slots.some(s => !s.rig)) return;
   stage.lastView = view;
   if (dt) {
-    const next = keepPace(stage.pace, stage.detail, dt * 1000);
+    const next = keepPace(stage.pace, stage.detail, dt * 1000, graphics());
     if (next !== stage.detail) {
       stage.detail = next;
       fitArena(stage);

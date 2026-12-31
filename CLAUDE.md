@@ -30,7 +30,7 @@
 
 ## Что нельзя ломать
 
-- Ключи `localStorage`: `mmo-gear-v1`, `mmo-char-v1`, `mmo-duel-v1`, `mmo-rules-v1`.
+- Ключи `localStorage`: `mmo-gear-v1`, `mmo-char-v1`, `mmo-duel-v1`, `mmo-rules-v1`, `mmo-view-v1`.
 - `id` вопросов и полей баланса, порядок строк в `items.js`, в оружии, сетах и спутниках: сохранения помнят номера.
 - `src/duel/engine`: без экрана и без `Math.random`, случай только из `battle.random`.
 - Three.js остается версии r152.

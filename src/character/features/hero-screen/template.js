@@ -1,6 +1,7 @@
 /**
  * Разметка первого экрана: слева герой, слоты, уровень и качество, справа класс, раса и характеристики.
  */
+import { graphicsPicker } from '../../../core/graphics-picker.js';
 
 export const stageTemplate = `<section class="stage" id="cstage">
     <canvas id="cgl" aria-hidden="true"></canvas>
@@ -39,6 +40,7 @@ export const stageTemplate = `<section class="stage" id="cstage">
           </div>
           <p class="crul" id="crul" hidden>
           </p>
+          ${graphicsPicker()}
         </div>
       </div>
       <div class="rcol">

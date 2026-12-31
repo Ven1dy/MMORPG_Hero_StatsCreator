@@ -1,6 +1,7 @@
 /**
  * Цикл анимации: работает, только пока сцена видна.
  */
+import { graphics } from '../../core/graphics.js';
 import { drawFrame } from './frame.js';
 import { keepPace, restPace } from './pace.js';
 import { resize } from './size.js';
@@ -25,7 +26,7 @@ export function animate(stage, n) {
   stage.raf = 0;
   if (!isLive(stage)) return;
   const dt = Math.min(0.05, (n - stage.last) / 1000 || 0.016);
-  const next = keepPace(stage.pace, stage.detail, n - stage.last);
+  const next = keepPace(stage.pace, stage.detail, n - stage.last, graphics());
   if (next !== stage.detail) {
     stage.detail = next;
     resize(stage);

@@ -5,6 +5,7 @@
 import { startBalance } from './balance/start.js';
 import { catchBuildLink } from './character/features/builds/link-catch.js';
 import { startCharacter } from './character/start.js';
+import { bindGraphics } from './core/graphics-picker.js';
 import { onFirstShow, openTab } from './core/tabs.js';
 import { startDuel } from './duel/start.js';
 import { startPlanner } from './planner/start.js';
@@ -19,6 +20,7 @@ const warm = () => loadStage().catch(() => {});
 if (openTab() === 'char') warm();
 else addEventListener('load', () => (window.requestIdleCallback ?? setTimeout)(warm));
 
+bindGraphics();
 startPlanner();
 startCharacter();
 startBalance();
