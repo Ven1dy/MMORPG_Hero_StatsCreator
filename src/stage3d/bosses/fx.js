@@ -1,6 +1,7 @@
 /**
  * Огонь и искры боссов: все языки пламени одного босса - одна сетка, все искры - одна сетка точек.
  */
+import { graphics } from '../../core/graphics.js';
 import { T } from '../kit/three.js';
 import { clock } from './hide.js';
 
@@ -10,6 +11,8 @@ export const mark = (o, name) => {
   o.name = name;
   return o;
 };
+/* При низкой графике рисуется первая половина из n элементов. Вызывать перед каждым выводом сетки */
+export const thin = (o, n, per = 1) => o.geometry.setDrawRange(0, (graphics().effects ? n : n >> 1) * per);
 export const glowing = (uniforms, vertexShader, fragmentShader) =>
   new T.ShaderMaterial({ transparent: true, premultipliedAlpha: true, depthWrite: false, blending: T.AdditiveBlending, side: T.DoubleSide, uniforms: { t: clock, ...uniforms }, vertexShader, fragmentShader });
 
@@ -108,6 +111,7 @@ export function sparks(n, at, { c = '#ff8a3a', rise = [0, 1.6, 0], size = 0.05, 
     o = mark(new T.Points(g, m), 'sparks'),
     size2 = new T.Vector2();
   o.onBeforeRender = r => {
+    thin(o, n);
     const to = r.getRenderTarget();
     px.value = to ? to.height : r.getDrawingBufferSize(size2).y;
   };

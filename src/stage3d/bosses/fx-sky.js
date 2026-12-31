@@ -4,7 +4,7 @@
 import { T } from '../kit/three.js';
 import { dice } from '../beasts/pet-mesh.js';
 import { clock } from './hide.js';
-import { glowing, mark, NOISE } from './fx.js';
+import { glowing, mark, NOISE, thin } from './fx.js';
 
 /* Облака: одна сетка квадратов, повернутых к камере. Верх светлый, низ темный, внутри вспышки молний */
 export function clouds(n = 46, wide = 2.5) {
@@ -25,7 +25,9 @@ export function clouds(n = 46, wide = 2.5) {
   g.setAttribute('position', new T.Float32BufferAttribute(at, 3));
   g.setAttribute('uv', new T.Float32BufferAttribute(uv, 2));
   g.setAttribute('size', new T.Float32BufferAttribute(size, 2));
-  g.setIndex(ix);
+  /* сначала четные пятна, потом нечетные: половина от всех закрывает ту же площадь */
+  const quads = Array.from({ length: n }, (_, i) => ix.slice(i * 6, i * 6 + 6));
+  g.setIndex([0, 1].flatMap(odd => quads.filter((_, i) => i % 2 === odd)).flat());
   const m = new T.ShaderMaterial({
     transparent: true,
     depthWrite: false,
@@ -60,6 +62,7 @@ export function clouds(n = 46, wide = 2.5) {
   });
   const o = mark(new T.Mesh(g, m), 'clouds');
   o.renderOrder = 1;
+  o.onBeforeRender = () => thin(o, n, 6);
   return o;
 }
 
