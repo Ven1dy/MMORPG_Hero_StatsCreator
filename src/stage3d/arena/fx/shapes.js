@@ -19,4 +19,6 @@ export const SHAPE = {
   sigil: 13,
   bubble: 14,
   hole: 15,
+  scorch: 16,
+  fissure: 17,
 };

@@ -2,6 +2,7 @@
  * Поза каждого бойца в секунду t: чистая функция журнала и кадров боя, накопленного состояния нет.
  */
 import { actionAt, planActions, progress } from './actions.js';
+import { planMarks } from './marks.js';
 import { planShots } from './shots.js';
 import { frameNumber, makeTrack, metresAt, placesAt } from './track.js';
 import { clamp } from '../../../../core/math.js';
@@ -25,6 +26,7 @@ export function planFight(fight, power) {
     track,
     actions: [0, 1].map(i => planActions(fight, i, metres)),
     shots: planShots(fight.log, metres),
+    marks: planMarks(fight.log, t => placesAt(track, t)),
     wounds: [0, 1].map(i =>
       fight.log
         .filter(e => e.k === 'dmg' && e.i !== i && e.x !== 'dot' && e.n !== 'Отражение' && e.v > 0)
