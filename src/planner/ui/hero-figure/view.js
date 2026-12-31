@@ -3,6 +3,7 @@
  */
 import { bestQuality, wornLook } from './look.js';
 import { loadStage } from '../../../stage3d/load.js';
+import { onCover } from '../../../core/cover.js';
 import { warmCanvas } from '../../../core/webgl.js';
 
 /* Блоки разделов: имя -> { el, seen - видимая доля } */
@@ -58,6 +59,7 @@ async function boot() {
     console.warn(e);
   }
   if (!scene) return;
+  onCover(scene.pause);
   scene.set(wornLook());
   if (await scene.ready()) holder.classList.add('on');
 }

@@ -1,0 +1,153 @@
+/* Окно вещи: рамка, шапка, лента камней качества */
+
+.look3d {
+  width: min(900px, calc(100vw - 32px));
+  max-width: none;
+  height: min(880px, calc(100dvh - 32px));
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  color: var(--bone);
+  border: 1px solid #c0914c;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #14292f, #0a1417 40%);
+  box-shadow: inset 0 0 0 3px #060d10, 0 30px 80px #000;
+}
+
+.look3d::backdrop {
+  background: #02070acc;
+}
+
+.look3d-body {
+  display: grid;
+  grid-template-rows: auto minmax(220px, 1fr) auto auto;
+  gap: 12px;
+  height: 100%;
+  min-height: 430px;
+  padding: 18px 20px 14px;
+}
+
+.look3d-head {
+  display: flex;
+  gap: 16px;
+  align-items: start;
+}
+
+.look3d-head > div {
+  flex: 1;
+}
+
+.look3d-head h2 {
+  margin: 0;
+  padding: 0;
+  font: 400 32px/1.1 Forum, "Palatino Linotype", serif;
+  text-align: left;
+  overflow-wrap: anywhere;
+  color: color-mix(in srgb, var(--c) 70%, #fff);
+}
+
+/* без общей черты под заголовком раздела */
+.look3d-head h2::after {
+  content: none;
+}
+
+.look3d-head p {
+  margin-top: 3px;
+  color: var(--mute);
+}
+
+.look3d-head p b {
+  color: var(--c);
+}
+
+.look3d-close {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  margin: -6px -8px 0 0;
+  font-size: 20px;
+  color: #bccbc6;
+}
+
+.look3d-close:hover {
+  color: #fff;
+}
+
+.look3d-gems {
+  display: grid;
+  grid-template-columns: repeat(11, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.look3d-gems button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 50px;
+  border-radius: 5px;
+  background: #04090b8c;
+}
+
+.look3d-gems svg {
+  width: min(38px, 92%);
+}
+
+.look3d-gems button:hover {
+  background: #ffffff1f;
+}
+
+.look3d-gems [aria-pressed=true] {
+  background: radial-gradient(circle, color-mix(in srgb, var(--c) 45%, transparent), #ffffff14);
+  box-shadow: 0 0 0 2px #ffe9b8;
+}
+
+/* качество самой вещи */
+.look3d-own::after {
+  content: "";
+  position: absolute;
+  bottom: 3px;
+  width: 16px;
+  height: 3px;
+  border-radius: 2px;
+  background: #ffe9b8;
+}
+
+.look3d-foot {
+  display: flex;
+  gap: 8px 20px;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 15px;
+  line-height: 1.25;
+  color: var(--mute);
+}
+
+.look3d-foot label {
+  flex: none;
+}
+
+@media (max-width: 700px) {
+  .look3d {
+    width: calc(100vw - 12px);
+    height: calc(100dvh - 12px);
+  }
+  .look3d-body {
+    gap: 9px;
+    padding: 14px 12px 10px;
+  }
+  .look3d-head h2 {
+    font-size: 26px;
+  }
+  .look3d-gems {
+    gap: 2px;
+  }
+  .look3d-gems button {
+    min-height: 44px;
+  }
+  .look3d-foot {
+    flex-wrap: wrap;
+    font-size: 14px;
+  }
+}

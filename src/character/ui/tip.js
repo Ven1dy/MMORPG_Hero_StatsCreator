@@ -79,7 +79,7 @@ function onClick(e) {
 
 function onPointerDown(e) {
   Object.assign(pointer, { x: e.clientX, y: e.clientY, touch: e.pointerType === 'touch' });
-  if (openTips.item?.pinned && !e.target.closest('#tip-item, [data-tip^="item:"]')) hideTip('item');
+  if (openTips.item?.pinned && !e.target.closest('#tip-item, [data-tip^="item:"], dialog')) hideTip('item');
   if (pointer.touch && layerAt(tipAt(e.target)) !== 'stat') hideTip('stat');
 }
 

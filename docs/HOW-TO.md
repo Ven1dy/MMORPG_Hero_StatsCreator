@@ -82,3 +82,7 @@ addField('код', 'вкладка', 'карточка', 'Подпись', ОБ�
 ## Рисунок вещи в планировщике
 
 Рисунки лежат в `img/gear/icon/{имя}-{качество}.webp`. Имя рисунка вида вещи задает `ART` в [items.js](../src/planner/data/items.js). 3D-вид на герое строит `src/stage3d/forge`, для брони - `src/stage3d/model`. Как создать рисунки заново: [tools/art/README.md](../tools/art/README.md).
+
+## Кнопка "Посмотреть в 3D"
+
+Какая модель стоит за вещью: [match.js](../src/item3d/match.js). Виды вещей с моделью и их поворот в окне: [kinds.js](../src/item3d/kinds.js). Соответствие проверяет `npm test -- tests/item3d`.
