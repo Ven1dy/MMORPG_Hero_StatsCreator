@@ -13,20 +13,23 @@ import { DEPTH, FLOOR, HERO, LIVE, SPARKS, drawScene } from './layers.js';
 import { drawShadowMap } from './shadow.js';
 import { drawFloorMaps } from './silhouette.js';
 import { drawSteps } from './steps.js';
+import { planFrame } from './turns.js';
 
-/* Герой рисуется каждый кадр. Остальное меняется медленно и обновляется по очереди, чтобы работа делилась между кадрами
-   поровну: отражение, тень на герое, отражение, тень на полу. Зал рисуется заново, только если сдвинулась камера */
+/* Герой рисуется каждый кадр, остальное - по очереди из turns.js */
 export function drawLayers(stage, br) {
-  const n = stage.turn++,
+  const { effects } = graphics(),
     all = stage.calm || stage.fresh,
-    turning = stage.drag !== null || Math.abs(stage.yawSpeed) > 0.002,
-    { effects } = graphics();
+    now = planFrame(stage.turn++, {
+      all,
+      turning: stage.drag !== null || Math.abs(stage.yawSpeed) > 0.002,
+      moved: isMoved(stage),
+    });
   stage.fresh = false;
   stage.root.scale.set(1, br, 1);
-  if (all || (n % 2 === 0 && isMoved(stage))) drawStill(stage);
-  if (all || n % 2 === 0) drawMirror(stage, br);
-  if (stage.figure && (all || n % (turning ? 2 : 4) === 1)) drawShadowMap(stage, effects);
-  drawFloorMaps(stage, effects, all, turning ? n % 2 === 0 : n % 4 === 3);
+  if (now.still) drawStill(stage);
+  if (now.mirror) drawMirror(stage, br);
+  if (stage.figure && now.heroShadow) drawShadowMap(stage, effects);
+  drawFloorMaps(stage, effects, all, now.floorShadow);
   placeFloorLight(stage, effects);
   drawSteps(stage.renderer, stage.post.target, [
     () => drawQuad(stage, stage.post.copy),

@@ -66,8 +66,9 @@ export function addFloorLight(stage) {
   mesh.renderOrder = -11;
   mesh.layers.set(FLOOR);
   stage.scene.add(mesh);
-  stage.tints.push(c => u.uSun.value.copy(c).lerp(color('#fff1d0'), 0.35).multiplyScalar(0.8));
-  stage.floorLight = u;
+  const sun = color('#fff');
+  stage.tints.push(c => sun.copy(c).lerp(color('#fff1d0'), 0.35));
+  stage.floorLight = { ...u, sun };
 }
 
 /* Место лампы под героем и ее место у светящегося оружия: на высоте клинка и чуть ближе к зрителю */
@@ -82,6 +83,8 @@ export function placeFloorLight(stage, effects) {
   u.uTouchM.value = m.contactMatrix;
   u.uOutM.value = m.matrices;
   u.uCell.value = m.size || 1;
+  /* Без тени героя яркий узор спорил бы с рунным кругом */
+  u.uSun.value.copy(u.sun).multiplyScalar(effects ? 0.66 : 0.36);
   u.uShade.value.set(effects ? 0.9 : 0, effects > 1 ? 0.85 : 0, effects > 1 ? 0.85 : 0);
   stage.fires.forEach((f, i) => (u.uFire.value[i].w = f.light.intensity * 0.5));
   u.uGlow.value.w = 0;

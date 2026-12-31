@@ -15,7 +15,7 @@
 
 ## Как править
 
-- Новый файл `*.test.js` в любой папке здесь подхватывается сам. Папка соответствует части сайта: `character`, `planner`, `balance`, `core`, `duel`.
+- Новый файл `*.test.js` в любой папке здесь подхватывается сам. Папка соответствует части сайта: `character`, `planner`, `balance`, `core`, `duel`, `stage3d`.
 - Модулям нужен браузер: первой строкой импортируй `helpers/browser.js`, раньше модулей из `src`.
 - Герой: `resetHero()` и `heroAt(класс, уровень, качество)` из `helpers/hero.js`. Подмена числа: `withValue`, повторяемый случай: `withRandom` из `helpers/temporary.js`. Правки мастерской: `withOverrides` из `helpers/balance.js`.
 - Новые контрольные числа: `snapshot(имя, { подпись: число })` из `helpers/snapshot.js`, затем `npm run test:update -- <путь к тесту>`.
@@ -85,4 +85,5 @@
 | [planner/progress.test.js](planner/progress.test.js) | Профессии и ветки ремесла: очки, ранги, развилки и лимит. Надевание вещей: места и сумка. | 122 |
 | [planner/treatments.test.js](planner/treatments.test.js) | Заточка, подкладка, камни и именные приемы: заменяют свойство и не меняют силу вещи. | 96 |
 | [planner/workshop.test.js](planner/workshop.test.js) | 3D-мастерская: звание по уровню, шедевры на стене, вещь на рабочем месте, наличие снимков и рисунков. | 71 |
+| [stage3d/turns.test.js](stage3d/turns.test.js) | Очередь обновления отражения и теней: в кадре не больше одного лишнего прохода, ничего не пропущено. | 22 |
 <!-- index:end -->

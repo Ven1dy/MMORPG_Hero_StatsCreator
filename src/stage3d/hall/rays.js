@@ -34,7 +34,7 @@ const FRAGMENT = `
     float lines=.68+.32*wave(x*6.+t*.11);
     float dust=.8+.2*wave(v.y*9.+x*2.+t*.23)*wave(v.y*4.-t*.15);
     float breath=.75+.25*sin(t*.5+n*40.);
-    gl_FragColor=vec4(c*edge*fall*lines*dust*breath*.105,1.);
+    gl_FragColor=vec4(c,edge*fall*lines*dust*breath*.105);
   }
 `;
 
