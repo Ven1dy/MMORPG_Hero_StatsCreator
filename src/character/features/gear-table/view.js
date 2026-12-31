@@ -9,6 +9,8 @@ import { hero } from '../../state.js';
 import { totals } from '../../totals.js';
 import { itemImage } from '../../ui/item-image.js';
 import { $ } from '../../../core/dom.js';
+import { lookButton } from '../../../item3d/button.js';
+import { heroModel } from '../../../item3d/match.js';
 import { formatNumber } from '../../../core/text.js';
 
 /* Открытая группа столбцов. Живет до перезагрузки страницы */
@@ -29,7 +31,7 @@ function itemRow(it, cols) {
   const on = hero.sel === it.s,
     about = [it.ar && ARMOR_TYPES[it.ar].n, !it.dur && 'сломана, ничего не дает'].filter(Boolean).join(', ');
   return `<tr class="gtbl-item${on ? ' gtbl-on' : ''}" style="--c:${QUALITY[it.q][1]}">
-      <th scope="row"><button class="gtbl-pick" data-c="sel:${it.s}" aria-pressed="${on}"><img src="${itemImage(it)}" alt="" loading="lazy"><span><b>${it.n}</b><small>${it.sn}, <i>${QUALITY[it.q][0]}</i>${about ? `. ${about}` : ''}</small></span></button></th>
+      <th scope="row"><div class="gtbl-name"><button class="gtbl-pick" data-c="sel:${it.s}" aria-pressed="${on}"><img src="${itemImage(it)}" alt="" loading="lazy"><span><b>${it.n}</b><small>${it.sn}, <i>${QUALITY[it.q][0]}</i>${about ? `. ${about}` : ''}</small></span></button>${lookButton(heroModel(it, hero.by[it.c]), 'look3d-mini', '3D')}</div></th>
       ${cols
         .map(x => {
           const v = x.slots[it.s];

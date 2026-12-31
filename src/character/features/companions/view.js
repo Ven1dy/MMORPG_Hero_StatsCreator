@@ -7,6 +7,8 @@ import { SECONDARY } from '../../data/secondary.js';
 import { hero } from '../../state.js';
 import { companionImage, wingsImage } from '../../ui/item-image.js';
 import { $ } from '../../../core/dom.js';
+import { lookButton } from '../../../item3d/button.js';
+import { companionModel } from '../../../item3d/match.js';
 
 export function renderCompanions() {
   const X = CLASSES[hero.cls],
@@ -21,9 +23,9 @@ export function renderCompanions() {
                 (
                   x,
                   i,
-                ) => `<button class="cc ${k}" style="--c:${x[4] || X.c}" data-c="co:${k}:${i}" aria-pressed="${b.co[k] === i}"><span class="ci"><img src="${k === 'wings' ? wingsImage(i) : companionImage(k, i)}" alt="" loading="lazy"></span><b>${x[0]}</b><small data-tip="stat:${x[2]}">${SECONDARY[x[2]][0]} x2</small>
+                ) => `<div class="look3d-pair"><button class="cc ${k}" style="--c:${x[4] || X.c}" data-c="co:${k}:${i}" aria-pressed="${b.co[k] === i}"><span class="ci"><img src="${k === 'wings' ? wingsImage(i) : companionImage(k, i)}" alt="" loading="lazy"></span><b>${x[0]}</b><small data-tip="stat:${x[2]}">${SECONDARY[x[2]][0]} x2</small>
                     <p>${x[3]}</p>
-                  </button>`,
+                  </button>${lookButton(companionModel(k, i))}</div>`,
               )
               .join('')}
           </div>
