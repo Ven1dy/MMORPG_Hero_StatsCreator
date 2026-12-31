@@ -61,7 +61,7 @@ function glacier(g, r) {
     g.fillStyle = `rgba(235,248,255,${r(0.9, 0.2)})`;
     g.fillRect(X(r(6, -6)), Y(r(9.5, 5)), r(3, 1), r(3, 1));
   }
-  g.fillStyle = '#f4fcff';
+  g.fillStyle = '#cfe4ec';
   g.beginPath();
   g.arc(X(1.7), Y(6.2), 1.05 * UNIT, 0, TAU);
   g.fill();

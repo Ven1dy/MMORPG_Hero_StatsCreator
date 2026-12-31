@@ -5,6 +5,7 @@ import { makeActor, readActor, settleActor } from './actors.js';
 import { drawCharge } from './charge.js';
 import { drawEvents } from './events.js';
 import { drawHidden, drawShells } from './guard.js';
+import { drawMarks } from './marks.js';
 import { makePaths } from './path.js';
 import { makeShells } from './shells.js';
 import { drawShots } from './shots.js';
@@ -49,7 +50,7 @@ export function makeFx(scene) {
   }
 
   /* Кадр: сначала rig.pose и места бойцов, потом update. time -1 - бой не начат, рисуются только состояния */
-  function update({ time: now, log = NONE, shots = NONE, actors, calm = false }) {
+  function update({ time: now, log = NONE, shots = NONE, marks = NONE, markPower, actors, calm = false }) {
     const dt = last === null ? 0 : now - last,
       snap = last === null || dt < 0 || dt > JUMP;
     if (snap) reset();
@@ -62,6 +63,7 @@ export function makeFx(scene) {
     w.act[0].dir = w.act[0].x <= w.act[1].x ? 1 : -1;
     w.act[1].dir = -w.act[0].dir;
     if (now >= 0) {
+      drawMarks(w, marks, markPower);
       drawEvents(w, log);
       drawShots(w, shots);
     }
@@ -85,6 +87,8 @@ export function makeFx(scene) {
 
   return {
     root,
+    /* бойцы для ламп: точки тела и силы состояний на этот кадр */
+    actors: w.act,
     update,
     reset,
     materials: () => [...new Set(batches.map(b => b.mesh.material))],

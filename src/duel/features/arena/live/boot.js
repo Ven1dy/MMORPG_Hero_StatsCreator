@@ -7,6 +7,7 @@ import { drawFrame } from '../draw-frame.js';
 import { drawStill } from '../draw-still.js';
 import { resumeLoop } from '../loop.js';
 import { bootPhotoStage, loadSprites } from '../photo-stage.js';
+import { hideRoomPicker } from '../room-picker.js';
 import { $ } from '../../../../core/dom.js';
 import { loadThree } from '../../../../core/three.js';
 import { warmCanvas } from '../../../../core/webgl.js';
@@ -24,6 +25,7 @@ function fail() {
   live.scene?.dispose();
   live.scene = null;
   $('dgl')?.remove();
+  hideRoomPicker();
   redraw();
   bootPhotoStage();
 }
@@ -60,7 +62,7 @@ export async function bootLive() {
     canvas.id = 'dgl';
     canvas.setAttribute('aria-hidden', 'true');
     $('dview').prepend(canvas);
-    live.scene = createArena(canvas, { onLost: fail });
+    live.scene = createArena(canvas, { room: duel.room, onLost: fail });
   } catch (e) {
     console.warn(e);
   }

@@ -1,7 +1,7 @@
 /**
  * Пол арены: один материал на все темы. Тени и пятна под бойцами пол считает сам, поэтому они видны и на светлых рунах.
  */
-import { LAMP_REACH, flicker } from './lights.js';
+import { flicker } from './lights.js';
 import { FLOOR_FRAGMENT, FLOOR_VERTEX } from './floor-shader.js';
 import { paintFloor } from './themes/floor-paint.js';
 import { color } from '../kit/math.js';
@@ -13,11 +13,14 @@ const vector = () => ({ value: new T.Vector3() }),
 
 /* Точки тела, которые закрывают пол, и радиус каждой */
 const SPOTS = [
-  ['footL', 0.24],
-  ['footR', 0.24],
+  ['footL', 0.33],
+  ['footR', 0.33],
   ['hips', 0.62],
   ['chest', 0.6],
 ];
+
+/* Во сколько раз вспышка на полу сильнее, чем на бойцах: пол темнее доспехов */
+const FLASH = 1.6;
 
 /* Проба тени: сколько точек карты читает пол по ступени эффектов */
 const TAPS = [8, 12, 18];
@@ -108,7 +111,7 @@ export function updateFloor({ floor: { u }, lights, slots, scene, theme, time })
   );
   lights.lamps.forEach((l, i) => {
     u.uLamp.value[i].copy(l.position);
-    u.uLampColor.value[i].copy(l.color).multiplyScalar(l.intensity * (LAMP_REACH / 7));
+    u.uLampColor.value[i].copy(l.color).multiplyScalar(l.intensity * FLASH);
   });
   u.uShadow.value = shadow.map.texture;
   u.uSpread.value.set(1 / (c.right - c.left), 1 / (c.top - c.bottom));

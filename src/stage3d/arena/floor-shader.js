@@ -27,12 +27,12 @@ const SHADOWS = `
     if(s.x<=0.||s.x>=1.||s.y<=0.||s.y>=1.||s.z>=1.) return 1.;
     float z=s.z-.0012,gap=0.,n=0.;
     for(int i=0;i<6;i++) {
-      float d=unpackRGBAToDepth(texture2D(uShadow,s.xy+disc(i,6.,turn)*uSpread*.16));
+      float d=unpackRGBAToDepth(texture2DLodEXT(uShadow,s.xy+disc(i,6.,turn)*uSpread*.16,0.));
       if(d<z) { gap+=z-d; n+=1.; }
     }
     if(n<.5) return 1.;
     float wide=clamp(gap/n*uRange*.03,.02,.17),k=0.;
-    for(int i=0;i<TAPS;i++) k+=step(z,unpackRGBAToDepth(texture2D(uShadow,s.xy+disc(i,float(TAPS),turn)*uSpread*wide)));
+    for(int i=0;i<TAPS;i++) k+=step(z,unpackRGBAToDepth(texture2DLodEXT(uShadow,s.xy+disc(i,float(TAPS),turn)*uSpread*wide,0.)));
     k/=float(TAPS);
     vec2 e=smoothstep(0.,.05,s.xy)*smoothstep(1.,.95,s.xy);
     return mix(1.,k,e.x*e.y);
@@ -43,7 +43,7 @@ const SHADOWS = `
       s.xyz/=s.w;
       if(s.x<=0.||s.x>=1.||s.y<=0.||s.y>=1.) return 1.;
       float k=0.;
-      for(int i=0;i<10;i++) k+=step(s.z-.0006,texture2D(uFireMap,s.xy+disc(i,10.,turn)*vec2(.008,.016)).r);
+      for(int i=0;i<10;i++) k+=step(s.z-.0006,texture2DLodEXT(uFireMap,s.xy+disc(i,10.,turn)*vec2(.008,.016),0.).r);
       vec2 e=smoothstep(0.,.08,s.xy)*smoothstep(1.,.92,s.xy);
       return mix(1.,k*.1,e.x*e.y);
     #else
@@ -90,7 +90,10 @@ export const FLOOR_FRAGMENT = `
     c+=uBackColor*max(0.,dot(n,uBack))*mix(1.,open,.7)*mix(.6,1.,lit);
     vec3 f=uFire-p;
     float l=length(f);
-    vec3 fire=uFireColor*fireShadow(turn)*max(0.,dot(n,f/l))*4./(1.+l*l*.16)*open;
+    /* Тень от огня ложится к зрителю. Она слабее ключевой, поэтому гасит и часть остального света */
+    float burn=fireShadow(turn);
+    c*=mix(.38,1.,burn);
+    vec3 fire=uFireColor*burn*max(0.,dot(n,f/l))*4./(1.+l*l*.16)*open;
     c+=fire;
     vec3 flash=vec3(0.);
     for(int i=0;i<2;i++) {
@@ -118,7 +121,7 @@ export const FLOOR_FRAGMENT = `
     if(uRuneColor.r+uRuneColor.g>.001&&dot(u,u)<1.) {
       u=vec2(u.x*cos(a)-u.y*sin(a),u.x*sin(a)+u.y*cos(a))*.5+.5;
       vec4 m=texture2D(uRune,u);
-      col+=uRuneColor*m.r*m.a*(side==0.?1.:.66)*mix(.22,1.,lit)*open;
+      col+=uRuneColor*m.r*m.a*(side==0.?1.:.66)*mix(.22,1.,lit)*mix(.45,1.,burn)*open;
     }
     col+=uHeat*hot*(.75+.25*sin(uTime*.9+p.x*.7+p.z*1.1))*mix(.55,1.,lit*open);
     gl_FragColor=vec4(mix(col,uFog,smoothstep(uFogAt.x,uFogAt.y,far)),1.);

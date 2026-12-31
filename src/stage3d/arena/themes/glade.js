@@ -28,7 +28,7 @@ export const GLADE = {
   skins: {
     bark: { color: '#3c3227', flat: false, rim: ['#d8c98a', 0.16, 3], low: ['#3a5230', 0.25, 0.7], grain: [0.45, 0.95] },
     leaf: { color: '#2f5230', flat: false, rim: ['#cfe88a', 0.12, 2], sway: [0.05, 0, 1] },
-    grass: { color: '#4c6e34', flat: false, low: ['#0c1a08', 0.1, 2], sway: [0.22, 0, 1] },
+    grass: { color: '#36502a', flat: false, low: ['#0c1a08', 0.1, 2], sway: [0.22, 0, 1] },
     stone: { color: '#5c665f', flat: true, rim: ['#cfe8c8', 0.14, 2.4], low: ['#3c5a34', 0.2, 1.2], grain: [0.5, 0.9] },
     cap: { color: '#2a4a44', flat: false, glow: ['#5fe8c0', 0.9] },
   },

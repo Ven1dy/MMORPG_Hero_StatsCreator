@@ -26,7 +26,7 @@ import { makeStage } from '../stage.js';
 
 /* canvas - холст внутри блока арены. null, если нет WebGL 2. Возвращает:
    set([облик, облик]) - одеть бойцов, перестраивается только изменившееся; ready() - обещание: true, когда все готово к показу;
-   frame(view, dt) - нарисовать, view - { time, fighters: [{ x, turn, state, pose }], log, shots, camera };
+   frame(view, dt) - нарисовать, view - { time, fighters: [{ x, turn, state, pose }], log, shots, marks, camera };
    project(i, имя точки) - место на блоке арены { x, y, unit }, unit - пикселей в единице сцены;
    setRoom(id) - сменить арену, обещание true, когда она на экране; pause(p) - остановить замер кадров; reset() - новый бой;
    dispose() - освободить видеопамять. room - id первой арены из themes/index.js, onLost - браузер отобрал видеокарту */
@@ -58,8 +58,8 @@ export function createArena(canvas, { room, onLost } = {}) {
     onLost?.();
   });
   /* Шейдеры зала, эффектов, теней и обработки кадра собираются, пока строятся герои */
-  const place = Promise.all([
-    openRoom(stage, room),
+  let place = openRoom(stage, room).catch(e => console.warn(e));
+  const shaders = Promise.all([
     compileAhead(stage, stage.scene, stage.scene),
     ...warmPost(stage),
     warmShadow(stage),
@@ -74,12 +74,19 @@ export function createArena(canvas, { room, onLost } = {}) {
       for (const s of stage.slots) dressing = dressing.then(() => dressFighter(s));
     },
     async ready() {
-      await Promise.all([place, dressing]);
-      return !stage.dead && stage.slots.every(s => s.rig);
+      await Promise.all([shaders, dressing]);
+      /* Пока строилась одна арена, могли выбрать другую */
+      for (let last; last !== place; ) await (last = place);
+      return !stage.dead && !!stage.room && stage.slots.every(s => s.rig);
     },
     async setRoom(id) {
-      const ok = await openRoom(stage, id);
-      if (ok) redraw();
+      const next = openRoom(stage, id).catch(e => console.warn(e));
+      place = next;
+      const ok = !!(await next);
+      if (ok) {
+        restPace(stage.pace);
+        redraw();
+      }
       return ok;
     },
     frame: (view, dt) => drawArena(stage, view, dt),

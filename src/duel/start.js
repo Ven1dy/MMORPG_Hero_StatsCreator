@@ -4,6 +4,7 @@
 import { $ } from '../core/dom.js';
 import { bindCanvas } from './features/arena/canvas.js';
 import { bindArena } from './features/arena/playback.js';
+import { bindRoomPicker } from './features/arena/room-picker.js';
 import { renderBalanceMap } from './features/balance-map/view.js';
 import { bindFighters } from './features/fighters/events.js';
 import { renderFighters } from './features/fighters/view.js';
@@ -24,6 +25,7 @@ export function startDuel() {
   mountDuel();
   bindCanvas();
   bindArena();
+  bindRoomPicker();
   bindFields();
   bindShop();
   bindShare();

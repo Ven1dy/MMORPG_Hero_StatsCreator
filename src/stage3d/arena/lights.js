@@ -17,7 +17,7 @@ const MAP = [
 ];
 
 /* Дальность лампы вспышки */
-export const LAMP_REACH = 7;
+const LAMP_REACH = 7;
 
 export function addArenaLights(stage) {
   const add = l => addLight(stage, l),

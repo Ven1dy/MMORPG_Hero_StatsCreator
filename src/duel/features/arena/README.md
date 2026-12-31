@@ -38,12 +38,13 @@
 | [photo-stage.js](photo-stage.js) | Снимки героев и зала из скрытой 3D-сцены. | 89 |
 | [playback.js](playback.js) | Показ боя: старт, пауза, итог. | 113 |
 | [projectiles.js](projectiles.js) | Что летит через арену, а не бьет вплотную. | 13 |
+| [room-picker.js](room-picker.js) | Список "Арена" под боем: место боя для живой 3D-сцены. Выбор хранится в настройках арены. | 25 |
 | [style.css](style.css) | Арена: холст, надписи и кнопки боя | 152 |
-| [template.js](template.js) | Разметка арены: бойцы по бокам, холст и кнопки боя. | 41 |
+| [template.js](template.js) | Разметка арены: бойцы по бокам, холст и кнопки боя. | 43 |
 
 ## Берет из
 
-[Данные героя](../../../character/data/README.md), [Общее ядро](../../../core/README.md), [Вкладка «Арена»](../../README.md), [Расчет боя](../../engine/README.md), [Проверка на тысячах боев](../tests/README.md), [3D-сцена героя](../../../stage3d/README.md)
+[Данные героя](../../../character/data/README.md), [Общее ядро](../../../core/README.md), [Вкладка «Арена»](../../README.md), [Расчет боя](../../engine/README.md), [Проверка на тысячах боев](../tests/README.md), [3D-сцена героя](../../../stage3d/README.md), [Живая арена](../../../stage3d/arena/README.md)
 
 ## Нужна для
 

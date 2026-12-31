@@ -134,6 +134,14 @@ export const SPRITE_FRAGMENT = `
       f*=smoothstep(1.,.9,r);
       w=exp(-dot(v-vec2(-.3,.3),v-vec2(-.3,.3))*30.);
       o=f*.5;
+    } else if(s==16) {
+      float x=1.-abs(n(v*5.5)-.5)*2.;
+      o=smoothstep(1.,.5,r+(n(v*4.)-.5)*.5)*(.8+.2*n(v*11.));
+      f=pow(x,8.)*smoothstep(.95,.2,r);
+    } else if(s==17) {
+      float x=abs(sin(g*3.5+(n(v*4.)-.5)*3.4))*r;
+      o=smoothstep(.13*(1.1-r),.01,x)*smoothstep(1.,.55,r);
+      f=o*smoothstep(.8,0.,r);
     } else {
       float x=n(vec2(g*2.+time*3.,r*3.-time*2.));
       o=smoothstep(.62,.45,r);

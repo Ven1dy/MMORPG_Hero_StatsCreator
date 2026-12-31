@@ -2,6 +2,7 @@
  * Один кадр живой арены: время боя -> вид для 3D-сцены, числа поверх нее.
  */
 import { cameraAt } from './camera.js';
+import { markPower } from './marks.js';
 import { fighterAt, planFight, restingFighter } from './poses.js';
 import { live } from './state.js';
 import { arena, shownTime } from '../arena-state.js';
@@ -54,6 +55,8 @@ function viewOf(state) {
     fighters: [0, 1].map(i => ({ ...fighterAt(plan, i, time, reducedMotion), state: arena.over ? afterFight(state[i]) : state[i] })),
     log: arena.fight.log,
     shots: plan.shots,
+    marks: plan.marks,
+    markPower,
     camera: cameraAt(plan, time, reducedMotion),
   };
 }

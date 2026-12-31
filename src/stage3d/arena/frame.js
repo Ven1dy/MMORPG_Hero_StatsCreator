@@ -6,6 +6,7 @@ import { placeCamera } from './camera.js';
 import { drawDepth } from './depth.js';
 import { drawFireShadow } from './fire-shadow.js';
 import { updateFloor } from './floor.js';
+import { lightLamps } from './lamps.js';
 import { aimLight } from './lights.js';
 import { fitArena } from './size.js';
 import { applyBloom } from '../render/bloom.js';
@@ -50,7 +51,8 @@ export function drawArena(stage, view, dt) {
     for (const k in s.parts) tickAll(s.parts[k], stage.time, dt);
   });
   stage.scene.updateMatrixWorld();
-  stage.fx.update({ time: view.time, dt, log: view.log, shots: view.shots, actors: actorsOf(stage, view), calm: stage.calm });
+  stage.fx.update({ time: view.time, dt, log: view.log, shots: view.shots, marks: view.marks, markPower: view.markPower, actors: actorsOf(stage, view), calm: stage.calm });
+  lightLamps(stage, stage.fx.actors, view.log, view.time);
   placeCamera(stage, view.camera, dt);
   aimLight(stage);
   updateFloor(stage);

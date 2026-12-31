@@ -58,7 +58,8 @@ function shard() {
   ]);
 }
 
-const drift = () => new T.SphereGeometry(1, 18, 8, 0, 7, 0, Math.PI / 2);
+/* Сугроб: пологий холм с неровным краем */
+const drift = () => crumple(new T.SphereGeometry(1, 26, 9, 0, 7, 0, Math.PI / 2), 12, 0.07);
 
 /* Опора кузницы: ступенчатое основание, ствол из блоков с выступами и железные скобы */
 const buttress = () =>
