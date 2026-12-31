@@ -39,5 +39,5 @@
 
 ## Нужна для
 
-[Проверка на тысячах боев](../duel/features/tests/README.md), [Мастерская](../duel/features/workshop/README.md)
+[Раздел «Какое особое свойство лучше»](../character/features/best-special/README.md), [Проверка на тысячах боев](../duel/features/tests/README.md), [Мастерская](../duel/features/workshop/README.md)
 <!-- index:end -->

@@ -41,5 +41,5 @@
 
 ## Нужна для
 
-[Живой 3D-бой](features/arena/live/README.md)
+[Сравнение особых свойств боями](../character/rules/best-special/README.md), [Живой 3D-бой](features/arena/live/README.md)
 <!-- index:end -->

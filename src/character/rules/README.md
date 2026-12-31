@@ -17,6 +17,7 @@
 ## Папки внутри
 
 - [Подбор вещей](best/README.md)
+- [Сравнение особых свойств боями](best-special/README.md)
 
 ## Файлы
 
@@ -56,5 +57,5 @@
 
 ## Нужна для
 
-[Числа баланса](../../balance/README.md), [Вкладка «Герой»](../README.md), [Раздел «Что надеть лучше»](../features/best-item/README.md), [Раздел «Мои сборки»](../features/builds/README.md), [Раздел «Три класса рядом»](../features/class-compare/README.md), [Раздел «Пять характеристик»](../features/five-stats/README.md), [Раздел «Как растет вещь»](../features/growth/README.md), [Первый экран героя](../features/hero-screen/README.md), [Карточка вещи героя](../features/item-card/README.md), [Раздел «Настройка вещи»](../features/item-props/README.md), [Раздел «Восстановление»](../features/regen/README.md), [Раздел «Все доп. характеристики»](../features/secondary-list/README.md), [Раздел «Что выгоднее усилить»](../features/stat-worth/README.md), [Панель характеристик](../features/stats-panel/README.md), [Вкладка «Арена»](../../duel/README.md), [Расчет боя](../../duel/engine/README.md)
+[Числа баланса](../../balance/README.md), [Вкладка «Герой»](../README.md), [Раздел «Что надеть лучше»](../features/best-item/README.md), [Раздел «Какое особое свойство лучше»](../features/best-special/README.md), [Раздел «Мои сборки»](../features/builds/README.md), [Раздел «Три класса рядом»](../features/class-compare/README.md), [Раздел «Пять характеристик»](../features/five-stats/README.md), [Раздел «Как растет вещь»](../features/growth/README.md), [Первый экран героя](../features/hero-screen/README.md), [Карточка вещи героя](../features/item-card/README.md), [Раздел «Настройка вещи»](../features/item-props/README.md), [Раздел «Восстановление»](../features/regen/README.md), [Раздел «Все доп. характеристики»](../features/secondary-list/README.md), [Раздел «Что выгоднее усилить»](../features/stat-worth/README.md), [Панель характеристик](../features/stats-panel/README.md), [Вкладка «Арена»](../../duel/README.md), [Расчет боя](../../duel/engine/README.md)
 <!-- index:end -->

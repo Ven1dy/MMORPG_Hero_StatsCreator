@@ -6,6 +6,7 @@
 - [Вкладка «Герой»](../src/character/README.md) `src/character`: 3D-экран героя: три класса, все характеристики, сеты, вещи с боссов, спутники.
   - [Данные героя](../src/character/data/README.md) `src/character/data`: Классы, расы, оружие, сеты, вещи с боссов, спутники и общие числа игры.
   - [Раздел «Что надеть лучше»](../src/character/features/best-item/README.md) `src/character/features/best-item`: Лучшая отдельная замена и лучший полный набор под цель: урон, выживание или вместе, против игрока, монстра и босса.
+  - [Раздел «Какое особое свойство лучше»](../src/character/features/best-special/README.md) `src/character/features/best-special`: Бои героя с каждым особым свойством и без него: сколько побед дает каждое и какое поставить.
   - [Раздел «Вещи с боссов»](../src/character/features/boss-items/README.md) `src/character/features/boss-items`: Семь имморталок класса и набор из трех частей.
   - [Раздел «Мои сборки»](../src/character/features/builds/README.md) `src/character/features/builds`: Сохраненные сборки героя: надеть, заменить, скопировать, передать ссылкой или текстом и сравнить две между собой.
   - [Раздел «Три класса рядом»](../src/character/features/class-compare/README.md) `src/character/features/class-compare`: Характеристики трех классов в одинаковом шмоте и грубая проверка баланса.
@@ -24,6 +25,7 @@
   - [Панель характеристик](../src/character/features/stats-panel/README.md) `src/character/features/stats-panel`: Все характеристики игры у любого класса: пять основных чисел, здоровье, мана и группы.
   - [Раздел «Оружие 50 уровня»](../src/character/features/weapons/README.md) `src/character/features/weapons`: Пять видов оружия выбранного класса.
   - [Расчет героя](../src/character/rules/README.md) `src/character/rules`: Очки, сила вещи, сумма характеристик, защита, урон.
+    - [Сравнение особых свойств боями](../src/character/rules/best-special/README.md) `src/character/rules/best-special`: Какое особое свойство дает герою больше побед в его вещах.
     - [Подбор вещей](../src/character/rules/best/README.md) `src/character/rules/best`: Лучшая отдельная замена и лучший полный набор под цель: урон, выживание или вместе.
   - [Детали интерфейса героя](../src/character/ui/README.md) `src/character/ui`: Иконки, камни качества, рисунки вещей, панели и ячейки, общие для разделов вкладки и арены.
 - [Общее ядро](../src/core/README.md) `src/core`: Мелочи, которыми пользуются все части сайта: доступ к элементам, числа по-русски, запись в браузер, загрузка Three.js.

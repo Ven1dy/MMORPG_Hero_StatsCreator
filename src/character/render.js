@@ -3,6 +3,7 @@
  */
 import { CLASSES } from './data/classes.js';
 import { renderBestItem } from './features/best-item/view.js';
+import { renderBestSpecial } from './features/best-special/view.js';
 import { renderBossItems } from './features/boss-items/view.js';
 import { renderBuilds } from './features/builds/view.js';
 import { renderClassCompare } from './features/class-compare/view.js';
@@ -39,6 +40,7 @@ const SECTIONS = [
   renderGearTable,
   renderStatWorth,
   renderBestItem,
+  renderBestSpecial,
   renderBuilds,
   renderWeapons,
   renderSets,

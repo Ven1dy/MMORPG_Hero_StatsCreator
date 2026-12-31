@@ -89,6 +89,7 @@
 @import "./character/features/best-item/style.css";
 @import "./character/features/best-item/blind.css";
 @import "./character/features/best-item/set.css";
+@import "./character/features/best-special/style.css";
 @import "./character/features/builds/style.css";
 @import "./character/features/builds/list.css";
 @import "./character/features/builds/compare.css";

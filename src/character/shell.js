@@ -2,6 +2,7 @@
  * Каркас вкладки: порядок разделов на странице.
  */
 import { bestItemTemplate } from './features/best-item/template.js';
+import { bestSpecialTemplate } from './features/best-special/template.js';
 import { bossTemplate } from './features/boss-items/template.js';
 import { buildsTemplate } from './features/builds/template.js';
 import { linkTemplate } from './features/builds/link-view.js';
@@ -28,6 +29,7 @@ export function mountCharacter() {
     gearTableTemplate,
     statWorthTemplate,
     bestItemTemplate,
+    bestSpecialTemplate,
     buildsTemplate,
     weaponsTemplate,
     setsTemplate,

@@ -4,6 +4,7 @@
 import { ENDGAME_QUALITY, MAX_LEVEL } from './data/game.js';
 import { SET_SLOTS } from './data/slots.js';
 import { bestItemActions } from './features/best-item/actions.js';
+import { bestSpecialActions } from './features/best-special/actions.js';
 import { buildsActions } from './features/builds/actions.js';
 import { gearTableActions } from './features/gear-table/view.js';
 import { itemPropsActions } from './features/item-props/actions.js';
@@ -82,6 +83,7 @@ export const actions = {
   ...gearTableActions,
   ...statWorthActions,
   ...bestItemActions,
+  ...bestSpecialActions,
   ...buildsActions,
 };
 
