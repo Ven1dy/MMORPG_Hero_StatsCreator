@@ -1,6 +1,6 @@
 # Прогрессия шмота в ММО
 
-**Открыть сайт: [ven1dy.github.io/MMORPG_Hero_StatsCreator](https://ven1dy.github.io/MMORPG_Hero_StatsCreator/)** (нужен пароль)
+**Открыть сайт: [ven1dy.github.io/MMORPG_Hero_StatsCreator](https://ven1dy.github.io/MMORPG_Hero_StatsCreator/)**
 
 Интерактивная страница с правилами экипировки MMORPG. На ней три вкладки:
 
@@ -35,7 +35,7 @@
 - [Как устроено](docs/ARCHITECTURE.md): части, связи, правила
 - [Карта папок](docs/INDEX.md): что в какой папке, список файлов в ее README
 - [Словарь](docs/GLOSSARY.md): игровые термины и как они называются в коде
-- [Публикация](docs/DEPLOY.md): сайт на GitHub Pages и пароль к нему
+- [Публикация](docs/DEPLOY.md): как сайт попадает на GitHub Pages
 - [Особые свойства вещей](docs/SPECIALS.md): таблица по слотам и замер силы каждого свойства
 - [План: баланс классов](docs/BALANCE-PLAN.md): отложенная задача, замеры и порядок работы
 
@@ -48,5 +48,5 @@
 | `npm test` | Проверяет расчеты героя, вещей, боя и планировщика: [как устроены тесты](tests/README.md) |
 | `npm run test:update` | Записывает новые контрольные числа после намеренной правки баланса |
 | `npm run docs` | Обновляет карту папок и списки файлов в README |
-| `npm run pack` | Собирает зашифрованную копию в `dist` |
+| `npm run pack` | Собирает копию сайта для публикации в `dist` |
 | `npm run preview` | Показывает эту копию на http://localhost:5180 |
