@@ -34,4 +34,8 @@
 ## Берет из
 
 [Общее ядро](../../core/README.md), [3D-сцена героя](../README.md)
+
+## Нужна для
+
+[Раздел «Источники»](../../planner/features/sources/README.md)
 <!-- index:end -->

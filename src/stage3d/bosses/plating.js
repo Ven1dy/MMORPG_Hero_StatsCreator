@@ -7,7 +7,7 @@ import { dice } from '../beasts/pet-mesh.js';
 /* Сетка ячеек для поиска ближних центров */
 const key = (i, j, k) => i * 73856093 + j * 19349663 + k * 83492791;
 
-function scatter(pos, nor, size, seed) {
+async function scatter(pos, nor, size, seed, rest) {
   const n = pos.length / 3,
     roll = dice(seed),
     grid = new Map(),
@@ -20,6 +20,7 @@ function scatter(pos, nor, size, seed) {
     return out;
   };
   for (let s = 0, i = 0; s < n; s++, i = (i + jump) % n) {
+    if (s % 400 === 0) await rest();
     const p = [pos[i * 3], pos[i * 3 + 1], pos[i * 3 + 2]],
       r = size(p) * (0.75 + roll() * 0.5);
     if (near(...p).some(q => Math.hypot(q.p[0] - p[0], q.p[1] - p[1], q.p[2] - p[2]) < Math.min(r, q.r))) continue;
@@ -33,15 +34,16 @@ function scatter(pos, nor, size, seed) {
 
 /* size(p) - поперечник плиты (до 0,45), h - шаг лепки, depth - глубина борозды, flat - насколько плита плоская,
    keep(p) - 0: место без плит. Меняет geo и возвращает { gap, tone }: 1 - дно борозды, свой оттенок каждой плиты */
-export function plate(geo, { size, h, depth = 0.09, flat = 0.7, keep = () => 1, seed = 1 }) {
+export async function plate(geo, { size, h, depth = 0.09, flat = 0.7, keep = () => 1, seed = 1 }, rest) {
   const pos = geo.attributes.position.array,
     nor = geo.attributes.normal.array,
     n = pos.length / 3,
-    near = scatter(pos, nor, size, seed),
+    near = await scatter(pos, nor, size, seed, rest),
     gap = new Float32Array(n),
     tone = new Float32Array(n),
     out = Float32Array.from(pos);
   for (let i = 0, o = 0; i < n; i++, o += 3) {
+    if (i % 400 === 0) await rest();
     const p = [pos[o], pos[o + 1], pos[o + 2]],
       m = [nor[o], nor[o + 1], nor[o + 2]],
       dot = q => m[0] * q[0] + m[1] * q[1] + m[2] * q[2];

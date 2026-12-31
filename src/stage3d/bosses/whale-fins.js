@@ -37,9 +37,9 @@ export function feather(at, dir, up, l, w, a, b, lit = 0) {
 /* Грудной плавник: рука, маховые перья веером и два ряда кроющих */
 export function wingFin(s) {
   const m = p => [p[0] * s, p[1], p[2]],
-    arm = smoothCurve([[0.8, 2.05, 0.65], [1.55, 2.3, 0.75], [2.25, 2.78, 0.45], [2.85, 3.12, -0.1], [3.3, 3.2, -0.8]].map(m)),
+    arm = smoothCurve([[0.35, 1.98, 0.6], [0.85, 2.05, 0.68], [1.55, 2.3, 0.75], [2.25, 2.78, 0.45], [2.85, 3.12, -0.1], [3.3, 3.2, -0.8]].map(m)),
     parts = [
-      paint(tube(arm, t => 0.23 * (1 - t) ** 0.7 + 0.035, 30, 12, 0.9), (p, n) => mix(mix(SKY.side, SKY.back, step(-0.1, 0.6, n[1])), SKY.belly, step(-0.2, -0.8, n[1]) * 0.7), [0.5, 0, 0.4, 2]),
+      paint(tube(arm, t => 0.25 * (1 - t) ** 0.7 + 0.035, 30, 12, 0.9), (p, n) => mix(mix(SKY.side, SKY.back, step(-0.1, 0.6, n[1])), SKY.belly, step(-0.2, -0.8, n[1]) * 0.7), [0.46, 0, 0.12, 2]),
     ],
     up = unit(m([-0.2, 0.8, 0.62]));
   /* t0, t1 - откуда до куда по руке, l0, l1 - длина у корня и у конца */
@@ -54,9 +54,9 @@ export function wingFin(s) {
       parts.push(feather(p.map((v, q) => v + up[q] * (lift - k * 0.015) + (q === 2 ? -0.03 : 0)), d, unit(up.map((v, q) => v + (q === 0 ? s * 0.12 * (i % 2 ? 1 : -1) * 0.3 : 0))), l, w, a, b, lit));
     }
   };
-  row(20, 0.1, 0.995, 1.0, 1.65, 0.15, -0.02, SKY.back, WHITE, 0.9);
-  row(17, 0.08, 0.95, 0.62, 0.9, 0.13, 0.05, SKY.side, SKY.belly, 0);
-  row(15, 0.06, 0.9, 0.38, 0.5, 0.11, 0.1, SKY.back, SKY.side, 0);
+  row(20, 0.2, 0.995, 1.0, 1.65, 0.15, -0.02, SKY.back, WHITE, 0.9);
+  row(17, 0.19, 0.95, 0.62, 0.9, 0.13, 0.05, SKY.side, SKY.belly, 0);
+  row(15, 0.17, 0.9, 0.38, 0.5, 0.11, 0.1, SKY.back, SKY.side, 0);
   return parts;
 }
 
@@ -66,7 +66,7 @@ export function fluke() {
     parts = [];
   for (const s of [1, -1]) {
     const front = smoothCurve([[0, 3.46, -3.25], [s * 0.55, 3.6, -3.35], [s * 1.15, 3.72, -3.8], [s * 1.5, 3.72, -4.35]]);
-    parts.push(paint(tube(front, t => 0.13 * (1 - t) ** 0.8 + 0.02, 18, 9), (p, n) => mix(SKY.side, SKY.back, step(-0.2, 0.6, n[1])), [0.5, 0, 0.4, 2]));
+    parts.push(paint(tube(front, t => 0.13 * (1 - t) ** 0.8 + 0.02, 18, 9), (p, n) => mix(SKY.side, SKY.back, step(-0.2, 0.6, n[1])), [0.46, 0, 0.12, 2]));
     for (const [n, l, w, lift, a, b, lit] of [[11, 0.85, 0.12, 0, SKY.back, WHITE, 0.9], [9, 0.45, 0.11, 0.05, SKY.side, SKY.belly, 0]])
       for (let i = 0; i < n; i++) {
         const k = i / (n - 1),

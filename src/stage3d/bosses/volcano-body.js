@@ -86,7 +86,7 @@ export async function volcanoBody(rest) {
   const geo = await clay(FORMS, [-2.6, -0.1, -1.1, 2.45, 4.3, 2.35], STEP);
   await rest();
   const size = p => (p[1] > 3.1 && Math.abs(p[0]) < 0.45 ? 0.2 : p[1] < 0.5 || p[2] > 1.05 ? 0.26 : 0.44),
-    { gap, tone } = plate(geo, { size, h: STEP, depth: 0.07, flat: 0.85, keep: p => (heat(p) > 0.02 || (p[2] > 0.5 && Math.abs(p[0]) < 0.4 && p[1] > 3.02) ? 0 : 1), seed: 4 });
+    { gap, tone } = await plate(geo, { size, h: STEP, depth: 0.07, flat: 0.85, keep: p => (heat(p) > 0.02 || (p[2] > 0.5 && Math.abs(p[0]) < 0.4 && p[1] > 3.02) ? 0 : 1), seed: 4 }, rest);
   await rest();
   return tint(
     geo,

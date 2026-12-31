@@ -3,9 +3,8 @@
  */
 import { blend, bone, chain } from '../model/sculpt-forms.js';
 import { egg, pair, slab } from '../beasts/pet-forms.js';
-import { strands } from '../beasts/pet-fur.js';
 import { mix, spots, step } from '../beasts/pet-mesh.js';
-import { clay, tint } from './clay.js';
+import { clay, cover, tint } from './clay.js';
 import { bands, claw, ridge } from './details.js';
 import { HIDE } from './dragon-head.js';
 
@@ -78,27 +77,33 @@ const flow = ([x, y, z]) => (z < -1.3 || x > 1.2 ? [-(z + 1.1) * 0.9, -0.3, x > 
 
 export async function dragonBody(rest) {
   const skin = await tint(await clay(FORMS, [-1.2, -0.02, -2.95, 2.45, 4.4, 1.95], 0.05), coat, SCALES, fBody, rest),
-    scales = strands(skin, {
-      len: (p, n) => (belly(p, n) > 0.25 || p[1] < 0.3 ? 0 : 0.14 + step(1, 2, p[1]) * 0.05 - step(2.6, 4, p[1]) * 0.05 - (Math.abs(p[0]) > 1.2 ? 0.045 : 0)),
-      flow,
-      gap: 0.72,
-      lift: 0.1,
-      wide: 0.42,
-      bulge: 0.06,
-      blunt: 1,
-      wild: 0.12,
-      root: 0.5,
-      tip: 1.5,
-    });
+    scales = await cover(
+      skin,
+      {
+        len: (p, n) => (belly(p, n) > 0.25 || p[1] < 0.3 ? 0 : 0.14 + step(1, 2, p[1]) * 0.05 - step(2.6, 4, p[1]) * 0.05 - (Math.abs(p[0]) > 1.2 ? 0.045 : 0)),
+        flow,
+        gap: 0.72,
+        lift: 0.1,
+        wide: 0.42,
+        bulge: 0.06,
+        blunt: 1,
+        wild: 0.12,
+        root: 0.5,
+        tip: 1.5,
+      },
+      rest,
+    );
   await rest();
   const spine = [[0, 4.05, 1.3], [0.04, 3.55, 1.2], [0.06, 3.05, 1.3], [0.03, 2.5, 1.1], [0, 2.05, 0.5], [0, 1.85, -0.4], [0, 1.65, -1.2]],
     under = [[-0.02, 3.95, 1.42], [0.05, 3.5, 1.26], [0.06, 3.0, 1.36], [0.03, 2.4, 1.2], [0, 1.85, 0.85], [0, 1.65, 0.2], [0, 1.6, -0.6]],
     plate = (q, t) => mix(HIDE.sand, HIDE.ember, 0.25 + 0.3 * Math.sin(t * 40) ** 2);
-  const parts = [
+  /* между щитками видны светящиеся швы */
+  const chest = bands(fBody, under, 25, t => (t < 0.55 ? [0, -0.25 - t, 1] : [0, -1, 1.5 * Math.max(0, 0.78 - t)]).map((v, i, a) => v / Math.hypot(...a)), t => 0.72 - 0.1 * t, plate, [0.42, 0.08, 0.5, 1], 0.045);
+  await rest();
+  return [
     skin,
-    { ...scales, sway: null },
-    /* между щитками видны светящиеся швы */
-    bands(fBody, under, 25, t => (t < 0.55 ? [0, -0.25 - t, 1] : [0, -1, 1.5 * Math.max(0, 0.78 - t)]).map((v, i, a) => v / Math.hypot(...a)), t => 0.72 - 0.1 * t, plate, [0.42, 0.08, 0.5, 1], 0.045),
+    scales,
+    chest,
     ridge(fBody, spine, 24, t => (t < 0.5 ? [0, 0.25 + t, -1] : [0, 1, -0.15]).map((v, i, a) => v / Math.hypot(...a)), t => 0.2 + 0.24 * Math.sin(Math.min(1, t * 1.15) * 3.14), HIDE.deep, HIDE.ember),
     ridge(fBody, TAIL.map(q => q.slice(0, 3)), 20, () => [0, 1, 0], t => 0.24 * (1 - t) + 0.07, HIDE.deep, HIDE.ember),
     /* наконечник хвоста */
@@ -107,6 +112,4 @@ export async function dragonBody(rest) {
     /* шпоры на локтях и пятках */
     LEGS.map(({ p, back }) => claw(back ? [p[2][0], p[2][1] + 0.02, p[2][2] - 0.08] : [p[1][0], p[1][1], p[1][2] - 0.14], [0, 0.35, -1], 0.26, 0.05, [0, 0.25, 0])),
   ];
-  delete parts[1].sway;
-  return parts;
 }

@@ -63,12 +63,16 @@ function scale(u, v) {
 }
 
 let texture;
-export function hidePattern() {
-  if (texture) return texture;
+export const hidePattern = () => texture;
+
+/* Нарисовать один раз, до первого материала. rest() - пауза между строками */
+export async function drawPattern(rest) {
+  if (texture) return;
   const d = new Uint8Array(SIZE * SIZE * 4),
     [n1, n2, n3, n4] = [lattice(5, 1), lattice(13, 2), lattice(33, 3), lattice(80, 4)],
     [big, chips, skin] = [cells(5, 5), cells(11, 6), cells(19, 7)];
-  for (let y = 0, o = 0; y < SIZE; y++)
+  for (let y = 0, o = 0; y < SIZE; y++) {
+    await rest();
     for (let x = 0; x < SIZE; x++, o += 4) {
       const u = x / SIZE,
         v = y / SIZE,
@@ -81,12 +85,13 @@ export function hidePattern() {
       d[o + 2] = 255 * Math.min(1, Math.min(0.45, skin(a, b)) * 1.5 + soft * 0.35);
       d[o + 3] = 255 * Math.min(1, big(a, b) * 1.6 + n3(u, v) * 0.06);
     }
-  texture = new T.DataTexture(d, SIZE, SIZE);
-  texture.wrapS = texture.wrapT = T.RepeatWrapping;
-  texture.magFilter = T.LinearFilter;
-  texture.minFilter = T.LinearMipmapLinearFilter;
-  texture.generateMipmaps = true;
-  texture.anisotropy = 4;
-  texture.needsUpdate = true;
-  return texture;
+  }
+  const t = new T.DataTexture(d, SIZE, SIZE);
+  t.wrapS = t.wrapT = T.RepeatWrapping;
+  t.magFilter = T.LinearFilter;
+  t.minFilter = T.LinearMipmapLinearFilter;
+  t.generateMipmaps = true;
+  t.anisotropy = 4;
+  t.needsUpdate = true;
+  texture = t;
 }

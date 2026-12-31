@@ -56,8 +56,8 @@ function crystals() {
 
 /* Созвездия: точки на боку и тонкие линии между ними */
 const STARS = [
-  [[-0.1, 1.05], [0.05, 0.6], [-0.2, 0.2], [0.02, -0.3], [-0.12, -0.8], [0.1, -1.25]],
-  [[-0.2, 0.2], [-0.42, -0.15], [-0.36, -0.6]],
+  [[0.12, 0.12], [0.02, -0.3], [-0.12, -0.8], [0.1, -1.25]],
+  [[0.02, -0.3], [-0.42, -0.15], [-0.36, -0.6]],
   [[0.1, -1.25], [-0.15, -1.6], [0.0, -2.05]],
 ];
 function constellations() {
@@ -79,11 +79,14 @@ function constellations() {
 
 export async function whale(rest) {
   const body = await whaleBody(rest),
-    fins = [1, -1].map(s => wingFin(s));
-  await rest();
+    parts = [body];
+  for (const grow of [() => wingFin(1), () => wingFin(-1), fluke, crystals, constellations]) {
+    await rest();
+    parts.push(grow());
+  }
   const g = new T.Group();
   g.add(
-    cast([body, fins, fluke(), crystals(), constellations()].flat(Infinity).map(p => warp(p, curve)), { repeat: 0.9, depth: 0.022, pulse: 0.55, rim: '#1f4f8a', ember: STAR, heat: 1.6 }, motion),
+    await cast(parts.flat(Infinity).map(p => warp(p, curve)), { repeat: 0.9, depth: 0.022, pulse: 0.55, rim: '#1f4f8a', ember: STAR, heat: 1.6 }, motion, rest),
     clouds(),
     bolts([[[-1.9, 0.75, 0.6], [-1.2, 0.1, 1.0]], [[1.5, 0.8, -0.8], [2.2, 0.15, -0.3]], [[0.2, 0.75, -1.8], [-0.5, 0.05, -1.5]], [[1.2, 0.7, 1.4], [0.5, 0.05, 1.7]]], '#8fd4ff'),
     sparks(80, () => [(Math.random() - 0.5) * 6, 0.6 + Math.random() * 2, (Math.random() - 0.5) * 6], { c: '#8fd8ff', rise: [0, 0.9, -0.5], size: 0.04, speed: 0.13 }),

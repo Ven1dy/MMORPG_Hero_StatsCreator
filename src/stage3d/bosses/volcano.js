@@ -3,11 +3,11 @@
  */
 import { T } from '../kit/three.js';
 import { facet, glow, mix, paint, put, rgb, step } from '../beasts/pet-mesh.js';
-import { cast, tint } from './clay.js';
+import { cast, ground, tint } from './clay.js';
 import { horn } from './details.js';
 import { flames, sparks } from './fx.js';
 import { plate } from './plating.js';
-import { boulder, rubble } from './rock.js';
+import { boulder, rubble, sole } from './rock.js';
 import { CRATERS, HAND, HEART, LAVA, ROCK, volcanoBody } from './volcano-body.js';
 
 /* Высота каменной плиты под ногами */
@@ -25,7 +25,7 @@ async function ember(at, r, k, seed, rest) {
   flat.setAttribute('position', g.attributes.position);
   flat.setAttribute('normal', new T.Float32BufferAttribute(Array.from(g.attributes.position.array, (v, i) => (v - at[i % 3]) / r), 3));
   flat.setIndex([...Array(g.attributes.position.count).keys()]);
-  const { gap } = plate(flat, { size: () => r * 0.62, h: r * 0.2, depth: r * 0.08, flat: 0.5, seed });
+  const { gap } = await plate(flat, { size: () => r * 0.62, h: r * 0.2, depth: r * 0.08, flat: 0.5, seed }, rest);
   return tint(flat, (_, n, i) => (gap[i] ? glow('#ff6a14', k) : mix(rgb('#5a1a08'), ROCK.dark, 0.3)), [0.7, -0.9, 1, 1], null, rest);
 }
 
@@ -53,6 +53,7 @@ export async function volcano(rest) {
     /* каменные ребра держат сердце */
     ...[0.24, 0.0, -0.24].map(d => horn([[s * 0.46, HEART[1] + d * 1.25, 0.6], [s * 0.36, HEART[1] + d * 1.1, 0.86], [s * 0.13, HEART[1] + d * 0.8, 0.96]], 0.075, HORN)),
   ]);
+  await rest();
   /* зубцы по краю кратеров и шипы на спине */
   const teeth = CRATERS.flatMap(({ b }) =>
       Array.from({ length: 9 }, (_, i) => {
@@ -64,19 +65,20 @@ export async function volcano(rest) {
     spikes = [[0, 3.55, -0.62, 0.62], [0.42, 3.45, -0.66, 0.5], [-0.42, 3.45, -0.66, 0.5], [0, 2.95, -0.92, 0.5], [0.5, 2.8, -0.82, 0.4], [-0.5, 2.8, -0.82, 0.4]].map(([x, y, z, l], i) =>
       paint(put(facet(new T.ConeGeometry(0.17, l, 5, 1)), [x, y + l * 0.2, z - l * 0.25], [-0.75, i, 0]), (p, n) => mix(ROCK.base, ROCK.dark, 0.5 - n[1] * 0.4), [0.85, -0.6, 1, 1]),
     ),
-    ground = [
+    stones = [
       boulder([0.7, -0.3, 0.35], [1.8, 0.36, 1.6], 9, ROCK.base, { lit: 0.9, detail: 3 }),
       boulder([-0.9, -0.3, 0.1], [1.6, 0.35, 1.5], 13, ROCK.base, { lit: 0.9, detail: 3 }),
       rubble(26, 2.1, 2.9, 31, ROCK.base, { lit: 0.5, down: LIFT }),
     ].flat(Infinity);
-  ground.forEach(p => (p.sway = () => [0, 0, 0, 0]));
   /* камни, поднятые жаром */
   const drift = [[-2.55, 3.2, -0.3, 0.13], [2.5, 3.5, 0.2, 0.16], [2.75, 2.7, -0.5, 0.1], [-2.7, 1.5, -0.4, 0.12], [-1.0, 4.5, -0.6, 0.11], [1.15, 4.75, -0.5, 0.09]].map(([x, y, z, r], i) => ({ ...boulder([x, y, z], [r, r * 1.2, r], 70 + i, ROCK.base, { lit: 1, detail: 1 }), sway: hover(0.09, i * 1.3) }));
   await rest();
   const g = new T.Group(),
     fire = CRATERS.flatMap(({ b }, q) => [[0, 0, 0.8, 1.3], [0.2, 0.05, 0.6, 0.95], [-0.2, -0.06, 0.6, 1.05], [0.02, 0.2, 0.5, 0.8]].map(([x, z, w, h], i) => [b[0] + x, b[1] - 0.05, b[2] + z, w, h * (1 + 0.08 * ((i + q) % 3))]));
+  const look = { repeat: 0.9, depth: 0.035, pulse: 0.75, rim: '#4a1606', ember: LAVA, heat: 5 };
   g.add(
-    cast([body, heart, suns, ball, crown, teeth, spikes, ground, drift], { repeat: 0.9, depth: 0.035, pulse: 0.75, rim: '#4a1606', ember: LAVA, heat: 5 }, motion),
+    await cast([body, heart, suns, ball, crown, teeth, spikes, sole(LIFT)], look, motion, rest),
+    ground(await cast([stones, drift], look, null, rest)),
     flames([...fire, [SUN[0], SUN[1] - 0.3, SUN[2], 0.95, 1.15], ...TIPS.map(t => [t[0], t[1] + 0.13, t[2], 0.36, 0.52])], '#ff4a0a'),
     sparks(110, i => (i % 2 ? [(i % 4 > 1 ? 1.5 : -1.5) + (Math.random() - 0.5) * 0.4, 3.95, -0.15] : [(Math.random() - 0.5) * 4, 0.1, (Math.random() - 0.5) * 3]), { rise: [0, 1.7, 0] }),
   );

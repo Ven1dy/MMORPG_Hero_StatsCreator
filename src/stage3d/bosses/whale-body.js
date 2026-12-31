@@ -5,7 +5,7 @@ import { blend, bone } from '../model/sculpt-forms.js';
 import { egg, pair, slab } from '../beasts/pet-forms.js';
 import { glow, mix, rgb, spots, step } from '../beasts/pet-mesh.js';
 import { clay, tint } from './clay.js';
-import { gaze } from './details.js';
+import { orb } from './details.js';
 import { plate } from './plating.js';
 
 export const SKY = { back: rgb('#101d3c'), side: rgb('#1d3a63'), belly: rgb('#93a3ad'), groove: rgb('#3b5068'), shell: rgb('#3d4658'), gold: rgb('#a47a35'), dark: rgb('#080d1c') };
@@ -17,12 +17,13 @@ export const AXIS = [[3.3, -3.35, 0.13], [3.0, -2.7, 0.23], [2.74, -1.9, 0.42], 
 /* Верх: спина, сплюснутая голова с гребнем, основания плавников */
 const TOP = [
   ...AXIS.slice(1).map((b, i) => bone([0, AXIS[i][0], AXIS[i][1]], [0, b[0], b[1]], AXIS[i][2], b[2], 0.3)),
-  slab([0, 2.6, 1.0], [0, 2.44, 2.85], 0.7, 0.25, 0.2, 1.3),
+  slab([0, 2.6, 1.0], [0, 2.46, 2.8], 0.7, 0.31, 0.2, 1.3),
   bone([0, 3.05, 1.5], [0, 2.7, 2.75], 0.13, 0.07, 0.16),
   egg([0, 3.24, 1.2], [0.16, 0.12, 0.26], 0.1),
   ...pair(s => [
-    egg([s * 0.95, 2.62, 1.12], [0.16, 0.11, 0.3], 0.1),
-    egg([s * 0.95, 2.05, 0.45], [0.42, 0.24, 0.46], 0.2),
+    egg([s * 0.93, 2.68, 1.16], [0.13, 0.08, 0.28], 0.12),
+    bone([s * 0.4, 2.0, 0.58], [s * 1.1, 2.12, 0.72], 0.42, 0.29, 0.3),
+    bone([s * 1.1, 2.12, 0.72], [s * 1.6, 2.33, 0.75], 0.29, 0.1, 0.1),
     /* бугорки вдоль губы и на темени */
     ...[1.5, 1.8, 2.1, 2.4, 2.66].map((z, i) => egg([s * (0.8 - i * 0.12), 2.62 - i * 0.03, z], [0.055, 0.045, 0.055], 0.05)),
     ...[1.75, 2.1, 2.45].map((z, i) => egg([s * (0.42 - i * 0.08), 3.03 - i * 0.12, z], [0.05, 0.04, 0.05], 0.05)),
@@ -52,7 +53,7 @@ const under = (p, n) => (p[2] > 0.7 ? step(-0.02, 0.05, lip(p)) * step(2.35, 1.7
 const pleat = ([x, y, z]) => (y < 2.1 && z > -0.9 && z < 2.95 ? Math.sin(Math.atan2(x, 2.5 - y) * 22) * step(2.1, 1.9, y) * step(-0.9, 0.0, z) * step(2.95, 2.4, z) : 0);
 
 export async function whaleBody(rest) {
-  const geo = await clay(FORMS, [-1.5, 1.0, -3.6, 1.5, 3.55, 3.3], STEP);
+  const geo = await clay(FORMS, [-1.85, 1.0, -3.6, 1.85, 3.55, 3.3], STEP);
   await rest();
   const pos = geo.attributes.position.array,
     nor = geo.attributes.normal.array,
@@ -61,7 +62,7 @@ export async function whaleBody(rest) {
     const k = (folds[i / 3] = pleat([pos[i], pos[i + 1], pos[i + 2]]));
     for (let q = 0; q < 3; q++) pos[i + q] += nor[i + q] * k * 0.03;
   }
-  const { gap, tone } = plate(geo, { size: () => 0.42, h: STEP, depth: 0.05, flat: 0.6, keep: shell, seed: 8 });
+  const { gap, tone } = await plate(geo, { size: () => 0.42, h: STEP, depth: 0.05, flat: 0.6, keep: shell, seed: 8 }, rest);
   await rest();
   const skin = await tint(
     geo,
@@ -74,14 +75,14 @@ export async function whaleBody(rest) {
       c = mix(c, SKY.belly, under(p, n) * 0.9);
       /* дно борозд темное, пятна старых шрамов светлые */
       c = mix(c, SKY.groove, step(0.1, -0.7, folds[i]) * under(p, n) * 0.85);
-      if (z > 0.75) c = mix(c, SKY.dark, (1 - step(0.02, 0.07, Math.abs(lip(p)))) * 0.95);
+      if (z > 0.95) c = mix(c, SKY.dark, (1 - step(0, 0.085, Math.abs(lip(p)))) * step(0.95, 1.3, z) * (0.85 - 0.5 * step(2.3, 2.9, z)));
       /* редкие светлые крапины на голове */
       return mix(c, SKY.belly, step(0.55, 0.75, spots(x * 3.1, y * 3.1, z * 2.3)) * 0.3);
     },
-    (p, n, i) => (shell(p) >= 0.5 ? (tone[i] > 0.86 ? [0.38, 0.75, 0.5, 1] : [0.6, 0.15, 0.9, 1]) : [0.46, 0, 0.16, 2]),
+    (p, n, i) => (shell(p) >= 0.5 ? (tone[i] > 0.86 ? [0.38, 0.75, 0.5, 1] : [0.6, 0.15, 0.9, 1]) : [0.46, 0, 0.08, 2]),
     fBody,
     rest,
     [0.1, 0.3, 0.7],
   );
-  return [skin, pair(s => gaze(fBody, [s * 0.5, 2.5, 1.22], [s, 0, 0.1], [s * 0.9, 0, 0.42], 0.1, glow('#7fdcff', 2.6), SKY.dark))];
+  return [skin, pair(s => orb(fBody, [s * 0.5, 2.52, 1.24], [s, 0, 0.1], [s * 0.94, 0.02, 0.34], 0.085, glow('#4fc4ff', 1.9), SKY.back))];
 }

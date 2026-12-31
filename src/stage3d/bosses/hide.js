@@ -36,8 +36,11 @@ const FRAGMENT = `
 
 const COLOR = `
   #include <color_fragment>
+  /* на краю треугольника сглаживание берет точку вне его, и значения вершин уходят ниже нуля */
+  diffuseColor.rgb=clamp(diffuseColor.rgb,0.,1.);
+  vec3 hot=clamp(vHeat,0.,6.);
   /* к краю пятна свечение гаснет быстрее, чем посередине */
-  vec3 hot=vHeat*min(1.,max(vHeat.r,max(vHeat.g,vHeat.b))*.42);
+  hot*=min(1.,max(hot.r,max(hot.g,hot.b))*.42);
   float lamp=clamp((hot.r+hot.g+hot.b)*1.5,0.,1.);
 `;
 
@@ -51,7 +54,7 @@ const RELIEF = `
     q+=.07*sin(q.zxy*1.9+1.7*sin(q.yzx*.9));
     vec4 m=texture2D(uPattern,q.zy)*w.x+texture2D(uPattern,q.xz)*w.y+texture2D(uPattern,q.xy)*w.z;
     float wide=texture2D(uPattern,q.xy*.21+q.zz*.13).g;
-    float k=vSkin.w,h=m.r*max(0.,1.-k)+m.g*max(0.,1.-abs(k-1.))+m.b*max(0.,k-1.),rough=vSkin.z;
+    float k=clamp(vSkin.w,0.,2.),h=m.r*max(0.,1.-k)+m.g*max(0.,1.-abs(k-1.))+m.b*max(0.,k-1.),rough=clamp(vSkin.z,0.,1.5);
     vec3 px=dFdx(-vViewPosition),py=dFdy(-vViewPosition),r1=cross(py,normal),r2=cross(normal,px);
     float det=dot(px,r1);
     vec3 slope=sign(det)*(dFdx(h)*r1+dFdy(h)*r2)*uDepth*rough;
@@ -59,12 +62,12 @@ const RELIEF = `
     float side=1.-abs(dot(normal,normalize(vViewPosition)));
     diffuseColor.rgb*=mix(1.,(.5+h)*(.55+.9*wide),min(1.,rough)*(1.-lamp));
     roughnessFactor=clamp(vSkin.x-(h-.4)*rough*.22,.06,1.);
-    metalnessFactor=max(vSkin.y,0.);
+    metalnessFactor=clamp(vSkin.y,0.,1.);
     float flow=texture2D(uPattern,vAt.xy*.16+vec2(vAt.z*.11,-uTime*.035)).g;
     hot*=mix(1.,.25+1.5*flow+.2*sin(uTime*1.3+vAt.y),uPulse);
-    float seam=max(-vSkin.y,0.);
+    float seam=clamp(-vSkin.y,0.,1.);
     hot+=uEmber*seam*smoothstep(.02+.16*seam,.0,m.a-.03)*(.3+1.6*flow);
-    hot+=uRim*side*side*side*(.45+.55*normal.y)*(1.-lamp);
+    hot+=uRim*side*side*side*max(0.,.45+.55*normal.y)*(1.-lamp);
   }
 `;
 

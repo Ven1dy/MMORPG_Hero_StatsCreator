@@ -3,7 +3,7 @@
  */
 import { T } from '../kit/three.js';
 import { mix, rgb, step } from '../beasts/pet-mesh.js';
-import { cast, move } from './clay.js';
+import { cast, ground, move } from './clay.js';
 import { sparks } from './fx.js';
 import { hydraBody, NECKS, nearNeck } from './hydra-body.js';
 import { hydraHead } from './hydra-head.js';
@@ -27,8 +27,6 @@ function motion(p, n) {
 /* Мох лежит на верхних гранях камней */
 const mossy = (q, n) => mix(mix(STONE, STONE.map(v => v * 0.35), 0.5 - n[1] * 0.5), MOSS, step(0.35, 0.8, n[1]) * 0.85);
 
-const still = () => [0, 0, 0, 0];
-
 function pool() {
   const at = (u, v) => {
     const a = v * Math.PI * 2,
@@ -45,18 +43,23 @@ function pool() {
     rubble(30, 2.6, 3.0, 24, mossy),
     rubble(16, 2.75, 3.3, 60, mossy),
   ].flat(Infinity);
-  stones.forEach(q => (q.sway = still));
   return [water, stones];
 }
 
 export async function hydra(rest) {
   const head = await hydraHead(rest),
     body = await hydraBody(rest),
-    heads = NECKS.map(({ p, turn, size }, n) => move(head, [p[4][0] + Math.sin(turn[1]) * 0.1, p[4][1] + 0.04, p[4][2] + 0.12], turn, size).map(q => ({ ...q, sway: () => wave(n, 1) })));
+    heads = [];
+  for (const [n, { p, turn, size }] of NECKS.entries()) {
+    await rest();
+    heads.push(move(head, [p[4][0] + Math.sin(turn[1]) * 0.1, p[4][1] + 0.04, p[4][2] + 0.12], turn, size).map(q => ({ ...q, sway: () => wave(n, 1) })));
+  }
   await rest();
   const g = new T.Group();
+  const look = { repeat: 1.6, depth: 0.016, rim: '#0d4a40', ember: '#7dff3a', heat: 2 };
   g.add(
-    cast([body, heads, pool()], { repeat: 1.6, depth: 0.016, rim: '#0d4a40', ember: '#7dff3a', heat: 2 }, motion),
+    await cast([body, heads], look, motion, rest),
+    ground(await cast(pool(), look, null, rest)),
     sparks(60, () => [(Math.random() - 0.5) * 5, 0.1, (Math.random() - 0.5) * 5], { c: '#9dff5a', rise: [0, 1.5, 0], size: 0.045, speed: 0.16 }),
   );
   return g;

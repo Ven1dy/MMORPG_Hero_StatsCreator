@@ -4,6 +4,7 @@
  */
 import { shapeFrom } from '../model/sculpt.js';
 import { offload } from '../model/offload.js';
+import { strandSteps } from '../beasts/pet-fur.js';
 import { T } from '../kit/three.js';
 import { hideMaterial, hideShadow } from './hide.js';
 
@@ -17,7 +18,8 @@ const open = (f, p, n, reach) => {
   return s / reach.length;
 };
 
-const PORTION = 5000;
+/* Через столько вершин проверяется, не пора ли сделать паузу: сами паузы отмеряет rest() из index.js */
+const PORTION = 400;
 
 /* Покрасить форму: color(p, n, i) и skin(p, n, i) - функции или готовые значения, i - номер вершины, f - функция лепки для теней в складках */
 export async function tint(geo, color, skin, f, rest, reach = [0.08, 0.22, 0.5]) {
@@ -73,10 +75,20 @@ export function warp(part, bend) {
   return { ...part, pos, nor };
 }
 
+/* Чешуя и шерсть поверх шкуры: strandSteps() из beasts/pet-fur.js с паузами */
+export async function cover(skin, look, rest) {
+  const work = strandSteps(skin, look);
+  for (;;) {
+    const { done, value } = work.next();
+    if (done) return value;
+    await rest();
+  }
+}
+
 const STILL = () => [0, 0, 0, 0];
 
 /* Склеить части в сетку. motion(p, n) - колебание вершины: [x, y, z, фаза]. part.sway важнее общего */
-export function cast(parts, look, motion = STILL) {
+export async function cast(parts, look, motion, rest) {
   const list = parts.flat(Infinity).filter(Boolean),
     count = list.reduce((s, p) => s + p.pos.length / 3, 0),
     make = n => new Float32Array(count * n),
@@ -93,8 +105,11 @@ export function cast(parts, look, motion = STILL) {
       for (let q = 0; q < 3; q++) lit ? (heat[a * 3 + i + q] = Math.max(0, p.col[i + q] - 1)) : (col[a * 3 + i + q] = p.col[i + q]);
     }
     skin.set(p.skin, a * 4);
-    const f = p.sway ?? motion;
-    for (let i = 0; i < p.pos.length; i += 3) sway.set(f([p.pos[i], p.pos[i + 1], p.pos[i + 2]], [p.nor[i], p.nor[i + 1], p.nor[i + 2]]), (a + i / 3) * 4);
+    const f = p.sway ?? motion ?? STILL;
+    for (let i = 0; i < p.pos.length; i += 3) {
+      if (i % (PORTION * 3) === 0) await rest();
+      sway.set(f([p.pos[i], p.pos[i + 1], p.pos[i + 2]], [p.nor[i], p.nor[i + 1], p.nor[i + 2]]), (a + i / 3) * 4);
+    }
     for (let i = 0; i < p.ix.length; i++) ix[b + i] = p.ix[i] + a;
     a += p.pos.length / 3;
     b += p.ix.length;
@@ -104,5 +119,12 @@ export function cast(parts, look, motion = STILL) {
   g.setIndex(new T.BufferAttribute(ix, 1));
   const mesh = new T.Mesh(g, hideMaterial(look));
   mesh.customDepthMaterial = hideShadow();
+  return mesh;
+}
+
+/* Земля вокруг ног: сцена просмотра подбирает кадр и помост по телу, без нее */
+export function ground(mesh) {
+  mesh.userData.fx = 1;
+  mesh.name = 'ground';
   return mesh;
 }

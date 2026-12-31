@@ -4,7 +4,7 @@
 import { smoothCurve } from '../kit/shapes.js';
 import { T } from '../kit/three.js';
 import { tube } from '../kit/tube.js';
-import { aim, facet, mix, paint, raw, rgb } from '../beasts/pet-mesh.js';
+import { aim, facet, mix, paint, raw, rgb, step } from '../beasts/pet-mesh.js';
 
 export const BONE_DARK = rgb('#1d1714');
 export const BONE_TIP = rgb('#a8937a');
@@ -51,6 +51,21 @@ export function gaze(f, at, dir, look, r, color, lid) {
         slit = Math.abs(x) / (0.17 * Math.sqrt(Math.max(0, 1 - y * y * 2.2)) + 0.001);
       return dot(n, d) < 0.35 ? lid : slit < 1 ? [0.004, 0.003, 0.003] : color.map(v => 1 + (v - 1) * (1.25 - Math.min(1, Math.hypot(x, y)) * 0.85));
     }, [0.15, 0, 0, 0]),
+  ];
+}
+
+/* Круглый глаз зверя: темный зрачок, светящаяся радужка, веко кольцом. at, dir, look, r - как у gaze */
+export function orb(f, at, dir, look, r, color, lid) {
+  const p = add(surface(f, at, unit(dir)), unit(dir), -r * 0.2),
+    d = unit(look),
+    near = n => n[0] * d[0] + n[1] * d[1] + n[2] * d[2],
+    ring = new T.TorusGeometry(1.02, 0.3, 10, 26),
+    /* полюс шара смотрит вперед: кольца вершин совпадают с краем зрачка и радужки */
+    ball = new T.SphereGeometry(1, 28, 24).rotateX(Math.PI / 2);
+  ring.scale(1.18, 0.92, 1);
+  return [
+    paint(aim(ring, p, d, r), (_, n) => mix(lid, [0.006, 0.01, 0.022], step(0.1, -0.7, n[1])), [0.45, 0, 0.1, 2]),
+    paint(aim(ball, p, d, r), (_, n) => (near(n) > 0.95 ? [0.002, 0.003, 0.006] : near(n) > 0.75 ? color : [0.006, 0.01, 0.022]), [0.08, 0, 0, 0]),
   ];
 }
 

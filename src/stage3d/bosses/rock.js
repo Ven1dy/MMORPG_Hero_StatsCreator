@@ -39,3 +39,6 @@ export function rubble(n, r0, r1, seed, color, { down = 0, ...o } = {}) {
     return boulder([Math.cos(a) * r, s * 0.3 - down, Math.sin(a) * r], [s * (0.8 + roll() * 0.7), s * (0.5 + roll() * 0.5), s], seed + i, color, { detail: 1, turn: roll() * 6, ...o });
   });
 }
+
+/* Камушек внутри плиты под ногами. Плита в габариты модели не входит, по камушку сцена просмотра находит ее низ */
+export const sole = down => ({ ...boulder([0, 0.05 - down, 0], [0.05, 0.05, 0.05], 1, [0, 0, 0], { detail: 0 }), sway: () => [0, 0, 0, 0] });

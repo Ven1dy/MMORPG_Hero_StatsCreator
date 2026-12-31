@@ -82,7 +82,7 @@ const fins = () => {
 };
 
 export async function hydraHead(rest) {
-  const geo = await clay(FORMS, [-0.34, -0.6, -0.36, 0.34, 0.26, 0.78], 0.026),
+  const geo = await clay(FORMS, [-0.34, -0.6, -0.36, 0.34, 0.26, 0.78], 0.031),
     skull = await tint(geo, face, [0.4, 0.04, 0.7, 0], fHead, rest, [0.04, 0.1]);
   return [skull, teeth(), tongue(), fins(), pair(s => gaze(fHead, [s * 0.1, 0.07, 0.16], [s * 0.93, 0.05, 0.24], [s * 0.8, 0, 0.6], 0.052, glow('#c8ff2e', 2.6), SEA.deep))];
 }

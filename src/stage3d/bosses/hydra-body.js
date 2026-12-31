@@ -3,9 +3,8 @@
  */
 import { blend, bone, chain } from '../model/sculpt-forms.js';
 import { egg, pair } from '../beasts/pet-forms.js';
-import { strands } from '../beasts/pet-fur.js';
 import { mix, spots, step } from '../beasts/pet-mesh.js';
-import { clay, tint } from './clay.js';
+import { clay, cover, tint } from './clay.js';
 import { bands, claw, surface, unit, walk } from './details.js';
 import { SEA } from './hydra-head.js';
 import { sail } from './webs.js';
@@ -37,21 +36,29 @@ const FORMS = [
 ].flat(Infinity);
 const fBody = blend(FORMS);
 
+/* Отрезки шей: начало, направление, квадрат длины */
+const PARTS = NECKS.map(({ p }) =>
+  p.slice(1).map((b, i) => {
+    const d = [0, 1, 2].map(k => b[k] - p[i][k]);
+    return { a: p[i], d, l: d[0] ** 2 + d[1] ** 2 + d[2] ** 2 };
+  }),
+);
+
 /* Ближайшая шея: [номер, место вдоль шеи от 0 до 1, направление к голове]. Далеко от шей - null */
-export function nearNeck(q) {
-  let best = null,
-    far = 0.75;
-  NECKS.forEach(({ p }, n) => {
-    for (let i = 0; i < p.length - 1; i++) {
-      const a = p[i],
-        d = [0, 1, 2].map(k => p[i + 1][k] - a[k]),
-        l = d[0] ** 2 + d[1] ** 2 + d[2] ** 2,
-        t = Math.max(0, Math.min(1, ((q[0] - a[0]) * d[0] + (q[1] - a[1]) * d[1] + (q[2] - a[2]) * d[2]) / l)),
-        e = Math.hypot(q[0] - a[0] - d[0] * t, q[1] - a[1] - d[1] * t, q[2] - a[2] - d[2] * t);
-      if (e < far) ((far = e), (best = [n, (i + t) / (p.length - 1), d]));
+export function nearNeck([x, y, z]) {
+  let neck = -1,
+    along = 0,
+    part = null,
+    far = 0.75 ** 2;
+  for (let n = 0; n < PARTS.length; n++)
+    for (let i = 0; i < PARTS[n].length; i++) {
+      const { a, d, l } = PARTS[n][i],
+        [u, v, w] = [x - a[0], y - a[1], z - a[2]],
+        t = Math.max(0, Math.min(1, (u * d[0] + v * d[1] + w * d[2]) / l)),
+        e = (u - d[0] * t) ** 2 + (v - d[1] * t) ** 2 + (w - d[2] * t) ** 2;
+      if (e < far) ((far = e), (neck = n), (along = (i + t) / PARTS[n].length), (part = d));
     }
-  });
-  return best;
+  return part && [neck, along, part];
 }
 
 /* Передняя сторона шей и груди светлая */
@@ -77,27 +84,32 @@ function crest(line, n, up, size) {
 
 export async function hydraBody(rest) {
   const skin = await tint(await clay(FORMS, [-3.0, -0.12, -2.4, 2.75, 4.35, 1.75], 0.05), coat, [0.5, 0.05, 0.8, 0], fBody, rest),
-    scales = strands(skin, {
-      len: (p, n) => (pale(p, n) > 0.75 || p[1] < 0.22 ? 0 : p[1] > 1.9 || Math.abs(p[0]) > 1.4 ? 0.115 : 0.17),
-      flow: p => {
-        const k = nearNeck(p);
-        return k ? k[2].map(v => -v * 1.6) : [p[0] * 0.3, -0.5, -0.8];
+    scales = await cover(
+      skin,
+      {
+        len: (p, n) => (pale(p, n) > 0.75 || p[1] < 0.22 ? 0 : p[1] > 1.9 || Math.abs(p[0]) > 1.4 ? 0.115 : 0.17),
+        flow: p => {
+          const k = nearNeck(p);
+          return k ? k[2].map(v => -v * 1.6) : [p[0] * 0.3, -0.5, -0.8];
+        },
+        gap: 0.94,
+        lift: 0.08,
+        wide: 0.52,
+        bulge: 0.06,
+        blunt: 1,
+        wild: 0.1,
+        root: 0.5,
+        tip: 1.45,
       },
-      gap: 0.74,
-      lift: 0.08,
-      wide: 0.44,
-      bulge: 0.06,
-      blunt: 1,
-      wild: 0.1,
-      root: 0.5,
-      tip: 1.45,
-    });
+      rest,
+    );
   await rest();
   const parts = [skin, scales];
   for (const { p, turn } of NECKS) {
     const line = p.map(q => q.slice(0, 3)),
       face = t => unit([Math.sin(turn[1]) * 0.8, -0.55 * t - 0.1, 1]);
     parts.push(bands(fBody, [line[0].map((v, i) => v + (line[1][i] - v) * 0.7), ...line.slice(1)], 14, face, () => 0.8, (_, t) => mix(SEA.pale, SEA.moss, 0.25 + 0.25 * Math.sin(t * 50) ** 2), [0.36, 0.04, 0.45, 1], 0.03));
+    await rest();
     parts.push(crest(line.slice(1), 9, t => [-Math.sin(turn[1]) * 0.5, 0.35 + t * 0.7, -1 + t * 0.3], t => 0.32 - 0.1 * t));
     await rest();
   }
