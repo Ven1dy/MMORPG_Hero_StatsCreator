@@ -7,6 +7,7 @@ import { prepareDepth } from '../model/shade-depth.js';
 import { pause } from './breather.js';
 import { compileAhead, uploadTextures } from './compile.js';
 import { renderOnce, wake } from './loop.js';
+import { SHADOW_KINDS, SHADOW_MATERIALS } from './silhouette.js';
 import { warm, warmPost, warmShadow } from './warm.js';
 
 /* Доспех героя: его шейдеры собираются, пока строится модель. Не вышло - их соберет сама модель */
@@ -24,6 +25,7 @@ export async function openStage(stage) {
     compileAhead(stage, stage.scene, stage.scene).then(() => uploadTextures(stage, stage.scene)),
     ...warmPost(stage),
     warmShadow(stage),
+    ...SHADOW_KINDS.map(Kind => warm(stage, SHADOW_MATERIALS, stage.post.target, true, true, Kind)),
   ]).catch(e => console.warn(e));
   while (!stage.figure && !stage.failed && !stage.dead) await pause(20);
   if (stage.dead || !stage.figure) return false;

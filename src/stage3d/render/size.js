@@ -33,6 +33,8 @@ export function resize(stage) {
     t.samples = samples;
     t.setSize(w, h);
   }
+  stage.post.mirror.setSize(Math.ceil(w / 2), Math.ceil(h / 2));
+  stage.post.copy.uniforms.p.value.set(2 / w, 2 / h);
   stage.post.blurs.forEach((p, i) =>
     p.forEach(r => r.setSize(Math.max(2, w >> (i + 2)), Math.max(2, h >> (i + 2)))),
   );
@@ -51,6 +53,8 @@ export function resize(stage) {
   );
   stage.scene.fog.near = stage.distance + 1.5;
   stage.scene.fog.far = stage.distance + 30;
+  /* Чем дальше ближняя граница, тем точнее глубина: у пола не мерцают близкие плоскости */
+  stage.camera.near = Math.max(0.5, stage.distance * 0.5);
   stage.camera.far = stage.distance + 60;
   stage.camera.updateProjectionMatrix();
   stage.uniforms.px.value = h / (2 * Math.tan((14 * Math.PI) / 180));

@@ -18,9 +18,10 @@ export function showLook(stage, n) {
   stage.look = z;
   const who = ch('cls');
   if (ch('color')) paintHall(stage, z);
-  if (ch('q')) applyQuality(stage, z);
+  if (ch('color') || ch('q') || ch('weapon')) applyQuality(stage, z);
   if (who || ch('armor')) buildModel(stage);
   syncParts(stage);
+  stage.fresh = true;
   if (!who && JSON.stringify(o) !== JSON.stringify(z)) startBurst(stage, 0.45);
   renderOnce(stage);
 }

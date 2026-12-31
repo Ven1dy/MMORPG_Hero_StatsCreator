@@ -7,6 +7,7 @@ import { T } from '../kit/three.js';
 import { applyBloom } from '../render/bloom.js';
 import { makePace } from '../render/pace.js';
 import { makePost, makeQuad } from '../render/post.js';
+import { flatResolve } from '../render/steps.js';
 
 /* Ступени четкости: [доля точек экрана, сглаживание краев]. Ступень выбирает pace.js */
 const DETAIL = [[1, 4], [1, 2], [0.8, 2], [0.62, 0]];
@@ -87,6 +88,7 @@ export function drawFrame(view, dt) {
   camera.lookAt(shift[0] * 0.15, 1.95, -1);
   renderer.shadowMap.needsUpdate = !dt || view.turn++ % 3 === 0;
   renderer.setRenderTarget(view.post.target);
+  flatResolve(renderer, view.post.target);
   renderer.clear();
   renderer.render(view.scene, camera);
   applyBloom(view);

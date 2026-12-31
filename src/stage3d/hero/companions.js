@@ -8,7 +8,7 @@ import { addGlow } from '../kit/glow.js';
 import { random, vec3 } from '../kit/math.js';
 import { addMotes } from '../kit/motes.js';
 import { T } from '../kit/three.js';
-import { skipShadow } from '../render/shadow.js';
+import { castShadows, skipShadow } from '../render/shadow.js';
 
 /* Место и поворот: питомец впереди у ног, скакун за плечом */
 const PLACES = {
@@ -34,7 +34,7 @@ export async function growCompanion(stage, x, role, rest) {
 function settle(stage, g, x, role) {
   const k = tier(x.q),
     { at, turn, glow } = PLACES[role];
-  skipShadow(g);
+  castShadows(g);
   g.position.set(...at);
   g.rotation.y = turn;
   if (x.q > 1) {

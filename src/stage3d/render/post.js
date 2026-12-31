@@ -37,16 +37,18 @@ export function makeQuad() {
   return { mesh, scene, camera: new T.OrthographicCamera(-1, 1, 1, -1, 0, 1) };
 }
 
-/* Холсты и материалы свечения. back - фон кадра, target - кадр целиком. shared.t - время для зерна */
+/* Холсты и материалы свечения. back - неподвижный зал, mirror - отражение под помостом, target - кадр целиком. shared.t - время для зерна */
 export function makePost(shared) {
   const target = makeTarget(4),
     back = makeTarget(4),
+    mirror = new T.WebGLRenderTarget(4, 4, { type: T.HalfFloatType }),
     blurs = [0, 1, 2].map(() => [makeTarget(), makeTarget()]);
   return {
     target,
     back,
+    mirror,
     blurs,
-    copy: screenMaterial(COPY_SHADER, { a: { value: back.texture } }),
+    copy: screenMaterial(COPY_SHADER, { a: { value: back.texture }, b: { value: mirror.texture }, p: { value: new T.Vector2() }, d: { value: 0.45 } }),
     extract: screenMaterial(EXTRACT_SHADER, { a: { value: null }, p: { value: new T.Vector2() } }),
     blur: screenMaterial(BLUR_SHADER, { a: { value: null }, p: { value: new T.Vector2() } }),
     final: screenMaterial(FINAL_SHADER, {

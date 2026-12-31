@@ -2,11 +2,20 @@
  * Шейдеры свечения и сборки кадра.
  */
 
-/* Копия картинки как есть */
+/* Фон кадра: зал a и под ним отражение b там, где зал полупрозрачный. Отражение размыто: камень шлифован не до блеска.
+   p - точка картинки b, d - яркость самых темных мест зала */
 export const COPY_SHADER = `
-  uniform sampler2D a;
+  uniform sampler2D a,b;
+  uniform vec2 p;
+  uniform float d;
   void main() {
-    gl_FragColor=texture2D(a,v);
+    vec4 x=texture2D(a,v);
+    float k=1.-clamp(x.a,0.,1.),l=max(x.r,max(x.g,x.b));
+    /* Тени зала глубже, светлые места прежние: герой отделяется от стены */
+    x.rgb*=mix(d,1.,smoothstep(0.,.3,l));
+    if(k>.01) x.rgb+=k*.25*(texture2D(b,v+p*vec2(.7,1.3)).rgb+texture2D(b,v+p*vec2(-1.3,.7)).rgb
+      +texture2D(b,v+p*vec2(-.7,-1.3)).rgb+texture2D(b,v+p*vec2(1.3,-.7)).rgb);
+    gl_FragColor=vec4(x.rgb,1.);
   }
 `;
 

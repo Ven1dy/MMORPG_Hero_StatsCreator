@@ -77,7 +77,8 @@ export function createStage(canvas, box) {
       stage.paused = !!p;
       wake(stage);
     },
-    /* для проверок */ _ready: () => !!stage.figure && stage.figureCls === stage.look.cls && !stage.building,
+    /* для проверок */ _stage: stage,
+    _ready: () => !!stage.figure && stage.figureCls === stage.look.cls && !stage.building,
     _step(n, dt) {
       for (let i = 0; i < n; i++) {
         stage.time += dt;

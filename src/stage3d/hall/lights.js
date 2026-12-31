@@ -19,7 +19,8 @@ export function addLights(stage) {
   fill.position.set(6, 2, 6);
   stage.rimLights.forEach((l, i) => {
     addLight(stage, l);
-    l.position.set(i ? -3.5 : 3.5, 3.3, 0.3);
+    /* сбоку и сзади: свет ложится каймой по краю героя */
+    l.position.set(i ? -2.9 : 2.9, 3.7, -1.7);
   });
   addLight(stage, stage.underLight);
   stage.underLight.position.set(0, 0.35, 1.6);

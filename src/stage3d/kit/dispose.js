@@ -13,6 +13,7 @@ export const dispose = o => {
     const m = x.material;
     if (m) for (const k of ['emissiveMap']) if (m[k]?.isCanvasTexture) m[k].dispose();
     m?.dispose?.();
+    x.customDepthMaterial?.dispose();
   });
 };
 
