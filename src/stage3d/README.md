@@ -202,5 +202,5 @@
 
 ## Нужна для
 
-[Первый экран героя](../character/features/hero-screen/README.md), [Показ боя](../duel/features/arena/README.md), [3D-предмет первого экрана](../planner/features/hero/scene3d/README.md), [Детали интерфейса планировщика](../planner/ui/README.md), [Эффекты 3D-боя](arena/fx/README.md)
+[Первый экран героя](../character/features/hero-screen/README.md), [Показ боя](../duel/features/arena/README.md), [3D-предмет первого экрана](../planner/features/hero/scene3d/README.md), [Детали интерфейса планировщика](../planner/ui/README.md), [Эффекты 3D-боя](arena/fx/README.md), [Места боя](arena/themes/README.md)
 <!-- index:end -->

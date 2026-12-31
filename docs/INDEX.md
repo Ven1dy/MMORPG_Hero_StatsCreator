@@ -55,6 +55,7 @@
 - [3D-сцена героя](../src/stage3d/README.md) `src/stage3d`: Зал, герой, оружие, крылья и спутники на Three.js.
   - [Живая арена](../src/stage3d/arena/README.md) `src/stage3d/arena`: 3D-сцена боя на вкладке «Арена»: зал, два героя в своих вещах, камера, свет и эффекты.
     - [Эффекты 3D-боя](../src/stage3d/arena/fx/README.md) `src/stage3d/arena/fx`: След клинка, снаряды, вспышки попаданий, щиты и состояния бойцов на живой арене.
+    - [Места боя](../src/stage3d/arena/themes/README.md) `src/stage3d/arena/themes`: Описания четырех арен и общий код, который строит по описанию стену, детали, украшения, частицы и пол.
   - [3D-модель героя](../src/stage3d/model/README.md) `src/stage3d/model`: Герой из кода: тело, доспехи трех классов, плащ, материалы и текстуры.
   - [Движение героя](../src/stage3d/motion/README.md) `src/stage3d/motion`: Скелет и позы трех классов для живого боя.
   - [3D-мастерские ремесел](../src/stage3d/workshop/README.md) `src/stage3d/workshop`: Кузница, бронная и стол ювелира.

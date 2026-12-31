@@ -8,8 +8,9 @@
 - Время полета снарядов: `shots.js`.
 - Сжатие дистанции, длительность рывка и прыжка: `TOUCH` и `TRAVEL` в `track.js`.
 - Оглушение, лед, падение и победа: `poses.js`. Границы кадра, наезд и тряска: `camera.js`.
+- Следы ударов на полу, сколько их и как долго видны: `marks.js`.
 - Запуск, замена вещей и переход на снимки при ошибке: `boot.js`.
-- После правки запусти `node --test tests/arena-poses.test.js`.
+- После правки запусти `node --test tests/arena-poses.test.js tests/arena-marks.test.js`.
 
 <!-- index:start -->
 
