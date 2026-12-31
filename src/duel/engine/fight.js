@@ -37,8 +37,11 @@ export function fight(P, O, seed = 1, o = {}) {
   };
 }
 
-/* Много боев подряд: доля побед, средняя длина, остаток здоровья */
-export function fightMany(P, O, n, o = {}, s0 = 1) {
+/* Много боев подряд: доля побед, средняя длина, остаток здоровья. Генератор: остановка после каждых STEP боев,
+   чтобы страница могла сделать паузу. На итог остановки не влияют */
+const STEP = 5;
+
+export function* fightSteps(P, O, n, o = {}, s0 = 1) {
   let w = [0, 0, 0],
     t = 0,
     hp = 0,
@@ -46,6 +49,7 @@ export function fightMany(P, O, n, o = {}, s0 = 1) {
   const d = [0, 0],
     rg = [0, 0];
   for (let i = 0; i < n; i++) {
+    if (i && i % STEP === 0) yield;
     const r = fight(P, O, s0 + i * 7919, o);
     w[r.win < 0 ? 2 : r.win]++;
     t += r.t;
@@ -67,4 +71,13 @@ export function fightMany(P, O, n, o = {}, s0 = 1) {
     dps: d.map(x => x / t),
     reg: rg.map(x => x / n),
   };
+}
+
+/* То же без остановок */
+export function fightMany(...args) {
+  const steps = fightSteps(...args);
+  for (;;) {
+    const { done, value } = steps.next();
+    if (done) return value;
+  }
 }

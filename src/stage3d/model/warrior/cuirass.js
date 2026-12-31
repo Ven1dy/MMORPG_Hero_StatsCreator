@@ -38,7 +38,8 @@ function muscles(a, y) {
   );
 }
 
-export function buildChest(bag, { q, rich }) {
+/* Строит по нескольку пластин за шаг */
+export function* buildChest(bag, { q, rich }) {
   const worn = q === 0 ? dent(4, 0.02) : () => 0,
     metal = rich ? 'trim' : 'plate';
   /* Кольчуга под латами */
@@ -48,7 +49,9 @@ export function buildChest(bag, { q, rich }) {
       limb(RIG.shoulder[side], RIG.elbow[side], { half: 180, range: () => [-0.1, 0.98], rad: k => lerp(LIMB.shoulder, LIMB.elbow, clamp(k, 0, 1)) + 0.008 }),
       { mat: 'mail', loop: 1, nu: 18, nv: 6, thick: 0.004 },
     );
+  yield;
   abdomen(bag, q, metal, worn);
+  yield;
   const chest = hull(-84, 84, s => NECK(Math.abs(s))[0], s => LOW - 0.045 * Math.max(0, 1 - Math.abs(s) * 1.8) + 0.08 * Math.abs(s) ** 1.5, () => 0.012);
   bag.plate(chest, {
     lift: (s, t) => muscles(Math.abs(s), lerp(NECK(Math.abs(s))[0], LOW, t)) + 0.014 * clamp(t * 9 - 8, 0, 1) + worn(s, t),
@@ -58,8 +61,10 @@ export function buildChest(bag, { q, rich }) {
     creaseS: [0],
     rim: { w: 0.015, h: 0.014, mat: metal },
   });
+  yield;
   if (rich) breast(bag, chest, q);
   else bag.rivets(chest, [-0.8, -0.55, -0.3, 0.3, 0.55, 0.8].map(s => [s, 0.93]), 0.012, 'trim');
+  yield;
   const back = hull(96, 264, s => NECK(Math.abs(s))[0] + 0.03 * (1 - s * s), s => LOW - 0.05 * Math.max(0, 1 - Math.abs(s) * 2) + 0.05 * Math.abs(s), () => 0.012);
   bag.plate(back, {
     lift: (s, t) => {
@@ -72,9 +77,11 @@ export function buildChest(bag, { q, rich }) {
     creaseS: [0],
     rim: { w: 0.014, h: 0.012, mat: metal },
   });
+  yield;
   if (rich) backOrnament(bag, back, { q, rich });
   straps(bag);
   gorget(bag, q, metal, worn);
+  yield;
   chestOrnament(bag, chest, { q, rich });
 }
 

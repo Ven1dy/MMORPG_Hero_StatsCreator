@@ -18,6 +18,16 @@
   visibility: hidden;
 }
 
+/* Скрытый планировщик не пересчитывает стили и места своих трех тысяч элементов,
+   поэтому вкладка открывается быстрее */
+@supports (content-visibility: hidden) {
+  .duelon main,
+  .duelon > footer {
+    visibility: visible;
+    content-visibility: hidden;
+  }
+}
+
 #duel h3 {
   font-family: Forum, "Palatino Linotype", serif;
   font-weight: 400;

@@ -31,18 +31,21 @@ const SLOTS = {
 const ready = new Map();
 const LIMIT = 60;
 
-function piece(slot, q, rich) {
+/* Долгие слоты (шлем, наплечники, кираса) - генераторы, их шаги отдаются наружу */
+function* piece(slot, q, rich) {
   const key = slot + q;
-  if (!ready.has(key)) {
-    const bag = new Bag(rich);
-    SLOTS[slot](bag, { q, rich });
-    if (ready.size >= LIMIT) ready.delete(ready.keys().next().value);
-    ready.set(key, bag.pack());
-  }
-  return ready.get(key);
+  if (ready.has(key)) return ready.get(key);
+  const bag = new Bag(rich),
+    steps = SLOTS[slot](bag, { q, rich });
+  if (steps?.next) yield* steps;
+  yield;
+  const made = yield* bag.pack();
+  if (ready.size >= LIMIT) ready.delete(ready.keys().next().value);
+  ready.set(key, made);
+  return made;
 }
 
-/* Строит по слоту за шаг, итог - группа доспеха */
+/* Строит по детали за шаг, итог - группа доспеха */
 export function* buildWarrior({ gear, u }) {
   const group = new T.Group();
   group.userData.tick = [];
@@ -53,7 +56,7 @@ export function* buildWarrior({ gear, u }) {
     if (!gear[slot]) continue;
     const { q, accent } = gear[slot],
       mats = armorSuit(q, u, accent),
-      { forms, extra } = piece(slot, q, mats.tier.rich);
+      { forms, extra } = yield* piece(slot, q, mats.tier.rich);
     for (const [mat, form] of forms) addMesh(form, mats[mat], slot === 'back' ? pack : group).name = `${slot}-${mat}`;
     for (const fn of extra) fn(group, mats, accent || mats.tier.gem);
     yield;

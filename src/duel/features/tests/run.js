@@ -2,11 +2,12 @@
  * Запуск тысячи боев. Считается пачками, чтобы страница не замирала.
  */
 import { overrideCount, withOriginals } from '../../../balance/overrides.js';
-import { fightMany } from '../../engine/fight.js';
+import { fightSteps } from '../../engine/fight.js';
 import { addLog } from './log.js';
 import { renderReport } from './view.js';
 import { buildFighter, chosenSpecials, levelQuality } from '../../rules/fighter.js';
 import { duel } from '../../state.js';
+import { afterFrame } from '../../../core/tabs.js';
 
 export const tests = {
   /* Номер текущего запуска: старый запуск видит чужой номер и останавливается */
@@ -19,6 +20,22 @@ export const tests = {
 /* Дать странице отрисоваться между пачками боев */
 export const nextTask = () => new Promise(r => setTimeout(r, 0));
 
+/* Сколько миллисекунд подряд идут бои. Дольше - заметная остановка: во время открытия арены страница рисует кадры */
+const SLICE = 12;
+
+/* Сыграть n боев с паузами. go(шаг) выполняет шаг расчета. null - пока считали, настройки поменялись */
+async function playMany(me, make, go = f => f()) {
+  const steps = go(make);
+  for (;;) {
+    for (const from = performance.now(); performance.now() - from < SLICE; ) {
+      const { done, value } = go(() => steps.next());
+      if (done) return value;
+    }
+    await afterFrame();
+    if (me !== tests.runId) return null;
+  }
+}
+
 /* Доля побед на исходных числах, чтобы не считать дважды */
 export const originalShares = {};
 
@@ -30,7 +47,8 @@ export async function fightThousand(me) {
     t = 0,
     hp = 0;
   for (let i = 0; i < 10; i++) {
-    const r = fightMany(a, b, 100, {}, 1000 + i * 911);
+    const r = await playMany(me, () => fightSteps(a, b, 100, {}, 1000 + i * 911));
+    if (!r) return null;
     w = w.map((x, j) => x + r.w[j]);
     t += r.t / 10;
     hp += r.hp / 10;
@@ -44,10 +62,13 @@ export async function fightThousand(me) {
 export async function originalShare(me) {
   let p = 0;
   for (let i = 0; i < 5; i++) {
-    p +=
-      withOriginals(
-        () => fightMany(buildFighter(duel.f[0]), buildFighter(duel.f[1]), 100, {}, 1000 + i * 911).p,
-      ) / 5;
+    const r = await playMany(
+      me,
+      () => fightSteps(buildFighter(duel.f[0]), buildFighter(duel.f[1]), 100, {}, 1000 + i * 911),
+      withOriginals,
+    );
+    if (!r) return null;
+    p += r.p / 5;
     await nextTask();
     if (me !== tests.runId) return null;
   }

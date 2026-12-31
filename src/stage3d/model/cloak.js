@@ -33,8 +33,9 @@ function clothPoint(u, v, { len, torn, drape }, lift, out) {
   return out.set(x + Math.sin(a) * r * 0.6, y, base - Math.cos(a) * r);
 }
 
-/* Кусок плаща от (u0, v0) до (u1, v1). Нормаль берется из самой формы, поэтому каймы лежат без щелей */
-function patch(o, [u0, v0, u1, v1], nu, nv, lift = 0) {
+/* Кусок плаща от (u0, v0) до (u1, v1). Нормаль берется из самой формы, поэтому каймы лежат без щелей.
+   Генератор: шаг - несколько рядов сетки */
+function* patch(o, [u0, v0, u1, v1], nu, nv, lift = 0) {
   const p = [],
     n = [],
     uv = [],
@@ -43,7 +44,8 @@ function patch(o, [u0, v0, u1, v1], nu, nv, lift = 0) {
     A = new T.Vector3(),
     B = new T.Vector3(),
     e = 0.012;
-  for (let j = 0; j <= nv; j++)
+  for (let j = 0; j <= nv; j++) {
+    if (j % 8 === 7) yield;
     for (let i = 0; i <= nu; i++) {
       const s = i / nu,
         t = j / nv,
@@ -62,6 +64,7 @@ function patch(o, [u0, v0, u1, v1], nu, nv, lift = 0) {
         ix.push(k, k + 1, k + nu + 1, k + 1, k + nu + 2, k + nu + 1);
       }
     }
+  }
   const g = new T.BufferGeometry();
   g.setAttribute('position', new T.Float32BufferAttribute(p, 3));
   g.setAttribute('normal', new T.Float32BufferAttribute(n, 3));
@@ -102,7 +105,7 @@ function collar(o) {
 
 /* gear.cloak: { q, accent }. До третьего качества плащ короткий и потрепанный, дальше с каймой и вышивкой.
    trim - цвет канта доспеха, без него цвет качества. Слота нет - пустая группа */
-export function buildCloak({ cls, gear, u, uniforms, drape, trim }) {
+export function* buildCloak({ cls, gear, u, uniforms, drape, trim }) {
   if (!gear.cloak) return new T.Group();
   const { q, accent } = gear.cloak,
     s = suit(q, u, accent),
@@ -114,19 +117,21 @@ export function buildCloak({ cls, gear, u, uniforms, drape, trim }) {
         o = { color: m.color.clone().multiplyScalar(0.62), roughness: 0.94, side };
       return wind(wearable(new T.MeshStandardMaterial(o), u, 'cloth', { repeat: 6.5, slope: 0.3 }));
     },
-    body = patch(o, [-1, 0, 1, 1], 96, 40);
+    body = yield* patch(o, [-1, 0, 1, 1], 96, 40);
   const front = cloth(T.FrontSide);
   addMesh(body, front, g);
   addMesh(collar(o), front, g);
   addMesh(body, cloth(T.BackSide), g);
   if (s.tier.rich < 1) return g;
   const edge = wind(s.etch.clone()),
-    strip = (r, nu, nv) => addMesh(patch(o, r, nu, nv, 0.007), edge, g);
+    strip = function* (r, nu, nv) {
+      addMesh(yield* patch(o, r, nu, nv, 0.007), edge, g);
+    };
   if (trim) edge.color.copy(trim);
   edge.roughness = 0.5;
-  strip([-1, 0.945, 1, 0.985], 96, 1);
-  if (s.tier.rich > 1) strip([-1, 0.915, 1, 0.926], 96, 1);
-  for (const k of [-1, 1]) strip([k, 0.02, k * 0.965, 0.985], 1, 40);
+  yield* strip([-1, 0.945, 1, 0.985], 96, 1);
+  if (s.tier.rich > 1) yield* strip([-1, 0.915, 1, 0.926], 96, 1);
+  for (const k of [-1, 1]) yield* strip([k, 0.02, k * 0.965, 0.985], 1, 40);
   if (s.tier.rich > 1) {
     const m = wearable(
       new T.MeshStandardMaterial({
@@ -139,7 +144,7 @@ export function buildCloak({ cls, gear, u, uniforms, drape, trim }) {
       u,
       'etch',
     );
-    addMesh(patch(o, [-0.36, 0.15, 0.36, 0.39], 24, 20, 0.009), wind(m), g);
+    addMesh(yield* patch(o, [-0.36, 0.15, 0.36, 0.39], 24, 20, 0.009), wind(m), g);
   }
   return g;
 }

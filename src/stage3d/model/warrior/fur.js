@@ -29,14 +29,15 @@ const rnd = i => {
   return v - Math.floor(v);
 };
 
-/* Пряди идут рядами: каждая прижата к валику и смотрит вниз по кривой, концы выступают за его край */
-export function furCollar(bag, { long = 1, n = 42, rows = 12 } = {}) {
+/* Пряди идут рядами: каждая прижата к валику и смотрит вниз по кривой, концы выступают за его край. Шаг - несколько рядов */
+export function* furCollar(bag, { long = 1, n = 42, rows = 12 } = {}) {
   const c = smoothCurve(LINE),
     o = vec3(0, 2.86, 0),
     thick = k => 0.066 * Math.min(1, 0.35 + k * 3);
-  bag.mirrored(() => {
+  yield* bag.mirroredSteps(function* () {
     bag.add('pelt', tube(c, k => thick(k) * 0.92, 16, 8));
-    for (let i = 0; i < n; i++)
+    for (let i = 0; i < n; i++) {
+      if (i % 6 === 5) yield;
       for (let j = 0; j < rows; j++) {
         const id = i * rows + j,
           k = Math.min(1, (i + rnd(id)) / n),
@@ -53,5 +54,6 @@ export function furCollar(bag, { long = 1, n = 42, rows = 12 } = {}) {
           P = [b, b.clone().addScaledVector(d, l * 0.35).addScaledVector(flow, l * 0.5), b.clone().addScaledVector(d, l * 0.3).addScaledVector(flow, l * 1.15)];
         bag.add('pelt', ribbon(P, [face, face, face], { w: v => 0.016 * (1 - v ** 1.7) + 0.0006, h: v => 0.006 * (1 - v), cut: TUFT }));
       }
+    }
   });
 }

@@ -11,7 +11,7 @@ const CELL = 0.018;
 const MATERIAL = new T.MeshBasicMaterial({ side: T.DoubleSide });
 
 /* Сколько вершин или граней обрабатывается между паузами */
-const PORTION = 6144;
+const PORTION = 3072;
 
 const STILL = new T.Matrix4(),
   M = new T.Matrix4(),
