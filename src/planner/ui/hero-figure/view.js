@@ -17,7 +17,7 @@ let current = '';
 /* Снимок модели на время загрузки и для браузера без WebGL 2 */
 const portrait = () => {
   const q = bestQuality();
-  return `<img class="still" src="img/hero/w${q < 3 ? 1 : q < 6 ? 2 : 3}.webp" alt="">`;
+  return `<img class="still" src="img/hero/w${q < 3 ? 1 : q < 6 ? 2 : 3}.webp" alt="" loading="lazy">`;
 };
 
 function makeHolder() {

@@ -1,7 +1,7 @@
 /**
  * Что снимать: вещь по имени рисунка, карточка крупно, портрет героя, мастерская, лист проб.
  */
-import { portrait } from './portraits.js';
+import { face, portrait } from './portraits.js';
 import { shoot } from './shoot.js';
 import { SUITS, suitPiece } from './suit.js';
 import { workshop } from './workshops.js';
@@ -56,6 +56,7 @@ window.card = async (kind, i) => {
 };
 
 window.portrait = portrait;
+window.face = face;
 window.workshop = workshop;
 window.KINDS = [...Object.keys(MODELS), ...SUITS, 'wings', ...[0, 1, 2, 3, 4].map(i => 'wings' + i), 'w-weapon', 'a-weapon', 'm-weapon'];
 

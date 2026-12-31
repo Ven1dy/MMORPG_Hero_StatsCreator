@@ -11,6 +11,7 @@
 | `node tools/art/render.mjs cards` | карточки именного оружия и крыльев `img/hero/weapon-*`, `wings-*` |
 | `node tools/art/render.mjs workshops` | мастерские трех ремесел на пяти званиях `img/workshop/0-0.webp` и другие |
 | `node tools/art/render.mjs portraits` | герои в полный рост `img/hero/w1.webp` и другие |
+| `node tools/art/render.mjs faces` | уменьшенные копии портретов для кнопок класса `img/hero/w3-face.webp`. Запускай после `portraits` |
 
 Посмотреть вид, не меняя файлы: `SHEET=лист.png node tools/art/render.mjs sword,axe 1,4,7`. Одна вещь со всех сторон: `SHEET=лист.png YAW=0,90,180,270 CELL=300 node tools/art/render.mjs sword 7`.
 

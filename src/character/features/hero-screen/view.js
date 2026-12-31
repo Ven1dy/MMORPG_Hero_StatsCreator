@@ -21,7 +21,7 @@ export function renderClassPicker() {
   $('ccls').innerHTML = Object.entries(CLASSES)
     .map(
       ([k, x]) =>
-        `<button class="ccl" data-c="cls:${k}" aria-pressed="${k === hero.cls}" style="--c:${x.c};--im:url(${assetUrl(`img/hero/${x.face}.webp`)})"><span><b>${x.n}</b>${icon(STATS[x.main].i)}${STATS[x.main].n}</span></button>`,
+        `<button class="ccl" data-c="cls:${k}" aria-pressed="${k === hero.cls}" style="--c:${x.c};--im:url(${assetUrl(`img/hero/${x.face}-face.webp`)})"><span><b>${x.n}</b>${icon(STATS[x.main].i)}${STATS[x.main].n}</span></button>`,
     )
     .join('');
   $('crace').innerHTML = RACES.map(

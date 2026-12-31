@@ -15,7 +15,7 @@ export const professionsTemplate = `<section id="prof" class="band">
       <div class="pf-tabs" id="pftabs">
       </div>
       <div class="pf-room" id="pfroom">
-        <img alt="" decoding="async">
+        <img alt="" decoding="async" loading="lazy">
         <canvas aria-hidden="true"></canvas>
         <div class="pf-room-cap" id="pfroomcap" aria-live="polite">
         </div>

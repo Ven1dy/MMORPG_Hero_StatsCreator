@@ -23,7 +23,7 @@
 | [motion.css](motion.css) | Отключение анимации по настройке системы | 10 |
 | [nav.css](nav.css) | Меню сверху | 61 |
 | [range.css](range.css) | Ползунок | 47 |
-| [reset.css](reset.css) | Основа страницы | 59 |
+| [reset.css](reset.css) | Основа страницы | 64 |
 | [scrollbar.css](scrollbar.css) | Полоса прокрутки | 32 |
 | [tokens.css](tokens.css) | Цвета и общие переменные | 18 |
 | [typography.css](typography.css) | Заголовки и подписи | 55 |
