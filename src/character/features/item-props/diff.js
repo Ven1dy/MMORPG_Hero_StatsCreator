@@ -12,6 +12,17 @@ const effectsOf = R => [
   ...R.items.filter(x => x.imm).map(x => `${x.n}: ${x.imm[1]}`),
 ];
 
+/* Особые свойства: в числах героя их тоже нет. Сменилось только число - это одна строка, а не потеря и находка */
+function specialChanges(A, B) {
+  const of = R => new Map(R.items.filter(x => x.sx).map(x => [`${x.s}:${x.sx.id}`, `${x.sx.n}: ${x.sx.d}`])),
+    a = of(A),
+    b = of(B);
+  return [
+    ...[...b].filter(([k, x]) => a.get(k) !== x).map(([k, x]) => [a.has(k) ? '~' : '+', x]),
+    ...[...a].filter(([k]) => !b.has(k)).map(([, x]) => ['-', x]),
+  ];
+}
+
 export function compareHeroes(A, B) {
   const a = effectsOf(A),
     b = effectsOf(B);
@@ -20,6 +31,7 @@ export function compareHeroes(A, B) {
     effects: [
       ...b.filter(x => !a.includes(x)).map(x => ['+', x]),
       ...a.filter(x => !b.includes(x)).map(x => ['-', x]),
+      ...specialChanges(A, B),
     ],
   };
 }
@@ -28,8 +40,10 @@ const row = ({ id, name, from, to, delta, unit }) => `<li data-tip="stat:${id}">
     <span>${name}</span><i>${formatNumber(from)} → ${formatNumber(to)}${unit}</i><b class="${delta > 0 ? 'ipup' : 'ipdown'}">${delta > 0 ? '+' : '-'}${formatNumber(Math.abs(delta))}${unit}</b>
   </li>`;
 
+const EFFECT_SIGNS = { '+': ['ipup', '+ Появится'], '-': ['ipdown', '- Пропадет'], '~': ['ipsame', 'Изменится'] };
+
 const effect = ([sign, text]) =>
-  `<li class="ipfx"><b class="${sign === '+' ? 'ipup' : 'ipdown'}">${sign === '+' ? '+ Появится' : '- Пропадет'}</b><span>${text}</span></li>`;
+  `<li class="ipfx"><b class="${EFFECT_SIGNS[sign][0]}">${EFFECT_SIGNS[sign][1]}</b><span>${text}</span></li>`;
 
 const body = ({ rows, effects }) =>
   rows.length || effects.length

@@ -3,6 +3,7 @@
  */
 import { capped } from '../../character/data/caps.js';
 import { enemyOf, logEvent } from './battle-log.js';
+import { ignoresControl } from './specials.js';
 
 /* Сколько секунд продержится контроль, который наложил f */
 export const controlTime = (f, s) => s * (1 + f.d.v.ctd / 100);
@@ -13,6 +14,7 @@ export const buffTime = (f, s) => s * (1 + f.d.v.bfd / 100);
 /* Оглушение или заморозка. После него 4 секунды защиты от нового контроля */
 export function stun(battle, e, s, n, ice) {
   if (e.imm > battle.time || e.noctl > battle.time) return;
+  if (ignoresControl(battle, e)) return;
   s = controlTime(enemyOf(battle, e), s) * (1 - capped('stn', e.d.v.stn) / 100);
   e.stun = Math.max(e.stun, battle.time + s);
   e.noctl = battle.time + s + 4;

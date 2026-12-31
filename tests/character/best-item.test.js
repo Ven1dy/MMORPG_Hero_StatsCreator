@@ -87,6 +87,15 @@ for (const [cls, lv, q, qs, target, goal] of CASES) {
   });
 }
 
+test('особые свойства игрока подбор не меняет', () => {
+  const before = buildFor('w', 50, 7);
+  before.by.sx = { off: 'riposte', belt: 'flask', ring1: 'fury', ring2: 'brink' };
+  const { better, build } = runNow(bestSetOf(before, 'boss', 'dps')),
+    { rows } = runNow(singlesOf(before, 'boss', 'dps', 5));
+  assert.ok(better && rows.length);
+  for (const x of [build, ...rows.map(r => r.build)]) assert.deepEqual(x.by.sx, before.by.sx);
+});
+
 test('одинаковый герой - одинаковый ответ', () => {
   const answer = () => runNow(bestSetOf(buildFor('w', 10, 3), 'mob', 'dps')).build;
   assert.deepEqual(answer(), answer());

@@ -15,6 +15,7 @@ import { maxDurability, repairCost } from './durability.js';
 import { splitPoints } from './points.js';
 import { armorOf, propsOf } from './props.js';
 import { isEndgame, qualityMultiplier, secondaryCount, secondaryValue } from './quality.js';
+import { itemSpecial } from './specials.js';
 import { hero } from '../state.js';
 import { capitalize } from '../../core/text.js';
 
@@ -98,6 +99,7 @@ export function buildItem(c, s, l, q, by = hero.by[c]) {
       o.kind = 'Сет: ' + v[0];
     }
   }
+  o.sx = itemSpecial(s, q, by);
   o.dm = maxDurability(l, q);
   o.dur = Math.max(0, o.dm - GAME.DEATH * (hero.dead || 0));
   o.fix = ((o.dm - o.dur) / 10) * repairCost(l, q, W);
@@ -108,7 +110,8 @@ export function buildItem(c, s, l, q, by = hero.by[c]) {
     Object.values(o.a).reduce((a, b) => a + b, 0) * 2 +
       o.base.reduce((a, b) => a + (['atk', 'pd', 'md', 'hpf', 'mpf'].includes(b[0]) ? b[2] : 0), 0) +
       o.sec.reduce((a, x) => a + (x[1] / SECONDARY[x[0]][1]) * 30, 0) +
-      (o.imm ? 60 : o.set !== undefined ? 35 : 0),
+      (o.imm ? 60 : o.set !== undefined ? 35 : 0) +
+      (o.sx ? 35 : 0),
   );
   return o;
 }

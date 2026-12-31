@@ -7,6 +7,7 @@ import { buffTime, stun } from '../control.js';
 import { takeDamage } from '../health.js';
 import { attackRate, isReady, move, payMana, startCooldown } from '../resources.js';
 import { SKILLS } from '../skills.js';
+import { useSkill } from '../specials.js';
 import { strike } from '../strike.js';
 
 export function actWarrior(battle, f) {
@@ -29,6 +30,7 @@ export function actWarrior(battle, f) {
   ) {
     const two = a.B.head && !f.dash2 && isReady(battle, f, 'dash');
     if (!f.dash2) startCooldown(battle, f, 'dash', k.dash[1] * (a.S(2, 5) ? 1 - EFFECTS.s2v / 100 : 1));
+    else useSkill(battle, f);
     f.dash2 = two ? 1 : 0;
     logEvent(battle, f, 'dash', D, { n: k.dash[0] });
     f.x = e.x - dir * 2;

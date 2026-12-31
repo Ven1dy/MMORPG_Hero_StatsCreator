@@ -15,7 +15,7 @@ import { formatNumber } from '../../../core/text.js';
 
 const plus = (id, v) => `+${formatNumber(v)}${unitOf(id)}`;
 
-const qualityName = q => `<span style="color:${QUALITY[q][1]}">${QUALITY[q][0]}</span>`;
+export const qualityName = q => `<span style="color:${QUALITY[q][1]}">${QUALITY[q][0]}</span>`;
 
 /* Почему стоящая на месте характеристика сейчас не работает */
 function stateText({ id, value, opens }, strong) {

@@ -9,13 +9,15 @@ import { SETS } from '../../../character/data/sets.js';
 import { $ } from '../../../core/dom.js';
 import { formatNumber, percent } from '../../../core/text.js';
 import { levelQuality } from '../../rules/fighter.js';
+import { fighterSpecials } from '../../rules/specials.js';
 import { duel, saveDuel } from '../../state.js';
 import { fighterColor } from '../../ui/look.js';
 
 /* Подпись бойца для журнала */
 export const fighterSummary = f => {
-  const [l, q] = levelQuality(f);
-  return `${CLASSES[f.c].n}, ${RACES[f.race][0].toLowerCase()}, ${f.kd === 'n' ? 'квестовые' : f.kd === 'b' ? 'с боссов' : SETS[f.c][+f.kd][0]}, ${l} ур. ${QUALITY[q][0]}`;
+  const [l, q] = levelQuality(f),
+    sx = fighterSpecials(f).filter(x => !x.off).length;
+  return `${CLASSES[f.c].n}, ${RACES[f.race][0].toLowerCase()}, ${f.kd === 'n' ? 'квестовые' : f.kd === 'b' ? 'с боссов' : SETS[f.c][+f.kd][0]}, ${l} ур. ${QUALITY[q][0]}${sx ? `, особых свойств: ${sx}` : ''}`;
 };
 
 export function renderLog() {

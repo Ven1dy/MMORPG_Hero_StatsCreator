@@ -26,9 +26,10 @@
 | [groups/sets.js](groups/sets.js) | Мастерская, вкладка «Сеты». | 43 |
 | [groups/skills.js](groups/skills.js) | Мастерская, вкладка «Умения». | 93 |
 | [groups/slots.js](groups/slots.js) | Мастерская, вкладка «Что на вещах». | 53 |
+| [groups/specials.js](groups/specials.js) | Мастерская, вкладка «Особые свойства»: числа на Mythic и Celestial и постоянные числа из текста. | 68 |
 | [groups/weapons.js](groups/weapons.js) | Мастерская, вкладка «Оружие»: скорость и числа фишек. Ключи вида w0v лежат в EFFECTS, src/character/data/game.js. | 66 |
 | [overrides.js](overrides.js) | Правки игрока: хранение, применение к данным игры, возврат к исходным. | 71 |
-| [register.js](register.js) | Сборка списка полей при запуске. | 30 |
+| [register.js](register.js) | Сборка списка полей при запуске. | 32 |
 | [share.js](share.js) | Правки текстом: скопировать и вставить обратно. | 27 |
 | [start.js](start.js) | Запуск баланса: поля, сохраненные правки, пересчет героя. | 42 |
 

@@ -15,7 +15,7 @@
   - [Раздел «Как растет вещь»](../src/character/features/growth/README.md) `src/character/features/growth`: Таблица одного слота по всем одиннадцати качествам.
   - [Первый экран героя](../src/character/features/hero-screen/README.md) `src/character/features/hero-screen`: Две колонки: слева 3D-герой, слоты вокруг него и панель `.hctl` под ним: уровень, качество всего шмота, готовые сборки.
   - [Карточка вещи героя](../src/character/features/item-card/README.md) `src/character/features/item-card`: Всплывает рядом со слотом при наведении или фокусе.
-  - [Раздел «Настройка вещи»](../src/character/features/item-props/README.md) `src/character/features/item-props`: Выбор слота, качества, вида вещи, типа брони и доп. характеристик.
+  - [Раздел «Настройка вещи»](../src/character/features/item-props/README.md) `src/character/features/item-props`: Выбор слота, качества, вида вещи, типа брони, доп. характеристик и особого свойства.
   - [Раздел «Что нужно решить»](../src/character/features/open-questions/README.md) `src/character/features/open-questions`: Вопросы по герою с пояснением и мнением.
   - [Раздел «Восстановление»](../src/character/features/regen/README.md) `src/character/features/regen`: График восстановления здоровья и маны раз в 10 секунд.
   - [Раздел «Все доп. характеристики»](../src/character/features/secondary-list/README.md) `src/character/features/secondary-list`: Потолок каждой характеристики и слоты, где она бывает.

@@ -4,6 +4,7 @@
 import { resizeArena } from './features/arena/canvas.js';
 import { bootLive } from './features/arena/live/boot.js';
 import { pauseFight } from './features/arena/playback.js';
+import { syncHeroSpecials } from './features/fighters/events.js';
 import { runTests } from './features/tests/run.js';
 
 /* Первый показ вкладки запускает тесты */
@@ -18,6 +19,7 @@ export function routeDuel() {
     return;
   }
   scrollTo(0, 0);
+  syncHeroSpecials();
   requestAnimationFrame(() => {
     resizeArena();
     bootLive();

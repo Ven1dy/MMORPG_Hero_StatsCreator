@@ -9,6 +9,7 @@ import { buffTime } from './control.js';
 import { heal, takeDamage } from './health.js';
 import { onHit } from './on-hit.js';
 import { SKILLS, STAFF_RESISTS, STAFF_SPELLS } from './skills.js';
+import { afterHit, countSkill, enemyMissed, strikePower, sureCrit } from './specials.js';
 
 /* один удар: попадание, парирование, блок, крит, защита. Погибший, например от отражения, больше не бьет */
 export function strike(battle, f, mul, n, x = {}) {
@@ -18,6 +19,7 @@ export function strike(battle, f, mul, n, x = {}) {
     A = a.v,
     D = d.v;
   if (f.hp <= 0 || e.hp <= 0) return;
+  countSkill(battle, f, n);
   const mag = a.c === 'm',
     /* ледяное заклинание: волна или стрела посоха льда */
     cold = x.ice || n === STAFF_SPELLS[1];
@@ -25,6 +27,7 @@ export function strike(battle, f, mul, n, x = {}) {
   f.st.hit++;
   if (!x.sure && battle.random() * 100 >= clamp(A.acc - capped('eva', D.eva), 20, 100)) {
     f.st.miss++;
+    enemyMissed(battle, e);
     logEvent(battle, f, 'miss', 0, { n });
     if (d.wp === 3 && d.c === 'a') e.shad = 1;
     if (d.c === 'a' && d.B.chest) e.inv = battle.time + buffTime(e, EFFECTS.bach);
@@ -48,6 +51,7 @@ export function strike(battle, f, mul, n, x = {}) {
     v *= EFFECTS.ta1v;
   }
   f.first = 0;
+  cr = sureCrit(f, cr);
   if (cr) {
     /* защита от силы крита режет только то, что крит добавляет сверх обычного удара */
     v *= (A.cd - (Math.max(0, A.cd - 100) * capped('cdres', D.cdres)) / 100) / 100;
@@ -73,8 +77,9 @@ export function strike(battle, f, mul, n, x = {}) {
     f.st.blk++;
   }
   v += (A.gd * GAME.PVP) / 100;
-  v *= 1 + A.pvp / 100;
+  v *= (1 + A.pvp / 100) * strikePower(battle, f, e, n);
   v = takeDamage(battle, e, v, f, n, { cr, bl, x: x.k });
+  afterHit(battle, f, e, cr, bl);
   if (A.hph) heal(battle, f, A.hph);
   if (A.ls) heal(battle, f, (v * A.ls) / 100);
   if (A.mst) f.mp = Math.min(a.mpM, f.mp + (v * A.mst) / 100);

@@ -50,7 +50,7 @@ export const secondaryBase = (c, id) =>
 
 export function calcHero(c, race, l, qf, by = hero.by[c]) {
   const lv = levelStats(c, race, l),
-    R = { c, l, lv, gear: { str: 0, agi: 0, int: 0, vit: 0, spi: 0 }, src: {}, items: [], pow: 0, bon: [] },
+    R = { c, l, lv, gear: { str: 0, agi: 0, int: 0, vit: 0, spi: 0 }, src: {}, items: [], pow: 0, bon: [], sx: {} },
     /* откуда набралась характеристика: [источник, число, слот вещи, порог сета] */
     add = (id, v, from, slot, n) => {
       (R.src[id] ??= []).push([from, v, slot, n]);
@@ -60,6 +60,7 @@ export function calcHero(c, race, l, qf, by = hero.by[c]) {
     R.items.push(it);
     if (!it.dur && by === hero.by[c] && c === hero.cls && l === hero.lv) continue;
     R.pow += it.pow;
+    if (it.sx) R.sx[it.sx.id] = it.sx.v;
     for (const k in it.a) {
       R.gear[k] += it.a[k];
       add(k, it.a[k], it.sn, s);

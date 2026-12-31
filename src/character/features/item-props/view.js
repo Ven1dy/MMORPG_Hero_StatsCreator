@@ -1,5 +1,5 @@
 /**
- * Раздел «Настройка вещи»: слоты, качество, вид, тип брони и места характеристик.
+ * Раздел «Настройка вещи»: слоты, качество, вид, тип брони, места характеристик и особое свойство.
  */
 import { changedSlots } from './actions.js';
 import { armorHtml } from './armor.js';
@@ -7,6 +7,7 @@ import { compareHeroes, renderDiff } from './diff.js';
 import { panel } from './panel-state.js';
 import { placesHtml } from './places.js';
 import { wholeHero } from './preview.js';
+import { specialsHtml } from './specials.js';
 import { variantChips } from '../item-card/variants.js';
 import { QUALITY } from '../../data/quality.js';
 import { SLOT_BY_ID } from '../../data/slots.js';
@@ -40,7 +41,7 @@ function resetHtml(it) {
   return `<div class="ipreset">
       <button class="btn" data-c="propreset:${it.s}" data-say="Стандартная вещь"${changed.includes(it.s) ? '' : ' disabled'}>Сбросить эту вещь</button>
       <button class="btn" data-c="propresetall" data-say="Сброс всех вещей"${n ? '' : ' disabled'}>${panel.confirm && n ? `Точно сбросить ${items}?` : `Сбросить все вещи${n ? ': ' + n : ''}`}</button>
-      <p>Сброс возвращает стандартные характеристики и тип брони. Качество и вид вещи остаются.</p>
+      <p>Сброс возвращает стандартные характеристики и тип брони, убирает особое свойство. Качество и вид вещи остаются.</p>
     </div>`;
 }
 
@@ -71,6 +72,7 @@ export function renderItemProps() {
     ${variantChips(it)}
     ${armorHtml(it)}
     ${placesHtml(it)}
+    ${specialsHtml(it)}
     ${resetHtml(it)}`;
   renderDiff();
 }

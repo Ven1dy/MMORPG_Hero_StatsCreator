@@ -4,6 +4,7 @@
 import { EFFECTS } from '../../character/data/game.js';
 import { logEvent } from './battle-log.js';
 import { buffTime } from './control.js';
+import { checkLowHealth, damageTaken, healTaken } from './specials-health.js';
 
 /* Во сколько раз щит на бойце крепче обычного */
 export const shieldPower = f => 1 + f.d.v.shp / 100;
@@ -14,6 +15,7 @@ export function heal(battle, f, v, n) {
   if (f.hp <= 0) return;
   v *= 1 + f.d.v.heal / 100;
   if (n !== 'reg') v *= 1 + f.d.v.hout / 100;
+  v *= healTaken(battle, f);
   const b = f.hp;
   f.hp = Math.min(f.d.hpM, f.hp + v);
   if (n === 'reg') f.st.reg += f.hp - b;
@@ -24,6 +26,7 @@ export function heal(battle, f, v, n) {
 /* Снять здоровье. Урон уже посчитан: здесь щит, мана вместо здоровья и спасение от смерти */
 export function takeDamage(battle, e, v, f, n, x = {}) {
   if (e.imm > battle.time) return 0;
+  v *= damageTaken(battle, e, n);
   if (e.sh > 0) {
     const a = Math.min(e.sh, v);
     e.sh -= a;
@@ -46,5 +49,6 @@ export function takeDamage(battle, e, v, f, n, x = {}) {
     f.st.dmg[n] = (f.st.dmg[n] || 0) + v;
     logEvent(battle, f, 'dmg', v, { n, ...x });
   }
+  checkLowHealth(battle, e);
   return v;
 }

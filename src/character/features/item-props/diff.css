@@ -75,6 +75,10 @@
   color: #ff9a8d;
 }
 
+.ipsame {
+  color: #ffe3a6;
+}
+
 /* Узкий экран: панель держится у нижнего края, пока раздел на экране */
 @media (max-width: 1000px) {
   .gp.ipdiff {

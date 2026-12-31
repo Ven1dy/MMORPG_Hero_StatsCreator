@@ -13,6 +13,7 @@ import { CLASS_POOLS } from '../../data/slot-pools.js';
 import { SET_SLOTS, SLOT_BY_ID } from '../../data/slots.js';
 import { WEAPONS } from '../../data/weapons.js';
 import { countSame } from '../../rules/props.js';
+import { specialsFor, whyNotSpecial } from '../../rules/specials.js';
 import { slotsFor } from '../../state.js';
 
 export const NAME_LENGTH = 40;
@@ -42,6 +43,16 @@ function cleanProps(raw, slots) {
     if (row.some(Boolean)) p[s] = row;
   }
   return p;
+}
+
+/* Особые свойства: только подходящие слоту. Повтор на второй серьге или втором кольце убирается */
+function cleanSpecials(raw, slots) {
+  const sx = {};
+  for (const s of slots) {
+    const id = isObject(raw) && Object.hasOwn(raw, s) ? raw[s] : null;
+    if (specialsFor(s).some(x => x.id === id) && !whyNotSpecial(s, id, { sx })) sx[s] = id;
+  }
+  return sx;
 }
 
 /* Одна характеристика не больше чем на GAME.SAME вещах: лишние заменяются стандартными.
@@ -90,6 +101,13 @@ export function cleanBuild(raw) {
     lv: whole(raw.lv, 1, MAX_LEVEL, 1),
     q,
     qs,
-    by: { k, wp: whole(raw.by.wp, -1, WEAPONS[c].length - 1, -1), co, p: cleanProps(raw.by.p, slots), ar },
+    by: {
+      k,
+      wp: whole(raw.by.wp, -1, WEAPONS[c].length - 1, -1),
+      co,
+      p: cleanProps(raw.by.p, slots),
+      ar,
+      sx: cleanSpecials(raw.by.sx, slots),
+    },
   };
 }

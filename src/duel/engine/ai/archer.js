@@ -6,8 +6,9 @@ import { clamp } from '../../../core/math.js';
 import { distance, enemyOf, logEvent } from '../battle-log.js';
 import { controlTime, slow } from '../control.js';
 import { dotDamage } from '../on-hit.js';
-import { attackRange, attackRate, isReady, move, payMana, startCooldown } from '../resources.js';
+import { attackRange, attackRate, castTime, isReady, move, payMana, startCooldown } from '../resources.js';
 import { SKILLS } from '../skills.js';
+import { ignoresControl } from '../specials.js';
 import { strike } from '../strike.js';
 
 export function actArcher(battle, f) {
@@ -22,7 +23,8 @@ export function actArcher(battle, f) {
     if (to < -12 || to > 32) to = f.x + dir * (k.back[2] + 3);
     f.x = clamp(to, -12, 32);
     slow(battle, e, k.back[3], k.back[4]);
-    if (a.B.legs) e.stun = Math.max(e.stun, battle.time + controlTime(f, EFFECTS.bale));
+    if (a.B.legs && !ignoresControl(battle, e))
+      e.stun = Math.max(e.stun, battle.time + controlTime(f, EFFECTS.bale));
     logEvent(battle, f, 'jump', 0, { n: k.back[0] });
     f.atkT = Math.max(f.atkT, battle.time + 0.35);
     return;
@@ -34,15 +36,17 @@ export function actArcher(battle, f) {
   if (a.S(2, 5) && D < 20) move(battle, f, f.x - dir * 2 > -12 && f.x - dir * 2 < 32 ? -dir : 0, 0.5);
   if (a.S(0, 6) && battle.time >= f.treeT) {
     f.treeT = battle.time + EFFECTS.ta0e;
-    e.root = battle.time + controlTime(f, EFFECTS.ta0t);
-    e.pois.push({ t: battle.time + 4, d: dotDamage(a, a.atk * 0.1) });
-    logEvent(battle, f, 'ctl', 2, { n: 'Живая чаща' });
+    const held = !ignoresControl(battle, e);
+    if (held) e.root = battle.time + controlTime(f, EFFECTS.ta0t);
+    e.pois.push({ t: battle.time + 4, d: dotDamage(a, a.atk * 0.1), raw: 1 });
+    if (held) logEvent(battle, f, 'ctl', 2, { n: 'Живая чаща' });
   }
   if (isReady(battle, f, 'aim') && battle.time >= f.atkT - 0.1 && payMana(battle, f, k.aim[3])) {
     startCooldown(battle, f, 'aim', k.aim[1]);
-    f.atkT = battle.time + (k.aim[4] * 100) / a.v.as + 0.25;
+    const ct = castTime(battle, f, k.aim[4], a.v.as);
+    f.atkT = battle.time + ct + 0.25;
     f.cast = {
-      t: battle.time + (k.aim[4] * 100) / a.v.as,
+      t: battle.time + ct,
       n: k.aim[0],
       f: () => {
         if (a.B.bracers)

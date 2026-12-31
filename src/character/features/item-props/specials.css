@@ -1,0 +1,73 @@
+/* Настройка вещи: выбор особого свойства */
+
+.ipsxnote {
+  margin: 0 0 8px;
+  font-size: 15px;
+  color: var(--mute);
+}
+
+.ipsxnote b {
+  color: #ffe3a6;
+}
+
+.ipsxs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 7px;
+}
+
+.ipsx {
+  display: grid;
+  gap: 3px;
+  align-content: start;
+  min-height: 64px;
+  padding: 9px 12px;
+  text-align: left;
+  font-size: 15px;
+  line-height: 1.25;
+  border: 1px solid #6d8b91;
+  border-radius: 5px;
+  background: linear-gradient(180deg, #1f434c, #0f262c);
+}
+
+.ipsx b {
+  font-size: 17px;
+  color: #f1cf8d;
+}
+
+/* последнее слово или число не остается одно на строке */
+.ipsx span {
+  text-wrap: pretty;
+}
+
+.ipsx small {
+  font-size: 14px;
+  color: #ffc48a;
+}
+
+.ipsx:hover:not(:disabled) {
+  filter: brightness(1.2);
+}
+
+.ipsx:disabled {
+  cursor: not-allowed;
+  border-style: dashed;
+  background: none;
+  color: var(--mute);
+}
+
+.ipsx:disabled b {
+  color: var(--mute);
+}
+
+.ipsx[aria-pressed=true] {
+  border-color: #ffe9b8;
+  background: #4a3a1d;
+  box-shadow: 0 0 0 1px #ffe9b8;
+}
+
+@media (max-width: 760px) {
+  .ipsxs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

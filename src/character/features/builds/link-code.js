@@ -1,13 +1,13 @@
 /**
  * Сборка короткой строкой для ссылки и обратно. Запись описана в README раздела.
- * Порядок в SLOT_CODES и STAT_CODES - часть формата: новое добавляй в конец, старое не переставляй и не удаляй.
+ * Порядок в SLOT_CODES, STAT_CODES и SPECIAL_CODES - часть формата: новое добавляй в конец, старое не переставляй и не удаляй.
  */
 import { checksum, fromBase64, toBase64 } from './link-text.js';
 import { cleanBuild, cleanName, limitSame } from './clean.js';
 
 export const LINK_VERSION = '1';
 
-/* Самая длинная настоящая запись около 350 знаков, остальное не разбирается */
+/* Самая длинная настоящая запись около 400 знаков, остальное не разбирается */
 export const MAX_CODE = 600;
 
 /* Место в списке записывается одним знаком */
@@ -24,6 +24,10 @@ export const STAT_CODES = words(
   'acc cr cd as cs pen mpen pve back cdr eva par blk res tgh ms mnt luck xp dmf hpf mpf el gd dbl exe ls mst hpk mpk ' +
     'cost ign thr heal rgn stn rfi ric rli rna rlt rdk pvp boss aoe dot rng blp cdres hp shp thrt hph mpr hout ctd bfd',
 );
+export const SPECIAL_CODES = words(
+  'riposte blockHeal lastStand flask opening followUp mist freeStep veil startShield camp doubleLoot ' +
+    'coldMath rot resonance echo keenEar critShield whisper firstBlood fury sureHit brink manaFlask',
+);
 const ARMOR_CODES = { p: 'plate', l: 'leather', c: 'cloth' };
 
 const digit = n => DIGITS[n] ?? '-';
@@ -34,7 +38,7 @@ const statSign = (row, i) => (i < row.length ? digit(STAT_CODES.indexOf(row[i]))
 
 /* Записать сборку после cleanBuild. Имя может быть пустым */
 export function encodeBuild(name, b) {
-  const { k, wp, co, p = {}, ar = {} } = b.by,
+  const { k, wp, co, p = {}, ar = {}, sx = {} } = b.by,
     list = (o, f) =>
       Object.keys(o)
         .filter(s => SLOT_CODES.includes(s))
@@ -47,6 +51,7 @@ export function encodeBuild(name, b) {
       part('q', list(b.qs, digit)),
       part('a', list(ar, t => Object.keys(ARMOR_CODES).find(x => ARMOR_CODES[x] === t))),
       part('p', list(p, row => [0, 1, 2, 3].map(i => statSign(row, i)).join(''))),
+      part('s', list(sx, id => digit(SPECIAL_CODES.indexOf(id)))),
       part('n', toBase64(cleanName(name))),
     ].join('');
   return `${body}.${checksum(body)}`;
@@ -83,6 +88,7 @@ function readV1(body) {
         co: Object.fromEntries(PET_SLOTS.map((s, i) => [s, number(pets[i])])),
         p: readList(part('p'), 4, x => [...x.replace(/_+$/, '')].map(v => STAT_CODES[number(v)] ?? null)),
         ar: readList(part('a'), 1, x => ARMOR_CODES[x]),
+        sx: readList(part('s'), 1, x => SPECIAL_CODES[number(x)]),
       },
     },
   };

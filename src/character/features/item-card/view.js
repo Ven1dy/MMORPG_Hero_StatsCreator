@@ -4,9 +4,12 @@
 import { ARMOR_TYPES } from '../../data/armor-types.js';
 import { SET_SLOTS } from '../../data/slots.js';
 import { QUALITY } from '../../data/quality.js';
+import { SPECIAL_QUALITY } from '../../data/specials.js';
 import { numbersHtml } from './numbers.js';
 import { clickHint, durabilityHtml, repairButtons, setProgress } from './progress.js';
 import { variantChips } from './variants.js';
+import { chosenSpecial } from '../../rules/specials.js';
+import { hero } from '../../state.js';
 import { totals } from '../../totals.js';
 import { itemImage } from '../../ui/item-image.js';
 import { qualityGem } from '../../ui/quality-gem.js';
@@ -16,6 +19,14 @@ const effectBlock = (label, name, text) => `<div class="ieff"><small>${label}</s
 /* Имморталка или фишка оружия, особенность спутника */
 const effectHtml = it =>
   `${it.imm ? effectBlock('Уникальный эффект', it.imm[0], it.imm[1]) : ''}${it.fx ? effectBlock('Особенность', '', it.fx[1]) : ''}`;
+
+/* Особое свойство. Выбрано, но качество ниже нужного - только строка о том, когда откроется */
+const specialHtml = it =>
+  it.sx
+    ? effectBlock('Особое свойство', it.sx.n, it.sx.d)
+    : chosenSpecial(it.s, hero.by[it.c])
+      ? `<p class="lock">Особое свойство откроется с ${QUALITY[SPECIAL_QUALITY][0]}.</p>`
+      : '';
 
 const lockedNote = (it, pinned) =>
   (it.s === 'weapon' || SET_SLOTS.includes(it.s)) && !it.eg
@@ -48,6 +59,7 @@ export function itemCardHtml(slot, pinned) {
     ${pinned ? pinnedControls(it).join('') : ''}
     ${numbersHtml(it, pinned)}
     ${effectHtml(it)}
+    ${specialHtml(it)}
     ${setProgress(it)}
     ${lockedNote(it, pinned)}
     ${durabilityHtml(it)}

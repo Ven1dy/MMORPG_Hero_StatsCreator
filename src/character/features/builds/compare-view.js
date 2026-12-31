@@ -24,6 +24,13 @@ const setNames = (c, R) =>
     })
     .join(', ') || 'нет';
 
+/* Свойства, которые работают: у вещей ниже Mythic их нет. По алфавиту, чтобы порядок колец и серег не считался отличием */
+const specialNames = R =>
+  R.items
+    .flatMap(x => (x.sx ? [x.sx.n] : []))
+    .sort((a, b) => a.localeCompare(b, 'ru'))
+    .join(', ') || 'нет';
+
 const wornRows = (A, B) =>
   [
     ['Класс', x => CLASSES[x.b.cls].n],
@@ -31,6 +38,7 @@ const wornRows = (A, B) =>
     ['Качество', x => QUALITY[x.b.q][0] + (Object.keys(x.b.qs).length ? ' и другие' : '')],
     ['Оружие', x => x.R.items.find(i => i.s === 'weapon').n],
     ['Наборы', x => setNames(x.b.cls, x.R)],
+    ['Особые свойства', x => specialNames(x.R)],
   ]
     .map(
       ([n, f]) =>

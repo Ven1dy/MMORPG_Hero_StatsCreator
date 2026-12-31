@@ -6,10 +6,11 @@ import { $ } from '../../../core/dom.js';
 import { dressLive } from '../arena/live/boot.js';
 import { loadSprites } from '../arena/photo-stage.js';
 import { clearArena } from '../arena/playback.js';
-import { renderFighters } from './view.js';
+import { renderFighters, shown } from './view.js';
 import { dropResult, runTests } from '../tests/run.js';
 import { cancelScheduledTests, scheduleTests } from '../tests/schedule.js';
 import { renderReport } from '../tests/view.js';
+import { specialsKey } from '../../rules/specials.js';
 import { duel, saveDuel } from '../../state.js';
 
 export function onFightersChanged() {
@@ -22,6 +23,11 @@ export function onFightersChanged() {
   renderReport();
   cancelScheduledTests();
   if (duel.live) scheduleTests(() => runTests(), 200);
+}
+
+/* Показ вкладки: на вкладке героя могли выбрать другие особые свойства */
+export function syncHeroSpecials() {
+  if (specialsKey() !== shown.specials) onFightersChanged();
 }
 
 export function bindFighters() {

@@ -10,7 +10,7 @@ import { totals } from '../../totals.js';
 import { $ } from '../../../core/dom.js';
 
 /* Действия, которые меняют вещь. Остальные кнопки раздела только открывают списки */
-const CHANGES = ['iq', 'wp', 'k', 'co', 'prop', 'armor', 'propreset', 'propresetall'];
+const CHANGES = ['iq', 'wp', 'k', 'co', 'prop', 'armor', 'sx', 'propreset', 'propresetall'];
 
 /* Герой с целыми вещами: поломка не должна попадать в сравнение */
 export const wholeHero = () => (hero.dead ? calcBuild(currentBuild()) : totals);

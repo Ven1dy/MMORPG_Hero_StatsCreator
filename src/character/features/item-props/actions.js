@@ -1,21 +1,23 @@
 /**
- * Действия раздела «Настройка вещи»: характеристики на местах, тип брони, возврат к стандартным.
+ * Действия раздела «Настройка вещи»: характеристики на местах, тип брони, особое свойство, возврат к стандартным.
  */
 import { panel } from './panel-state.js';
 import { setArmor, setProp, whyNot } from '../../rules/props.js';
+import { chosenSpecial, setSpecial, whyNotSpecial } from '../../rules/specials.js';
 import { hero, slotsFor } from '../../state.js';
 
 const own = () => hero.by[hero.cls];
 
-/* Слоты, где игрок поменял характеристики или тип брони */
+/* Слоты, где игрок поменял характеристики, тип брони или особое свойство */
 export const changedSlots = () => {
   const { p = {}, ar = {} } = own();
-  return slotsFor(hero.cls).filter(s => p[s] || ar[s]);
+  return slotsFor(hero.cls).filter(s => p[s] || ar[s] || chosenSpecial(s, own()));
 };
 
 export function resetSlot(slot) {
   delete own().p?.[slot];
   delete own().ar?.[slot];
+  setSpecial(slot, '', own());
 }
 
 export const resetAll = () => changedSlots().forEach(resetSlot);
@@ -31,7 +33,10 @@ export const itemPropsActions = {
   /* тип брони */ armor(slot, type) {
     setArmor(hero.cls, slot, type, own());
   },
-  /* стандартные характеристики и тип брони одной вещи */ propreset(slot) {
+  /* особое свойство, пустой id убирает его */ sx(slot, id) {
+    if (!whyNotSpecial(slot, id, own())) setSpecial(slot, id, own());
+  },
+  /* стандартные характеристики и тип брони, без особого свойства, у одной вещи */ propreset(slot) {
     resetSlot(slot);
   },
   /* то же у всех вещей, со второго нажатия */ propresetall() {

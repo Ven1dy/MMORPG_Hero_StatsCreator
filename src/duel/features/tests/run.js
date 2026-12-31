@@ -5,7 +5,7 @@ import { overrideCount, withOriginals } from '../../../balance/overrides.js';
 import { fightMany } from '../../engine/fight.js';
 import { addLog } from './log.js';
 import { renderReport } from './view.js';
-import { buildFighter, levelQuality } from '../../rules/fighter.js';
+import { buildFighter, chosenSpecials, levelQuality } from '../../rules/fighter.js';
 import { duel } from '../../state.js';
 
 export const tests = {
@@ -62,7 +62,7 @@ export async function runTests(log) {
   renderReport();
   await nextTask();
   if (me !== tests.runId) return;
-  const key = JSON.stringify([duel.f.map(f => [f, levelQuality(f)])]),
+  const key = JSON.stringify([duel.f.map(f => [f, levelQuality(f), chosenSpecials(f)])]),
     r = await fightThousand(me);
   if (!r) return;
   if (overrideCount() && originalShares[key] == null) {

@@ -81,6 +81,7 @@
 @import "./character/features/open-questions/style.css";
 @import "./character/features/item-props/style.css";
 @import "./character/features/item-props/places.css";
+@import "./character/features/item-props/specials.css";
 @import "./character/features/item-props/diff.css";
 @import "./character/features/gear-table/style.css";
 @import "./character/features/gear-table/rows.css";
@@ -99,6 +100,7 @@
 @import "./duel/features/arena/hud.css";
 @import "./duel/features/arena/style.css";
 @import "./duel/features/fighters/style.css";
+@import "./duel/features/fighters/specials.css";
 @import "./duel/features/tests/log.css";
 @import "./duel/features/tests/style.css";
 @import "./duel/features/balance-map/style.css";

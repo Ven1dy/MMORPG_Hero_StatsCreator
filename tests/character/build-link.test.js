@@ -14,6 +14,7 @@ import { buildToText, textToBuilds } from '../../src/character/features/builds/s
 import { SECONDARY } from '../../src/character/data/secondary.js';
 import { SLOTS } from '../../src/character/data/slots.js';
 import { calcBuild, currentBuild } from '../../src/character/rules/compare.js';
+import { specialsFor } from '../../src/character/rules/specials.js';
 import { hero } from '../../src/character/state.js';
 
 const now = () => cleanBuild(currentBuild());
@@ -71,7 +72,10 @@ test('самая длинная запись помещается в преде�
   for (const [i, s] of SLOT_CODES.entries()) {
     b.qs[s] = i % 10;
     b.by.p[s] = ['cr', 'cd', 'as', 'pen'];
+    b.by.ar[s] = 'cloth';
+    if (specialsFor(s).length) b.by.sx[s] = specialsFor(s)[+s.at(-1) || 0].id;
   }
+  assert.equal(Object.keys(b.by.sx).length, 9);
   const code = encodeBuild('щ'.repeat(20) + '龍'.repeat(20), b);
   assert.ok(code.length < MAX_CODE, `длина ${code.length}`);
   assert.equal(decodeBuild(code).error, undefined);

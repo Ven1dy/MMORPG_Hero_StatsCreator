@@ -5,7 +5,7 @@ import { EFFECTS } from '../../../character/data/game.js';
 import { clamp } from '../../../core/math.js';
 import { distance, enemyOf, logEvent } from '../battle-log.js';
 import { stun } from '../control.js';
-import { attackRange, attackRate, isReady, move, payMana, startCooldown } from '../resources.js';
+import { attackRange, attackRate, castTime, isReady, move, payMana, startCooldown } from '../resources.js';
 import { SKILLS, STAFF_SPELLS } from '../skills.js';
 import { strike } from '../strike.js';
 
@@ -42,7 +42,7 @@ export function actMage(battle, f) {
     const go = () => {
         strike(battle, f, k.big[2], k.big[0], { k: 'big' });
       },
-      ct = inst() ? 0 : (k.big[4] * 100) / a.v.cs;
+      ct = inst() ? 0 : castTime(battle, f, k.big[4], a.v.cs);
     f.cast = { t: battle.time + ct, n: k.big[0], f: go };
     f.atkT = battle.time + ct + 0.1;
     return;

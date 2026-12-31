@@ -6,6 +6,7 @@ import { EFFECTS } from '../../character/data/game.js';
 import { chooseAction } from './ai/index.js';
 import { enemyOf, logEvent } from './battle-log.js';
 import { heal, shieldPower, takeDamage } from './health.js';
+import { damageTaken, stepSpecials } from './specials-health.js';
 
 /* Шаг времени боя, секунд */
 export const STEP = 0.05;
@@ -16,7 +17,7 @@ export function stepFighter(battle, f) {
   if (f.hp <= 0) return;
   f.pois = f.pois.filter(z => z.t > battle.time);
   let d = 0;
-  for (const z of f.pois) d += z.d * STEP;
+  for (const z of f.pois) d += z.d * STEP * (z.raw ? damageTaken(battle, f) : 1);
   if (d) {
     f.pa = (f.pa || 0) + d * (1 - capped('rna', f.d.v.rna) / 100);
   }
@@ -41,7 +42,10 @@ export function stepFighter(battle, f) {
         over = f.mp + g - f.d.mpM;
       f.mp = Math.min(f.d.mpM, f.mp + g);
       if (over > 0 && f.d.c === 'm' && f.d.wp === 4)
-        f.sh = Math.min(((f.d.hpM * EFFECTS.m4v) / 100) * shieldPower(f), f.sh + over * shieldPower(f));
+        f.sh = Math.max(
+          f.sh,
+          Math.min(((f.d.hpM * EFFECTS.m4v) / 100) * shieldPower(f), f.sh + over * shieldPower(f)),
+        );
     }
   }
   if (f.d.c === 'w' && f.d.B.feet && f.run) {
@@ -56,6 +60,7 @@ export function stepFighter(battle, f) {
     f.sh = Math.max(f.sh, ((f.d.hpM * EFFECTS.w0v) / 100) * shieldPower(f));
     logEvent(battle, f, 'buff', 0, { n: 'Львиный рык' });
   }
+  stepSpecials(battle, f);
   if (f.stun > battle.time) {
     f.run = 0;
     return;

@@ -3,6 +3,8 @@
  */
 import { EFFECTS, GAME } from '../../character/data/game.js';
 import { halfDamageDefense } from '../../character/rules/calc.js';
+import { startShield } from './specials-health.js';
+import { newSpecials } from './specials.js';
 
 /* боец: данные из вкладки «Герой» и ручки баланса */
 export function makeFighter(R, by) {
@@ -21,6 +23,8 @@ export function makeFighter(R, by) {
     B,
     tr: R.tr >= 3,
     S,
+    /* особые свойства вещей { id: число }; sp выше - скорость оружия */
+    sx: R.sx ?? {},
     hpM: R.hp,
     mpM: R.mp,
     atk: R.atk,
@@ -38,7 +42,8 @@ export const newFighter = (d, i, random) => ({
   hp: d.hpM,
   mp: d.mpM,
   x: i ? GAME.GAP : 0,
-  sh: 0,
+  sh: startShield(d),
+  sx: newSpecials(),
   cd: {},
   atkT: 0.3 + random() * 0.3,
   cast: null,

@@ -10,6 +10,8 @@ import { snapshot } from '../helpers/snapshot.js';
 import { FIELDS, FIELD_BY_ID } from '../../src/balance/fields.js';
 import { STORAGE_KEY, balance, cleanOverrides, overrideCount, setField, setOverrides, withOriginals } from '../../src/balance/overrides.js';
 import { overridesToText, textToOverrides } from '../../src/balance/share.js';
+import { SPECIAL_BY_ID } from '../../src/character/data/specials.js';
+import { calcBuild, currentBuild } from '../../src/character/rules/compare.js';
 import { migrateDuelKnobs } from '../../src/balance/start.js';
 
 const numeric = FIELDS.filter(p => !p.o);
@@ -68,6 +70,35 @@ test('недопустимые правки отбрасываются или п
   assert.deepEqual(cleanOverrides({ [p.id]: p.def, нет: 5, wd: 'слово', 'pool.head.0': 'zzz' }), {});
   assert.deepEqual(cleanOverrides(null), {});
   assert.deepEqual(cleanOverrides({ same: 4.4 }), { same: 4 }, 'счетчики целые');
+});
+
+test('особые свойства: поле есть у каждого числа, пределы без отрицательных, счетчики целые', () => {
+  const ids = Object.values(SPECIAL_BY_ID).flatMap(x => ['m', 'c', ...Object.keys(x.x ?? {}).map(k => `x.${k}`)].map(k => `sx.${x.id}.${k}`));
+  assert.deepEqual(FIELDS.slice(-ids.length).map(p => p.id), ids, 'новые поля стоят последними');
+  for (const id of ids) {
+    const p = FIELD_BY_ID[id];
+    assert.ok(p.g === 'sx' && p.mn >= 0 && p.mx <= 1000, id);
+    assert.equal(!!p.int, p.st === 1, id);
+  }
+  for (const id of ['resonance.x.n', 'fury.x.n', 'sureHit.m', 'sureHit.c', 'mist.x.cd', 'freeStep.m']) assert.equal(FIELD_BY_ID[`sx.${id}`].mn, 1, id);
+  const n = FIELD_BY_ID['sx.fury.x.n'].def + 2;
+  assert.deepEqual(cleanOverrides({ 'sx.fury.x.n': n + 0.4, 'sx.opening.c': 500 }), { 'sx.fury.x.n': n, 'sx.opening.c': 95 });
+});
+
+test('правка особого свойства видна в числе и тексте вещи', () => {
+  const b = currentBuild();
+  b.by.sx = { off: 'lastStand' };
+  const look = () => {
+      const R = calcBuild(b);
+      return [R.sx.lastStand, R.items.find(x => x.s === 'off').sx.d];
+    },
+    was = look();
+  withOverrides({ 'sx.lastStand.m': 77, 'sx.lastStand.x.hp': 88 }, () => {
+    const [v, text] = look();
+    assert.equal(v, 77);
+    assert.ok(text.includes('77%') && text.includes('88%'), text);
+  });
+  assert.deepEqual(look(), was);
 });
 
 test('герой считается по правкам, withOriginals - по исходным числам', () => {
