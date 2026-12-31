@@ -9,14 +9,11 @@ const ZOOM = [0.35, 1.35],
   SPIN = 0.32,
   REST = 2.5;
 
-/* Поворот к началу. fresh - первая модель: следующие сохраняют поворот и масштаб, чтобы их было удобно сравнивать */
-export function startOrbit(view, { yaw = -0.45, pitch = 0.16, sway = 0 }, fresh) {
+/* Начальный поворот. keep - прежний поворот и масштаб остаются */
+export function startOrbit(view, { yaw = -0.45, pitch = 0.16, sway = 0 } = {}, keep) {
   const home = { yaw, pitch, sway };
-  if (!fresh && view.orbit && view.orbit.home.yaw === yaw && view.orbit.home.pitch === pitch) {
-    view.orbit.home = home;
-    return;
-  }
-  view.orbit = { home, yaw, pitch, zoom: 1, shift: [0, 0], speed: 0, rest: 0, phase: 0, held: false };
+  if (keep) view.orbit.home = home;
+  else view.orbit = { home, yaw, pitch, zoom: 1, shift: [0, 0], speed: 0, rest: 0, phase: 0, held: false };
 }
 
 export function moveOrbit(view, dt) {
@@ -55,7 +52,7 @@ const KEYS = {
   '+': v => zoomTo(v, 0.88),
   '=': v => zoomTo(v, 0.88),
   '-': v => zoomTo(v, 1.14),
-  Home: v => startOrbit(v, v.orbit.home, true),
+  Home: v => startOrbit(v, v.orbit.home),
 };
 
 /* wake() - нарисовать кадр. Возвращает функцию отписки */
@@ -126,7 +123,7 @@ export function bindOrbit(view, wake) {
     },
     { passive: false },
   );
-  on('dblclick', () => act(() => startOrbit(view, view.orbit.home, true)));
+  on('dblclick', () => act(() => startOrbit(view, view.orbit.home)));
   on('keydown', e => {
     if (e.target !== host || !KEYS[e.key] || e.ctrlKey || e.metaKey || e.altKey) return;
     e.preventDefault();

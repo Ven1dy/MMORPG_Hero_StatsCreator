@@ -73,7 +73,8 @@ export async function changeModel(view, source, stale) {
   view.spin.add(holder);
   view.model = holder;
   view.ticks = ticks;
-  startOrbit(view, source.view || {}, !old);
+  startOrbit(view, source.view, old && source.group && source.group === view.group);
+  view.group = source.group;
   /* прежняя модель удаляется после кадра с новой: общие шейдеры не собираются второй раз */
   drawFrame(view, 0);
   dispose(old);
