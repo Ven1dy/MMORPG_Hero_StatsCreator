@@ -46,3 +46,17 @@ export async function portrait(cls, i) {
   const { body } = await studio().snap(lookOf(cls, i), 0.22, { w: 720, h: 1080, tall: 4.55, y: 2.05 });
   return body.toDataURL('image/webp', 0.88);
 }
+
+/* Уменьшенная копия готового портрета name для кнопок выбора класса: там она шириной до 115 пикселей */
+export async function face(name) {
+  const im = new Image();
+  im.src = `/img/hero/${name}.webp?${Date.now()}`;
+  await im.decode();
+  const c = document.createElement('canvas');
+  c.width = 230;
+  c.height = Math.round((230 * im.naturalHeight) / im.naturalWidth);
+  const pen = c.getContext('2d');
+  pen.imageSmoothingQuality = 'high';
+  pen.drawImage(im, 0, 0, c.width, c.height);
+  return c.toDataURL('image/webp', 0.86);
+}
