@@ -55,7 +55,7 @@
 | [duel/boss-items-mage.test.js](duel/boss-items-mage.test.js) | Вещи с боссов мага и список особенностей, которые в бою один на один ничего не меняют. | 124 |
 | [duel/boss-items.test.js](duel/boss-items.test.js) | Вещи с боссов и тройки: каждая особенность срабатывает в бою и пропадает без вещи. | 154 |
 | [duel/control.test.js](duel/control.test.js) | Контроль: оглушение, заморозка, замедление, корни, 4 секунды защиты после контроля. | 132 |
-| [duel/engine-rules.test.js](duel/engine-rules.test.js) | Устройство движка: случай только от зерна, без экрана, повтор боя, журнал не влияет на исход. | 97 |
+| [duel/engine-rules.test.js](duel/engine-rules.test.js) | Устройство движка: случай только от зерна, без экрана, повтор боя, журнал не влияет на исход. | 112 |
 | [duel/equal-sides.test.js](duel/equal-sides.test.js) | Равенство сторон: место старта, первый ход и доля побед не зависят от того, кто первый в списке. | 45 |
 | [duel/fight-bounds.test.js](duel/fight-bounds.test.js) | Границы боя: здоровье, мана, щит, поле, предел 180 с и учет урона и лечения. | 67 |
 | [duel/fighter-specials.test.js](duel/fighter-specials.test.js) | Особые свойства бойца арены: выключены по умолчанию, берутся у героя своего класса, ниже Mythic их нет. | 85 |

@@ -17,12 +17,12 @@
 | --- | --- | ---: |
 | [backdrop/shader.js](backdrop/shader.js) | Шейдеры фона. | 140 |
 | [backdrop/view.js](backdrop/view.js) | Фон: небо, луна, горы, туман, замок. | 34 |
-| [create.js](create.js) | 3D-сцена первого экрана: запуск. | 87 |
+| [create.js](create.js) | 3D-сцена первого экрана: запуск. | 90 |
 | [dust/shader.js](dust/shader.js) | Шейдеры искр. | 40 |
 | [dust/view.js](dust/view.js) | Искры вокруг предмета. | 32 |
 | [environment.js](environment.js) | Окружение: что отражается в металле. | 34 |
 | [frame.js](frame.js) | Кадр: размер, движение, отрисовка. | 102 |
-| [input.js](input.js) | Мышь, перетаскивание, размер окна. | 33 |
+| [input.js](input.js) | Мышь, перетаскивание, размер окна. | 44 |
 | [items/amulet.js](items/amulet.js) | Амулет. | 127 |
 | [items/shield-shape.js](items/shield-shape.js) | Форма щита: контур и выпуклая поверхность. | 74 |
 | [items/shield.js](items/shield.js) | Щит. | 136 |

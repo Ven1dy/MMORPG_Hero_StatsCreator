@@ -14,9 +14,10 @@ const slit = deg => 3.352 + 0.052 * Math.min(1, Math.abs(deg) / 58) ** 1.2;
 /* Шлем меньше исходной формы: голова в пропорции к росту */
 const FIT = new T.Matrix4().makeTranslation(0, 3.3, 0.05).multiply(new T.Matrix4().makeScale(0.9, 0.93, 0.93)).multiply(new T.Matrix4().makeTranslation(0, -3.3, -0.05));
 
-export const buildHelm = (bag, o) => bag.within(FIT, () => helm(bag, o));
+/* Строит по нескольку пластин за шаг */
+export const buildHelm = (bag, o) => bag.withinSteps(FIT, () => helm(bag, o));
 
-function helm(bag, { q, rich }) {
+function* helm(bag, { q, rich }) {
   const worn = q === 0 ? dent(7, 0.012) : null;
   /* Темный слой под прорезью */
   bag.plate(
@@ -28,6 +29,7 @@ function helm(bag, { q, rich }) {
     helmSurf(-180, 180, () => 3.678, s => lerp(3.45, 3.27, clamp(Math.abs(s) * 4 - 1.4, 0, 1)), () => 0),
     { lift: worn, loop: 1, nu: 40, nv: 12, thick: 0.012 },
   );
+  yield;
   /* Назатыльник: слои с отгибом наружу */
   const lames = rich > 1 ? 3 : 2;
   for (let i = 0; i < lames; i++) {
@@ -41,8 +43,11 @@ function helm(bag, { q, rich }) {
       );
     bag.plate(at, { lift: worn, nu: 18, nv: 5, rim: rich && { on: 'rbl', w: 0.009, h: 0.007 } });
   }
+  yield;
   rich > 1 ? cheeks(bag, q, worn) : visor(bag, q, rich, worn);
+  yield;
   browPlate(bag, q, rich, worn);
+  yield;
   /* Глаза */
   for (const x of [-1, 1]) {
     const at = helmSurf(
@@ -64,6 +69,7 @@ function helm(bag, { q, rich }) {
     bag.plate(at, { nu: 8, nv: 6, thick: 0.02, rim: { w: 0.01, h: 0.008 } });
     bag.rivets(at, [[0, 0.5]], 0.022, 'trim');
   });
+  yield;
   helmCrest(bag, { q, rich });
 }
 

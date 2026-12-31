@@ -31,14 +31,16 @@ export function dome(k) {
 /* Отгиб краев наружу */
 const flare = (s, t) => 0.02 * Math.max(0, 1 - t * 8) + 0.024 * Math.max(0, t * 7 - 6) + 0.014 * Math.max(0, Math.abs(s) * 7 - 6);
 
-export function buildShoulders(bag, { q, rich }) {
-  const one = (seed, k) => {
+/* Строит по нескольку пластин за шаг */
+export function* buildShoulders(bag, { q, rich }) {
+  const one = function* (seed, k) {
     const at = dome(k),
       worn = q === 0 ? dent(seed, 0.016) : null,
       low = q ? s => 1 - 0.08 * s * s : s => 0.98 - 0.22 * ragged(seed, 1)(s),
       base = (s, t) => at(s, t * low(s));
     base.sign = at.sign;
     lames(bag, q, rich, k, worn);
+    yield;
     bag.plate(base, {
       lift: (s, t) => flare(s, t) + (worn ? worn(s, t) : 0) + 0.012 * Math.max(0, 1 - Math.abs(s) * 5),
       nu: 22,
@@ -49,12 +51,14 @@ export function buildShoulders(bag, { q, rich }) {
     });
     if (rich < 2) bag.rivets(base, [-0.78, -0.45, 0.45, 0.78].map(s => [s, 0.9]), 0.012, 'trim');
     if (rich === 1) ridge(bag, base);
+    yield;
     if (rich > 1) (q === 7 || q === 8 ? scales : plumage)(bag, base);
     if (rich > 1) medal(bag, base, q);
+    yield;
   };
-  one(3, SIZE[q]);
-  bag.within(new T.Matrix4().makeScale(-1, 1, 1), () => one(8, q ? SIZE[q] : 0.8));
-  if (q > 3) furCollar(bag, { long: q === 7 ? 1.25 : 1 });
+  yield* one(3, SIZE[q]);
+  yield* bag.withinSteps(new T.Matrix4().makeScale(-1, 1, 1), () => one(8, q ? SIZE[q] : 0.8));
+  if (q > 3) yield* furCollar(bag, { long: q === 7 ? 1.25 : 1 });
   shoulderDecor(bag, { q });
 }
 

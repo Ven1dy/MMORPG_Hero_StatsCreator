@@ -5,7 +5,7 @@ import { arenaFighter, CLASS_LIST } from './battle.js';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { fight, fightMany } from '../../src/duel/engine/fight.js';
+import { fight, fightMany, fightSteps } from '../../src/duel/engine/fight.js';
 import { seededRandom } from '../../src/duel/engine/random.js';
 
 const ENGINE = new URL('../../src/duel/engine/', import.meta.url);
@@ -94,4 +94,19 @@ test('fightMany складывает те же бои, что fight', () => {
   assert.deepEqual(many.w, [count(0), count(1), count(-1)]);
   assert.equal(many.p, (count(0) + count(-1) / 2) / 12);
   assert.ok(Math.abs(many.t - single.reduce((a, r) => a + r.t, 0) / 12) < 1e-9);
+});
+
+test('остановки fightSteps идут через каждые 5 боев и не меняют итог', () => {
+  const x = freeze(arenaFighter('w')),
+    y = freeze(arenaFighter('m')),
+    steps = fightSteps(x, y, 12, {}, 5);
+  let stops = 0,
+    step = steps.next();
+  for (; !step.done; step = steps.next()) {
+    stops++;
+    /* Посторонний бой между порциями: страница в это время работает */
+    fight(y, x, 77 + stops);
+  }
+  assert.equal(stops, 2);
+  assert.deepEqual(step.value, fightMany(x, y, 12, {}, 5));
 });

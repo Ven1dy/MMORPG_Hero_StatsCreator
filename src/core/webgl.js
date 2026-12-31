@@ -24,20 +24,51 @@ const loaded = new Promise(ok => {
   setTimeout(ok, 4000);
 });
 
-/* Дождаться, пока видеокарта выполнит отправленное: до этого любой вопрос к ней останавливает страницу. Не дольше 5 с */
+/* Ответ быстрее этого, мс, - видеокарта свободна */
+const QUICK = 60;
+
+/* Дождаться, пока видеокарта выполнит отправленное и освободится от других сцен страницы: до этого любой вопрос к ней
+   останавливает страницу. Не дольше 5 с */
 async function contextReady(gl) {
-  const mark = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
-  gl.flush();
-  for (let i = 0; i < 300 && !gl.isContextLost(); i++) {
-    await pause(16);
-    if (gl.getSyncParameter(mark, gl.SYNC_STATUS) === gl.SIGNALED) break;
+  const start = performance.now();
+  for (let asked = start; asked - start < 5000 && !gl.isContextLost(); ) {
+    const mark = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+    gl.flush();
+    for (let i = 0; i < 300 && !gl.isContextLost(); i++) {
+      await pause(8);
+      if (gl.getSyncParameter(mark, gl.SYNC_STATUS) === gl.SIGNALED) break;
+    }
+    gl.deleteSync(mark);
+    const now = performance.now();
+    if (asked !== start && now - asked < QUICK) return;
+    asked = now;
   }
-  gl.deleteSync(mark);
+}
+
+/* Проверки сцен страницы: () => true, пока видеокарта собирает их шейдеры */
+const works = new Set();
+export const watchWork = f => works.add(f);
+
+/* Контекст, созданный последним: по его ответам видно, занята ли видеокарта */
+let last = null;
+
+/* Новый контекст ждет в очереди видеокарты за шейдерами прежних сцен и останавливает страницу до 1 с,
+   поэтому создается после них. Скрытая вкладкой сцена узнает об этом не сразу и успевает отправить еще один шейдер:
+   нужны 5 проверок подряд без работы. Не дольше 4 с */
+async function othersDone() {
+  for (let i = 0, free = 0; works.size && i < 160 && free < 5; i++) {
+    free = [...works].some(f => f()) ? 0 : free + 1;
+    await pause(25);
+  }
+  if (last) await contextReady(last);
 }
 
 /* Создать контекст холста заранее, пока загружаются модули сцены. antialias - как у рисовальщика сцены */
 export async function warmCanvas(canvas, antialias = false) {
   await loaded;
+  await othersDone();
   const gl = canvas.getContext('webgl2', { ...OPTIONS, antialias });
-  if (gl) await contextReady(gl);
+  if (!gl) return;
+  last = gl;
+  await contextReady(gl);
 }

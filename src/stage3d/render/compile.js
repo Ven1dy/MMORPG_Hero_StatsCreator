@@ -4,21 +4,10 @@
 
 import { T } from '../kit/three.js';
 import { breather, pause } from './breather.js';
-import { markSent, waitTurn } from './compile-queue.js';
+import { askWhenIdle, markSent, waitTurn } from './compile-queue.js';
+import { twin, variant } from './twin.js';
 
 const ACTIVE_UNIFORMS = 0x8b86;
-
-/* Копия материала с теми же вставками в шейдер. Величины у копии общие: холсты в них three не копирует */
-function twin(m) {
-  const u = m.uniforms;
-  if (u) m.uniforms = {};
-  const c = m.clone();
-  if (u) m.uniforms = c.uniforms = u;
-  c.onBeforeCompile = m.onBeforeCompile;
-  c.customProgramCacheKey = m.customProgramCacheKey;
-  c.defines = m.defines;
-  return c;
-}
 
 /* Сцена только из света и тумана сцены from */
 function lightsOf(from) {
@@ -73,13 +62,8 @@ function fill(gl, p) {
   u.map = full.map;
 }
 
-/* У одного материала свой шейдер для копий, для деталей со скелетом и для цвета вершин с прозрачностью */
-const variant = x =>
-  (x.isInstancedMesh ? (x.instanceColor ? 'c' : 'i') : '') +
-  (x.isSkinnedMesh ? 's' : '') +
-  (x.geometry?.attributes.color?.itemSize === 4 ? 'a' : '');
-
-/* Запустить сборку для каждого материала группы o отдельно. Работа идет на копиях материалов. Возвращает эти копии */
+/* Запустить сборку для каждого материала группы o отдельно. Работа идет на копиях материалов. Возвращает эти копии.
+   stage.hold - обещание сцены, что сборку пора продолжать: так ждет сцена, которую скрыла другая вкладка */
 async function start(stage, gl, o, scene, target, rest) {
   const { renderer: r } = stage,
     twins = new Map(),
@@ -93,6 +77,7 @@ async function start(stage, gl, o, scene, target, rest) {
     if (m && !seen.has(key)) (seen.add(key), list.push([x, m]));
   });
   for (const [x, m] of list) {
+    await stage.hold?.();
     await waitTurn(gl);
     if (stage.dead) break;
     if (!twins.has(m)) twins.set(m, twin(m));
@@ -102,7 +87,7 @@ async function start(stage, gl, o, scene, target, rest) {
     compile(stage, base, target, true);
     const fresh = r.info.programs.filter(p => !before.has(p));
     fresh.forEach(p => hollow.add(p));
-    if (fresh.length) markSent(gl);
+    if (fresh.length) markSent(gl, fresh.map(p => p.program));
     await rest();
   }
   return [...twins.values()];
@@ -115,7 +100,7 @@ async function finish(stage, gl, done, list, rest) {
     for (const p of left) {
       if (hollow.has(p) && !gl.getProgramParameter(p.program, done)) continue;
       left.delete(p);
-      fill(gl, p);
+      if (hollow.has(p)) await askWhenIdle(gl, () => fill(gl, p));
       await rest();
       if (stage.dead) return;
     }
@@ -146,6 +131,8 @@ export async function uploadTextures(stage, o) {
   const { renderer: r } = stage,
     found = new Set(),
     rest = breather();
+  /* Ответ three запоминает. Без этого он спросит видеокарту при первой картинке, пока она занята шейдерами */
+  await askWhenIdle(r.getContext(), () => r.capabilities.getMaxAnisotropy());
   o.traverse(x => {
     const m = x.material;
     if (!m) return;
@@ -153,6 +140,7 @@ export async function uploadTextures(stage, o) {
     for (const t of [...Object.values(m), ...own]) if (t?.isTexture && t.image && !t.isRenderTargetTexture) found.add(t);
   });
   for (const t of found) {
+    await stage.hold?.();
     if (stage.dead) return;
     r.initTexture(t);
     await rest();

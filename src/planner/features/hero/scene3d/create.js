@@ -5,7 +5,7 @@ import { $ } from '../../../../core/dom.js';
 import { addBackdrop } from './backdrop/view.js';
 import { addDust } from './dust/view.js';
 import { drawFrame, resize } from './frame.js';
-import { bindInput } from './input.js';
+import { bindInput, watchShown, whenShown } from './input.js';
 import { showItem } from './show-item.js';
 import { makeView } from './view.js';
 import { T } from '../../../../stage3d/kit/three.js';
@@ -59,6 +59,8 @@ export async function bootItemScene(onLost) {
   const renderer = makeRenderer($('gl'));
   if (!renderer) return;
   const view = makeView(renderer);
+  watchShown(view);
+  view.hold = () => whenShown(view);
   view.scene.add(view.root, view.fx);
   addBackdrop(view);
   addLights(view);
@@ -72,6 +74,7 @@ export async function bootItemScene(onLost) {
   try {
     showItem(view);
     await Promise.all([prepare(view), compileAhead(view, view.backdrop, view.backdrop, view.backdropTarget)]);
+    await whenShown(view);
     if (view.dead) return;
     resize(view);
     bindInput(view);

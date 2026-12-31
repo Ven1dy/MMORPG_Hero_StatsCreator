@@ -3,7 +3,21 @@
  */
 import { drawFrame, resize } from './frame.js';
 
-/* Мышь наклоняет предмет, перетаскивание крутит, вне экрана сцена стоит */
+const pause = ms => new Promise(r => setTimeout(r, ms));
+
+/* Вне экрана сцена стоит */
+export function watchShown(view) {
+  new IntersectionObserver(x => {
+    view.visible = x[x.length - 1].isIntersecting;
+  }).observe(view.host);
+}
+
+/* Подготовка сцены ждет, пока первый экран не виден: открыли другую вкладку - видеокарта нужна ее сцене */
+export async function whenShown(view) {
+  while (!view.visible && !view.dead) await pause(200);
+}
+
+/* Мышь наклоняет предмет, перетаскивание крутит */
 export function bindInput(view) {
   view.host.addEventListener('pointermove', e => {
     const r = view.host.getBoundingClientRect();
@@ -26,8 +40,5 @@ export function bindInput(view) {
   });
   for (const t of ['pointerup', 'pointercancel', 'lostpointercapture'])
     view.box.addEventListener(t, () => (view.drag = null));
-  new IntersectionObserver(x => {
-    view.visible = x[0].isIntersecting;
-  }).observe(view.host);
   new ResizeObserver(() => resize(view)).observe(view.host);
 }

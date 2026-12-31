@@ -15,8 +15,9 @@ export const DEPTH = new T.MeshBasicMaterial({
   polygonOffsetUnits: 4,
 });
 
-/* Собрать шейдер прохода до первого кадра: рисуются только слепки со скелетом */
-export const warmDepth = stage => warm(stage, [DEPTH], stage.post.target, true, false, T.SkinnedMesh);
+/* Собрать шейдер прохода до первого кадра: рисуются только слепки со скелетом. Туман сцены входит в вид шейдера,
+   хотя сам материал его не рисует */
+export const warmDepth = stage => warm(stage, [DEPTH], stage.post.target, true, true, T.SkinnedMesh);
 
 /* Годятся только сплошные двусторонние материалы из model/materials.js. Плащ пропускается: его двигает ветер,
    а изнанка у него отдельная, поэтому его глубина не совпала бы с основным проходом */

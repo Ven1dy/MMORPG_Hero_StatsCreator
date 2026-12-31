@@ -32,7 +32,7 @@
 | [draw-room.js](draw-room.js) | Зал арены. | 42 |
 | [draw-shots.js](draw-shots.js) | Дуга меча и все, что летит. | 81 |
 | [draw-status.js](draw-status.js) | Знаки на герое: тень, лед, оглушение, щит, чтение умения. | 92 |
-| [draw-still.js](draw-still.js) | Арена до боя. | 44 |
+| [draw-still.js](draw-still.js) | Арена до боя. | 39 |
 | [fight-events.js](fight-events.js) | Журнал боя -> числа и вспышки на экране. | 55 |
 | [hud.css](hud.css) | Полосы здоровья и маны над ареной | 139 |
 | [hud.js](hud.js) | Полоски здоровья, маны и время боя. | 39 |

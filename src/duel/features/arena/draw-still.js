@@ -13,21 +13,19 @@ import { live } from './live/state.js';
 import { buildFighter } from '../../rules/fighter.js';
 import { duel } from '../../state.js';
 
-/* Кадр до начала боя: оба здоровы и стоят на местах */
-export const restFrame = () => {
-  const m = duel.f.map(f => buildFighter(f));
-  return [
-    [0, m[0].hpM, m[0].mpM, 0, 0, 0, 0, 0, 0],
-    [Math.max(6, GAME.GAP * 0.62), m[1].hpM, m[1].mpM, 0, 0, 0, 0, 0, 0],
-  ];
-};
+/* Кадр до начала боя: оба здоровы и стоят на местах. m - бойцы из buildFighter */
+export const restFrame = m => [
+  [0, m[0].hpM, m[0].mpM, 0, 0, 0, 0, 0, 0],
+  [Math.max(6, GAME.GAP * 0.62), m[1].hpM, m[1].mpM, 0, 0, 0, 0, 0, 0],
+];
 
 /* Арена без боя: бойцы стоят и смотрят друг на друга */
 export function drawStill(dt = 0) {
   if (arena.fighters || !arena.width) return;
   /* В покое меняются только живые герои, полоски остаются */
   if (dt && live.on && drawLive(null, dt)) return;
-  const s = restFrame();
+  const m = duel.f.map(f => buildFighter(f)),
+    s = restFrame(m);
   arena.cameraX = (s[0][0] + s[1][0]) / 2;
   moveCamera(s, 0);
   if (!live.on || !drawLive(null, 0)) {
@@ -36,9 +34,6 @@ export function drawStill(dt = 0) {
     drawHero(0, o[0], 1);
     drawHero(1, o[1], 1);
   }
-  renderHud(
-    s,
-    duel.f.map(f => buildFighter(f)),
-  );
+  renderHud(s, m);
   $('dcall').textContent = '';
 }

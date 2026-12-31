@@ -47,9 +47,10 @@ export async function buildHero({ cls, gear, u, uniforms, renderer, gone }) {
   const suitOf = settleGroup(mergeByMaterial(raw)),
     trim = raw.getObjectByName('chest-trim')?.material.color;
   await pause();
-  const drape = drapeOver([body, suitOf]);
+  const drape = await finish(drapeOver([body, suitOf]), pause);
   await pause();
-  hero.add(body, suitOf, buildCloak({ ...o, drape, trim }));
+  hero.add(body, suitOf, await finish(buildCloak({ ...o, drape, trim }), pause));
+  await pause();
   if (pack) {
     const merged = settleGroup(mergeByMaterial(pack));
     liftPack(merged, drape);

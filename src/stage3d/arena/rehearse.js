@@ -2,10 +2,15 @@
  * Пробная отрисовка по одной детали с паузами: видеокарта получает вершины и собирает состояния конвейера до показа.
  * Без нее все это делает первый кадр, и он длится сотни миллисекунд.
  */
+import { drawDepth } from './depth.js';
 import { VISIBLE } from './layers.js';
 import { T } from '../kit/three.js';
+import { applyBloom } from '../render/bloom.js';
 import { ghost } from '../render/compile.js';
 import { markSent, waitTurn } from '../render/compile-queue.js';
+
+/* Слой, на котором ничего не стоит */
+const ALONE = 20;
 
 const LAYERS = new T.Layers();
 LAYERS.mask = VISIBLE;
@@ -18,6 +23,9 @@ export async function rehearse(stage, o, rest) {
     list = [];
   o.traverse(x => (x.isMesh || x.isSprite || x.isPoints) && x.layers.test(LAYERS) && list.push(x));
   for (const x of list) {
+    /* Границы большой формы считаются отдельным шагом, иначе их посчитает отрисовка */
+    if (!x.geometry.boundingSphere) x.geometry.computeBoundingSphere();
+    await rest();
     await waitTurn(gl);
     if (stage.dead) return;
     /* Та же деталь, но видимая и без вложенных: сама деталь не меняется */
@@ -35,6 +43,37 @@ export async function rehearse(stage, o, rest) {
     r.render(ghost(stage, probe), camera);
     r.setRenderTarget(old);
     if (count === 0) g.instanceCount = 0;
+    markSent(gl);
+    await rest();
+  }
+}
+
+/* Служебные проходы кадра по одному: глубина, карта теней, обработка картинки. Слепки из casters.js на экран не выводятся,
+   поэтому rehearse их пропускает. Холст в это время еще скрыт */
+export async function rehearsePasses(stage, rest) {
+  const { renderer: r, camera, post } = stage,
+    gl = r.getContext(),
+    steps = [
+      () => drawDepth(stage),
+      () => {
+        const { mask } = camera.layers,
+          { key } = stage.lights;
+        /* Камера видит один источник света, поэтому рисуется только его карта теней */
+        camera.layers.set(ALONE);
+        key.layers.enable(ALONE);
+        r.shadowMap.needsUpdate = true;
+        r.render(stage.scene, camera);
+        key.layers.disable(ALONE);
+        camera.layers.mask = mask;
+      },
+      () => applyBloom(stage),
+    ];
+  for (const step of steps) {
+    await waitTurn(gl);
+    if (stage.dead) return;
+    r.setRenderTarget(post.target);
+    step();
+    r.setRenderTarget(null);
     markSent(gl);
     await rest();
   }

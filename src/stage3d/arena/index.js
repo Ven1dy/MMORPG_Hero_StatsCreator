@@ -12,7 +12,7 @@ import { VISIBLE } from './layers.js';
 import { addArenaLights } from './lights.js';
 import { tuneArena } from './quality.js';
 import { warmMirror } from './mirror.js';
-import { rehearse } from './rehearse.js';
+import { rehearse, rehearsePasses } from './rehearse.js';
 import { openRoom, paintRoom } from './rooms.js';
 import { fitArena } from './size.js';
 import { clearRoom } from './themes/build.js';
@@ -77,7 +77,8 @@ export function createArena(canvas, { room, onLost } = {}) {
     ),
   ]).catch(e => console.warn(e));
   let dressing = painted,
-    rehearsal = null;
+    rehearsal = null,
+    passes = null;
   return {
     /* Герои строятся по очереди: заготовки материалов у сборки общие */
     set(looks) {
@@ -89,6 +90,7 @@ export function createArena(canvas, { room, onLost } = {}) {
       await (rehearsal ??= rehearse(stage, stage.scene, breather()));
       /* Пока строилась одна арена, могли выбрать другую */
       for (let last; last !== place; ) await (last = place);
+      await (passes ??= rehearsePasses(stage, breather()));
       return !stage.dead && !!stage.room && stage.slots.every(s => s.rig);
     },
     async setRoom(id) {

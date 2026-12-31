@@ -54,6 +54,19 @@ export class Bag {
     this.within(new T.Matrix4().makeScale(-1, 1, 1), fn);
   }
 
+  /* То же для долгих деталей: fn - генератор, между его шагами страница успевает нарисовать кадр */
+  *withinSteps(m, fn) {
+    const old = this.tf;
+    this.tf = old ? old.clone().multiply(m) : m;
+    yield* fn();
+    this.tf = old;
+  }
+
+  *mirroredSteps(fn) {
+    yield* fn();
+    yield* this.withinSteps(new T.Matrix4().makeScale(-1, 1, 1), fn);
+  }
+
   add(mat, g, m) {
     const full = this.tf ? (m ? this.tf.clone().multiply(m) : this.tf) : m;
     (this.lists[mat] ??= []).push([g, full]);
@@ -95,9 +108,14 @@ export class Bag {
     this.extra.push(fn);
   }
 
-  /* Готовая вещь: одна форма на материал и отложенные детали */
-  pack() {
-    return { forms: Object.entries(this.lists).map(([mat, list]) => [mat, merge(list)]), extra: this.extra };
+  /* Готовая вещь: одна форма на материал и отложенные детали. Слияние каждого материала - отдельный шаг */
+  *pack() {
+    const forms = [];
+    for (const [mat, list] of Object.entries(this.lists)) {
+      forms.push([mat, merge(list)]);
+      yield;
+    }
+    return { forms, extra: this.extra };
   }
 }
 

@@ -9,25 +9,35 @@ const STEP = 0.04,
   NY = 82,
   X0 = -1.04;
 
+/* Сколько вершин треугольников обрабатывается за шаг */
+const PORTION = 24576;
+
 /* Самая дальняя точка назад в каждой клетке */
-function relief(parts) {
-  const a = new Float32Array(NX * NY),
-    walk = o => {
-      if (o.material?.transparent) return;
-      if (o.isMesh && !o.isInstancedMesh) press(a, placed(o), o.geometry.index?.array);
-      o.children.forEach(walk);
-    };
+function* relief(parts) {
+  const a = new Float32Array(NX * NY);
+  function* walk(o) {
+    if (o.material?.transparent) return;
+    if (o.isMesh && !o.isInstancedMesh) {
+      const p = placed(o),
+        ix = o.geometry.index?.array,
+        n = ix ? ix.length : p.length / 3;
+      for (let k = 0; k < n; k += PORTION) {
+        press(a, p, ix, k, Math.min(n, k + PORTION));
+        yield;
+      }
+    }
+    for (const x of o.children) yield* walk(x);
+  }
   for (const o of parts) {
     o.updateMatrixWorld(true);
-    walk(o);
+    yield* walk(o);
   }
   return a;
 }
 
-/* Отпечатать в клетках a треугольники с вершинами p. ix - номера вершин, без них вершины идут подряд */
-function press(a, p, ix) {
-  const n = ix ? ix.length : p.length / 3;
-  for (let k = 0; k < n; k += 3) {
+/* Отпечатать в клетках a треугольники с вершинами p, от from до to. ix - номера вершин, без них вершины идут подряд */
+function press(a, p, ix, from, to) {
+  for (let k = from; k < to; k += 3) {
     const A = (ix ? ix[k] : k) * 3,
       B = (ix ? ix[k + 1] : k + 1) * 3,
       C = (ix ? ix[k + 2] : k + 2) * 3,
@@ -79,9 +89,10 @@ const look = a => (x, y) => {
   return (a[k] * (1 - s) + a[k + 1] * s) * (1 - t) + (a[k + NX] * (1 - s) + a[k + NX + 1] * s) * t;
 };
 
-/* Возвращает { back(x, y) - спина с доспехом, cloth(x, y) - ткань поверх нее, z отрицательный } */
-export function drapeOver(parts) {
-  const back = relief(parts);
+/* Генератор: на герое больше ста тысяч вершин. Итог - { back(x, y) - спина с доспехом, cloth(x, y) - ткань поверх нее,
+   z отрицательный } */
+export function* drapeOver(parts) {
+  const back = yield* relief(parts);
   let a = back;
   /* Ткань натянута между выступами и ниже выступа уходит внутрь полого */
   const pass = f => {

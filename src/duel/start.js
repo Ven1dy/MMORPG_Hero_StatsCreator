@@ -19,8 +19,10 @@ import { renderWorkshop } from './features/workshop/view.js';
 import { routeDuel } from './route.js';
 import { mountDuel } from './shell.js';
 import { duel } from './state.js';
+import { afterFrame, openTab } from '../core/tabs.js';
 
-/* Порядок важен: сначала разметка, потом события, потом первая отрисовка */
+/* Порядок важен: сначала разметка, потом события, потом первая отрисовка. Вкладка показывается следующим кадром:
+   разметка и раскладка вместе - долгая остановка */
 export function startDuel() {
   mountDuel();
   bindCanvas();
@@ -39,5 +41,6 @@ export function startDuel() {
   renderLog();
   renderReport();
   addEventListener('hashchange', routeDuel);
-  routeDuel();
+  if (openTab() === 'duel' && document.readyState !== 'complete') routeDuel();
+  else afterFrame().then(routeDuel);
 }
