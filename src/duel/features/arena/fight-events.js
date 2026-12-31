@@ -13,12 +13,8 @@ export function playEvents(s) {
     showEvent(arena.fight.log[arena.shownEvents++], s);
 }
 
-/* Надписи одного бойца, появившиеся почти вместе, встают строками друг над другом, не больше трех */
-function addNumber(i, s, c, z, x) {
-  const t = arena.time,
-    row = arena.numbers.filter(o => o.i === i && t - o.t < 0.35).length % 3;
-  arena.numbers.push({ t, i, s, c, z, x, row });
-}
+/* Место рядом с головой число получает при первой отрисовке: number-places.js */
+const addNumber = (i, s, c, z, x) => arena.numbers.push({ t: arena.time, i, s, c, z, x });
 
 export function showEvent(e, s) {
   const v = 1 - e.i,

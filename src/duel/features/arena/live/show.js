@@ -7,7 +7,7 @@ import { fighterAt, planFight, restingFighter } from './poses.js';
 import { live } from './state.js';
 import { arena, shownTime } from '../arena-state.js';
 import { pen } from '../canvas.js';
-import { drawNumbers } from '../draw-numbers.js';
+import { BELOW_HUD, drawNumbers } from '../draw-numbers.js';
 import { playEvents } from '../fight-events.js';
 import { updateHud } from '../hud.js';
 import { reducedMotion } from '../../../../core/motion.js';
@@ -62,8 +62,6 @@ function viewOf(state) {
 }
 
 /* Числа не заходят на полоски здоровья */
-const BELOW_HUD = 84;
-
 function numberPlace(i) {
   const { x, y, unit } = live.scene.project(i, 'head'),
     h = unit * TALL;
