@@ -47,22 +47,23 @@ const armorRow = ([id, n, v], pinned) =>
   cardRow({ text: `+${formatNumber(v)}${unitOf(id)} ${SECONDARY[id][0]}`, note: n.split(': ')[0], look: 'iarm', attrs: tipOf(id, pinned) });
 
 /* Доп. характеристика [код, число, усилена ли]: цвет качества вещи. Код без описания в SECONDARY пропускается */
-const secondaryRow = (x, it, pinned) =>
+const secondaryRow = (x, it, pinned, fresh) =>
   SECONDARY[x[0]]
-    ? cardRow({ text: `${secondaryText(x)} ${SECONDARY[x[0]][0]}`, note: x[2] ? 'Усилена' : 'Доп.', color: QUALITY[it.q][1], attrs: tipOf(x[0], pinned) })
+    ? cardRow({ text: `${secondaryText(x)} ${SECONDARY[x[0]][0]}`, note: fresh.includes(x[0]) ? 'Новая' : x[2] ? 'Усилена' : 'Доп.', color: QUALITY[it.q][1], attrs: tipOf(x[0], pinned) })
     : '';
 
 /* Сет и особенность оружия описаны своими блоками ниже, здесь только босс или пометка обычной вещи */
 const kindNote = it => (it.kind && it.set === undefined && it.s !== 'weapon' ? `<p class="nosec">${it.kind}</p>` : '');
 
-export function numbersHtml(it, pinned) {
+/* fresh - коды доп. характеристик, которых нет у надетой вещи: они помечены */
+export function numbersHtml(it, pinned, fresh = []) {
   const main = mainNumbers(it),
     rows = [
       ...Object.entries(it.a)
         .filter(x => x[1])
         .map(x => statRow(x, pinned)),
       ...it.base.filter(x => x[2] && isArmorBonus(x)).map(x => armorRow(x, pinned)),
-      ...it.sec.filter(x => x !== main[0]?.from).map(x => secondaryRow(x, it, pinned)),
+      ...it.sec.filter(x => x !== main[0]?.from).map(x => secondaryRow(x, it, pinned, fresh)),
     ].join('');
   return `${summaryHtml(it, main, pinned)}
     ${rows ? `<ul class="ilines">${rows}</ul>` : ''}

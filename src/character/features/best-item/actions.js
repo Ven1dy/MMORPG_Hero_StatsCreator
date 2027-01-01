@@ -7,6 +7,7 @@ import { sameNow, wornNow } from './reference.js';
 import { keyNow } from './run.js';
 import { buildOf } from '../../rules/best/choice.js';
 import { hero } from '../../state.js';
+import { hideTip } from '../../../items/tip.js';
 
 /* Сколько шагов назад помнит кнопка возврата */
 const STEPS = 20;
@@ -14,13 +15,15 @@ const STEPS = 20;
 /* Ответ устарел, если герой изменился после расчета: тогда кнопка ничего не делает */
 const fresh = () => best.shown?.key === keyNow() && best.shown.value;
 
-/* Надеть готовую сборку. Меняются только вещи: уровень, качество и класс остаются */
+/* Надеть готовую сборку. Меняются только вещи: уровень, качество и класс остаются.
+   Советы после этого другие, поэтому карточка вещи закрывается */
 function wear(build, text) {
   const before = structuredClone(hero.by[hero.cls]);
   hero.by[hero.cls] = structuredClone(build.by);
   best.undo.push({ cls: hero.cls, by: before, after: wornNow(), same: sameNow() });
   if (best.undo.length > STEPS) best.undo.shift();
   best.msg = text;
+  hideTip('item');
 }
 
 /* К чему вернет кнопка: последняя запись этого класса */

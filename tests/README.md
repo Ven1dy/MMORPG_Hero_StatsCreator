@@ -35,6 +35,7 @@
 | [arena-rooms.test.js](arena-rooms.test.js) | Места боя: описания арен полны, имена форм и рисунков существуют, расстановка повторяется, старая запись открывает зал. | 65 |
 | [balance/direction.test.js](balance/direction.test.js) | Направление правок: какое число мастерской что меняет у героя, а что обязано остаться прежним. | 98 |
 | [balance/fields.test.js](balance/fields.test.js) | Мастерская: исходные числа игры и id полей, пределы правок, применение и точный возврат, правки текстом. | 144 |
+| [character/advice-card.test.js](character/advice-card.test.js) | Карточка вещи из советов «Что надеть лучше»: есть у каждой ячейки и показывает новую вещь, а не надетую. | 65 |
 | [character/best-item-brute.test.js](character/best-item-brute.test.js) | Подбор вещей против полного перебора: на малом числе свободных слотов ответ должен быть лучшим из возможных. | 82 |
 | [character/best-item.test.js](character/best-item.test.js) | Подбор вещей: совет не хуже надетого, числа совпадают с calcBuild, правила вещей соблюдены. | 113 |
 | [character/best-special.test.js](character/best-special.test.js) | Сравнение особых свойств боями: что сравнивается, кто выбывает, равный противник, установка лучших и возврат. | 101 |

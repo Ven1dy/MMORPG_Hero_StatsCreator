@@ -2,23 +2,11 @@
  * Список лучших замен и вещи, которые оценка измерить не может.
  */
 import { blindItems } from './blind.js';
+import { adviceCell, blindImage, imageOf } from './images.js';
 import { TYPE_NAMES, changeText, reasonText, signed, slotTitle, tone } from './labels.js';
 import { best } from './panel-state.js';
 import { ROWS } from './run.js';
-import { companionImage, slotImage, weaponImage } from '../../ui/item-image.js';
-import { itemCell, itemPicture } from '../../../items/cell.js';
 import { plural } from '../../../core/text.js';
-
-/* Рисунок вещи слота при выборе x */
-export const imageOf = ({ c, q, uniqueWeapon }, slot, x) =>
-  slot in x.co
-    ? companionImage(slot, x.co[slot], q[slot])
-    : slot === 'weapon' && uniqueWeapon && x.wp >= 0
-      ? weaponImage(c, x.wp)
-      : slotImage(slot, q[slot], c);
-
-/* Предложенная вещь: что она даст, написано рядом, поэтому карточки при наведении нет */
-export const adviceCell = ({ q }, slot, src) => itemCell({ tag: 'span', q: q[slot], pic: itemPicture(src) });
 
 const word = (mark, { name, text }) => `<p class="bi-word"><b>${mark}</b> ${name}: ${text}</p>`;
 
@@ -36,7 +24,7 @@ function oneRow(model, x, i) {
   const [from, to] = changeText(x, x.A, x.B),
     name = `${slotTitle(x.slot)}, ${TYPE_NAMES[x.type]}`;
   return `<li class="bi-r">
-      ${adviceCell(model, x.slot, imageOf(model, x.slot, x.choice))}
+      ${adviceCell(model, x.slot, imageOf(model, x.slot, x.choice), `one:${i}`)}
       <div class="bi-n">
         <small>${name}</small>
         <h4><s>${from}</s> → ${to}</h4>
@@ -51,7 +39,7 @@ function oneRow(model, x, i) {
 function blindRow(model, x, i) {
   const same = x.gain && Math.abs(x.gain.dps) < 0.005 && Math.abs(x.gain.ehp) < 0.005;
   return `<li class="bi-r">
-      ${adviceCell(model, x.slot, x.type === 'wp' ? weaponImage(model.c, x.to) : imageOf(model, x.slot, model.start))}
+      ${adviceCell(model, x.slot, blindImage(model, x), `blind:${i}`)}
       <div class="bi-n">
         <small>${slotTitle(x.slot)}</small>
         <h4>${x.name}</h4>

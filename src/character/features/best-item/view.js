@@ -15,6 +15,7 @@ import { TARGETS } from '../../rules/worth-fight.js';
 import { hero, slotQuality } from '../../state.js';
 import { totals } from '../../totals.js';
 import { $ } from '../../../core/dom.js';
+import { hideTip, openTips } from '../../../items/tip.js';
 
 /* Раздел виден или скоро будет виден. Пока нет - ничего не считается */
 let near = false;
@@ -77,6 +78,7 @@ function drawAnswer(key, value) {
   const out = $('biout'),
     focus = out.contains(document.activeElement) && document.activeElement.dataset.c;
   best.shown = { key, value };
+  if (openTips.item?.key.startsWith('advice:')) hideTip('item');
   out.innerHTML = best.mode === 'set' ? setHtml(value) : onesHtml(value);
   out.setAttribute('aria-busy', 'false');
   if (focus)

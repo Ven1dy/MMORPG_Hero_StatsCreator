@@ -23,10 +23,10 @@ const effectHtml = it =>
   `${it.imm ? effectBlock('Уникальный эффект', it.imm[0], it.imm[1]) : ''}${it.fx ? effectBlock('Особенность', '', it.fx[1]) : ''}`;
 
 /* Особое свойство. Выбрано, но качество ниже нужного - только строка о том, когда откроется */
-const specialHtml = it =>
+const specialHtml = (it, by) =>
   it.sx
     ? effectBlock('Особое свойство', it.sx.n, it.sx.d)
-    : chosenSpecial(it.s, hero.by[it.c])
+    : chosenSpecial(it.s, by)
       ? `<p class="lock">Особое свойство откроется с ${QUALITY[SPECIAL_QUALITY][0]}.</p>`
       : '';
 
@@ -36,9 +36,9 @@ const lockedNote = (it, pinned) =>
       </p>`
     : '';
 
-const headHtml = (it, pinned) =>
+const headHtml = (it, pinned, src) =>
   cardHead({
-    pic: itemPicture(itemImage(it)),
+    pic: itemPicture(src),
     name: it.n,
     q: it.q,
     kind: `${it.sn}${it.ar ? `, ${ARMOR_TYPES[it.ar].n.toLowerCase()}` : ''}`,
@@ -54,16 +54,20 @@ const qualityHtml = it => `<div class="iq" role="group" aria-label="Качест
    Стоят под шапкой: при смене качества кнопки не сдвигаются из-под указателя */
 export const pinnedControls = it => [qualityHtml(it), variantChips(it)];
 
+/* Описание вещи. R и by - герой и его выбор, у которых она надета, src - рисунок, controls - блоки под шапкой,
+   fresh - новые доп. характеристики. Им же описана вещь из совета, которую еще не надели */
+export const itemAbout = ({ it, R, by, src, pinned, controls = '', fresh }) => `${headHtml(it, pinned, src)}
+    ${lookButton(heroModel(it, by))}
+    ${controls}
+    ${numbersHtml(it, pinned, fresh)}
+    ${effectHtml(it)}
+    ${specialHtml(it, by)}
+    ${setProgress(it, R)}`;
+
 export function itemCardHtml(slot, pinned) {
   const it = totals.items.find(x => x.s === slot);
   if (!it) return '';
-  return `${headHtml(it, pinned)}
-    ${lookButton(heroModel(it, hero.by[it.c]))}
-    ${pinned ? pinnedControls(it).join('') : ''}
-    ${numbersHtml(it, pinned)}
-    ${effectHtml(it)}
-    ${specialHtml(it)}
-    ${setProgress(it)}
+  return `${itemAbout({ it, R: totals, by: hero.by[it.c], src: itemImage(it), pinned, controls: pinned ? pinnedControls(it).join('') : '' })}
     ${lockedNote(it, pinned)}
     ${durabilityHtml(it)}
     ${pinned ? repairButtons() : ''}

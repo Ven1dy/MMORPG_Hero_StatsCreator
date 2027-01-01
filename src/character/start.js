@@ -2,6 +2,7 @@
  * Запуск вкладки «Герой».
  */
 import { bindCharacterEvents } from './actions.js';
+import { adviceTip } from './features/best-item/tip.js';
 import { bossTip } from './features/boss-items/tip.js';
 import { bindBuilds } from './features/builds/events.js';
 import { bindLinkBar } from './features/builds/link-view.js';
@@ -20,6 +21,7 @@ export function startCharacter() {
   mountCharacter();
   tipViews.item = itemTip;
   tipViews.boss = bossTip;
+  tipViews.advice = adviceTip;
   bindTips();
   bindCharacterEvents();
   bindGearTable();

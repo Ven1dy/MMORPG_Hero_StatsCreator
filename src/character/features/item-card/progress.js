@@ -15,12 +15,12 @@ const setBlock = (label, name, color, bonuses, count) => `<div class="ieff" styl
     <ul class="bn">${bonusList(bonuses, count)}</ul>
   </div>`;
 
-/* Бонусы сета и боссового набора, в которые входит вещь */
-export function setProgress(it) {
-  const set = it.set !== undefined && SETS[hero.cls][it.set],
-    [trioName, trioBonuses] = BOSS_TRIO[hero.cls];
-  return `${set ? setBlock(`Сет, надето ${totals.cnt[it.set] || 0}`, set[0], set[3], set[5], totals.cnt[it.set] || 0) : ''}${
-    it.trio ? setBlock(`Набор с боссов, надето ${totals.tr} из 3`, trioName, '#ff5560', trioBonuses, totals.tr) : ''
+/* Бонусы сета и боссового набора, в которые входит вещь. R - герой, у которого они посчитаны */
+export function setProgress(it, R = totals) {
+  const set = it.set !== undefined && SETS[it.c][it.set],
+    [trioName, trioBonuses] = BOSS_TRIO[it.c];
+  return `${set ? setBlock(`Сет, надето ${R.cnt[it.set] || 0}`, set[0], set[3], set[5], R.cnt[it.set] || 0) : ''}${
+    it.trio ? setBlock(`Набор с боссов, надето ${R.tr} из 3`, trioName, '#ff5560', trioBonuses, R.tr) : ''
   }`;
 }
 
