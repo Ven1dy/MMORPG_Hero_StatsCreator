@@ -5,7 +5,7 @@ import { randomInt } from '../../core/math.js';
 import { SUFFIXES, adjectiveFor } from '../data/item-names.js';
 import { ITEMS } from '../data/items.js';
 import { itemProps } from './props.js';
-import { answer, state } from '../state.js';
+import { state } from '../state.js';
 
 /* сначала слот, потом вид вещи: иначе из-за 22 видов оружия падало бы одно оружие */
 export const ITEM_FAMILIES = [...new Set(ITEMS.map(x => x.s))];
@@ -15,9 +15,8 @@ export const kindsOf = f => ITEMS.map((_, i) => i).filter(i => ITEMS[i].s === f)
 
 /* Случайный вид вещи для источника */
 export const pickItemType = src => {
-  const c = answer('comp'),
-    end = src === 'hard' || src === 'boss',
-    sp = ((c === 0 && (end || src === 'dun')) || (c === 1 && end)) && Math.random() < 0.18,
+  /* спутники и особые предметы - из данжей и с боссов. Приручения, заданий и достижений в симуляторе нет */
+  const sp = ['dun', 'hard', 'boss'].includes(src) && Math.random() < 0.18,
     f = ITEM_FAMILIES.filter(x => (ITEMS[kindsOf(x)[0]].k === 3) === sp),
     l = kindsOf(f[randomInt(0, f.length - 1)]);
   return l[randomInt(0, l.length - 1)];

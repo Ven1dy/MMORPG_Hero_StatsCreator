@@ -31,3 +31,6 @@ export const CAP_COST = [5, 7, 11, 15];
 
 /* одно очко за уровень героя */
 export const TOTAL_POINTS = 50;
+
+/* Сколько золота стоит вернуть очки ремесла */
+export const RETURN_PRICE = 500;

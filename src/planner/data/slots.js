@@ -3,7 +3,7 @@
  */
 import { MOUNT, PET, SPIRIT } from './hero-models.js';
 
-/* 46 боевых слотов; цифра в конце - номер места в семействе */
+/* 26 боевых слотов; цифра в конце - номер места в семействе. Особых предметов по одному каждого вида */
 export const SPECIAL_FAMILIES = ['tal', 'art', 'rel', 'eye', 'charm'];
 
 export const SLOTS = [
@@ -28,7 +28,7 @@ export const SLOTS = [
   'spirit',
   'pet',
   'mount',
-  ...SPECIAL_FAMILIES.flatMap(f => [1, 2, 3, 4, 5].map(i => f + i)),
+  ...SPECIAL_FAMILIES,
 ];
 
 /* Семейство слота: ring2 -> ring */
@@ -63,7 +63,7 @@ export const SLOT_NAMES = {
 
 export const slotName = k => SLOT_NAMES[slotFamily(k)] + (/\d$/.test(k) ? ' ' + k.slice(-1) : '');
 
-/* рисунок пустого слота; у особых предметов несколько рисунков на семейство, как в игре */
+/* рисунок пустого слота */
 export const GHOST_ICONS = {
   weapon: 'sword',
   off: 'shield',
@@ -77,14 +77,10 @@ export const GHOST_ICONS = {
   spirit: 'spirit-' + SPIRIT,
   neck: 'necklace',
   ear: 'earring',
-  tal: ['talisman', 'talisman-diamond', 'talisman-tree'],
-  art: ['artifact', 'artifact-vortex'],
-  rel: ['relic-chalice', 'relic-hourglass', 'relic-scroll', 'relic-crown', 'relic-skull'],
-  eye: ['eye', 'eye-beast'],
-  charm: ['charm-clover', 'charm-feather', 'charm-wolf'],
+  tal: 'talisman',
+  art: 'artifact',
+  rel: 'relic-chalice',
+  charm: 'charm-clover',
 };
 
-export const ghostIcon = k => {
-  const g = GHOST_ICONS[slotFamily(k)] ?? slotFamily(k);
-  return Array.isArray(g) ? g[(k.slice(-1) - 1) % g.length] : g;
-};
+export const ghostIcon = k => GHOST_ICONS[slotFamily(k)] ?? slotFamily(k);

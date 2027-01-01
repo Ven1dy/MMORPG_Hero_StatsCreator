@@ -8,11 +8,10 @@ import { QUALITY } from '../../data/quality.js';
 import { QUEST_LEVELS } from '../../data/sources.js';
 import { branchOf, branchRank, branchTask, isBranchStuck, itemWorth } from '../../rules/branches.js';
 import { multiplierText, openedQualities, pickQuality } from '../../rules/craft.js';
-import { MOB_CHANCES, dungeonResources } from '../../rules/drop.js';
-import { crystalNames } from '../../rules/names.js';
+import { MOB_CHANCE, dungeonResources } from '../../rules/drop.js';
 import { dungeonMaxQuality } from '../../rules/power.js';
 import { craftLimit } from '../../rules/professions.js';
-import { answer, state } from '../../state.js';
+import { state } from '../../state.js';
 import { itemIcon } from '../../ui/icon.js';
 import { qualityGem } from '../../ui/quality-gem.js';
 import { treatmentChips } from '../../ui/treatment-chips.js';
@@ -72,8 +71,8 @@ export const craftOptions = () => {
 export const levelOptions =
   () => `<label for="slv"><span>Уровень героя</span><b id="slo">${state.lv}</b></label><input type="range" id="slv" min="1" max="50" value="${state.lv}">
     <p class="small">
-      ${state.src === 'mob' ? `Шанс вещи с моба ${String(MOB_CHANCES[answer('mob')]).replace('.', ',')}%. Уровень вещи ${Math.max(1, state.lv - 3)}-${state.lv}.` : state.src === 'quest' ? `Награда ${[...QUEST_LEVELS].reverse().find(x => x <= state.lv)} уровня, качество Broken${state.lv >= 40 ? ', плюс по 15 ресурсов' : ''}.` : `Уровень вещи ${Math.max(1, state.lv - 2)}-${state.lv}, от Uncommon до ${QUALITY[dungeonMaxQuality(state.lv)].n}. ${crystalNames()[0]} за проход: 1-2, руды, кожи и эссенции по ${dungeonResources(state.lv).ore}.`}
+      ${state.src === 'mob' ? `Шанс вещи с моба ${String(MOB_CHANCE).replace('.', ',')}%. Уровень вещи ${Math.max(1, state.lv - 3)}-${state.lv}.` : state.src === 'quest' ? `Награда ${[...QUEST_LEVELS].reverse().find(x => x <= state.lv)} уровня, качество Broken${state.lv >= 40 ? ', плюс по 15 ресурсов' : ''}.` : `Уровень вещи ${Math.max(1, state.lv - 2)}-${state.lv}, от Uncommon до ${QUALITY[dungeonMaxQuality(state.lv)].n}. Кристаллы за проход: 1-2, руды, кожи и эссенции по ${dungeonResources(state.lv).ore}.`}
     </p>`;
 
 export const endgameNote = () =>
-  `<p>${state.src === 'hard' ? `Вещь 50 уровня, одно Ядро данжа и 8 ${crystalNames()[2]} за прохождение.` : `Вещь 50 уровня, одно Сердце босса и 12 ${crystalNames()[2]} за убийство.`}</p>`;
+  `<p>${state.src === 'hard' ? `Вещь 50 уровня, одно Ядро данжа и 8 кристаллов за прохождение.` : `Вещь 50 уровня, одно Сердце босса и 12 кристаллов за убийство.`}</p>`;

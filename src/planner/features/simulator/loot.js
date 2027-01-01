@@ -11,12 +11,12 @@ import { addLog } from '../../log.js';
 import { BRANCH_MAX_RANK } from '../../data/branches.js';
 import { branchBonus, branchOf, countItem } from '../../rules/branches.js';
 import { craftCost, pickQuality } from '../../rules/craft.js';
-import { MOB_CHANCES, dropOdds, dungeonResources, rollIndex } from '../../rules/drop.js';
+import { MOB_CHANCE, dropOdds, dungeonResources, rollIndex } from '../../rules/drop.js';
 import { makeItem } from '../../rules/make-item.js';
 import { craftLimit } from '../../rules/professions.js';
 import { craftedProps } from '../../rules/props.js';
 import { chosenTreatment } from '../../rules/treatments.js';
-import { answer, state } from '../../state.js';
+import { state } from '../../state.js';
 
 /* Только что полученные вещи: в сумке они вспыхивают */
 export const newItems = new Set();
@@ -32,7 +32,7 @@ export const LOOT = {
   mob() {
     const L = state.lv;
     if (Math.random() < 0.3) state.res[['ore', 'hide', 'ess'][randomInt(0, 2)]] += randomInt(1, 2);
-    return Math.random() * 100 < MOB_CHANCES[answer('mob')]
+    return Math.random() * 100 < MOB_CHANCE
       ? makeItem('mob', randomInt(Math.max(1, L - 3), L), rollIndex(dropOdds('mob')))
       : null;
   },

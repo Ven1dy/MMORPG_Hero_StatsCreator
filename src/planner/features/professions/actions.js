@@ -1,6 +1,7 @@
 /**
  * Кнопки раздела «Профессии».
  */
+import { RETURN_PRICE } from '../../data/professions.js';
 import { PRESETS } from './presets.js';
 import { celebrateTitle, previewTitle } from './workshop.js';
 import { titleStep } from './workshop-look.js';
@@ -9,7 +10,7 @@ import { createMasterpiece, fillShowcase } from '../../rules/masterpiece.js';
 import { practiceItem, practiceTo } from '../../rules/practice.js';
 import { setCraftLevel } from '../../rules/professions.js';
 import { cutStone } from '../../rules/treatments.js';
-import { answer, state } from '../../state.js';
+import { state } from '../../state.js';
 
 export const professionActions = {
   /* узел дерева: ветка-ранг или ветка-ранг-вариант развилки. Берет все ранги до узла */ node(v) {
@@ -57,7 +58,7 @@ export const professionActions = {
     cutStone(v);
   },
   /* вернуть очки: шедевры остаются на витрине */ back() {
-    if (answer('resp') === 1) state.res.gold -= 500;
+    state.res.gold -= RETURN_PRICE;
     setCraftLevel(state.ps, 10);
   },
 };

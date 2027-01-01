@@ -34,10 +34,10 @@ export function bindSimulator() {
     addLog('Надето лучшее из сумки');
     renderAll();
   };
-  /* «Начать заново» стирает вещи и ресурсы, а профессии, уровень и ответы оставляет */
+  /* «Начать заново» стирает вещи и ресурсы, а профессии и уровень оставляет */
   $('wipe').onclick = () => {
-    const { q, kind, ans, prof, br, bx, bs, pk, bk, show, trt, lv, src } = state;
-    replaceState({ ...freshState(), q, kind, ans, prof, br, bx, bs, pk, bk, show, trt, lv, src });
+    const { q, kind, prof, br, bx, bs, pk, bk, show, trt, lv, src } = state;
+    replaceState({ ...freshState(), q, kind, prof, br, bx, bs, pk, bk, show, trt, lv, src });
     seedItems();
     renderAll();
   };

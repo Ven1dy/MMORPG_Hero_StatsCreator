@@ -5,15 +5,14 @@ import { TILES } from './tiles.js';
 
 /* Имя плитки -> стиль с ее картинкой. Стена и сланец нужны всем вкладкам */
 const COMMON = {
-  wall: w => `#src,#prof,#done,#sim,#up,#gear,.cband{background-image:${w}}`,
+  wall: w => `#src,#prof,#sim,#up,#gear,.cband{background-image:${w}}`,
   slate: s => `.frame,.plate{background-image:linear-gradient(180deg,rgba(120,190,200,.10),rgba(0,0,0,.28)),${s}}`,
 };
 
 /* Остальное видно только в планировщике */
 const PLANNER = {
-  parch: p => `.sheet,.tome{background-image:${p}}`,
+  parch: p => `.sheet{background-image:${p}}`,
   wood: w => `#road{background-image:${w}}`,
-  cloth: c => `#ask{background-image:${c}}`,
 };
 
 let worker = null;

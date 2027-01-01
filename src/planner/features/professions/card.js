@@ -5,6 +5,7 @@ import { plural } from '../../../core/text.js';
 import { BRANCHES } from '../../data/branches.js';
 import { UNLOCK_LEVEL } from '../../data/craft-costs.js';
 import { ITEMS } from '../../data/items.js';
+import { RETURN_PRICE } from '../../data/professions.js';
 import { QUALITY } from '../../data/quality.js';
 import {
   branchKinds,
@@ -17,7 +18,7 @@ import {
 } from '../../rules/masterpiece.js';
 import { titleOf } from '../../rules/professions.js';
 import { costText } from '../../rules/trade.js';
-import { answer, state } from '../../state.js';
+import { state } from '../../state.js';
 import { itemIcon } from '../../ui/icon.js';
 
 /* Что даст ступень: звание, уровень вещей и редкости */
@@ -62,8 +63,7 @@ export const craftCard = () => {
   const k = state.ps,
     s = state.prof[k],
     m = nextMasterpiece(k),
-    paid = answer('resp') === 1,
-    canBack = s.lv > 10 && (!paid || state.res.gold >= 500);
-  return `${m ? stepBlock(k, state.bs[k], m) : '<div><h3>Вершина ремесла</h3><p>Все шедевры созданы.</p></div><div class="pbtn">'}<button class="btn" data-back="1" ${canBack ? '' : 'disabled'}>Вернуть очки${paid ? ': 500 золота' : ''}</button>
+    canBack = s.lv > 10 && state.res.gold >= RETURN_PRICE;
+  return `${m ? stepBlock(k, state.bs[k], m) : '<div><h3>Вершина ремесла</h3><p>Все шедевры созданы.</p></div><div class="pbtn">'}<button class="btn" data-back="1" ${canBack ? '' : 'disabled'}>Вернуть очки: ${RETURN_PRICE} золота</button>
     </div>`;
 };

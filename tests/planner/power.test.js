@@ -67,10 +67,7 @@ test('разброс, свойства и двуручность входят в
   assert.equal(itemPower({ ...sword, p: [1, 2, 3, 4, 5] }), 55);
   assert.equal(itemPower({ ...sword, t: staff }), 75);
   assert.equal(itemPower({ ...sword, l: 0 }), 1, 'сила не бывает нулевой');
-  const raised = { ...sword, src: 'quest', up: 1 };
-  assert.equal(itemPower(raised), 40);
-  state.ans.base = 1;
-  assert.equal(itemPower(raised), 50, 'ответ "выравнивается до данжевой"');
+  assert.equal(itemPower({ ...sword, src: 'quest' }), 40, 'слабая основа остается и после улучшения');
 });
 
 test('свойства: число по качеству, без повторов, сила от 1 до 9', () => {
@@ -96,6 +93,8 @@ test('новая вещь: разброс от 0,9 до 1,1, вид из нуж�
     }
     assert.equal(new Set(made.map(x => x.id)).size, made.length);
     for (let i = 0; i < 500; i++) assert.notEqual(ITEMS[pickItemType('mob')].k, 3, 'спутники с мобов не падают');
+    for (const src of ['dun', 'hard', 'boss'])
+      assert.ok(Array.from({ length: 200 }, () => pickItemType(src)).some(t => ITEMS[t].k === 3), `спутники падают: ${src}`);
   });
 });
 

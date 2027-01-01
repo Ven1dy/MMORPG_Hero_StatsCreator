@@ -1,9 +1,7 @@
 /**
- * Плитки фонов: кладка, плита, доски, пергамент, ткань. Рисуются и в отдельном потоке, и на странице.
+ * Плитки фонов: кладка, плита, доски, пергамент. Рисуются и в отдельном потоке, и на странице.
  */
 import { layeredNoise } from './noise.js';
-
-const TAU = Math.PI * 2;
 
 /* Нарисовать плитку n x n: hf - высота точки, cf - оттенок. Возвращает обещание с картинкой JPEG */
 const bakeTile = (n, base, k, hf, cf) => {
@@ -82,16 +80,5 @@ const parch = () =>
     (u, v) => 0.86 + 0.26 * layeredNoise(u, v, 3, 3, 5, 37),
   );
 
-/* Ткань */
-const cloth = () =>
-  bakeTile(
-    256,
-    [66, 20, 34],
-    1.1,
-    (u, v) =>
-      Math.sin(u * TAU * 64) * 0.05 + Math.sin(v * TAU * 64) * 0.05 + layeredNoise(u, v, 8, 8, 5, 41) * 0.5,
-    (u, v, h) => 0.68 + h * 0.75,
-  );
-
 /* Имя плитки -> рисование */
-export const TILES = { wall, slate, wood, parch, cloth };
+export const TILES = { wall, slate, wood, parch };

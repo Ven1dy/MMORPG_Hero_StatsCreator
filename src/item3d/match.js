@@ -53,8 +53,8 @@ export function heroModel(it, by) {
   });
 }
 
-/* Вещь планировщика: art - имя рисунка из ITEMS или рисунок особого слота */
-export const plannerModel = (item, kind, art = kind.art) => known({ kind: art, q: item.q, name: item.n, plain: capitalize(kind.n) });
+/* Вещь планировщика: kind - ее вид из ITEMS */
+export const plannerModel = (item, kind) => known({ kind: kind.art, q: item.q, name: item.n, plain: capitalize(kind.n) });
 
 /* Та же вещь в качестве q: что строить, какой снимок показать до модели и как ее назвать */
 export function modelAt({ kind, q: own, name, plain, fine }, q) {

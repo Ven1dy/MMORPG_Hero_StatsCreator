@@ -16,7 +16,6 @@ import { FORGED, BEASTS as KNOWN_BEASTS, KINDS, hasModel, suitOf } from '../../s
 import { bossModel, companionModel, heroModel, modelAt, plannerModel, weaponModel } from '../../src/item3d/match.js';
 import { ITEMS } from '../../src/planner/data/items.js';
 import { ACTIONS } from '../../src/planner/events.js';
-import { SLOTS, SPECIAL_FAMILIES, ghostIcon, slotFamily } from '../../src/planner/data/slots.js';
 import { BEASTS } from '../../src/stage3d/beasts/index.js';
 import { FRONT, HELD } from '../../src/stage3d/forge/index.js';
 
@@ -67,10 +66,8 @@ test('у оружия 50 уровня, вещей с боссов и спутн�
   for (const [slot, list] of Object.entries(COMPANIONS)) list.forEach((x, i) => assertLook(companionModel(slot, i), x[0]));
 });
 
-test('у каждой вещи планировщика есть модель, у особых - по месту', () => {
+test('у каждой вещи планировщика есть модель', () => {
   for (const T of ITEMS) for (const q of QUALITIES) assertLook(plannerModel({ q, n: 'Вещь' }, T), T.n);
-  for (const slot of SLOTS.filter(k => SPECIAL_FAMILIES.includes(slotFamily(k))))
-    assertLook(plannerModel({ q: 7, n: 'Вещь' }, ITEMS[0], ghostIcon(slot)), slot);
 });
 
 test('без модели нет кнопки', () => {

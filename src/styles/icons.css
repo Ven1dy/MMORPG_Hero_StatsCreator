@@ -32,7 +32,6 @@ i.ra {
 .prow b i,
 .where i,
 #srcinfo i,
-.ban i,
 .pf-choice i {
   filter: url(#emb);
 }

@@ -1,9 +1,9 @@
 /**
- * Раздел «Персонаж и слоты»: 46 слотов вокруг героя.
+ * Раздел «Персонаж и слоты»: 21 слот вокруг героя и пять особых.
  */
 import { $ } from '../../../core/dom.js';
 import { ITEMS } from '../../data/items.js';
-import { SPECIAL_FAMILIES, ghostIcon, slotFamily, slotName } from '../../data/slots.js';
+import { SPECIAL_FAMILIES, ghostIcon, slotName } from '../../data/slots.js';
 import { slotInfo } from './slot-info.js';
 import { state } from '../../state.js';
 import { showHero } from '../../ui/hero-figure/view.js';
@@ -13,7 +13,7 @@ import { artIcon, cellLook, itemIcon } from '../../ui/icon.js';
 export const slotCell = k => {
   const w = state.worn[k],
     n = slotName(k);
-  return `<button class="gs" data-gs="${k}" aria-pressed="${k === state.gs}" aria-label="${n}: ${w ? w.n : 'пусто'}">${w ? `<span ${cellLook(w.q)}>${SPECIAL_FAMILIES.includes(slotFamily(k)) ? artIcon(ghostIcon(k), w.q) : itemIcon(ITEMS[w.t], w.q)}<small>${w.l}</small></span>` : `<span class="slot gh">${artIcon(ghostIcon(k))}</span>`}${SPECIAL_FAMILIES.includes(slotFamily(k)) ? '' : n}</button>`;
+  return `<button class="gs" data-gs="${k}" aria-pressed="${k === state.gs}" aria-label="${n}: ${w ? w.n : 'пусто'}">${w ? `<span ${cellLook(w.q)}>${itemIcon(ITEMS[w.t], w.q)}<small>${w.l}</small></span>` : `<span class="slot gh">${artIcon(ghostIcon(k))}</span>`}${n}</button>`;
 };
 
 export const slotCells = a => a.map(slotCell).join('');
@@ -32,21 +32,9 @@ export function renderBodySlots() {
   $('cp').innerHTML = slotCells(['spirit', 'pet', 'mount']);
 }
 
-export function renderSpecialSlots() {
-  $('fams').innerHTML = [
-    ['tal', 'Талисманы'],
-    ['art', 'Артефакты'],
-    ['rel', 'Реликвии'],
-    ['eye', 'Глаза'],
-    ['charm', 'Обереги'],
-  ]
-    .map(([f, n]) => `<div><b>${n}</b><div>${slotCells([1, 2, 3, 4, 5].map(i => f + i))}</div></div>`)
-    .join('');
-}
-
 /* Весь раздел «Персонаж и слоты» */
 export function renderGear() {
   renderBodySlots();
-  renderSpecialSlots();
+  $('fams').innerHTML = slotCells(SPECIAL_FAMILIES);
   $('gd1').innerHTML = slotInfo(state.gs);
 }

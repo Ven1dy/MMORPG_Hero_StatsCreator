@@ -58,9 +58,6 @@
 @import "./planner/features/professions/craft.css";
 @import "./planner/features/professions/summary.css";
 @import "./planner/features/professions/style.css";
-@import "./planner/features/decisions/style.css";
-@import "./planner/features/questions/book.css";
-@import "./planner/features/questions/style.css";
 
 /* герой */
 @import "./character/style.css";

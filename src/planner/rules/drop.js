@@ -29,4 +29,5 @@ export const dungeonResources = l => {
   return { ore: n, hide: n, ess: n };
 };
 
-export const MOB_CHANCES = [0.5, 1, 2];
+/* Шанс вещи с одного моба, % */
+export const MOB_CHANCE = 0.5;

@@ -14,7 +14,7 @@
 | Цена крафта | [src/planner/rules/craft.js](../src/planner/rules/craft.js) |
 | Слоты и справка о них | [slots.js](../src/planner/data/slots.js), [slot-info.js](../src/planner/data/slot-info.js) |
 | Профессии и ветки | [professions.js](../src/planner/data/professions.js), [branches.js](../src/planner/data/branches.js) |
-| Раздел «Решено» | [src/planner/data/decisions.js](../src/planner/data/decisions.js) |
+| Принятые решения (на странице их нет) | [docs/DECISIONS.md](DECISIONS.md) |
 | Общие числа героя и сила эффектов | [src/character/data/game.js](../src/character/data/game.js) |
 | Классы и расы | папка [src/character/data](../src/character/data/README.md) |
 | Умения в бою | [src/duel/engine/skills.js](../src/duel/engine/skills.js) |
@@ -23,16 +23,9 @@
 
 Общие цвета и шрифты лежат в [src/styles/tokens.css](../src/styles/tokens.css). Стили одного раздела - в `style.css` его папки.
 
-## Открытый вопрос
-
-1. Добавь запись в `src/planner/data/questions.js`: `id`, вопрос `q`, пояснение `p`, варианты `o`, ответ по умолчанию `d`.
-2. Если ответ должен менять правила, поставь `live: 1` и прочитай номер ответа через `answer('id')` в нужном файле `src/planner/rules`.
-
-`id` потом не меняй: по нему хранятся ответы.
-
 ## Новый раздел планировщика
 
-1. Создай папку `src/planner/features/имя` с файлами `template.js` и `view.js`. Проще всего скопировать небольшой раздел `decisions`.
+1. Создай папку `src/planner/features/имя` с файлами `template.js` и `view.js`. Проще всего скопировать небольшой раздел `road`.
 2. Добавь шаблон в список в `src/planner/shell.js`: место в списке и есть место на странице.
 3. Вызови отрисовку в `renderAll()` в `src/planner/render.js`.
 4. Если есть кнопки, создай `actions.js` и добавь его в `ACTIONS` в `src/planner/events.js`.

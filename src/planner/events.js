@@ -7,8 +7,6 @@ import { gearActions } from './features/gear/actions.js';
 import { heroActions } from './features/hero/actions.js';
 import { professionActions } from './features/professions/actions.js';
 import { bindNodeTip } from './features/professions/node-tip.js';
-import { questionActions } from './features/questions/actions.js';
-import { bindQuestions } from './features/questions/events.js';
 import { bindRoad } from './features/road/events.js';
 import { simulatorActions } from './features/simulator/actions.js';
 import { bindSimulator } from './features/simulator/events.js';
@@ -24,7 +22,6 @@ export const ACTIONS = {
   ...gearActions,
   ...upgradeActions,
   ...professionActions,
-  ...questionActions,
 };
 
 export const SELECTOR = Object.keys(ACTIONS)
@@ -52,6 +49,5 @@ export function bindPlanner() {
   document.addEventListener('click', onPlannerClick);
   bindRoad();
   bindSimulator();
-  bindQuestions();
   bindNodeTip();
 }

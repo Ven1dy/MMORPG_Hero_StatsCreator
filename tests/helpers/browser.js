@@ -36,7 +36,7 @@ define('document', {
   removeEventListener() {},
 });
 
-/* Элемент страницы, который ждет проверяемый код: addElement('upnav') вернет объект, куда попадут textContent и innerHTML */
+/* Элемент страницы, который ждет проверяемый код: addElement('bag') вернет объект, куда попадут textContent и innerHTML */
 export function addElement(id) {
   const element = { id, textContent: '', innerHTML: '', hidden: false, dataset: {}, style: {} };
   elements.set(id, element);

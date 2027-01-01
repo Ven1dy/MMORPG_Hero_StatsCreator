@@ -17,7 +17,7 @@ export const renderBag = () => {
   $('res').innerHTML = RESOURCES.map(
     r => `<div><i class="ra ra-${r[2]}"></i><b>${state.res[r[0]]}</b>${r[1]}</div>`,
   ).join('');
-  $('bag').innerHTML = Array.from({ length: 30 }, (_, i) => {
+  $('bag').innerHTML = Array.from({ length: Math.max(30, state.bag.length) }, (_, i) => {
     const it = state.bag[i];
     return it
       ? `<button ${cellLook(it.q, (it.id === state.sel ? ' sel' : '') + (newItems.has(it.id) ? ' new' : ''))} data-it="${it.id}" aria-label="${it.n}, ${QUALITY[it.q].n}, ${it.l} уровень">${itemIcon(ITEMS[it.t], it.q)}<small>${it.l}</small></button>`
@@ -36,7 +36,7 @@ export const renderWorn = () => {
               ${artIcon(ghostIcon(k), 1, slotName(k) + ', пусто')}
             </div>`;
       })
-      .join('') + '<a class="btn" href="#gear">Все 46 слотов</a>';
+      .join('') + '<a class="btn" href="#gear">Все 26 слотов</a>';
   $('pw').textContent = Object.values(state.worn).reduce((a, x) => a + (x ? itemPower(x) : 0), 0);
 };
 

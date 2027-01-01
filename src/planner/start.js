@@ -6,13 +6,11 @@ import { onFirstShow } from '../core/tabs.js';
 import { readJson } from '../core/storage.js';
 import { PROFESSIONS } from './data/professions.js';
 import { QUALITY } from './data/quality.js';
-import { SLOTS } from './data/slots.js';
 import { bindPlanner } from './events.js';
 import { loadItemScene } from './features/hero/item-scene.js';
 import { drawMap } from './features/road/map/view.js';
 import { renderAll } from './render.js';
-import { refreshNames } from './rules/names.js';
-import { emptyCraftFields, fixCrafts } from './rules/old-saves.js';
+import { emptyCraftFields, fixCrafts, fixSlots } from './rules/old-saves.js';
 import { mountPlanner } from './shell.js';
 import { addSlotExamples, seedItems } from './starter-items.js';
 import { STORAGE_KEY, freshState, replaceState, state } from './state.js';
@@ -52,15 +50,7 @@ export function loadState() {
   const f = freshState();
   replaceState({ ...f, ...emptyCraftFields(), ...s, res: { ...f.res, ...s.res } });
   fixCrafts(s);
-  for (const [a, b] of [
-    ['ring', 'ring1'],
-    ['ear', 'ear1'],
-  ])
-    if (state.worn[a]) {
-      state.worn[b] ??= state.worn[a];
-      delete state.worn[a];
-    }
-  if (!SLOTS.includes(state.gs)) state.gs = 'wings';
+  fixSlots();
   addSlotExamples();
 }
 
@@ -81,7 +71,6 @@ export function startPlanner() {
   bindPlanner();
   loadState();
   renderGradients();
-  refreshNames();
   applyMaterials();
   onFirstShow('planner', openPlanner);
 }

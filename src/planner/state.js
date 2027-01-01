@@ -3,14 +3,13 @@
  */
 import { writeJson } from '../core/storage.js';
 import { PROFESSIONS } from './data/professions.js';
-import { QUESTIONS } from './data/questions.js';
 
 /* Новая игра. q и kind - предмет первого экрана, src - источник, lv - уровень героя, bag и worn - вещи, res - ресурсы,
    ci, cl, cq, cw - вид, уровень, редкость и вес для крафта, gs - выбранный слот, sel - выбранная вещь,
    fid и ft - вещь и цель у мастера, prof - профессии, ps - выбранная, br, bx, bs - ранги, счет задания и выбор веток,
    pk - выбор на развилках веток, bk - книга мастера: какие вещи уже созданы,
    show - шедевры на витрине по уровням, trt - заточка и подкладка для крафта, gems - камни в запасе,
-   ans - ответы, stat - сколько чего выпало, g57 - примеры для новых слотов уже выданы */
+   stat - сколько чего выпало, g57 - примеры для новых слотов уже выданы */
 export const freshState = () => ({
   q: 6,
   kind: 0,
@@ -51,7 +50,6 @@ export const freshState = () => ({
   trt: [0, 5],
   gems: { 'amber-5': 1, 'jade-5': 1 },
   cw: 2,
-  ans: {},
   stat: {},
 });
 
@@ -60,13 +58,6 @@ export let state = freshState();
 /* Заменить состояние целиком: загрузка и «Начать заново» */
 export const replaceState = s => {
   state = s;
-};
-
-/* Выбранный ответ на открытый вопрос: от него зависят правила */
-export const answer = id => {
-  const q = QUESTIONS.find(x => x.id === id);
-  const v = state.ans[id];
-  return v in q.o ? v : q.d;
 };
 
 export const STORAGE_KEY = 'mmo-gear-v1';

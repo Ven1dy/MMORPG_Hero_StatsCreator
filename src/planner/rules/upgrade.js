@@ -18,7 +18,7 @@ export const raiseQuality = it => {
     h = it.id * 7 + q * 3,
     p = craftedProps({ ...it, q });
   const sf = SUFFIXES.find(s => it.n.endsWith(s)) || SUFFIXES[h % SUFFIXES.length];
-  return { ...it, q, p, up: (it.up || 0) + 1, n: adjectiveFor(T, q) + ' ' + T.n + (q > 4 ? ' ' + sf : '') };
+  return { ...it, q, p, n: adjectiveFor(T, q) + ' ' + T.n + (q > 4 ? ' ' + sf : '') };
 };
 
 export const raiseTo = (it, q) => {

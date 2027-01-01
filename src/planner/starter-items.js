@@ -50,9 +50,9 @@ export function addSlotExamples() {
     ['pet', 4],
     ['mount', 3],
     ['spirit', 5],
-    ['tal1', 4],
-    ['rel1', 3],
-    ['charm1', 2],
+    ['tal', 4],
+    ['rel', 3],
+    ['charm', 2],
   ].forEach(([k, q]) => {
     if (!state.worn[k]) state.worn[k] = makeItem('dun', 28, q, kindsOf(slotFamily(k))[0]);
   });

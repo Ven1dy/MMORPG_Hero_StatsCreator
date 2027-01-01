@@ -5,7 +5,6 @@
 ## Как править
 
 - `items.js`: новые виды вещей добавляй только в конец. Сохранения помнят номер вида.
-- `questions.js`: `id` вопроса не меняй, на него опираются правила и сохранения.
 - `quality.js`: номер в списке и есть качество, от 0 (Broken) до 10 (Celestial).
 
 <!-- index:start -->
@@ -17,23 +16,20 @@
 | [bosses.js](bosses.js) | Мировые боссы: id - имя модели в src/stage3d/bosses и снимка в img/bosses, n - имя из src/character/data/boss-items.js, i - иконка, c - цвет в разделе. | 11 |
 | [branches.js](branches.js) | Ветки ремесел: имена, иконки, задания рангов, развилки и именные приемы. Редкости по рангам лежат в craft-costs.js, в RANK_REQUIRED. | 110 |
 | [craft-costs.js](craft-costs.js) | Цены и условия по редкостям. Номер в списке - качество от 0 до 10. | 18 |
-| [decisions.js](decisions.js) | Что уже решено: [иконка, заголовок, пояснение]. | 93 |
 | [hero-models.js](hero-models.js) | Какие 3D-модели стоят за вещами планировщика: крылья, питомец, скакун, дух. | 11 |
 | [item-names.js](item-names.js) | Слова для имен вещей: «Героический меч павшего короля». | 43 |
 | [items.js](items.js) | Виды вещей. Новые добавляются только в конец: сохранения помнят номер вида. | 135 |
 | [masterpieces.js](masterpieces.js) | Шедевры: одна вещь, которая поднимает уровень ремесла на следующую ступень. | 12 |
-| [names.js](names.js) | Варианты названий ресурса и самого улучшения. | 18 |
-| [professions.js](professions.js) | Профессии, звания мастера и цена ступени в очках. | 33 |
+| [professions.js](professions.js) | Профессии, звания мастера и цена ступени в очках. | 36 |
 | [props.js](props.js) | Свойства вещей и сколько их бывает. | 62 |
 | [quality.js](quality.js) | Одиннадцать качеств: имя, русское слово, цвет, пояснение. | 17 |
-| [questions.js](questions.js) | Открытые вопросы. live - ответ сразу меняет правила на странице, d - ответ по умолчанию. id менять нельзя: по нему ответы лежат в сохранении, а правила спрашивают answer(id). | 80 |
 | [resources.js](resources.js) | Ресурсы: [код, имя, иконка]. | 13 |
 | [slot-info.js](slot-info.js) | Справка о слотах: сколько вещей уже есть в Classic Idle и как слот устроен. | 48 |
-| [slots.js](slots.js) | Слоты героя: порядок, имена, рисунки пустых мест. | 90 |
+| [slots.js](slots.js) | Слоты героя: порядок, имена, рисунки пустых мест. | 86 |
 | [sources.js](sources.js) | Шесть источников вещей и уровни сюжетных наград. s - коротко, i - иконка, go - надпись на кнопке, lv - какие уровни, t - пояснение. | 63 |
 | [treatments.js](treatments.js) | Механики ремесел: заточка оружия, подкладка брони и камни ювелира. p - номер свойства в PROPS своего семейства, он хранится в сохранении. | 56 |
 
 ## Нужна для
 
-[Окно вещи в 3D](../../item3d/README.md), [Планировщик](../README.md), [Раздел «Решено»](../features/decisions/README.md), [Раздел «Персонаж»](../features/gear/README.md), [Раздел «Качество»](../features/hero/README.md), [3D-предмет первого экрана](../features/hero/scene3d/README.md), [Раздел «Профессии»](../features/professions/README.md), [Раздел «Открытые вопросы»](../features/questions/README.md), [Раздел «Путь 1-50»](../features/road/README.md), [Раздел «Симулятор лута»](../features/simulator/README.md), [Раздел «Источники»](../features/sources/README.md), [Раздел «Возвышение»](../features/upgrade/README.md), [Правила планировщика](../rules/README.md), [Детали интерфейса планировщика](../ui/README.md)
+[Окно вещи в 3D](../../item3d/README.md), [Планировщик](../README.md), [Раздел «Персонаж»](../features/gear/README.md), [Раздел «Качество»](../features/hero/README.md), [3D-предмет первого экрана](../features/hero/scene3d/README.md), [Раздел «Профессии»](../features/professions/README.md), [Раздел «Путь 1-50»](../features/road/README.md), [Раздел «Симулятор лута»](../features/simulator/README.md), [Раздел «Источники»](../features/sources/README.md), [Раздел «Возвышение»](../features/upgrade/README.md), [Правила планировщика](../rules/README.md), [Детали интерфейса планировщика](../ui/README.md)
 <!-- index:end -->

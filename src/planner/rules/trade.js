@@ -6,7 +6,6 @@ import { ITEMS } from '../data/items.js';
 import { RESOURCES } from '../data/resources.js';
 import { branchBonus, branchOf } from './branches.js';
 import { baseCost } from './craft.js';
-import { crystalNames } from './names.js';
 
 export const salvageReturn = it => {
   const T = ITEMS[it.t],
@@ -33,7 +32,7 @@ export const resourceText = r =>
     ['ore', 'руды'],
     ['hide', 'кожи'],
     ['ess', 'эссенции'],
-    ['cry', crystalNames()[2]],
+    ['cry', 'кристаллов'],
   ]
     .filter(([k]) => r[k])
     .map(([k, n]) => r[k] + ' ' + n)

@@ -39,14 +39,12 @@
   - [Проверка на тысячах боев](../src/duel/features/tests/README.md) `src/duel/features/tests`: Доля побед, средняя длина боя, из чего сложился урон, журнал последних запусков.
   - [Мастерская](../src/duel/features/workshop/README.md) `src/duel/features/workshop`: Правка всех чисел игры с поиском, вкладками и возвратом к исходным.
 - [Окно вещи в 3D](../src/item3d/README.md) `src/item3d`: Кнопка "Посмотреть в 3D" и окно с моделью вещи: вращение, масштаб, лента из одиннадцати качеств.
-- [Планировщик](../src/planner/README.md) `src/planner`: Основная страница из девяти разделов: качество, источники, путь, симулятор, персонаж, возвышение, профессии, решения и вопросы.
+- [Планировщик](../src/planner/README.md) `src/planner`: Основная страница из семи разделов: качество, источники, путь, симулятор, персонаж, возвышение и профессии.
   - [Данные планировщика](../src/planner/data/README.md) `src/planner/data`: Числа, имена и тексты без логики.
-  - [Раздел «Решено»](../src/planner/features/decisions/README.md) `src/planner/features/decisions`: Знамена с принятыми решениями.
-  - [Раздел «Персонаж»](../src/planner/features/gear/README.md) `src/planner/features/gear`: 46 слотов вокруг героя и справка о слоте.
+  - [Раздел «Персонаж»](../src/planner/features/gear/README.md) `src/planner/features/gear`: 21 слот вокруг героя, пять особых и справка о слоте.
   - [Раздел «Качество»](../src/planner/features/hero/README.md) `src/planner/features/hero`: Первый экран: предмет выбранного качества и лестница из одиннадцати камней.
     - [3D-предмет первого экрана](../src/planner/features/hero/scene3d/README.md) `src/planner/features/hero/scene3d`: Меч, щит или амулет на Three.js.
   - [Раздел «Профессии»](../src/planner/features/professions/README.md) `src/planner/features/professions`: Три ремесла в одном блоке: слева 3D-комната, путь званий, шедевр и итог, справа дерево из трех веток, карточка навыка всплывает у узла.
-  - [Раздел «Открытые вопросы»](../src/planner/features/questions/README.md) `src/planner/features/questions`: Вопросы с вариантами ответа и итог для копирования.
   - [Раздел «Путь 1-50»](../src/planner/features/road/README.md) `src/planner/features/road`: Карта уровней на пергаменте, ползунок уровня и полосы силы вещей.
   - [Раздел «Симулятор лута»](../src/planner/features/simulator/README.md) `src/planner/features/simulator`: Добыча вещей из шести источников, сумка, карточка вещи, разбор и продажа.
   - [Раздел «Источники»](../src/planner/features/sources/README.md) `src/planner/features/sources`: Таблица: какое качество откуда падает, пояснение к выбранному источнику и мировые боссы: 3D-модель и вещи каждого.
