@@ -65,17 +65,13 @@
   }
 }
 
-/* Добыча и герой рядом, сумка и карточка под ними */
+/* Добыча и герой рядом, сумка под ними */
 @media (max-width: 1240px) {
   .sim-stage {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .sim-bag {
     grid-area: 2 / 1 / 3 / 3;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px 28px;
-    align-items: start;
   }
   .sim-stage .sim-bag {
     border-left: 0;
@@ -84,8 +80,7 @@
 }
 
 @media (max-width: 860px) {
-  .sim-stage,
-  .sim-bag {
+  .sim-stage {
     grid-template-columns: minmax(0, 1fr);
   }
   .sim-stage .sim-col {

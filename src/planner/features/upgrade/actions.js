@@ -11,6 +11,7 @@ import { renderAll } from '../../render.js';
 import { itemPower } from '../../rules/power.js';
 import { firstToUpgrade, missingResources, raiseTo, upgradeCost, upgradeItem, upgradeTarget } from '../../rules/upgrade.js';
 import { state } from '../../state.js';
+import { hideTip } from '../../../items/tip.js';
 
 /* Оплатить и поднять качество */
 export function payAndRaise() {
@@ -36,10 +37,11 @@ export function grantMissing() {
   addLog('Выданы ресурсы для пробы улучшения');
 }
 
-/* Показать мастера на экране: на телефоне кнопка «Возвысить» стоит ниже его */
+/* Показать мастера на экране. Карточка вещи закрывается, чтобы его не заслонять */
 function openMaster() {
   master.open = true;
   state.ft = null;
+  hideTip('item');
   renderAll();
   $('up').scrollIntoView({ block: 'nearest' });
   return false;

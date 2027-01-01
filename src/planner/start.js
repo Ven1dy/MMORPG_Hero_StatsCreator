@@ -8,7 +8,7 @@ import { PROFESSIONS } from './data/professions.js';
 import { QUALITY } from './data/quality.js';
 import { bindPlanner } from './events.js';
 import { loadItemScene } from './features/hero/item-scene.js';
-import { gapTip, lootTip } from './features/simulator/item-facts.js';
+import { gapTip, lootTip } from './features/simulator/item-card.js';
 import { masterByLink } from './features/upgrade/actions.js';
 import { drawMap } from './features/road/map/view.js';
 import { renderAll } from './render.js';

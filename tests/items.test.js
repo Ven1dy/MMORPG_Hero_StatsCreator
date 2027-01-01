@@ -10,8 +10,10 @@ import { bossCell, bossTip } from '../src/character/features/boss-items/tip.js';
 import { BOSS_ITEMS } from '../src/character/data/boss-items.js';
 import { recalc, totals } from '../src/character/totals.js';
 import { slotCell } from '../src/character/ui/slot-cell.js';
+import { pinTarget } from '../src/items/tip-pin.js';
+import { tipViews } from '../src/items/tip-show.js';
 import { openTab } from '../src/core/tabs.js';
-import { lootTip } from '../src/planner/features/simulator/item-facts.js';
+import { gapTip, lootTip } from '../src/planner/features/simulator/item-card.js';
 import { findItem } from '../src/planner/rules/equip.js';
 import { kindsOf, makeItem } from '../src/planner/rules/make-item.js';
 import { firstToUpgrade, upgradeItem } from '../src/planner/rules/upgrade.js';
@@ -59,4 +61,35 @@ test('ссылка на карту баланса открывает арену'
   location.hash = '#balance-map';
   assert.equal(openTab(), 'duel');
   location.hash = before;
+});
+
+test('щелчок по любой вещи закрепляет карточку, по строке с характеристикой - нет', () => {
+  Object.assign(tipViews, { loot: lootTip, gap: gapTip, boss: bossTip, stat: { layer: 'stat' } });
+  const click = (tip, detail = 1) => {
+    const el = { dataset: { tip }, parentElement: { closest: () => ({ id: 'bag' }) } };
+    el.closest = () => el;
+    return pinTarget({ target: el, detail });
+  };
+  for (const key of ['loot:1', 'gap:ring1']) assert.deepEqual(click(key), { key, home: 'bag', keyboard: false, solo: false });
+  assert.ok(click('boss:w:head').solo, 'ячейка внутри кнопки «надеть» только открывает карточку');
+  assert.ok(click('loot:1', 0).keyboard);
+  assert.equal(click('stat:hp'), null);
+  assert.equal(pinTarget({ target: { closest: () => null } }), null);
+});
+
+test('кнопки появляются только в закрепленной карточке', () => {
+  const id = String(state.bag[0].id),
+    seen = lootTip.html(id, false),
+    pinned = lootTip.html(id, true);
+  for (const x of ['data-wear', 'data-sell', 'data-toup', 'data-salv', 'data-tip-close']) {
+    assert.ok(pinned.includes(x), x);
+    assert.ok(!seen.includes(x), x);
+  }
+  assert.ok(seen.includes('Закрепить карточку') && !pinned.includes('Закрепить карточку'));
+});
+
+test('вместо карточки занятого слота открывается карточка вещи, которую в него надели', () => {
+  assert.ok(!gapTip.next('head'));
+  state.worn.head = state.bag[1];
+  assert.equal(gapTip.next('head'), `loot:${state.bag[1].id}`);
 });

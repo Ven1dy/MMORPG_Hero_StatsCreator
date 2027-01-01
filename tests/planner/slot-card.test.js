@@ -31,9 +31,9 @@ test('в новой игре и после продажи вещи слот не
 test('карточка есть у каждого из 26 слотов и показывает только подходящие вещи сумки', () => {
   const [ring, head] = [make('ring'), make('head')];
   state.bag = [ring, head];
-  for (const k of SLOTS) assert.ok(slotCard(k).includes(slotName(k)), k);
-  assert.match(slotCard('ring2'), new RegExp(`data-gw="${ring.id}"`));
-  assert.doesNotMatch(slotCard('ring2'), new RegExp(`data-gw="${head.id}"`));
+  for (const k of SLOTS) assert.ok(slotCard(k, true).includes(slotName(k)), k);
+  assert.match(slotCard('ring2', true), new RegExp(`data-gw="${ring.id}"`));
+  assert.doesNotMatch(slotCard('ring2', true), new RegExp(`data-gw="${head.id}"`));
 });
 
 test('вещь из сумки встает именно в выбранный слот', () => {

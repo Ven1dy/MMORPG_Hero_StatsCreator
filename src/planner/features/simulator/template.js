@@ -1,5 +1,5 @@
 /**
- * Разметка раздела «Персонаж и лут»: добыча, сумка с карточкой вещи и герой со слотами в одной панели.
+ * Разметка раздела «Персонаж и лут»: добыча, сумка и герой со слотами в одной панели.
  */
 import { dollTemplate } from '../../ui/doll.js';
 import { upgradeTemplate } from '../upgrade/template.js';
@@ -19,19 +19,15 @@ const LOOT = `<div class="sim-col sim-loot">
         </div>`;
 
 const BAG = `<div class="sim-col sim-bag">
-          <div>
-            <div class="baghead">
-              <h3>Сумка</h3>
-              <span id="bagn" class="small"></span>
-            </div>
-            <div class="res" id="res">
-            </div>
-            <div id="bag">
-            </div>
-            <div class="bulk" id="bulk">
-            </div>
+          <div class="baghead">
+            <h3>Сумка</h3>
+            <span id="bagn" class="small"></span>
           </div>
-          <div id="card">
+          <div class="res" id="res">
+          </div>
+          <div id="bag">
+          </div>
+          <div class="bulk" id="bulk">
           </div>
         </div>`;
 

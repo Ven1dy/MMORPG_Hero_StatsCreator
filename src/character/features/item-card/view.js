@@ -67,7 +67,7 @@ export function itemCardHtml(slot, pinned) {
     ${lockedNote(it, pinned)}
     ${durabilityHtml(it)}
     ${pinned ? repairButtons() : ''}
-    ${pinned ? '' : clickHint('Настроить вещь')}`;
+    ${pinned ? '' : clickHint}`;
 }
 
 /* Слоты под героем: карточка над рядом, у остальных сбоку */

@@ -13,7 +13,6 @@ import { statWorthActions } from './features/stat-worth/actions.js';
 import { tabActions } from './ui/tabs.js';
 import { renderCharacter } from './render.js';
 import { hero, slotQuality } from './state.js';
-import { togglePin } from '../items/tip.js';
 import { $ } from '../core/dom.js';
 
 /* Включить концовку игры: 50 уровень и не ниже Legendary на этих слотах */
@@ -105,8 +104,6 @@ export function onCharacterClick(e) {
   if (actions[k]?.(...args) === false) return;
   renderCharacter();
   restoreFocus(v, host);
-  /* щелчок по слоту вокруг героя закрепляет карточку вещи, detail 0 - нажатие с клавиатуры */
-  if ($('cstage').contains(b) && b.dataset.tip?.startsWith('item:')) togglePin(b.dataset.tip, e.detail === 0);
   if (k === 'set' && !$('cstage').contains(b)) $('cstage').scrollIntoView({ behavior: 'smooth' });
 }
 

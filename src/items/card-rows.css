@@ -1,4 +1,4 @@
-/* Карточка вещи: строки свойств с ромбиками, уникальный эффект и подсказка про щелчок */
+/* Карточка вещи: строки свойств с ромбиками, уникальный эффект, подсказка про щелчок и кнопки */
 
 .ilines li {
   display: grid;
@@ -117,4 +117,19 @@
 .ihint small {
   font-size: 12.5px;
   color: #8a8174;
+}
+
+/* Кнопки закрепленной карточки */
+.tip-item .acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.tip-item .acts .btn {
+  flex: 1 1 auto;
+  min-height: 42px;
+  padding: 5px 12px;
+  font: 700 16px/1.15 "Alegreya Sans", "Segoe UI", sans-serif;
 }

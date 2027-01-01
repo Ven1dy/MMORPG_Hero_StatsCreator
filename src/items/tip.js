@@ -2,6 +2,7 @@
  * Подсказки при наведении. Элемент помечается data-tip="вид:код", вид регистрируется в tipViews.
  * Два слоя: карточка вещи (в нее можно зайти мышью, щелчок закрепляет) и пояснение к характеристике поверх нее.
  */
+import { bindPin } from './tip-pin.js';
 import { anchorOf, findTip, hideLater, hideTip, keepTip, moveTip, openTips, showTip, tipBox, tipView, TIP_HOSTS } from './tip-show.js';
 import { $ } from '../core/dom.js';
 
@@ -30,10 +31,11 @@ export function dismissTips() {
   muted = tipAt(document.elementFromPoint(pointer.x, pointer.y))?.dataset.tip;
 }
 
-/* Щелчок по слоту закрепляет карточку, повторный закрывает. С клавиатуры фокус переходит в карточку */
-export function togglePin(key, keyboard = false) {
-  if (openTips.item?.pinned && openTips.item.key === key) return dismissTips();
-  const el = findTip(key);
+/* Щелчок по вещи закрепляет карточку, повторный закрывает. С клавиатуры фокус переходит в карточку. home - id блока с вещью */
+export function togglePin(key, home, keyboard = false) {
+  const o = openTips.item;
+  if (o?.pinned && o.key === key && o.home === home) return dismissTips();
+  const el = findTip(key, home);
   if (!el) return;
   muted = null;
   showTip(el, true);
@@ -72,10 +74,6 @@ function onLeave(e) {
 function onClick(e) {
   if (e.target.closest('[data-tip-close]')) return dismissTips();
   const el = tipAt(e.target);
-  if (el && tipView(el.dataset.tip)?.away) {
-    hideTip('item');
-    muted = el.dataset.tip;
-  }
   if (!pointer.touch || !el?.isConnected || layerAt(el) !== 'stat') return;
   if (openTips.stat?.key === el.dataset.tip) hideTip('stat');
   else showTip(el);
@@ -83,7 +81,7 @@ function onClick(e) {
 
 function onPointerDown(e) {
   Object.assign(pointer, { x: e.clientX, y: e.clientY, touch: e.pointerType === 'touch' });
-  if (openTips.item?.pinned && !e.target.closest('#tip-item, [data-tip^="item:"], dialog')) hideTip('item');
+  if (openTips.item?.pinned && !e.target.closest('#tip-item, dialog') && layerAt(tipAt(e.target)) !== 'item') hideTip('item');
   if (pointer.touch && layerAt(tipAt(e.target)) !== 'stat') hideTip('stat');
 }
 
@@ -112,6 +110,7 @@ export function bindTips() {
     host.addEventListener('focusout', onLeave);
     host.addEventListener('click', onClick);
   }
+  bindPin(togglePin);
   document.addEventListener('pointermove', onMove, { passive: true });
   document.addEventListener('pointerdown', onPointerDown);
   document.addEventListener('keydown', e => e.key === 'Escape' && LAYERS.some(l => openTips[l]) && dismissTips());

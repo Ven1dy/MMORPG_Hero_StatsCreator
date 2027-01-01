@@ -10,10 +10,6 @@ import { seedItems } from '../../starter-items.js';
 import { freshState, replaceState, state } from '../../state.js';
 
 export function bindSimulator() {
-  /* на узком экране карточка стоит выше героя: после выбора слота страница подводит к ней */
-  $('gear').addEventListener('click', e => {
-    if (e.target.closest('.slot')) requestAnimationFrame(() => $('card').scrollIntoView({ block: 'nearest' }));
-  });
   $('sopt').addEventListener('input', e => {
     if (e.target.id === 'slv') {
       state.lv = +e.target.value;

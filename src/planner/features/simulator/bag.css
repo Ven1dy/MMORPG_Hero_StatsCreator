@@ -22,10 +22,6 @@
   gap: 6px;
 }
 
-.sim-bag .bulk {
-  margin-top: 10px;
-}
-
 .sim-bag .bulk span {
   margin-right: 6px;
   color: var(--mute);
