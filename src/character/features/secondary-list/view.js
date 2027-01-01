@@ -10,6 +10,7 @@ import { totals } from '../../totals.js';
 import { icon } from '../../ui/icon.js';
 import { slotImage } from '../../ui/item-image.js';
 import { $ } from '../../../core/dom.js';
+import { byPlace } from '../../../core/slot-places.js';
 import { formatNumber } from '../../../core/text.js';
 
 const slotName = s => SLOT_BY_ID[s][1];
@@ -36,7 +37,7 @@ function whereFound(id) {
       : own.length
         ? ''
         : others.map(([n, l]) => `${n}: ${words(l)}`).join('. ');
-  return own.map(slotButton).join('') + (text ? `<small>${text}</small>` : '');
+  return byPlace(own).map(slotButton).join('') + (text ? `<small>${text}</small>` : '');
 }
 
 function secondaryCard(id) {

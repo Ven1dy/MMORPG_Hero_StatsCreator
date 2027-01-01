@@ -23,6 +23,7 @@
 /* планировщик */
 @import "./planner/ui/slot.css";
 @import "./planner/ui/hero-figure/style.css";
+@import "./planner/ui/doll.css";
 @import "./planner/ui/pick.css";
 @import "./planner/ui/resources.css";
 @import "./planner/features/hero/style.css";

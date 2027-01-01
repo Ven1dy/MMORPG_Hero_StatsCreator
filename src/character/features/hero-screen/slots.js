@@ -6,6 +6,7 @@ import { hero } from '../../state.js';
 import { totals } from '../../totals.js';
 import { itemImage, slotImage } from '../../ui/item-image.js';
 import { $ } from '../../../core/dom.js';
+import { SLOT_PLACES } from '../../../core/slot-places.js';
 
 export const slotButton = s => {
   const it = totals.items.find(x => x.s === s);
@@ -15,9 +16,7 @@ export const slotButton = s => {
 };
 
 export function renderSlots() {
-  $('cl').innerHTML = ['head', 'shoulders', 'chest', 'bracers', 'hands', 'legs', 'feet']
-    .map(slotButton)
-    .join('');
-  $('cr').innerHTML = ['wings', 'cloak', 'back', 'belt', 'weapon', 'off', 'spirit'].map(slotButton).join('');
-  $('cb').innerHTML = ['neck', 'ear1', 'ear2', 'ring1', 'ring2', 'pet', 'mount'].map(slotButton).join('');
+  $('cl').innerHTML = SLOT_PLACES.left.map(slotButton).join('');
+  $('cr').innerHTML = SLOT_PLACES.right.map(slotButton).join('');
+  $('cb').innerHTML = SLOT_PLACES.bottom.map(slotButton).join('');
 }

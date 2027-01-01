@@ -5,11 +5,11 @@ import { $ } from '../../../core/dom.js';
 import { ITEMS } from '../../data/items.js';
 import { QUALITY } from '../../data/quality.js';
 import { RESOURCES } from '../../data/resources.js';
-import { SLOTS, ghostIcon, slotName } from '../../data/slots.js';
+import { ghostIcon, slotName } from '../../data/slots.js';
 import { newItems } from './loot.js';
 import { itemPower } from '../../rules/power.js';
 import { state } from '../../state.js';
-import { showHero } from '../../ui/hero-figure/view.js';
+import { renderDoll } from '../../ui/doll.js';
 import { artIcon, cellLook, itemIcon } from '../../ui/icon.js';
 
 export const renderBag = () => {
@@ -25,21 +25,15 @@ export const renderBag = () => {
   }).join('');
 };
 
-export const renderWorn = () => {
-  $('worn').innerHTML =
-    SLOTS.slice(0, 21)
-      .map(k => {
-        const w = state.worn[k];
-        return w
-          ? `<button ${cellLook(w.q, w.id === state.sel ? ' sel' : '')} data-it="${w.id}" title="${slotName(k)}: ${w.n}" aria-label="${slotName(k)}: ${w.n}">${itemIcon(ITEMS[w.t], w.q)}<small>${w.l}</small></button>`
-          : `<div class="slot gh" title="${slotName(k)}">
-              ${artIcon(ghostIcon(k), 1, slotName(k) + ', пусто')}
-            </div>`;
-      })
-      .join('') + '<a class="btn" href="#gear">Все 26 слотов</a>';
-  $('pw').textContent = Object.values(state.worn).reduce((a, x) => a + (x ? itemPower(x) : 0), 0);
+/* Ячейка надетой вещи или пустого слота */
+const wornCell = k => {
+  const w = state.worn[k];
+  return w
+    ? `<button ${cellLook(w.q, w.id === state.sel ? ' sel' : '')} data-it="${w.id}" title="${slotName(k)}: ${w.n}" aria-label="${slotName(k)}: ${w.n}">${itemIcon(ITEMS[w.t], w.q)}<small>${w.l}</small></button>`
+    : `<div class="slot gh" title="${slotName(k)}">${artIcon(ghostIcon(k), 1, slotName(k) + ', пусто')}</div>`;
 };
 
-export function renderDoll() {
-  showHero('sim', $('doll'));
-}
+export const renderWorn = () => {
+  renderDoll('sim', wornCell);
+  $('pw').textContent = Object.values(state.worn).reduce((a, x) => a + (x ? itemPower(x) : 0), 0);
+};

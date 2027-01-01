@@ -1,0 +1,40 @@
+/* Герой со слотами вокруг: по семь слева, справа и снизу. --cell - ширина ячейки */
+
+.doll {
+  --cell: 50px;
+  display: grid;
+  grid-template-columns: var(--cell) minmax(0, 1fr) var(--cell);
+  gap: 12px;
+  width: 100%;
+  margin-inline: auto;
+}
+
+.doll-col {
+  display: grid;
+  gap: 8px;
+  align-content: space-between;
+}
+
+.doll-row {
+  grid-column: 1/-1;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, var(--cell)));
+  gap: 8px;
+  justify-content: space-between;
+}
+
+/* Рамка героя растягивается на высоту колонок */
+.doll .fig {
+  height: 100%;
+  aspect-ratio: auto;
+}
+
+@media (max-width: 700px) {
+  .doll {
+    --cell: 46px;
+    gap: 9px;
+  }
+  .doll-row {
+    gap: 4px;
+  }
+}

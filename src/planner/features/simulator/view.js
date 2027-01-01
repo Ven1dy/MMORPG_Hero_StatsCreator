@@ -3,7 +3,7 @@
  */
 import { $ } from '../../../core/dom.js';
 import { SOURCES } from '../../data/sources.js';
-import { renderBag, renderDoll, renderWorn } from './bag.js';
+import { renderBag, renderWorn } from './bag.js';
 import { renderCraftPrice, renderDropChances } from './chances.js';
 import { renderItemCard } from './item-card.js';
 import { craftOptions, endgameNote, levelOptions } from './options.js';
@@ -49,5 +49,4 @@ export function renderSimulator() {
   renderItemCard();
   renderBulkButtons();
   renderWorn();
-  renderDoll();
 }

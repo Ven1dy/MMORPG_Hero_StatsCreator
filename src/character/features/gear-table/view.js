@@ -9,6 +9,7 @@ import { hero } from '../../state.js';
 import { totals } from '../../totals.js';
 import { itemImage } from '../../ui/item-image.js';
 import { $ } from '../../../core/dom.js';
+import { byPlace } from '../../../core/slot-places.js';
 import { lookButton } from '../../../item3d/button.js';
 import { heroModel } from '../../../item3d/match.js';
 import { formatNumber } from '../../../core/text.js';
@@ -77,7 +78,7 @@ export function renderGearTable() {
       <tr><th scope="col">Вещь</th>${cols.map(headCell).join('')}</tr>
     </thead>
     <tbody>
-      ${totals.items.map(it => itemRow(it, cols)).join('')}
+      ${byPlace(totals.items, it => it.s).map(it => itemRow(it, cols)).join('')}
     </tbody>
     <tfoot>
       ${sumRow('Уровень и база', 'base', cols)}

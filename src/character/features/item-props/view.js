@@ -16,6 +16,7 @@ import { totals } from '../../totals.js';
 import { itemImage, slotImage } from '../../ui/item-image.js';
 import { qualityGem } from '../../ui/quality-gem.js';
 import { $ } from '../../../core/dom.js';
+import { byPlace } from '../../../core/slot-places.js';
 import { plural } from '../../../core/text.js';
 
 /* Две серьги и два кольца различаются номером */
@@ -62,7 +63,7 @@ export function renderItemProps() {
   const it = totals.items.find(x => x.s === hero.sel) || totals.items.find(x => x.s === 'weapon'),
     changed = changedSlots();
   updatePanel(it);
-  $('ipslots').innerHTML = slotsFor(hero.cls)
+  $('ipslots').innerHTML = byPlace(slotsFor(hero.cls))
     .map(
       s =>
         `<button data-c="sel:${s}" aria-pressed="${s === it.s}"><img src="${slotImage(s)}" alt="">${slotName(s)}${changed.includes(s) ? '<i class="ipmark" title="Настроена вручную" role="img" aria-label="настроена вручную"></i>' : ''}</button>`,

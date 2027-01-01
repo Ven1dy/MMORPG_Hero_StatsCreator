@@ -12,6 +12,7 @@ import { hero, slotQuality, slotsFor } from '../../state.js';
 import { slotImage } from '../../ui/item-image.js';
 import { qualityGem } from '../../ui/quality-gem.js';
 import { $ } from '../../../core/dom.js';
+import { byPlace } from '../../../core/slot-places.js';
 import { formatNumber } from '../../../core/text.js';
 
 /* Код строки вещи -> код характеристики героя в подсказке */
@@ -32,7 +33,7 @@ export function renderGrowth() {
   for (const [id] of it[10].sec)
     get(id, o => o.sec.find(x => x[0] === id)?.[1], SECONDARY[id][0], unitOf(id), 'sec');
   $('gname').textContent = `${SLOT_BY_ID[s][1]}, ${hero.lv} уровень`;
-  $('gsl').innerHTML = slotsFor(hero.cls)
+  $('gsl').innerHTML = byPlace(slotsFor(hero.cls))
     .map(
       x =>
         `<button data-c="sel:${x}" aria-pressed="${x === s}"><img src="${slotImage(x)}" alt="">${SLOT_BY_ID[x][1]}</button>`,

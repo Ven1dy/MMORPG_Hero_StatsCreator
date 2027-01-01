@@ -1,6 +1,7 @@
 /**
  * Разметка раздела «Персонаж и слоты».
  */
+import { dollTemplate } from '../../ui/doll.js';
 
 export const gearTemplate = `<section id="gear" class="band">
     <div class="in">
@@ -9,16 +10,7 @@ export const gearTemplate = `<section id="gear" class="band">
       <div class="gg">
         <div class="frame">
           <h3>Персонаж</h3>
-          <div class="pd" id="pd" style="margin-top:12px">
-          </div>
-        </div>
-        <div class="frame">
-          <h3>Украшения</h3>
-          <div class="duo jewels" id="jw">
-          </div>
-          <h3>Компаньоны</h3>
-          <div class="duo" id="cp">
-          </div>
+          ${dollTemplate('gear')}
         </div>
         <div class="frame">
           <div id="gd1" aria-live="polite">

@@ -1,6 +1,7 @@
 /**
  * Разметка раздела «Симулятор лута».
  */
+import { dollTemplate } from '../../ui/doll.js';
 
 export const simulatorTemplate = `<section id="sim" class="band">
     <div class="in">
@@ -37,16 +38,13 @@ export const simulatorTemplate = `<section id="sim" class="band">
         <div class="frame">
           <h3>Герой</h3>
           <div class="dollw">
-            <div id="doll" class="fig" role="img" aria-label="Герой в надетой экипировке">
-            </div>
+            ${dollTemplate('sim')}
             <div>
-              <div class="worn" id="worn">
-              </div>
               <div class="power">
                 <span>Сила экипировки</span><b id="pw"></b>
               </div>
               <div class="bulk">
-                <button class="btn" id="best"><i class="ra ra-helmet"></i>Надеть лучшее</button><button class="btn" id="wipe">Начать заново</button>
+                <button class="btn" id="best"><i class="ra ra-helmet"></i>Надеть лучшее</button><button class="btn" id="wipe">Начать заново</button><a class="btn" href="#gear">Все 26 слотов</a>
               </div>
             </div>
           </div>
