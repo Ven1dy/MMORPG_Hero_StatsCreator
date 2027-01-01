@@ -33,7 +33,6 @@ i.ra {
 .where i,
 #srcinfo i,
 .ban i,
-.pcard header > i,
 .pf-choice i {
   filter: url(#emb);
 }

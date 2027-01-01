@@ -1,0 +1,87 @@
+/* Профессии: путь ремесла, пять званий с редкостями */
+
+.pf-path {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  border-bottom: 1px solid #2c464d;
+}
+
+.pf-path-step {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 2px;
+  padding: 16px 4px 8px;
+  line-height: 1.15;
+  background: #0c1a1e;
+  color: var(--mute);
+  transition: background 0.2s;
+}
+
+.pf-path-step + .pf-path-step {
+  border-left: 1px solid #2c464d;
+}
+
+/* полоса пути: пройденные звания залиты цветом ремесла */
+.pf-path-step::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 7px;
+  background: #050b0d;
+  box-shadow: inset 0 2px 3px #000;
+}
+
+.pf-path-step.on::before {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--craft) 45%, #fff), var(--craft));
+}
+
+.pf-path-step.on {
+  color: #fff;
+}
+
+.pf-path-step:hover {
+  background: #1b353c;
+}
+
+.pf-path-step[aria-pressed=true] {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--craft) 34%, #10242a), #10242a);
+}
+
+.pf-path-step small {
+  font-size: 14px;
+  color: var(--mute);
+}
+
+.pf-path-step span {
+  display: flex;
+  min-height: 28px;
+}
+
+.pf-path-step i {
+  filter: grayscale(0.75) brightness(0.6);
+}
+
+.pf-path-step i.on {
+  filter: none;
+}
+
+.pf-path-step svg {
+  display: block;
+  width: 28px;
+  height: 28px;
+}
+
+@media (max-width: 700px) {
+  .pf-path-step b {
+    font-size: 13px;
+  }
+  .pf-path-step small {
+    font-size: 12px;
+  }
+  .pf-path-step svg {
+    width: 21px;
+    height: 21px;
+  }
+}

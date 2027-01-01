@@ -1,4 +1,4 @@
-/* Профессии: фон раздела, колонки и бюджет очков */
+/* Профессии: фон раздела, обработка и бюджет очков */
 
 #prof {
   --craft: #ff8f33;
@@ -11,14 +11,10 @@
 
 .pg {
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr);
   gap: 24px 40px;
   margin-top: 26px;
   align-items: start;
-}
-
-.pg .baghead {
-  margin-top: 30px;
 }
 
 .budget {

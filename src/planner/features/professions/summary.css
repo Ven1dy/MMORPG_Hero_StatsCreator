@@ -1,0 +1,80 @@
+/* Профессии: таблица с итогом ремесла */
+
+.pf-sum {
+  padding: 14px 18px 16px;
+}
+
+.pf-sum table {
+  width: 100%;
+  margin-top: 8px;
+  border-collapse: collapse;
+  table-layout: fixed;
+  line-height: 1.2;
+}
+
+.pf-sum th,
+.pf-sum td {
+  padding: 5px 8px;
+  text-align: left;
+  font-weight: 400;
+  border-top: 1px solid #2c464d;
+}
+
+.pf-sum thead :is(th, td) {
+  border-top: 0;
+  vertical-align: bottom;
+}
+
+.pf-sum thead th {
+  font-weight: 700;
+  color: var(--craft);
+}
+
+.pf-sum thead small {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  color: #ffd98a;
+}
+
+.pf-sum tbody th {
+  color: var(--mute);
+}
+
+.pf-sum td {
+  color: #8ba3a5;
+}
+
+.pf-sum td.on {
+  color: #fff;
+  font-weight: 700;
+}
+
+.pf-sum-gem {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.pf-sum-gem svg {
+  flex: none;
+  width: 24px;
+  height: 24px;
+}
+
+@media (max-width: 700px) {
+  .pf-sum {
+    padding-inline: 8px;
+  }
+  .pf-sum table {
+    font-size: 14px;
+  }
+  .pf-sum th,
+  .pf-sum td {
+    padding-inline: 4px;
+    overflow-wrap: anywhere;
+  }
+  .pf-sum-gem svg {
+    display: none;
+  }
+}

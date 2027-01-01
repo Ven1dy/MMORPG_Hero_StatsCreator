@@ -6,6 +6,7 @@ import { $ } from '../core/dom.js';
 import { gearActions } from './features/gear/actions.js';
 import { heroActions } from './features/hero/actions.js';
 import { professionActions } from './features/professions/actions.js';
+import { bindNodeTip } from './features/professions/node-tip.js';
 import { questionActions } from './features/questions/actions.js';
 import { bindQuestions } from './features/questions/events.js';
 import { bindRoad } from './features/road/events.js';
@@ -52,4 +53,5 @@ export function bindPlanner() {
   bindRoad();
   bindSimulator();
   bindQuestions();
+  bindNodeTip();
 }

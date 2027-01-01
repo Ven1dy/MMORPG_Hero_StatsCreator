@@ -5,7 +5,6 @@ import { plural } from '../../../core/text.js';
 import { BRANCHES } from '../../data/branches.js';
 import { UNLOCK_LEVEL } from '../../data/craft-costs.js';
 import { ITEMS } from '../../data/items.js';
-import { CRAFTS } from '../../data/professions.js';
 import { QUALITY } from '../../data/quality.js';
 import {
   branchKinds,
@@ -21,11 +20,14 @@ import { costText } from '../../rules/trade.js';
 import { answer, state } from '../../state.js';
 import { itemIcon } from '../../ui/icon.js';
 
-/* Что даст ступень: звание и редкости */
+/* Что даст ступень: звание, уровень вещей и редкости */
 const stepGain = m => {
-  const open = QUALITY.filter((_, q) => UNLOCK_LEVEL[q] > m.from && UNLOCK_LEVEL[q] <= m.to).map(x => x.n),
-    title = titleOf(m.to);
-  return [title !== titleOf(m.from) ? `звание "${title.n}"` : '', open.length ? `${open.length > 1 ? 'редкости' : 'редкость'} ${open.join(', ')}` : '']
+  const open = QUALITY.filter((_, q) => UNLOCK_LEVEL[q] > m.from && UNLOCK_LEVEL[q] <= m.to).map(x => x.n);
+  return [
+    titleOf(m.to) !== titleOf(m.from) ? `звание "${titleOf(m.to).n}"` : '',
+    m.to > 10 ? `вещи до ${m.to} уровня` : '',
+    open.length ? `${open.length > 1 ? 'редкости' : 'редкость'} ${open.join(', ')}` : '',
+  ]
     .filter(Boolean)
     .join(', ');
 };
@@ -42,33 +44,26 @@ const pieceBlock = (k, i, m) =>
         )
         .join('')}
     </div>
-    <p>Шедевр: ${ITEMS[masterpieceKind(k, i)].n.toLowerCase()}, ${QUALITY[m.q].n}, ${m.l} уровень. Ветка "${BRANCHES[k][i]}".<br>Цена: ${costText(masterpieceCost(k, i))}.</p>`;
+    <p class="pf-piece">${ITEMS[masterpieceKind(k, i)].n}, ${QUALITY[m.q].n}, ${m.l} уровень. Ветка "${BRANCHES[k][i]}". Цена: ${costText(masterpieceCost(k, i))}.</p>`;
 
 const stepBlock = (k, i, m) => {
   const need = stepPoints(m),
     blocks = masterpieceBlocks(k, i);
-  return `<p>Уровень ${m.to} дает: ${stepGain(m)}.</p>
+  return `<div><h3>Шедевр поднимет ремесло до ${m.to} уровня</h3>
+    <p>Откроет: ${stepGain(m)}.</p>
     ${pieceBlock(k, i, m)}
     ${blocks.length ? `<ul class="pf-blocks">${blocks.map(b => `<li>${b}</li>`).join('')}</ul>` : ''}
-    <div class="pbtn">
-      <button class="btn main" data-mp="${i}" ${blocks.length ? 'disabled' : ''}>${hasMasterpiece(k, m) ? 'Вернуть' : 'Создать шедевр:'} уровень ${m.to}${need ? ` за ${need} ${plural(need, 'очко', 'очка', 'очков')}` : ', без очков'}</button>`;
+    </div><div class="pbtn">
+      <button class="btn main" data-mp="${i}" ${blocks.length ? 'disabled' : ''}>${hasMasterpiece(k, m) ? 'Вернуть уровень' : 'Создать шедевр'}${need ? `: ${need} ${plural(need, 'очко', 'очка', 'очков')}` : ', без очков'}</button>`;
 };
 
-/* Карточка выбранного ремесла */
+/* Следующая ступень выбранного ремесла */
 export const craftCard = () => {
   const k = state.ps,
-    p = CRAFTS[k],
     s = state.prof[k],
     m = nextMasterpiece(k),
     paid = answer('resp') === 1,
     canBack = s.lv > 10 && (!paid || state.res.gold >= 500);
-  return `<header style="--c:${p.c}">
-      <i class="ra ra-${p.i}"></i>
-      <div>
-        <h3>${p.n}: ${s.lv} уровень</h3>
-        <p class="small">${p.d}</p>
-      </div>
-    </header>
-    ${m ? stepBlock(k, state.bs[k], m) : '<p>Вершина ремесла: все шедевры созданы.</p><div class="pbtn">'}<button class="btn" data-back="1" ${canBack ? '' : 'disabled'}>Вернуть очки${paid ? ': 500 золота' : ''}</button>
+  return `${m ? stepBlock(k, state.bs[k], m) : '<div><h3>Вершина ремесла</h3><p>Все шедевры созданы.</p></div><div class="pbtn">'}<button class="btn" data-back="1" ${canBack ? '' : 'disabled'}>Вернуть очки${paid ? ': 500 золота' : ''}</button>
     </div>`;
 };

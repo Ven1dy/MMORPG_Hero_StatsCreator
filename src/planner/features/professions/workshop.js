@@ -1,12 +1,16 @@
 /**
- * 3D-мастерская над деревом: комната выбранного ремесла и просмотр других званий.
+ * 3D-мастерская рядом с деревом: комната выбранного ремесла и просмотр других званий.
  */
 import { $ } from '../../../core/dom.js';
 import { reducedMotion } from '../../../core/motion.js';
 import { loadThree } from '../../../core/three.js';
 import { warmCanvas } from '../../../core/webgl.js';
+import { UNLOCK_LEVEL } from '../../data/craft-costs.js';
 import { CRAFTS, TITLES } from '../../data/professions.js';
+import { QUALITY } from '../../data/quality.js';
+import { craftLimit } from '../../rules/professions.js';
 import { state } from '../../state.js';
+import { craftPath, titleQualities } from './path.js';
 import { titleStep, workshopLook } from './workshop-look.js';
 
 /* Звание, комнату которого смотрят. null - комната своего звания. В сохранение не попадает */
@@ -31,31 +35,15 @@ export const previewTitle = step => (preview = step);
 const ownStep = () => titleStep(state.prof[state.ps].lv);
 const shownStep = () => preview ?? ownStep();
 
-/* Что изменится на следующем звании */
-const CHANGES = [
-  'каменные стены и новая обстановка',
-  ['механический молот, бронза и колонны', 'колонны, бронза и щит на стене', 'колонны, бронза и кольцо сферы'],
-  'гладкий камень, золотой кант и рунный круг',
-  ['синее пламя, вещь парит над золотой наковальней', 'щиты кружат вокруг доспеха', 'кристалл ремесла и шесть камней на орбите'],
-];
-
+/* Подпись говорит, что умеет мастер этого звания */
 const caption = () => {
   const p = CRAFTS[state.ps],
     own = ownStep(),
     step = shownStep(),
-    next = TITLES[step + 1],
-    change = [CHANGES[step]].flat();
-  return `<b>${p.shop}</b><em>${TITLES[step].n}${step === own ? '' : step > own ? `, с ${TITLES[step].lv} уровня` : ', раньше'}</em>
-    <span>${next ? `${next.n}, ${next.lv} уровень: ${change[state.ps] ?? change[0]}` : 'Высшее звание ремесла'}</span>`;
-};
-
-const buttons = () => {
-  const own = ownStep(),
-    step = shownStep();
-  return TITLES.map(
-    (t, i) =>
-      `<button class="pf-room-step${i > own ? ' ahead' : ''}" data-room="${i}" aria-pressed="${i === step}">${t.n}<small>${i === own ? 'сейчас' : t.lv}</small></button>`,
-  ).join('');
+    lv = step === own ? state.prof[state.ps].lv : TITLES[step].lv,
+    best = QUALITY[titleQualities(step).findLast(q => step !== own || UNLOCK_LEVEL[q] <= lv)].n;
+  return `<b>${p.shop}</b><em>${TITLES[step].n}${step === own ? '' : step > own ? `, с ${lv} уровня` : ', раньше'}</em>
+    <span>Вещи до ${craftLimit({ lv })} уровня, редкости до ${best}</span>`;
 };
 
 /* Снимок комнаты на время загрузки и для браузера без WebGL 2 */
@@ -106,7 +94,7 @@ export function renderWorkshop() {
   if (img.getAttribute('src') !== still()) img.src = still();
   img.alt = `${CRAFTS[state.ps].shop}, ${TITLES[shownStep()].n}`;
   $('pfroomcap').innerHTML = caption();
-  $('pfroomsteps').innerHTML = buttons();
+  $('pfpath').innerHTML = craftPath(shownStep());
   if (!host.dataset.seen) {
     host.dataset.seen = 0;
     watch(host);

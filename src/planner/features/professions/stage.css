@@ -1,0 +1,80 @@
+/* Профессии: общий блок, слева мастерская и итог, справа дерево навыков */
+
+.pf-stage {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 16px;
+  border-radius: 14px;
+  border: 2px solid #b98842;
+  overflow: hidden;
+  background: linear-gradient(180deg, #14292f, #0a1417);
+  box-shadow:
+    0 0 44px color-mix(in srgb, var(--craft) 20%, transparent),
+    0 18px 40px -10px #000c;
+}
+
+.pf-side {
+  display: flex;
+  flex-direction: column;
+  border-right: 2px solid color-mix(in srgb, var(--craft) 45%, #26393e);
+}
+
+.pcard {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px 20px;
+  align-items: center;
+  padding: 12px 18px;
+  border-bottom: 1px solid #2c464d;
+}
+
+.pcard p {
+  max-width: none;
+  margin: 4px 0 0;
+}
+
+/* имена видов вещей записаны со строчной буквы */
+.pf-piece::first-letter {
+  text-transform: uppercase;
+}
+
+.pcard .pf-kinds {
+  gap: 5px;
+}
+
+.pcard .pf-kinds button {
+  width: 41px;
+  height: 41px;
+}
+
+.pcard .pf-kinds .pi {
+  width: 35px;
+  height: 35px;
+}
+
+.pcard .pbtn {
+  flex-direction: column;
+  margin-top: 0;
+}
+
+.pbtn {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+@media (max-width: 1180px) {
+  .pf-stage {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pf-side {
+    border-right: 0;
+  }
+}
+
+@media (max-width: 700px) {
+  .pcard {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -19,6 +19,7 @@ import {
   rankQualities,
   rankText,
 } from '../../rules/branches.js';
+import { rankBlock } from '../../rules/practice.js';
 import { titleOf } from '../../rules/professions.js';
 import { state } from '../../state.js';
 import { artIcon, itemIcon } from '../../ui/icon.js';
@@ -26,15 +27,16 @@ import { qualityGem } from '../../ui/quality-gem.js';
 
 const RANKS = Array.from({ length: BRANCH_MAX_RANK }, (_, i) => i + 1);
 
-/* Место узла в процентах от поля. Крайние ветки зеркальны, средняя почти прямая */
+/* Место узла в процентах от поля. Крайние ветки зеркальны, средняя почти прямая.
+   Ветки сдвинуты влево: справа от узла стоит подпись */
 const SWAY = [0, 2, -2, -1, 2, -1, 0];
 
 export const nodePoint = (i, r) => [
-  [17, 50, 83][i] + SWAY[r - 1] * [1, 0.5, -1][i],
-  79 - (r - 1) * 12 - (r === BRANCH_MAX_RANK ? 0.5 : 0),
+  [13, 46, 79][i] + SWAY[r - 1] * [1, 0.5, -1][i],
+  78 - (r - 1) * 12,
 ];
 
-const ROOT = [50, 94];
+const ROOT = [46, 92];
 
 /* Состояние ранга: взят, следующий, закрыт */
 export const nodeState = (k, i, r) => {
@@ -59,7 +61,7 @@ const forkNode = (k, i, r, look) => {
       ${forkOptions(k, r)
         .map(
           (o, n) =>
-            `<button class="pf-node pf-half ${pick === n ? 'on' : ''}" data-node="${i}-${r}-${n}" aria-label="${BRANCHES[k][i]}, ранг ${r}: ${o.n}. ${o.t}" title="${o.n}: ${o.t}"><i class="ra ra-${o.i}"></i></button>`,
+            `<button class="pf-node pf-half ${pick === n ? 'on' : ''}" data-node="${i}-${r}-${n}" aria-pressed="${pick === n}" aria-label="${BRANCHES[k][i]}, ранг ${r}: ${o.n}. ${o.t}"><i class="ra ra-${o.i}"></i></button>`,
         )
         .join('')}
     </div>`;
@@ -83,9 +85,8 @@ const nodeLabel = (k, i, r) => {
 const treeNode = (k, i, r) => {
   const [x, y] = nodePoint(i, r),
     look = nodeState(k, i, r),
-    sel = i === state.bs[k] && r === state.nd,
     part = look === 'next' ? Math.round((state.bx[k][i] / RANK_TASKS[r - 1].n) * 100) : 0;
-  return `<div class="pf-spot ${look}${sel ? ' sel' : ''}" style="left:${x}%;top:${y}%;--part:${part}%">
+  return `<div class="pf-spot ${look}${look !== 'done' && !rankBlock(k, i, r) ? ' can' : ''}" data-spot="${i}-${r}" style="left:${x}%;top:${y}%;--part:${part}%">
       ${forkOptions(k, r) ? forkNode(k, i, r, look) : gemNode(k, i, r, look)}<small>${nodeLabel(k, i, r)}</small>
     </div>`;
 };
@@ -93,7 +94,7 @@ const treeNode = (k, i, r) => {
 /* Заголовки веток и сколько рангов ремесла занято */
 const branchHeads = k => `<div class="pf-limit"><span>Рангов ${branchRanksUsed(k)} из ${BRANCH_POINT_LIMIT}</span><span class="pf-pips" aria-hidden="true">${Array.from({ length: BRANCH_POINT_LIMIT }, (_, j) => `<i class="${j < branchRanksUsed(k) ? 'on' : ''}"></i>`).join('')}</span></div>
     <div class="pf-heads">
-      ${BRANCHES[k].map((n, i) => `<button data-br="${i}" aria-pressed="${i === state.bs[k]}">${itemIcon(BRANCH_ICONS[k][i], 6)}<span>${n}<small>ранг ${state.br[k][i]} из ${BRANCH_MAX_RANK}</small></span></button>`).join('')}
+      ${BRANCHES[k].map((n, i) => `<div><button data-br="${i}" aria-pressed="${i === state.bs[k]}">${itemIcon(BRANCH_ICONS[k][i], 6)}<span>${n}<small>ранг ${state.br[k][i]} из ${BRANCH_MAX_RANK}</small></span></button>${state.br[k][i] || state.bx[k][i] ? `<button class="pf-reset" data-brz="${i}" title="Сбросить ветку" aria-label="Сбросить ветку: ${n}"><i class="ra ra-cycle"></i></button>` : ''}</div>`).join('')}
     </div>`;
 
 /* Все дерево выбранного ремесла */

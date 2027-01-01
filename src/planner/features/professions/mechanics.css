@@ -1,12 +1,9 @@
 /* Профессии: мастерская с обработкой и камнями, витрина шедевров */
 
 .pf-shop {
-  grid-column: 1 / -1;
   display: grid;
   grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
   gap: 24px 40px;
-  padding-top: 24px;
-  border-top: 2px solid color-mix(in srgb, var(--craft) 40%, #26393e);
 }
 
 .pf-shop p {

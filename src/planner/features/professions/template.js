@@ -11,30 +11,35 @@ const sparks = Array.from(
 export const professionsTemplate = `<section id="prof" class="band">
     <div class="in">
       <h2>Три ремесла</h2>
-      <p class="lead">Опыта в ремеслах нет. Уровень ремесла поднимает шедевр: одна вещь нужной редкости и очки, их 50 на все три. Ранг ветки берется заданием: создать несколько вещей. Рангов на ремесло 10, поэтому одну ветку можно закрыть полностью, а вторую - до развилки на третьем ранге.</p>
+      <p class="lead">Выбери ремесло. Слева его мастерская: она меняется со званием, а звание поднимает шедевр. Справа дерево навыков: наведи на узел, чтобы узнать, что он дает, и щелкни, чтобы взять. Рангов на ремесло 10: хватит на одну полную ветку и вторую до третьего ранга.</p>
       <div class="pf-tabs" id="pftabs">
       </div>
-      <div class="pf-room" id="pfroom">
-        <img alt="" decoding="async" loading="lazy">
-        <canvas aria-hidden="true"></canvas>
-        <div class="pf-room-cap" id="pfroomcap" aria-live="polite">
-        </div>
-      </div>
-      <div class="pf-room-steps" id="pfroomsteps" role="group" aria-label="Посмотреть мастерскую на другом звании">
-      </div>
-      <div class="pf-track" id="pftrack">
-      </div>
-      <div class="pg">
-        <div class="pf-sky" id="pfsky">
-          <div class="pf-sparks" aria-hidden="true">${sparks}</div>
-          <div id="pftree">
+      <div class="pf-stage">
+        <div class="pf-side">
+          <div class="pf-room" id="pfroom">
+            <img alt="" decoding="async" loading="lazy">
+            <canvas aria-hidden="true"></canvas>
+            <div class="pf-room-cap" id="pfroomcap" aria-live="polite">
+            </div>
           </div>
-        </div>
-        <div>
-          <div class="pf-node-card" id="pfnode" aria-live="polite">
+          <div class="pf-path" id="pfpath" role="group" aria-label="Звания ремесла: посмотреть мастерскую">
           </div>
           <div class="pcard" id="pcard">
           </div>
+          <div class="pf-sum" id="pfsum">
+          </div>
+        </div>
+        <div class="pf-sky" id="pfsky">
+          <div class="pf-sparks" aria-hidden="true">${sparks}</div>
+          <div class="pf-tree" id="pftree">
+          </div>
+          <p class="pf-note">Щелчок засчитывает вещи без цены, чтобы проверить ветку. Крафт за ресурсы - в симуляторе.</p>
+        </div>
+      </div>
+      <div class="pg">
+        <div class="pf-shop" id="pfshop">
+        </div>
+        <div>
           <div class="baghead">
             <h3 id="ptsl">
             </h3>
@@ -45,8 +50,8 @@ export const professionsTemplate = `<section id="prof" class="band">
           <div class="presets" id="presets">
           </div>
         </div>
-        <div class="pf-shop" id="pfshop">
-        </div>
+      </div>
+      <div class="pf-node-card" id="pftip" popover="manual" role="dialog" aria-label="Навык ремесла">
       </div>
     </div>
   </section>`;

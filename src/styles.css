@@ -44,8 +44,9 @@
 @import "./planner/features/upgrade/master.css";
 @import "./planner/features/upgrade/style.css";
 @import "./planner/features/professions/tabs.css";
+@import "./planner/features/professions/stage.css";
 @import "./planner/features/professions/workshop.css";
-@import "./planner/features/professions/track.css";
+@import "./planner/features/professions/path.css";
 @import "./planner/features/professions/heads.css";
 @import "./planner/features/professions/tree.css";
 @import "./planner/features/professions/tree-node.css";
@@ -55,7 +56,7 @@
 @import "./planner/features/professions/mechanics.css";
 @import "./planner/features/professions/odds.css";
 @import "./planner/features/professions/craft.css";
-@import "./planner/features/professions/card.css";
+@import "./planner/features/professions/summary.css";
 @import "./planner/features/professions/style.css";
 @import "./planner/features/decisions/style.css";
 @import "./planner/features/questions/book.css";

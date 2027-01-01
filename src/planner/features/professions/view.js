@@ -1,12 +1,13 @@
 /**
- * Раздел «Профессии»: выбор ремесла, 3D-мастерская, путь, дерево, карточки, мастерская и бюджет очков.
+ * Раздел «Профессии»: выбор ремесла, 3D-мастерская, путь, шедевр, итог, дерево, обработка и бюджет очков.
  */
 import { $ } from '../../../core/dom.js';
 import { CAP_COST, CRAFTS, TOTAL_POINTS } from '../../data/professions.js';
 import { craftCard } from './card.js';
-import { nodeCard } from './node-card.js';
+import { refreshNodeTip } from './node-tip.js';
 import { PRESETS } from './presets.js';
-import { craftTabs, masterTrack } from './tabs.js';
+import { summaryPanel } from './summary.js';
+import { craftTabs } from './tabs.js';
 import { craftTree } from './tree.js';
 import { workshopPanel } from './mechanics.js';
 import { renderWorkshop } from './workshop.js';
@@ -33,11 +34,11 @@ export function renderProfessions() {
   const left = TOTAL_POINTS - pointsUsed();
   $('prof').style.setProperty('--craft', CRAFTS[state.ps].c);
   $('pftabs').innerHTML = craftTabs();
-  $('pftrack').innerHTML = masterTrack();
   $('pftree').innerHTML = craftTree();
-  $('pfnode').innerHTML = nodeCard();
   $('pcard').innerHTML = craftCard();
+  $('pfsum').innerHTML = summaryPanel();
   $('pfshop').innerHTML = workshopPanel();
   renderWorkshop();
   renderBudget(left);
+  refreshNodeTip();
 }

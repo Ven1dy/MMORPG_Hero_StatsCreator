@@ -1,22 +1,21 @@
 /**
  * Кнопки раздела «Профессии».
  */
-import { BRANCH_MAX_RANK } from '../../data/branches.js';
 import { PRESETS } from './presets.js';
 import { celebrateTitle, previewTitle } from './workshop.js';
 import { titleStep } from './workshop-look.js';
 import { pickFork, resetBranch } from '../../rules/branches.js';
 import { createMasterpiece, fillShowcase } from '../../rules/masterpiece.js';
-import { practiceItem, practiceRank } from '../../rules/practice.js';
+import { practiceItem, practiceTo } from '../../rules/practice.js';
 import { setCraftLevel } from '../../rules/professions.js';
 import { cutStone } from '../../rules/treatments.js';
 import { answer, state } from '../../state.js';
 
 export const professionActions = {
-  /* узел дерева: ветка-ранг или ветка-ранг-вариант развилки */ node(v) {
+  /* узел дерева: ветка-ранг или ветка-ранг-вариант развилки. Берет все ранги до узла */ node(v) {
     const [i, r, o] = v.split('-').map(Number);
     state.bs[state.ps] = i;
-    state.nd = r;
+    practiceTo(state.ps, i, r);
     if (o !== undefined) pickFork(state.ps, i, r, o);
   },
   prof(v) {
@@ -28,13 +27,8 @@ export const professionActions = {
   br(v) {
     state.bs[state.ps] = +v;
   },
-  /* засчитать ветке одну вещь или вещи до следующего ранга, без цены */ bu(v) {
+  /* засчитать ветке одну вещь без цены */ bu(v) {
     practiceItem(state.ps, +v);
-    state.nd = Math.min(BRANCH_MAX_RANK, state.br[state.ps][+v] + 1);
-  },
-  brk(v) {
-    practiceRank(state.ps, +v);
-    state.nd = Math.max(1, state.br[state.ps][+v]);
   },
   /* сбросить ветку */ brz(v) {
     resetBranch(state.ps, +v);

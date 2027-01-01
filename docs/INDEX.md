@@ -45,7 +45,7 @@
   - [Раздел «Персонаж»](../src/planner/features/gear/README.md) `src/planner/features/gear`: 46 слотов вокруг героя и справка о слоте.
   - [Раздел «Качество»](../src/planner/features/hero/README.md) `src/planner/features/hero`: Первый экран: предмет выбранного качества и лестница из одиннадцати камней.
     - [3D-предмет первого экрана](../src/planner/features/hero/scene3d/README.md) `src/planner/features/hero/scene3d`: Меч, щит или амулет на Three.js.
-  - [Раздел «Профессии»](../src/planner/features/professions/README.md) `src/planner/features/professions`: Три ремесла: мастерские, 3D-комнаты званий, путь 1-50, дерево из трех веток с развилками, задания рангов, шедевры, мастерская и бюджет очков.
+  - [Раздел «Профессии»](../src/planner/features/professions/README.md) `src/planner/features/professions`: Три ремесла в одном блоке: слева 3D-комната, путь званий, шедевр и итог, справа дерево из трех веток, карточка навыка всплывает у узла.
   - [Раздел «Открытые вопросы»](../src/planner/features/questions/README.md) `src/planner/features/questions`: Вопросы с вариантами ответа и итог для копирования.
   - [Раздел «Путь 1-50»](../src/planner/features/road/README.md) `src/planner/features/road`: Карта уровней на пергаменте, ползунок уровня и полосы силы вещей.
   - [Раздел «Симулятор лута»](../src/planner/features/simulator/README.md) `src/planner/features/simulator`: Добыча вещей из шести источников, сумка, карточка вещи, разбор и продажа.

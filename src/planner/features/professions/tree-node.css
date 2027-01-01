@@ -22,22 +22,22 @@
 
 .pf-spot {
   position: absolute;
-  width: 32%;
-  transform: translate(-50%, -28px);
-  display: grid;
-  justify-items: center;
-  gap: 3px;
+  transform: translate(-50%, -50%);
   pointer-events: none;
 }
 
 .pf-spot > small {
-  max-width: 100%;
-  padding: 0 6px;
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 8px);
+  width: max-content;
+  max-width: 124px;
+  transform: translateY(-50%);
+  padding: 1px 7px;
   border-radius: 6px;
   background: #081218cc;
   font-size: 15px;
-  line-height: 1.25;
-  text-align: center;
+  line-height: 1.2;
   color: var(--mute);
 }
 
@@ -64,12 +64,27 @@
   transform: scale(1.1);
 }
 
+/* до узла можно дойти сейчас */
+.can .pf-node {
+  color: #e4f1f2;
+  border-color: color-mix(in srgb, var(--craft) 60%, #4f7480);
+}
+
+.can > small {
+  color: #e4f1f2;
+}
+
+/* узлы, которые возьмет щелчок */
+.plan :is(.pf-gem, .pf-crown, .pf-fork) {
+  box-shadow: 0 0 22px 3px color-mix(in srgb, var(--craft) 75%, transparent);
+}
+
 .pf-node svg {
   width: 42px;
   height: 42px;
 }
 
-.pf-gem.shut svg {
+.pf-spot:not(.can) .pf-gem.shut svg {
   filter: grayscale(0.75) brightness(0.55);
 }
 
@@ -91,7 +106,6 @@
 .pf-crown {
   width: 80px;
   height: 80px;
-  margin-top: -14px;
   border: 4px solid #6d5a36;
   font-size: 40px;
 }
@@ -108,6 +122,21 @@
 .sel .pf-fork {
   outline: 2px solid #fff;
   outline-offset: 4px;
+}
+
+@container (max-width: 800px) {
+  .pf-spot > small {
+    top: calc(100% + 2px);
+    left: 50%;
+    max-width: 112px;
+    transform: translateX(-50%);
+    text-align: center;
+  }
+  .pf-crown {
+    width: 64px;
+    height: 64px;
+    font-size: 32px;
+  }
 }
 
 @media (max-width: 700px) {

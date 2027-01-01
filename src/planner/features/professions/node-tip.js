@@ -1,0 +1,107 @@
+/**
+ * Всплывающая карточка у узла дерева: наведение, фокус и касание. В карточку можно зайти указателем.
+ */
+import { $ } from '../../../core/dom.js';
+import { keepInside, placeTip } from '../../../character/ui/tip-place.js';
+import { state } from '../../state.js';
+import { nodeCard } from './node-card.js';
+
+const HIDE_DELAY = 220;
+
+/* Открытый узел: ремесло, ветка, ранг. null - карточки нет */
+let open = null;
+let timer = 0;
+let touch = false;
+
+const nodeAt = target => target?.closest?.('#pftree [data-node]');
+
+/* Значение кнопки узла "ветка-ранг" или "ветка-ранг-вариант" */
+const placeOf = el => el.dataset.node.split('-').map(Number);
+
+const isOpen = ([i, r]) => open?.i === i && open.r === r;
+
+const spotOf = ({ i, r }) => $('pftree').querySelector(`[data-spot="${i}-${r}"]`);
+
+/* Узел под карточкой и ранги, которые возьмет щелчок */
+const mark = () => {
+  for (const el of $('pftree').querySelectorAll('.pf-spot')) {
+    const [i, r] = el.dataset.spot.split('-').map(Number);
+    el.classList.toggle('sel', isOpen([i, r]));
+    el.classList.toggle('plan', open?.i === i && r <= open.r && spotOf(open).classList.contains('can') && el.classList.contains('can'));
+  }
+};
+
+export function hideNodeTip() {
+  clearTimeout(timer);
+  if (!open) return;
+  open = null;
+  $('pftip').hidePopover();
+  mark();
+}
+
+const hideLater = () => {
+  clearTimeout(timer);
+  timer = setTimeout(hideNodeTip, HIDE_DELAY);
+};
+
+/* Место карточки считается от самого узла, без подписи */
+const place = () => placeTip($('pftip'), spotOf(open).firstElementChild, 'x');
+
+function showNodeTip(el) {
+  clearTimeout(timer);
+  const [i, r] = placeOf(el);
+  if (isOpen([i, r])) return;
+  const tip = $('pftip');
+  open = { k: state.ps, i, r };
+  tip.innerHTML = nodeCard(i, r);
+  if (!tip.matches(':popover-open')) tip.showPopover();
+  tip.scrollTop = 0;
+  place();
+  mark();
+}
+
+/* Раздел перерисован: содержимое карточки новое, место прежнее */
+export function refreshNodeTip() {
+  if (!open) return;
+  if (open.k !== state.ps) return hideNodeTip();
+  const tip = $('pftip');
+  tip.innerHTML = nodeCard(open.i, open.r);
+  keepInside(tip);
+  mark();
+}
+
+function onOver(e) {
+  if (e.pointerType === 'touch') return;
+  const el = nodeAt(e.target);
+  if (el) showNodeTip(el);
+  else if (e.target.closest('#pftip')) clearTimeout(timer);
+  else if (open) hideLater();
+}
+
+/* Касание: первое открывает карточку, второе по тому же узлу берет ранг */
+function onClick(e) {
+  const el = touch && nodeAt(e.target);
+  if (!el || isOpen(placeOf(el))) return;
+  e.stopPropagation();
+  showNodeTip(el);
+}
+
+export function bindNodeTip() {
+  const host = $('prof');
+  host.addEventListener('pointerover', onOver);
+  host.addEventListener('pointerleave', e => e.pointerType !== 'touch' && hideLater());
+  host.addEventListener('click', onClick, true);
+  host.addEventListener('focusin', e => {
+    const el = e.target.matches(':focus-visible') && nodeAt(e.target);
+    if (el) showNodeTip(el);
+    else if (open && !e.target.closest('#pftip') && !nodeAt(e.target)) hideLater();
+  });
+  document.addEventListener('pointerdown', e => {
+    touch = e.pointerType === 'touch';
+    if (open && !e.target.closest?.('#pftip') && !nodeAt(e.target)) hideNodeTip();
+  });
+  document.addEventListener('keydown', e => e.key === 'Escape' && hideNodeTip());
+  addEventListener('scroll', e => open && e.target === document && place(), { passive: true, capture: true });
+  addEventListener('resize', hideNodeTip);
+  addEventListener('hashchange', hideNodeTip);
+}
