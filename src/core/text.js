@@ -18,4 +18,7 @@ export const formatFixed = (v, digits = 0) =>
 /* То же, но дробная часть видна, только если она есть */
 export const formatNumber = v => formatFixed(v, Number.isInteger(+v.toFixed(1)) ? 0 : 1);
 
+/* Шанс в процентах без знака: 0,05, 3,9, 100 */
+export const formatChance = x => String(x >= 99.95 ? 100 : +x.toFixed(x < 1 ? 2 : 1)).replace('.', ',');
+
 export const percent = x => Math.round(x * 100) + '%';

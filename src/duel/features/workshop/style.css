@@ -1,14 +1,8 @@
-/* Мастерская: поиск, вкладки и карточки */
-
-.wtools {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px 10px;
-  margin-top: 16px;
-}
+/* Мастерская: поиск, кнопки разделов и карточки */
 
 #wq {
-  width: min(100%, 250px);
+  flex: none;
+  width: 100%;
   min-height: var(--tap);
   padding: 0 12px;
   font: inherit;
@@ -48,52 +42,49 @@
   font-weight: 700;
 }
 
-.wcl {
-  flex-basis: 100%;
-}
-
 .wcl button {
+  min-height: calc(var(--tap) - 4px);
   border-style: dashed;
 }
 
 .wnote {
+  max-width: none;
   color: var(--mute);
-  margin-top: 8px;
-  font-size: 15.5px;
-  min-height: 1.5em;
+  font-size: 15px;
 }
 
 .wgrid2 {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr));
-  gap: 14px;
-  margin-top: 8px;
-  align-items: start;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+  gap: 12px;
 }
 
 .wc0 {
-  padding: 10px 12px 7px;
+  padding: 8px 9px 5px;
 }
 
 .wc0 h3 {
-  font-size: 20px;
+  font-size: 19px;
   line-height: 1.1;
   color: color-mix(in srgb, var(--c) 75%, #fff);
   margin-bottom: 4px;
 }
 
-/* Длинная группа: карточка на всю ширину, строки в несколько колонок */
+/* Нижний ромб рядом с верхним ромбом соседа выглядит неряшливо */
+.wc0::after {
+  display: none;
+}
+
+/* Большая группа: полоса на всю ширину. Ее колонки стоят ровно под карточками:
+   32px - просвет между карточками и поля двух соседних карточек */
 .wlong {
   grid-column: 1/-1;
 }
 
 .wlong > div {
-  columns: 300px;
-  column-gap: 24px;
-}
-
-.wlong .field-row {
-  break-inside: avoid;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
+  column-gap: 32px;
 }
 
 .wio {
@@ -125,17 +116,3 @@
   padding: 10px;
 }
 
-@media (max-width: 760px) {
-  #wq {
-    width: 100%;
-  }
-  .wtabs {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    margin-inline: calc(var(--side) * -1);
-    padding: 2px var(--side) 6px;
-  }
-  .wtabs button {
-    flex: none;
-  }
-}

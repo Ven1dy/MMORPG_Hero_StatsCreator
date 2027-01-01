@@ -17,6 +17,10 @@
   text-align: left;
 }
 
+.sim-foes {
+  margin-bottom: 7px;
+}
+
 .srcs i {
   flex: none;
   font-size: 25px;

@@ -1,12 +1,14 @@
 /**
  * Настройки добычи: крафт, уровень героя, пояснение к эндгейму.
  */
+import { BOSSES, UNIQUE_CHANCE } from '../../data/bosses.js';
 import { BRANCHES, BRANCH_MAX_RANK } from '../../data/branches.js';
 import { RANK_REQUIRED, UNLOCK_LEVEL } from '../../data/craft-costs.js';
 import { ITEMS } from '../../data/items.js';
 import { QUALITY } from '../../data/quality.js';
 import { QUEST_LEVELS } from '../../data/sources.js';
 import { branchOf, branchRank, branchTask, isBranchStuck, itemWorth } from '../../rules/branches.js';
+import { chosenBoss } from '../../rules/bosses.js';
 import { multiplierText, openedQualities, pickQuality } from '../../rules/craft.js';
 import { MOB_CHANCE, dungeonResources } from '../../rules/drop.js';
 import { dungeonMaxQuality } from '../../rules/power.js';
@@ -68,5 +70,11 @@ export const levelOptions =
       ${state.src === 'mob' ? `Шанс вещи с моба ${String(MOB_CHANCE).replace('.', ',')}%. Уровень вещи ${Math.max(1, state.lv - 3)}-${state.lv}.` : state.src === 'quest' ? `Награда ${[...QUEST_LEVELS].reverse().find(x => x <= state.lv)} уровня, качество Broken${state.lv >= 40 ? ', плюс по 15 ресурсов' : ''}.` : `Уровень вещи ${Math.max(1, state.lv - 2)}-${state.lv}, от Uncommon до ${QUALITY[dungeonMaxQuality(state.lv)].n}. Кристаллы за проход: 1-2, руды, кожи и эссенции по ${dungeonResources(state.lv).ore}.`}
     </p>`;
 
+/* Какого босса убивать */
+const bossChoice = () =>
+  `<div class="wt sim-foes" role="group" aria-label="Мировой босс">${BOSSES.map((b, i) => `<button data-foe="${i}" aria-pressed="${b === chosenBoss()}">${b.n}</button>`).join('')}</div>`;
+
 export const endgameNote = () =>
-  `<p>${state.src === 'hard' ? `Вещь 50 уровня, одно Ядро данжа и 8 кристаллов за прохождение.` : `Вещь 50 уровня, одно Сердце босса и 12 кристаллов за убийство.`}</p>`;
+  state.src === 'hard'
+    ? '<p>Вещь 50 уровня, одно Ядро данжа и 8 кристаллов за прохождение.</p>'
+    : `${bossChoice()}<p class="small">Вещь 50 уровня, одно Сердце босса и 12 кристаллов за убийство. Имморталка этого босса ${UNIQUE_CHANCE.armor}%, уникальное оружие ${UNIQUE_CHANCE.weapon}%, шансы черновые.</p>`;

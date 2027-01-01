@@ -4,6 +4,7 @@
 import { bindCharacterEvents } from './actions.js';
 import { adviceTip } from './features/best-item/tip.js';
 import { bossTip } from './features/boss-items/tip.js';
+import { weaponTip } from './features/weapons/tip.js';
 import { bindBuilds } from './features/builds/events.js';
 import { bindLinkBar } from './features/builds/link-view.js';
 import { bindGearTable } from './features/gear-table/view.js';
@@ -21,6 +22,7 @@ export function startCharacter() {
   mountCharacter();
   tipViews.item = itemTip;
   tipViews.boss = bossTip;
+  tipViews.arm = weaponTip;
   tipViews.advice = adviceTip;
   bindTips();
   bindCharacterEvents();

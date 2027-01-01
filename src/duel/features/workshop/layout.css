@@ -1,0 +1,111 @@
+/* Мастерская: слева выбор раздела, справа окно с числами и своей прокруткой */
+
+#shop {
+  padding-top: 26px;
+}
+
+.whead {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 34px;
+  align-items: center;
+}
+
+.whead .lead {
+  flex: 1 1 420px;
+  max-width: none;
+  margin-top: 0;
+  font-size: 16px;
+}
+
+/* Высота окна: весь раздел вместе с нижней полосой помещается на экран */
+.wbody {
+  display: grid;
+  grid-template-columns: 196px minmax(0, 1fr);
+  gap: 10px;
+  height: max(440px, calc(100vh - 226px));
+  margin-top: 10px;
+}
+
+.wmenu,
+.wpane {
+  min-height: 0;
+  background: #071215b3;
+  border: 1px solid #c0914c80;
+  border-radius: 6px;
+}
+
+.wmenu {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  overflow-y: auto;
+}
+
+.wmenu > span {
+  color: var(--mute);
+  font-size: 14px;
+}
+
+.wmenu .wtabs {
+  flex-direction: column;
+  flex-wrap: nowrap;
+}
+
+.wmenu .wtabs button {
+  flex: none;
+  text-align: left;
+}
+
+.wpane {
+  display: flex;
+  flex-direction: column;
+}
+
+.wpane-top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  align-items: center;
+  padding: 8px 10px 0;
+}
+
+.wscroll {
+  flex: 1;
+  min-height: 0;
+  padding: 10px;
+  overflow-y: auto;
+}
+
+/* Узкий экран: выбор сверху строкой, числа идут вместе со страницей */
+@media (max-width: 1000px) {
+  .wbody {
+    grid-template-columns: minmax(0, 1fr);
+    height: auto;
+  }
+  .wmenu .wtabs {
+    flex-direction: row;
+    overflow-x: auto;
+    padding-bottom: 6px;
+  }
+  .wmenu > span {
+    display: none;
+  }
+  .wscroll {
+    overflow: visible;
+  }
+}
+
+@media (max-width: 760px) {
+  .wpane {
+    background: none;
+    border: 0;
+  }
+  .wpane-top {
+    padding-inline: 0;
+  }
+  .wscroll {
+    padding-inline: 0;
+  }
+}

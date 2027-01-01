@@ -3,25 +3,21 @@
  */
 import { bossCell } from '../../../character/features/boss-items/tip.js';
 import { CLASSES } from '../../../character/data/classes.js';
+import { weaponCell } from '../../../character/features/weapons/tip.js';
 import { $ } from '../../../core/dom.js';
 import { BOSSES } from '../../data/bosses.js';
 import { QUALITY } from '../../data/quality.js';
 import { SOURCES } from '../../data/sources.js';
-import { bossLoot } from '../../rules/bosses.js';
+import { bossLoot, bossWeapons, chosenBoss } from '../../rules/bosses.js';
 import { dropOdds } from '../../rules/drop.js';
 import { isDraft } from '../../rules/power.js';
 import { sourcePowers } from '../../rules/source-power.js';
 import { qualityGem } from '../../ui/quality-gem.js';
 import { showBoss } from './boss-scene.js';
 
-/* Номер выбранного босса. В сохранение не попадает */
-let now = 0;
-
-export const chooseBoss = i => (now = i);
-
 const tabs = () =>
   BOSSES.map(
-    (b, i) => `<button class="foe-tab" style="--foe:${b.c}" data-foe="${i}" aria-pressed="${i === now}"><i class="ra ra-${b.i}"></i>${b.n}</button>`,
+    (b, i) => `<button class="foe-tab" style="--foe:${b.c}" data-foe="${i}" aria-pressed="${b === chosenBoss()}"><i class="ra ra-${b.i}"></i>${b.n}</button>`,
   ).join('');
 
 function card(b) {
@@ -58,18 +54,30 @@ const loot = b =>
     )
     .join('');
 
+/* Оружие падает с любого босса: имена в карточках при наведении, в строку все пятнадцать не помещаются */
+const weapons = () =>
+  bossWeapons()
+    .map(
+      ({ cls, names }) => `<div style="--cls:${CLASSES[cls].c};--n:${names.length}">
+        <dt>${CLASSES[cls].n}<small>уникальное оружие, с любого босса</small></dt>
+        ${names.map((_, i) => `<dd>${weaponCell(cls, i)}</dd>`).join('')}
+      </div>`,
+    )
+    .join('');
+
 /* Вызывается после каждого действия, поэтому меняет только то, что изменилось */
 let drawn = null;
 export function renderBosses() {
-  if (drawn === now) return;
-  drawn = now;
-  const b = BOSSES[now],
-    host = $('foeview'),
+  const b = chosenBoss();
+  if (drawn === b) return;
+  drawn = b;
+  const host = $('foeview'),
     img = host.querySelector('img');
   $('foetabs').innerHTML = tabs();
   $('foecard').innerHTML = card(b);
   $('foeodds').innerHTML = odds();
   $('foeloot').innerHTML = loot(b);
+  $('foearms').innerHTML = weapons();
   $('foes').style.setProperty('--foe', b.c);
   img.src = `img/bosses/${b.id}.webp`;
   img.alt = b.n;

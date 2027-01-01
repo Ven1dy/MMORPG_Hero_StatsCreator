@@ -29,4 +29,6 @@ export const foesTemplate = `<div class="foes" id="foes">
         </div>
         <dl class="foe-loot" id="foeloot">
         </dl>
+        <dl class="foe-loot" id="foearms">
+        </dl>
       </div>`;

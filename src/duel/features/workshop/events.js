@@ -10,7 +10,7 @@ import { renderRulebook } from '../rulebook/view.js';
 import { runTests, tests } from '../tests/run.js';
 import { cancelScheduledTests } from '../tests/schedule.js';
 import { onFieldsChanged, workshop } from './edit.js';
-import { renderWorkshop } from './view.js';
+import { renderWorkshop, showWorkshop } from './view.js';
 import { duel, saveDuel } from '../../state.js';
 
 /* кнопка: дождаться последней правки и записать тест в журнал */
@@ -27,14 +27,14 @@ export function runLoggedTests() {
 }
 
 export function bindShop() {
-  $('wq').addEventListener('input', renderWorkshop);
+  $('wq').addEventListener('input', showWorkshop);
   $('wtabs').onclick = e => {
     const b = e.target.closest('[data-tab]');
     if (!b) return;
     duel.tab = b.dataset.tab;
     $('wq').value = '';
     saveDuel();
-    renderWorkshop();
+    showWorkshop();
     $('wtabs').querySelector(`[data-tab="${duel.tab}"]`).focus({ preventScroll: true });
   };
   $('wcl').onclick = e => {
@@ -42,7 +42,7 @@ export function bindShop() {
     if (!b) return;
     duel.cl = b.dataset.cl;
     saveDuel();
-    renderWorkshop();
+    showWorkshop();
     $('wcl').querySelector(`[data-cl="${duel.cl}"]`).focus({ preventScroll: true });
   };
   $('dlive').onchange = e => {

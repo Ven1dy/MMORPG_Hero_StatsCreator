@@ -25,6 +25,8 @@ export function slotImage(s, q = slotQuality(s), c = hero.cls) {
   return `img/gear/icon/${CLASS_LOOK.includes(s) ? CLASS_PREFIX[c] : ''}${SLOT_BY_ID[s][4]}-${q}.webp`;
 }
 
-/* Надетая вещь */
-export const itemImage = it =>
-  it.s === 'weapon' && it.eg && hero.by[it.c].wp >= 0 ? weaponImage(it.c, hero.by[it.c].wp) : slotImage(it.s, it.q, it.c);
+/* Готовая вещь. by - выбор, с которым она собрана, без него надетая */
+export function itemImage(it, by = hero.by[it.c]) {
+  if (COMPANIONS[it.s]) return companionImage(it.s, by.co[it.s], it.q);
+  return it.s === 'weapon' && it.eg && by.wp >= 0 ? weaponImage(it.c, by.wp) : slotImage(it.s, it.q, it.c);
+}

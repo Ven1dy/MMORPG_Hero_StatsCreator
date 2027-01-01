@@ -26,8 +26,8 @@ export function addClassFields() {
     addField(`${c}.md`, 'cls', n, 'Маг. защита брони', X, 'md', { ...SHARE, st: 5, cls: c });
     addField(`${c}.eva`, 'cls', n, 'Уклонение, база', BASE_EVASION, c, { u: '%', cls: c });
     if (c === 'w') addField('w.par', 'cls', n, 'Парирование, база', BASE_EVASION, 'par', { u: '%', cls: c });
-    addRaceFields(c);
   }
+  CLASS_IDS.forEach(addRaceFields);
   addArmorFields();
 }
 

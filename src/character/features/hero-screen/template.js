@@ -41,6 +41,8 @@ export const stageTemplate = `<section class="stage" id="cstage">
           <p class="crul" id="crul" hidden>
           </p>
           ${graphicsPicker()}
+          <div class="kitfrom" id="ckit">
+          </div>
         </div>
       </div>
       <div class="rcol">

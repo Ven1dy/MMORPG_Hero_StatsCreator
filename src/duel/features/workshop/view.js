@@ -9,8 +9,8 @@ import { fieldRow, fieldText } from './field-row.js';
 import { TABS, TAB_NOTES } from './tabs.js';
 import { duel } from '../../state.js';
 
-/* Больше строк - карточка занимает всю ширину, строки идут колонками */
-const LONG_GROUP = 14;
+/* Больше строк - группа идет полосой на всю ширину. Если таких групп большинство, полосами идут все */
+const LONG_GROUP = 6;
 
 /* Поля для показа: найденные, измененные или одна вкладка */
 export const visibleFields = q => {
@@ -20,6 +20,12 @@ export const visibleFields = q => {
     );
   return FIELDS.filter(p => (duel.tab === 'chg' ? p.id in balance.overrides : p.g === duel.tab));
 };
+
+/* Другой раздел, класс или поиск: показать с начала */
+export function showWorkshop() {
+  renderWorkshop();
+  $('wscroll').scrollTop = 0;
+}
 
 export function renderWorkshop() {
   const q = $('wq').value.trim().toLowerCase(),
@@ -35,16 +41,19 @@ export function renderWorkshop() {
     .map(([k, t]) => `<button data-cl="${k}" aria-pressed="${duel.cl === k}">${t}</button>`)
     .join('');
   $('wnote').textContent = q ? `Найдено: ${L.length}` : TAB_NOTES[duel.tab] || '';
+  $('wnote').hidden = !$('wnote').textContent;
   const m = new Map();
   for (const p of L) {
     const k = p.s;
     m.has(k) || m.set(k, []);
     m.get(k).push(p);
   }
+  const long = [...m.values()].filter(a => a.length > LONG_GROUP).length,
+    allLong = long * 2 > m.size;
   $('wgrid2').innerHTML = m.size
     ? [...m]
         .map(
-          ([k, a]) => `<div class="gp wc0${a.length > LONG_GROUP ? ' wlong' : ''}" style="--c:${a[0].cls ? CLASSES[a[0].cls].c : '#ffe9bd'}">
+          ([k, a]) => `<div class="gp wc0${allLong || a.length > LONG_GROUP ? ' wlong' : ''}" style="--c:${a[0].cls ? CLASSES[a[0].cls].c : '#ffe9bd'}">
               <h3>${k}</h3><div>${a.map(fieldRow).join('')}</div></div>`,
         )
         .join('')

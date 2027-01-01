@@ -11,6 +11,7 @@ import { SLOT_BY_ID } from '../character/data/slots.js';
 import { WEAPONS } from '../character/data/weapons.js';
 import { BOSS_COLOR } from '../character/ui/hero-look.js';
 import { capitalize } from '../core/text.js';
+import { uniqueOf } from '../planner/rules/unique.js';
 
 /* Описание, если у вида есть модель, иначе null: такой вещи кнопка не нужна */
 const known = x => (hasModel(x.kind) ? x : null);
@@ -54,7 +55,11 @@ export function heroModel(it, by) {
 }
 
 /* Вещь планировщика: kind - ее вид из ITEMS */
-export const plannerModel = (item, kind) => known({ kind: kind.art, q: item.q, name: item.n, plain: capitalize(kind.n) });
+export function plannerModel(item, kind) {
+  const x = uniqueOf(item);
+  if (x) return x.slot === 'weapon' ? weaponModel(x.cls, x.i, item.q) : bossModel(x.cls, x.slot, x.name, item.q);
+  return known({ kind: kind.art, q: item.q, name: item.n, plain: capitalize(kind.n) });
+}
 
 /* Та же вещь в качестве q: что строить, какой снимок показать до модели и как ее назвать */
 export function modelAt({ kind, q: own, name, plain, fine }, q) {

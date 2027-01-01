@@ -9,7 +9,7 @@ import { placesHtml } from './places.js';
 import { wholeHero } from './preview.js';
 import { specialsHtml } from './specials.js';
 import { renderGrowth } from '../growth/view.js';
-import { variantChips } from '../item-card/variants.js';
+import { variantChips } from './variants.js';
 import { QUALITY } from '../../data/quality.js';
 import { SLOT_BY_ID } from '../../data/slots.js';
 import { hero, slotsFor } from '../../state.js';

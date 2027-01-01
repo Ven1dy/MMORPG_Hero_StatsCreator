@@ -34,3 +34,25 @@
 .sim-bag .bulk .btn {
   flex: 1 1 auto;
 }
+
+/* Две надписи «Разобрать все» лежат одна на другой: ширина не меняется, и второй щелчок попадает в ту же кнопку */
+.sim-bag .bulk .bulk-two {
+  display: grid;
+  margin: 0;
+  color: inherit;
+}
+
+.bulk-two em {
+  grid-area: 1 / 1;
+  font-style: normal;
+}
+
+.btn:not(.bulk-sure) > .bulk-two em:last-child,
+.bulk-sure > .bulk-two em:first-child {
+  visibility: hidden;
+}
+
+/* «Разобрать все» ждет второго щелчка */
+.sim-bag .bulk .bulk-sure {
+  background: linear-gradient(180deg, #a8483a, #7a2a20 48%, #5c1d16 52%, #74281e);
+}

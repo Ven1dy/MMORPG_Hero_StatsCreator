@@ -1,0 +1,62 @@
+/* «Где взять»: блок в карточке вещи, список под героем и строка в каталоге */
+
+.iwhere ul {
+  display: grid;
+  gap: 2px;
+  margin-top: 3px;
+}
+
+.iwhere li {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr) auto;
+  gap: 7px;
+  align-items: center;
+}
+
+.iwhere i {
+  font-size: 16px;
+  color: #e9bd70;
+}
+
+.iwhere li b {
+  font-weight: 400;
+  color: #ffe3a6;
+}
+
+.iwhere li small {
+  font-size: 13px;
+  color: #a8afbf;
+}
+
+.iwhere > p {
+  margin-top: 3px;
+  font-size: 13px;
+  font-style: normal;
+  color: #a8afbf;
+}
+
+.kitfrom {
+  font-size: 14px;
+  line-height: 1.25;
+  color: var(--mute);
+}
+
+.kitfrom ul {
+  margin: 2px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kitfrom b {
+  font-weight: 500;
+  color: #ffe3a6;
+}
+
+.kindfrom {
+  margin-top: 8px;
+  color: var(--mute);
+}
+
+.kindfrom b {
+  color: #ffe3a6;
+}

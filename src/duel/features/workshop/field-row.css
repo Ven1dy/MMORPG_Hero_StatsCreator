@@ -2,15 +2,15 @@
 
 .field-row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto 0;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  gap: 0 8px;
+  gap: 0 6px;
   min-height: var(--tap);
   border-top: 1px solid #5f929b33;
 }
 
 .field-row label {
-  font-size: 15px;
+  font-size: 14px;
   line-height: 1.1;
 }
 
@@ -28,7 +28,7 @@
 }
 
 .field-row.chg {
-  grid-template-columns: minmax(0, 1fr) auto 28px;
+  grid-template-columns: minmax(0, 1fr) 24px auto;
   background: linear-gradient(90deg, #e0b87026, transparent);
 }
 
@@ -41,8 +41,15 @@
   font-weight: 500;
 }
 
+.stp,
+.field-row select {
+  order: 2;
+}
+
+/* Возврат стоит слева от числа, поэтому число не сдвигается */
 .rst {
-  visibility: hidden;
+  order: 1;
+  display: none;
   border-radius: 4px;
   background: linear-gradient(180deg, #1f434c, #0f262c);
   width: 0;
@@ -53,9 +60,8 @@
 }
 
 .chg .rst {
-  visibility: visible;
   min-height: calc(var(--tap) - 8px);
-  width: 28px;
+  width: 24px;
   border: 1px solid #6d8b91;
   display: grid;
   place-items: center;
@@ -65,7 +71,7 @@
 
 .stp {
   display: grid;
-  grid-template-columns: 28px 48px 30px 28px;
+  grid-template-columns: 24px 40px 25px 24px;
   align-items: center;
   background: #04090bd9;
   border: 1px solid #6d8b91;
@@ -113,7 +119,8 @@
 }
 
 .field-row select {
-  width: min(210px, 46vw);
+  width: 156px;
+  text-overflow: ellipsis;
   height: calc(var(--tap) - 8px);
   padding: 0 8px;
   font: inherit;
@@ -129,11 +136,8 @@
   .field-row {
     min-height: 52px;
   }
-  .field-row label {
-    font-size: 16px;
-  }
   .field-row.chg {
-    grid-template-columns: minmax(0, 1fr) auto 38px;
+    grid-template-columns: minmax(0, 1fr) 38px auto;
   }
   .chg .rst {
     width: 38px;
@@ -147,10 +151,7 @@
   .field-row select {
     height: 44px;
   }
-  .stp button {
-    font-size: 22px;
-  }
-  .stp input {
-    font-size: 17px;
+  .field-row select {
+    width: min(230px, 50vw);
   }
 }

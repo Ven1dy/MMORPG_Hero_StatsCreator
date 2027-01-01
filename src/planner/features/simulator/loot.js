@@ -12,6 +12,8 @@ import { BRANCH_MAX_RANK } from '../../data/branches.js';
 import { branchBonus, branchOf, countItem } from '../../rules/branches.js';
 import { craftCost, pickQuality } from '../../rules/craft.js';
 import { MOB_CHANCE, dropOdds, dungeonResources, rollIndex } from '../../rules/drop.js';
+import { rollBossItem } from '../../rules/boss-drop.js';
+import { chosenBoss } from '../../rules/bosses.js';
 import { makeItem } from '../../rules/make-item.js';
 import { craftLimit } from '../../rules/professions.js';
 import { craftedProps } from '../../rules/props.js';
@@ -75,7 +77,7 @@ export const LOOT = {
   boss() {
     state.res.bossh++;
     state.res.cry += 12;
-    return makeItem('boss', 50, rollIndex(dropOdds('boss')));
+    return rollBossItem(chosenBoss().n);
   },
 };
 
@@ -91,6 +93,8 @@ export function reportLoot(done, got) {
           ? `${got.length} ${plural(got.length, 'вещь', 'вещи', 'вещей')}, лучшая: ${b.n}, ${QUALITY[b.q].n}`
           : `${b.n}, ${QUALITY[b.q].n}, ${b.l} ур.`,
     );
+    const named = got.filter(x => x.u);
+    if (named.length && got.length > 1) addLog(`Именные: ${named.map(x => x.n).join(', ')}`);
   } else if (done) addLog(`${done} ${plural(done, 'моб', 'моба', 'мобов')}: ничего не упало`);
 }
 

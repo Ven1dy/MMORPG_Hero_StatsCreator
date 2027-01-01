@@ -6,7 +6,8 @@
 
 - Размер ячеек: `--item` и `--item-big` в `src/styles/tokens.css`. Своего размера у ячеек в разделах нет.
 - Новая ячейка: `itemCell()` из `cell.js`. Короче: `slotCell()` для надетой вещи на вкладке «Герой» (`src/character/ui/slot-cell.js`), `lootCell()` для вещи планировщика (`src/planner/ui/item-cell.js`), `bossCell()` для вещи с боссов.
-- Карточка при наведении: атрибут `data-tip="вид:код"`. Виды: `item` надетая вещь, `boss` вещь с боссов, `advice` вещь из советов «Что надеть лучше», `loot` вещь планировщика, `gap` пустой слот, `stat` характеристика. Вид добавляется в `tipViews` в `start.js` вкладки.
+- Карточка при наведении: атрибут `data-tip="вид:код"`. Виды: `item` надетая вещь, `boss` вещь с боссов, `arm` уникальное оружие, `advice` вещь из советов «Что надеть лучше», `loot` вещь планировщика, `gap` пустой слот, `stat` характеристика. Вид добавляется в `tipViews` в `start.js` вкладки.
+- Задержка перед карточкой вещи: `REST_DELAY` в `tip-rest.js`, она же у карточек навыков в «Профессиях». Щелчок и клавиатура открывают сразу.
 - Части карточки: `card.js`. Состав для героя: `src/character/features/item-card/view.js`, для планировщика: `src/planner/features/simulator/item-facts.js`.
 - Щелчок везде один: закрепляет карточку, и в ней появляются кнопки. Второй щелчок, крестик, Esc или щелчок мимо закрывают. Правило в `tip-pin.js`, в разделах своих обработчиков для этого нет.
 - Кнопки закрепленной карточки: функция вида `html(код, pinned)` добавляет их при `pinned`. Если ячейка лежит внутри кнопки с другим действием, укажи у вида `solo`.
@@ -25,9 +26,10 @@
 | [cell.js](cell.js) | Ячейка вещи: одна на весь сайт. Рамка по качеству, рисунок и уровень в углу. Размер задает --item в styles/tokens.css. | 15 |
 | [tip-pin.js](tip-pin.js) | Щелчок по вещи: на любой вкладке закрепляет ее карточку с кнопками. Одно правило для всех ячеек с data-tip слоя item. | 34 |
 | [tip-place.js](tip-place.js) | Место подсказки в окне: сбоку от элемента или над ним, всегда целиком в видимой области. | 49 |
+| [tip-rest.js](tip-rest.js) | Задержка наведения: карточка открывается, когда мышь задержалась на элементе, а не пролетела над ним. | 28 |
 | [tip-show.js](tip-show.js) | Подсказки: реестр видов, показ, скрытие и обновление после перерисовки экрана. | 108 |
 | [tip.css](tip.css) | Подсказки при наведении: карточка вещи и пояснение к характеристике | 28 |
-| [tip.js](tip.js) | Подсказки при наведении. Элемент помечается data-tip="вид:код", вид регистрируется в tipViews. Два слоя: карточка вещи (в нее можно зайти мышью, щелчок закрепляет) и пояснение к характеристике поверх нее. | 120 |
+| [tip.js](tip.js) | Подсказки при наведении. Элемент помечается data-tip="вид:код", вид регистрируется в tipViews. Два слоя: карточка вещи (в нее можно зайти мышью, щелчок закрепляет) и пояснение к характеристике поверх нее. | 133 |
 
 ## Берет из
 
@@ -35,5 +37,5 @@
 
 ## Нужна для
 
-[Вкладка «Герой»](../character/README.md), [Вкладка «Что надеть лучше»](../character/features/best-item/README.md), [Вкладка «Вещи с боссов»](../character/features/boss-items/README.md), [Первый экран героя](../character/features/hero-screen/README.md), [Карточка вещи героя](../character/features/item-card/README.md), [Панель характеристик](../character/features/stats-panel/README.md), [Детали интерфейса героя](../character/ui/README.md), [Сравнение бойцов](../duel/features/versus/README.md), [Планировщик](../planner/README.md), [Раздел «Профессии»](../planner/features/professions/README.md), [Раздел «Персонаж и лут»](../planner/features/simulator/README.md), [Мастер возвышения](../planner/features/upgrade/README.md), [Детали интерфейса планировщика](../planner/ui/README.md)
+[Вкладка «Герой»](../character/README.md), [Вкладка «Что надеть лучше»](../character/features/best-item/README.md), [Вкладка «Вещи с боссов»](../character/features/boss-items/README.md), [Первый экран героя](../character/features/hero-screen/README.md), [Карточка вещи героя](../character/features/item-card/README.md), [Панель характеристик](../character/features/stats-panel/README.md), [Вкладка «Оружие 50 уровня»](../character/features/weapons/README.md), [Детали интерфейса героя](../character/ui/README.md), [Сравнение бойцов](../duel/features/versus/README.md), [Планировщик](../planner/README.md), [Раздел «Профессии»](../planner/features/professions/README.md), [Раздел «Персонаж и лут»](../planner/features/simulator/README.md), [Мастер возвышения](../planner/features/upgrade/README.md), [Детали интерфейса планировщика](../planner/ui/README.md)
 <!-- index:end -->

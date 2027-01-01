@@ -25,6 +25,6 @@
 }
 
 .hctl .gfxpick {
-  grid-column: 1/-1;
+  align-self: start;
   font-size: 15px;
 }

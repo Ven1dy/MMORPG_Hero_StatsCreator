@@ -22,7 +22,7 @@
 | [hero-figure/style.css](hero-figure/style.css) | 3D-герой в надетых вещах: рамка, холст, снимок на время загрузки | 55 |
 | [hero-figure/view.js](hero-figure/view.js) | 3D-герой в надетых вещах. Сцена загружается, когда блок с героем подходит к экрану. | 54 |
 | [icon.js](icon.js) | Иконка вида вещи. | 12 |
-| [item-cell.js](item-cell.js) | Вещь планировщика ячейкой. Вид общий с вкладкой «Герой»: src/items/cell.js. | 17 |
+| [item-cell.js](item-cell.js) | Вещь планировщика ячейкой. Вид общий с вкладкой «Герой»: src/items/cell.js. | 32 |
 | [materials/apply.js](materials/apply.js) | Фоны разделов. Рисуются в браузере, картинок для них нет. | 38 |
 | [materials/noise.js](materials/noise.js) | Шум для фонов: одинаковый при каждом запуске. | 41 |
 | [materials/tiles.js](materials/tiles.js) | Плитки фонов: кладка и плита. Рисуются и в отдельном потоке, и на странице. | 59 |
@@ -34,7 +34,7 @@
 
 ## Берет из
 
-[Общее ядро](../../core/README.md), [Вещь на экране](../../items/README.md), [Планировщик](../README.md), [Данные планировщика](../data/README.md), [Правила планировщика](../rules/README.md), [3D-сцена героя](../../stage3d/README.md)
+[Детали интерфейса героя](../../character/ui/README.md), [Общее ядро](../../core/README.md), [Вещь на экране](../../items/README.md), [Планировщик](../README.md), [Данные планировщика](../data/README.md), [Правила планировщика](../rules/README.md), [3D-сцена героя](../../stage3d/README.md)
 
 ## Нужна для
 

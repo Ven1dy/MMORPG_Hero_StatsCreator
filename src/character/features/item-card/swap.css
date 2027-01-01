@@ -1,0 +1,90 @@
+/* Карточка вещи: список замен */
+
+.swlist {
+  display: grid;
+  gap: 4px;
+  margin-top: 12px;
+  padding-top: 8px;
+  border-top: 1px solid #856331;
+  font-family: "Alegreya Sans", "Segoe UI", sans-serif;
+}
+
+.swlist .lock {
+  margin: 0 0 4px;
+}
+
+.swhead {
+  display: flex;
+  justify-content: space-between;
+  padding-right: 9px;
+  font-size: 14px;
+  color: #b99b68;
+}
+
+.swrow {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  padding: 5px 8px 5px 5px;
+  text-align: left;
+  border: 1px solid #3a3020;
+  border-radius: 5px;
+  background: #0d0e0c;
+}
+
+.swrow:hover:not(:disabled) {
+  border-color: #94733d;
+  background: #1a1811;
+}
+
+.swrow[aria-pressed=true] {
+  border-color: #ffe3a6;
+  background: #211c11;
+}
+
+.swrow:disabled {
+  opacity: 0.5;
+}
+
+.swrow .slot {
+  --item: 44px;
+}
+
+.swabout b {
+  display: block;
+  font-size: 15.5px;
+  line-height: 1.15;
+  color: color-mix(in srgb, var(--k, #f4e6c6) 75%, #fff);
+}
+
+.swabout small {
+  display: block;
+  margin-top: 2px;
+  font-size: 13.5px;
+  line-height: 1.2;
+  color: #a8afbf;
+}
+
+.swpow {
+  text-align: right;
+}
+
+.swpow b {
+  display: block;
+  font-size: 17px;
+  color: #ffd071;
+}
+
+.swpow small {
+  font-size: 13px;
+  color: #e7c17d;
+}
+
+.swpow .swup {
+  color: #8fe07c;
+}
+
+.swpow .swdown {
+  color: #ff9d8f;
+}

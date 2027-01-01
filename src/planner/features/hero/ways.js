@@ -2,13 +2,12 @@
  * Где взять выбранное качество: источники с шансом и силой на уровне героя или с уровнем, на котором они откроются.
  */
 import { $ } from '../../../core/dom.js';
+import { formatChance } from '../../../core/text.js';
 import { SOURCES } from '../../data/sources.js';
 import { waysTo } from '../../rules/open-levels.js';
 import { state } from '../../state.js';
 
-const percent = x => String(x >= 99.95 ? 100 : +x.toFixed(x < 1 ? 2 : 1)).replace('.', ',');
-
-const chanceText = x => (x.chance === null ? 'редкость выбираешь сам' : x.chance > 99 ? 'гарантировано' : `шанс ${percent(x.chance)}%`);
+const chanceText = x => (x.chance === null ? 'редкость выбираешь сам' : x.chance > 99 ? 'гарантировано' : `шанс ${formatChance(x.chance)}%`);
 
 const row = x => {
   const s = SOURCES.find(y => y.id === x.id),

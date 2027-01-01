@@ -12,6 +12,7 @@ import { totals } from '../../totals.js';
 import { accentColor } from '../../ui/hero-look.js';
 import { icon } from '../../ui/icon.js';
 import { qualityGem } from '../../ui/quality-gem.js';
+import { kitHtml } from '../../ui/where.js';
 import { $, assetUrl } from '../../../core/dom.js';
 import { formatFixed } from '../../../core/text.js';
 
@@ -66,4 +67,5 @@ export function renderHeroScreen() {
   renderSlots();
   renderControls();
   renderPresets();
+  $('ckit').innerHTML = kitHtml(totals.items);
 }

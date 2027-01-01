@@ -3,6 +3,7 @@
  */
 import { $ } from '../../../core/dom.js';
 import { keepInside, placeTip } from '../../../items/tip-place.js';
+import { createRest } from '../../../items/tip-rest.js';
 import { state } from '../../state.js';
 import { nodeCard } from './node-card.js';
 
@@ -12,6 +13,7 @@ const HIDE_DELAY = 220;
 let open = null;
 let timer = 0;
 let touch = false;
+const rest = createRest();
 
 const nodeAt = target => target?.closest?.('#pftree [data-node]');
 
@@ -31,23 +33,29 @@ const mark = () => {
   }
 };
 
-export function hideNodeTip() {
+const close = () => {
   clearTimeout(timer);
   if (!open) return;
   open = null;
   $('pftip').hidePopover();
   mark();
+};
+
+export function hideNodeTip() {
+  rest.cancel();
+  close();
 }
 
 const hideLater = () => {
   clearTimeout(timer);
-  timer = setTimeout(hideNodeTip, HIDE_DELAY);
+  timer = setTimeout(close, HIDE_DELAY);
 };
 
 /* Место карточки считается от самого узла, без подписи */
 const place = () => placeTip($('pftip'), spotOf(open).firstElementChild, 'x');
 
 function showNodeTip(el) {
+  rest.cancel();
   clearTimeout(timer);
   const [i, r] = placeOf(el);
   if (isOpen([i, r])) return;
@@ -96,9 +104,18 @@ function onKey(e) {
 function onOver(e) {
   if (e.pointerType === 'touch') return;
   const el = nodeAt(e.target);
-  if (el) showNodeTip(el);
-  else if (e.target.closest('#pftip')) clearTimeout(timer);
+  if (!el) rest.cancel();
+  if (e.target.closest('#pftip') || (el && isOpen(placeOf(el)))) clearTimeout(timer);
   else if (open) hideLater();
+  onMove(e);
+}
+
+/* Карточка другого узла ждет, пока мышь на нем остановится */
+function onMove(e) {
+  const el = e.pointerType !== 'touch' && nodeAt(e.target);
+  if (!el) return;
+  if (isOpen(placeOf(el))) rest.cancel();
+  else rest.wait(el, e, showNodeTip);
 }
 
 /* Касание: первое открывает карточку, второе по тому же узлу берет ранг */
@@ -112,7 +129,12 @@ function onClick(e) {
 export function bindNodeTip() {
   const host = $('prof');
   host.addEventListener('pointerover', onOver);
-  host.addEventListener('pointerleave', e => e.pointerType !== 'touch' && hideLater());
+  host.addEventListener('pointermove', onMove, { passive: true });
+  host.addEventListener('pointerleave', e => {
+    if (e.pointerType === 'touch') return;
+    rest.cancel();
+    hideLater();
+  });
   host.addEventListener('click', onClick, true);
   host.addEventListener('focusin', e => {
     const el = e.target.matches(':focus-visible') && nodeAt(e.target);

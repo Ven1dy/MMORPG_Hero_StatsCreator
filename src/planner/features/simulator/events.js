@@ -36,8 +36,8 @@ export function bindSimulator() {
   };
   /* «Начать заново» стирает вещи и ресурсы, а профессии и уровень оставляет */
   $('wipe').onclick = () => {
-    const { q, kind, prof, br, bx, bs, pk, bk, show, trt, lv, src } = state;
-    replaceState({ ...freshState(), q, kind, prof, br, bx, bs, pk, bk, show, trt, lv, src });
+    const { q, kind, prof, br, bx, bs, pk, bk, show, trt, lv, src, foe } = state;
+    replaceState({ ...freshState(), q, kind, prof, br, bx, bs, pk, bk, show, trt, lv, src, foe });
     seedItems();
     renderAll();
   };

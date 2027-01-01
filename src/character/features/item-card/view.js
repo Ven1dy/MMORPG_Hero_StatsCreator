@@ -7,7 +7,7 @@ import { QUALITY } from '../../data/quality.js';
 import { SPECIAL_QUALITY } from '../../data/specials.js';
 import { numbersHtml } from './numbers.js';
 import { durabilityHtml, repairButtons, setProgress } from './progress.js';
-import { variantChips } from './variants.js';
+import { swapButton, swapHtml, swapOpen } from './swap.js';
 import { chosenSpecial } from '../../rules/specials.js';
 import { hero } from '../../state.js';
 import { totals } from '../../totals.js';
@@ -17,6 +17,7 @@ import { lookButton } from '../../../item3d/button.js';
 import { heroModel } from '../../../item3d/match.js';
 import { itemImage } from '../../ui/item-image.js';
 import { qualityGem } from '../../ui/quality-gem.js';
+import { whereHtml } from '../../ui/where.js';
 
 /* Имморталка или фишка оружия, особенность спутника */
 const effectHtml = it =>
@@ -52,22 +53,30 @@ const qualityHtml = it => `<div class="iq" role="group" aria-label="Качест
 
 /* Блоки управления закрепленной карточки, новый блок - одна строка здесь.
    Стоят под шапкой: при смене качества кнопки не сдвигаются из-под указателя */
-export const pinnedControls = it => [qualityHtml(it), variantChips(it)];
+export const pinnedControls = it => [qualityHtml(it)];
 
-/* Описание вещи. R и by - герой и его выбор, у которых она надета, src - рисунок, controls - блоки под шапкой,
-   fresh - новые доп. характеристики. Им же описана вещь из совета, которую еще не надели */
-export const itemAbout = ({ it, R, by, src, pinned, controls = '', fresh }) => `${headHtml(it, pinned, src)}
-    ${lookButton(heroModel(it, by))}
+/* Ряд маленьких кнопок под шапкой: модель и, у надетой вещи, замена */
+const toolsHtml = (it, by, more = '') => `<div class="itools">${lookButton(heroModel(it, by))}${more}</div>`;
+
+/* Описание вещи. R и by - герой и его выбор, у которых она надета, src - рисунок, tools - кнопки рядом с «3D»,
+   controls - блоки под шапкой, fresh - новые доп. характеристики. Им же описана вещь из совета, которую еще не надели */
+export const itemAbout = ({ it, R, by, src, pinned, tools = '', controls = '', fresh }) => `${headHtml(it, pinned, src)}
+    ${toolsHtml(it, by, tools)}
     ${controls}
     ${numbersHtml(it, pinned, fresh)}
     ${effectHtml(it)}
     ${specialHtml(it, by)}
-    ${setProgress(it, R)}`;
+    ${setProgress(it, R)}
+    ${whereHtml(it)}`;
 
 export function itemCardHtml(slot, pinned) {
   const it = totals.items.find(x => x.s === slot);
   if (!it) return '';
-  return `${itemAbout({ it, R: totals, by: hero.by[it.c], src: itemImage(it), pinned, controls: pinned ? pinnedControls(it).join('') : '' })}
+  const by = hero.by[it.c],
+    open = swapOpen(slot),
+    tools = swapButton(it, open);
+  if (open) return `${headHtml(it, pinned, itemImage(it))}${toolsHtml(it, by, tools)}${swapHtml(it, by)}`;
+  return `${itemAbout({ it, R: totals, by, src: itemImage(it), pinned, tools, controls: pinned ? pinnedControls(it).join('') : '' })}
     ${lockedNote(it, pinned)}
     ${durabilityHtml(it)}
     ${pinned ? repairButtons() : ''}

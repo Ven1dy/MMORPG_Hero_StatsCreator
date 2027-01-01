@@ -4,18 +4,29 @@
 
 export const workshopTemplate = `<section class="band cband" id="shop">
     <div class="in">
-      <h2>Мастерская</h2>
-      <p class="lead">Здесь все числа игры. Меняй любое: и герой, и арена сразу считают по-новому. Исходные числа не теряются, вернуть можно каждое по отдельности или все сразу.</p>
-      <div class="wtools">
-        <input type="search" id="wq" placeholder="Найти: крит, рывок, кольцо" aria-label="Найти число">
-        <div class="wtabs" id="wtabs" role="group" aria-label="Раздел">
-        </div>
-        <div class="wtabs wcl" id="wcl" role="group" aria-label="Класс">
-        </div>
+      <div class="whead">
+        <h2>Мастерская</h2>
+        <p class="lead">Здесь все числа игры. Меняй любое: и герой, и арена сразу считают по-новому. Исходные числа не теряются, вернуть можно каждое по отдельности или все сразу.</p>
       </div>
-      <p class="wnote" id="wnote">
-      </p>
-      <div class="wgrid2" id="wgrid2">
+      <div class="wbody">
+        <div class="wmenu">
+          <input type="search" id="wq" placeholder="Найти число" aria-label="Найти число">
+          <span>Что редактируем</span>
+          <div class="wtabs" id="wtabs" role="group" aria-label="Что редактируем">
+          </div>
+        </div>
+        <div class="wpane">
+          <div class="wpane-top">
+            <p class="wnote" id="wnote">
+            </p>
+            <div class="wtabs wcl" id="wcl" role="group" aria-label="Класс">
+            </div>
+          </div>
+          <div class="wscroll" id="wscroll">
+            <div class="wgrid2" id="wgrid2">
+            </div>
+          </div>
+        </div>
       </div>
       <div class="wbar" id="wbar">
         <div class="wres" id="wres" aria-live="polite">

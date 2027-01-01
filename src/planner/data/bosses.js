@@ -9,3 +9,6 @@ export const BOSSES = [
   { id: 'whale', n: 'Небесный Кит', i: 'feathered-wing', c: '#7fcbff' },
   { id: 'dragon', n: 'Дракон', i: 'dragon', c: '#ff7f5c' },
 ];
+
+/* Шанс именной вещи с одного убийства, %: armor - имморталка этого босса, weapon - уникальное оружие. Черновик */
+export const UNIQUE_CHANCE = { armor: 20, weapon: 10 };

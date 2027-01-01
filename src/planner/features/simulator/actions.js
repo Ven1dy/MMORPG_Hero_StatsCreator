@@ -3,7 +3,9 @@
  */
 import { ITEMS } from '../../data/items.js';
 import { runLoot } from './loot.js';
+import { salvageAll } from './salvage-all.js';
 import { salvage, sell } from './sell-salvage.js';
+import { renderBulkButtons } from './view.js';
 import { addLog } from '../../log.js';
 import { findItem, takeOff, wearItem, wornSlot } from '../../rules/equip.js';
 import { insertStone, sharpen } from '../../rules/treatments.js';
@@ -44,6 +46,7 @@ export const simulatorActions = {
     state.sel = state.gs = null;
   },
   bulk(v) {
+    if (v === 'all') return salvageAll(renderBulkButtons);
     const l = state.bag.filter(x => x.q < 3);
     v === 'salv' ? salvage(l) : sell(l);
   },

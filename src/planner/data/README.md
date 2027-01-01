@@ -13,7 +13,7 @@
 
 | Файл | Что внутри | Строк |
 | --- | --- | ---: |
-| [bosses.js](bosses.js) | Мировые боссы: id - имя модели в src/stage3d/bosses и снимка в img/bosses, n - имя из src/character/data/boss-items.js, i - иконка, c - цвет в разделе. | 11 |
+| [bosses.js](bosses.js) | Мировые боссы: id - имя модели в src/stage3d/bosses и снимка в img/bosses, n - имя из src/character/data/boss-items.js, i - иконка, c - цвет в разделе. | 14 |
 | [branches.js](branches.js) | Ветки ремесел: имена, иконки, задания рангов, развилки и именные приемы. Редкости по рангам лежат в craft-costs.js, в RANK_REQUIRED. | 110 |
 | [craft-costs.js](craft-costs.js) | Цены и условия по редкостям. Номер в списке - качество от 0 до 10. | 18 |
 | [hero-models.js](hero-models.js) | Какие 3D-модели стоят за вещами планировщика: крылья, питомец, скакун, дух. | 11 |
@@ -31,5 +31,5 @@
 
 ## Нужна для
 
-[Окно вещи в 3D](../../item3d/README.md), [Планировщик](../README.md), [Предмет выбранного качества](../features/hero/README.md), [3D-предмет первого экрана](../features/hero/scene3d/README.md), [Раздел «Профессии»](../features/professions/README.md), [Дорога 1-50](../features/road/README.md), [Раздел «Персонаж и лут»](../features/simulator/README.md), [Раздел «Источники»](../features/sources/README.md), [Мастер возвышения](../features/upgrade/README.md), [Правила планировщика](../rules/README.md), [Детали интерфейса планировщика](../ui/README.md)
+[Расчет героя](../../character/rules/README.md), [Детали интерфейса героя](../../character/ui/README.md), [Окно вещи в 3D](../../item3d/README.md), [Планировщик](../README.md), [Предмет выбранного качества](../features/hero/README.md), [3D-предмет первого экрана](../features/hero/scene3d/README.md), [Раздел «Профессии»](../features/professions/README.md), [Дорога 1-50](../features/road/README.md), [Раздел «Персонаж и лут»](../features/simulator/README.md), [Раздел «Источники»](../features/sources/README.md), [Мастер возвышения](../features/upgrade/README.md), [Правила планировщика](../rules/README.md), [Детали интерфейса планировщика](../ui/README.md)
 <!-- index:end -->

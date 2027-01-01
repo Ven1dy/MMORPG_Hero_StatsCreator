@@ -3,6 +3,7 @@
  * Два слоя: карточка вещи (в нее можно зайти мышью, щелчок закрепляет) и пояснение к характеристике поверх нее.
  */
 import { bindPin } from './tip-pin.js';
+import { createRest } from './tip-rest.js';
 import { anchorOf, findTip, hideLater, hideTip, keepTip, moveTip, openTips, showTip, tipBox, tipView, TIP_HOSTS } from './tip-show.js';
 import { $ } from '../core/dom.js';
 
@@ -16,12 +17,15 @@ let muted = null;
 
 const LAYERS = ['stat', 'item'];
 
+const rest = createRest();
+
 const tipAt = t => t?.closest?.('[data-tip]');
 
 const layerAt = el => el && tipView(el.dataset.tip)?.layer;
 
 /* Закрыть вручную: крестик, Esc, повторный щелчок по слоту. Фокус возвращается на слот */
 export function dismissTips() {
+  rest.cancel();
   const slot = tipBox('item').contains(document.activeElement) && anchorOf('item');
   LAYERS.forEach(hideTip);
   if (slot) {
@@ -38,10 +42,12 @@ export function togglePin(key, home, keyboard = false) {
   const el = findTip(key, home);
   if (!el) return;
   muted = null;
+  rest.cancel();
   showTip(el, true);
   if (keyboard) tipBox('item').querySelector('[data-tip-close]')?.focus({ preventScroll: true });
 }
 
+/* Карточка вещи ждет, пока мышь остановится. С клавиатуры и пояснение к характеристике - сразу */
 function onEnter(e) {
   if (e.pointerType === 'touch') return;
   if (e.target.closest('#tip-item')) keepTip('item');
@@ -51,7 +57,8 @@ function onEnter(e) {
   if (!layer || key === muted) return;
   if (openTips[layer]?.key === key && el.dataset.tipOn) return keepTip(layer);
   if (layer === 'item' && openTips.item?.pinned) return;
-  showTip(el);
+  if (layer === 'item' && e.pointerType) rest.wait(el, e, showTip);
+  else showTip(el);
 }
 
 /* Прокрутка прячет подсказку, а pointerover на том же элементе повторно не приходит: открываем по движению */
@@ -63,7 +70,9 @@ function onMove(e) {
 
 function onLeave(e) {
   if (e.pointerType === 'touch') return;
-  const to = tipAt(e.relatedTarget)?.dataset.tip;
+  const next = tipAt(e.relatedTarget),
+    to = next?.dataset.tip;
+  if (!rest.waits(next)) rest.cancel();
   /* после перерисовки браузер сам шлет события с прежними координатами: указатель при этом не уходил */
   if (to !== muted && (e.clientX !== pointer.x || e.clientY !== pointer.y)) muted = null;
   if (openTips.stat && to !== openTips.stat.key) hideLater('stat');
@@ -88,6 +97,7 @@ function onPointerDown(e) {
 /* Прокрутка: подсказка по наведению прячется, по фокусу едет за элементом, закрепленная ждет ухода слота с экрана */
 function onScroll(e) {
   if (e.target !== document) return void (tipBox('item').contains(e.target) && hideTip('stat'));
+  rest.cancel();
   for (const layer of LAYERS) {
     if (!openTips[layer]) continue;
     const el = anchorOf(layer),
@@ -116,5 +126,8 @@ export function bindTips() {
   document.addEventListener('keydown', e => e.key === 'Escape' && LAYERS.some(l => openTips[l]) && dismissTips());
   addEventListener('scroll', onScroll, { passive: true, capture: true });
   addEventListener('resize', () => LAYERS.forEach(l => openTips[l] && moveTip(l)));
-  addEventListener('hashchange', () => LAYERS.forEach(hideTip));
+  addEventListener('hashchange', () => {
+    rest.cancel();
+    LAYERS.forEach(hideTip);
+  });
 }

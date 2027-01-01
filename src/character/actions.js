@@ -7,6 +7,7 @@ import { bestItemActions } from './features/best-item/actions.js';
 import { bestSpecialActions } from './features/best-special/actions.js';
 import { buildsActions } from './features/builds/actions.js';
 import { gearTableActions } from './features/gear-table/view.js';
+import { closeSwap, toggleSwap } from './features/item-card/swap.js';
 import { itemPropsActions } from './features/item-props/actions.js';
 import { bindItemProps } from './features/item-props/preview.js';
 import { statWorthActions } from './features/stat-worth/actions.js';
@@ -78,6 +79,13 @@ export const actions = {
   /* кнопка «Включить» под вещью */ end() {
     enableEndgame([...SET_SLOTS, 'weapon']);
   },
+  /* список замен в карточке вещи */ swap(slot) {
+    toggleSwap(slot);
+  },
+  /* вещь из списка замен: обычное действие с ней, список закрывается */ swapTo(kind, ...args) {
+    closeSwap();
+    return actions[kind](...args);
+  },
   /* действия разделов лежат в их папках */
   ...itemPropsActions,
   ...gearTableActions,
@@ -88,7 +96,7 @@ export const actions = {
   ...tabActions,
 };
 
-/* Экран перерисовывается целиком, поэтому фокус возвращается на ту же кнопку */
+/* Экран перерисовывается целиком, поэтому фокус возвращается на ту же кнопку. Если она исчезнет, другую называет data-focus */
 export function restoreFocus(v, host) {
   const f =
     (host && $(host)?.querySelector(`[data-c="${v}"]`)) || document.querySelector(`#char [data-c="${v}"]`);
@@ -103,7 +111,7 @@ export function onCharacterClick(e) {
     host = b.parentElement.closest('[id]')?.id;
   if (actions[k]?.(...args) === false) return;
   renderCharacter();
-  restoreFocus(v, host);
+  restoreFocus(b.dataset.focus || v, host);
   if (k === 'set' && !$('cstage').contains(b)) $('cstage').scrollIntoView({ behavior: 'smooth' });
 }
 

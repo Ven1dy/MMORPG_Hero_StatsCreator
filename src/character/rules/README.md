@@ -49,14 +49,16 @@
 | [props.js](props.js) | Доп. характеристики и тип брони, которые игрок выбрал для вещи. by.p[слот][место] - код характеристики, пусто - стандартная из slot-pools.js. by.ar[слот] - тип брони. | 56 |
 | [quality.js](quality.js) | Что дает качество: множитель силы, число и размер доп. характеристик. | 20 |
 | [specials.js](specials.js) | Особое свойство вещи: что можно поставить в слот, число по качеству, текст. by.sx[слот] - id свойства, пусто - свойства нет. | 48 |
+| [swap.js](swap.js) | Чем можно заменить вещь в слоте: все вещи игры для этого слота и класса. Оружие, сеты, вещи с боссов, спутники, а у остальных слотов вещи с разными особыми свойствами. | 77 |
+| [where.js](where.js) | Где взять вещь: источники ее вида, которые дают ее качество на ее уровне. Шансы и уровни считает планировщик. | 55 |
 | [worth-fight.js](worth-fight.js) | Средний обмен ударами героя и цели: сколько урона в секунду он наносит и получает. Удар считается как в src/duel/engine/strike.js, но в среднем, без случая, бега и маны. | 136 |
 | [worth.js](worth.js) | Приблизительная оценка героя и польза каждой характеристики: прирост урона и выживания. | 53 |
 
 ## Берет из
 
-[Вкладка «Герой»](../README.md), [Данные героя](../data/README.md), [Общее ядро](../../core/README.md), [Расчет боя](../../duel/engine/README.md)
+[Вкладка «Герой»](../README.md), [Данные героя](../data/README.md), [Общее ядро](../../core/README.md), [Расчет боя](../../duel/engine/README.md), [Данные планировщика](../../planner/data/README.md), [Правила планировщика](../../planner/rules/README.md)
 
 ## Нужна для
 
-[Числа баланса](../../balance/README.md), [Вкладка «Герой»](../README.md), [Вкладка «Что надеть лучше»](../features/best-item/README.md), [Вкладка «Какое особое свойство лучше»](../features/best-special/README.md), [Раздел «Мои сборки»](../features/builds/README.md), [Раздел «Три класса рядом»](../features/class-compare/README.md), [Таблица «Как растет вещь»](../features/growth/README.md), [Первый экран героя](../features/hero-screen/README.md), [Карточка вещи героя](../features/item-card/README.md), [Раздел «Настройка вещи»](../features/item-props/README.md), [Раздел «Все доп. характеристики»](../features/secondary-list/README.md), [Вкладка «Что выгоднее усилить»](../features/stat-worth/README.md), [Панель характеристик](../features/stats-panel/README.md), [Вкладка «Арена»](../../duel/README.md), [Расчет боя](../../duel/engine/README.md)
+[Числа баланса](../../balance/README.md), [Вкладка «Герой»](../README.md), [Вкладка «Что надеть лучше»](../features/best-item/README.md), [Вкладка «Какое особое свойство лучше»](../features/best-special/README.md), [Раздел «Мои сборки»](../features/builds/README.md), [Раздел «Три класса рядом»](../features/class-compare/README.md), [Таблица «Как растет вещь»](../features/growth/README.md), [Первый экран героя](../features/hero-screen/README.md), [Карточка вещи героя](../features/item-card/README.md), [Раздел «Настройка вещи»](../features/item-props/README.md), [Раздел «Все доп. характеристики»](../features/secondary-list/README.md), [Вкладка «Что выгоднее усилить»](../features/stat-worth/README.md), [Панель характеристик](../features/stats-panel/README.md), [Детали интерфейса героя](../ui/README.md), [Вкладка «Арена»](../../duel/README.md), [Расчет боя](../../duel/engine/README.md)
 <!-- index:end -->

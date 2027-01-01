@@ -11,14 +11,14 @@ import { findItem, wornItems } from './equip.js';
 import { craftedProps } from './props.js';
 import { state } from '../state.js';
 
-/* один шаг: качество +1, каждое свойство +1%, до Epic открывается по одному новому. Случайности нет, поэтому показ совпадает с итогом */
+/* Один шаг, имя именной вещи при этом не меняется: качество +1, каждое свойство +1%, до Epic открывается по одному новому. Случайности нет, поэтому показ совпадает с итогом */
 export const raiseQuality = it => {
   const q = it.q + 1,
     T = ITEMS[it.t],
     h = it.id * 7 + q * 3,
     p = craftedProps({ ...it, q });
   const sf = SUFFIXES.find(s => it.n.endsWith(s)) || SUFFIXES[h % SUFFIXES.length];
-  return { ...it, q, p, n: adjectiveFor(T, q) + ' ' + T.n + (q > 4 ? ' ' + sf : '') };
+  return { ...it, q, p, n: it.u ? it.n : adjectiveFor(T, q) + ' ' + T.n + (q > 4 ? ' ' + sf : '') };
 };
 
 export const raiseTo = (it, q) => {
@@ -30,7 +30,7 @@ export const raiseTo = (it, q) => {
 export const lowerTo = (it, q) => {
   const T = ITEMS[it.t],
     sf = SUFFIXES.find(s => it.n.endsWith(s));
-  return { ...it, q, p: craftedProps({ ...it, q }), n: adjectiveFor(T, q) + ' ' + T.n + (q > 4 && sf ? ' ' + sf : '') };
+  return { ...it, q, p: craftedProps({ ...it, q }), n: it.u ? it.n : adjectiveFor(T, q) + ' ' + T.n + (q > 4 && sf ? ' ' + sf : '') };
 };
 
 /* Та же вещь в любом качестве */
