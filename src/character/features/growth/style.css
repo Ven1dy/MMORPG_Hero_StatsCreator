@@ -1,5 +1,28 @@
 /* Как растет вещь: таблица */
 
+/* Строка, которая раскрывает таблицу */
+.grow {
+  margin-top: 22px;
+}
+
+.grow summary {
+  width: fit-content;
+  padding: 11px 16px;
+  font-size: 18px;
+  color: #ffe9bd;
+  cursor: pointer;
+  border: 1px solid #c0914c;
+  background: #0f2329;
+}
+
+.grow summary:hover {
+  filter: brightness(1.25);
+}
+
+.grow .lead {
+  margin-top: 18px;
+}
+
 #gname {
   font-size: 30px;
   color: #ffe9bd;

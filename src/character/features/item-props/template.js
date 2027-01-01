@@ -1,6 +1,7 @@
 /**
- * Разметка раздела «Настройка вещи»: выбор слота, сама вещь и панель «Было - стало».
+ * Разметка раздела «Настройка вещи»: выбор слота, сама вещь и панель «Было - стало», ниже таблица роста.
  */
+import { growthTemplate } from '../growth/template.js';
 
 export const itemPropsTemplate = `<section class="band cband" id="iprops">
     <div class="in">
@@ -14,5 +15,6 @@ export const itemPropsTemplate = `<section class="band cband" id="iprops">
         <aside class="gp ipdiff" id="ipdiff" aria-label="Было - стало" aria-live="polite" tabindex="0">
         </aside>
       </div>
+      ${growthTemplate}
     </div>
   </section>`;

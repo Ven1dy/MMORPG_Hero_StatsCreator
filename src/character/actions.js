@@ -10,6 +10,7 @@ import { gearTableActions } from './features/gear-table/view.js';
 import { itemPropsActions } from './features/item-props/actions.js';
 import { bindItemProps } from './features/item-props/preview.js';
 import { statWorthActions } from './features/stat-worth/actions.js';
+import { tabActions } from './ui/tabs.js';
 import { renderCharacter } from './render.js';
 import { hero, slotQuality } from './state.js';
 import { togglePin } from './ui/tip.js';
@@ -85,6 +86,7 @@ export const actions = {
   ...bestItemActions,
   ...bestSpecialActions,
   ...buildsActions,
+  ...tabActions,
 };
 
 /* Экран перерисовывается целиком, поэтому фокус возвращается на ту же кнопку */
@@ -100,7 +102,7 @@ export function onCharacterClick(e) {
   const v = b.dataset.c,
     [k, ...args] = v.split(':'),
     host = b.parentElement.closest('[id]')?.id;
-  actions[k]?.(...args);
+  if (actions[k]?.(...args) === false) return;
   renderCharacter();
   restoreFocus(v, host);
   /* щелчок по слоту вокруг героя закрепляет карточку вещи, detail 0 - нажатие с клавиатуры */

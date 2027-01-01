@@ -33,5 +33,5 @@
 
 ## Нужна для
 
-[Раздел «Вещи с боссов»](../character/features/boss-items/README.md), [Раздел спутников](../character/features/companions/README.md), [Раздел «Вся одежда в таблице»](../character/features/gear-table/README.md), [Карточка вещи героя](../character/features/item-card/README.md), [Раздел «Оружие 50 уровня»](../character/features/weapons/README.md), [Раздел «Персонаж и лут»](../planner/features/simulator/README.md)
+[Вкладка «Вещи с боссов»](../character/features/boss-items/README.md), [Вкладки спутников](../character/features/companions/README.md), [Раздел «Вся одежда в таблице»](../character/features/gear-table/README.md), [Карточка вещи героя](../character/features/item-card/README.md), [Вкладка «Оружие 50 уровня»](../character/features/weapons/README.md), [Раздел «Персонаж и лут»](../planner/features/simulator/README.md)
 <!-- index:end -->

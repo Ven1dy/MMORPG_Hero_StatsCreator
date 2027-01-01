@@ -8,13 +8,10 @@ import { renderBossItems } from './features/boss-items/view.js';
 import { renderBuilds } from './features/builds/view.js';
 import { renderClassCompare } from './features/class-compare/view.js';
 import { renderCompanions } from './features/companions/view.js';
-import { renderFiveStats } from './features/five-stats/view.js';
 import { renderGearTable } from './features/gear-table/view.js';
-import { renderGrowth } from './features/growth/view.js';
 import { updateStage } from './features/hero-screen/stage.js';
 import { renderHeroScreen } from './features/hero-screen/view.js';
 import { renderItemProps } from './features/item-props/view.js';
-import { renderRegen } from './features/regen/view.js';
 import { renderSecondaryList } from './features/secondary-list/view.js';
 import { renderSets } from './features/sets/view.js';
 import { renderStatWorth } from './features/stat-worth/view.js';
@@ -46,11 +43,8 @@ const SECTIONS = [
   renderSets,
   renderBossItems,
   renderCompanions,
-  renderFiveStats,
   renderSecondaryList,
-  renderGrowth,
   renderClassCompare,
-  renderRegen,
 ];
 
 export const renderSections = () => SECTIONS.forEach(f => f());

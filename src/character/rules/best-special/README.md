@@ -25,5 +25,5 @@
 
 ## Нужна для
 
-[Раздел «Какое особое свойство лучше»](../../features/best-special/README.md)
+[Вкладка «Какое особое свойство лучше»](../../features/best-special/README.md)
 <!-- index:end -->

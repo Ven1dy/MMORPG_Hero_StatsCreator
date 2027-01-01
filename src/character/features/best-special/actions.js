@@ -1,5 +1,5 @@
 /**
- * Кнопки раздела «Какое особое свойство лучше»: противник, бои, «Поставить» и возврат.
+ * Кнопки вкладки «Какое особое свойство лучше»: противник, бои, «Поставить» и возврат.
  */
 import { answerFor, keyNow, special, startFights, stopFights } from './run.js';
 import { renderBestSpecial } from './view.js';

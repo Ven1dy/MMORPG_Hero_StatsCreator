@@ -5,25 +5,25 @@
 - [Числа баланса](../src/balance/README.md) `src/balance`: Список чисел, которые можно менять в мастерской, и правки игрока поверх исходных данных.
 - [Вкладка «Герой»](../src/character/README.md) `src/character`: 3D-экран героя: три класса, все характеристики, сеты, вещи с боссов, спутники.
   - [Данные героя](../src/character/data/README.md) `src/character/data`: Классы, расы, оружие, сеты, вещи с боссов, спутники и общие числа игры.
-  - [Раздел «Что надеть лучше»](../src/character/features/best-item/README.md) `src/character/features/best-item`: Лучшая отдельная замена и лучший полный набор под цель: урон, выживание или вместе, против игрока, монстра и босса.
-  - [Раздел «Какое особое свойство лучше»](../src/character/features/best-special/README.md) `src/character/features/best-special`: Бои героя с каждым особым свойством и без него: сколько побед дает каждое и какое поставить.
-  - [Раздел «Вещи с боссов»](../src/character/features/boss-items/README.md) `src/character/features/boss-items`: Семь имморталок класса и набор из трех частей.
+  - [Раздел «Советы по сборке»](../src/character/features/advisor/README.md) `src/character/features/advisor`: Три подсказки вкладками: что надеть, что усилить, какое особое свойство поставить.
+  - [Вкладка «Что надеть лучше»](../src/character/features/best-item/README.md) `src/character/features/best-item`: Лучшая отдельная замена и лучший полный набор под цель: урон, выживание или вместе, против игрока, монстра и босса.
+  - [Вкладка «Какое особое свойство лучше»](../src/character/features/best-special/README.md) `src/character/features/best-special`: Бои героя с каждым особым свойством и без него: сколько побед дает каждое и какое поставить.
+  - [Вкладка «Вещи с боссов»](../src/character/features/boss-items/README.md) `src/character/features/boss-items`: Семь имморталок класса и набор из трех частей.
   - [Раздел «Мои сборки»](../src/character/features/builds/README.md) `src/character/features/builds`: Сохраненные сборки героя: надеть, заменить, скопировать, передать ссылкой или текстом и сравнить две между собой.
+  - [Раздел «Каталог вещей»](../src/character/features/catalog/README.md) `src/character/features/catalog`: Оружие, сеты, вещи с боссов, крылья, питомцы, скакуны и духи вкладками.
   - [Раздел «Три класса рядом»](../src/character/features/class-compare/README.md) `src/character/features/class-compare`: Характеристики трех классов в одинаковом шмоте и грубая проверка баланса.
-  - [Раздел спутников](../src/character/features/companions/README.md) `src/character/features/companions`: Крылья, питомцы, скакуны и духи.
-  - [Раздел «Пять характеристик»](../src/character/features/five-stats/README.md) `src/character/features/five-stats`: Сколько очков дает уровень и сколько шмот.
+  - [Вкладки спутников](../src/character/features/companions/README.md) `src/character/features/companions`: Крылья, питомцы, скакуны и духи.
   - [Раздел «Вся одежда в таблице»](../src/character/features/gear-table/README.md) `src/character/features/gear-table`: Все вещи героя строками, характеристики столбцами.
-  - [Раздел «Как растет вещь»](../src/character/features/growth/README.md) `src/character/features/growth`: Таблица одного слота по всем одиннадцати качествам.
+  - [Таблица «Как растет вещь»](../src/character/features/growth/README.md) `src/character/features/growth`: Выбранная вещь по всем одиннадцати качествам.
   - [Первый экран героя](../src/character/features/hero-screen/README.md) `src/character/features/hero-screen`: Две колонки: слева 3D-герой, слоты вокруг него и панель `.hctl` под ним: уровень, качество всего шмота, готовые сборки.
   - [Карточка вещи героя](../src/character/features/item-card/README.md) `src/character/features/item-card`: Всплывает рядом со слотом при наведении или фокусе.
   - [Раздел «Настройка вещи»](../src/character/features/item-props/README.md) `src/character/features/item-props`: Выбор слота, качества, вида вещи, типа брони, доп. характеристик и особого свойства.
   - [Раздел «Что нужно решить»](../src/character/features/open-questions/README.md) `src/character/features/open-questions`: Вопросы по герою с пояснением и мнением.
-  - [Раздел «Восстановление»](../src/character/features/regen/README.md) `src/character/features/regen`: График восстановления здоровья и маны раз в 10 секунд.
   - [Раздел «Все доп. характеристики»](../src/character/features/secondary-list/README.md) `src/character/features/secondary-list`: Потолок каждой характеристики и слоты, где она бывает.
-  - [Раздел «Сеты»](../src/character/features/sets/README.md) `src/character/features/sets`: Три сета класса: облик, бонусы и кнопка «Надеть весь сет».
-  - [Раздел «Что выгоднее усилить»](../src/character/features/stat-worth/README.md) `src/character/features/stat-worth`: Прирост урона и выживания от одной строки каждой характеристики против игрока, монстра и босса.
+  - [Вкладка «Сеты»](../src/character/features/sets/README.md) `src/character/features/sets`: Три сета класса: облик, бонусы и кнопка «Надеть весь сет».
+  - [Вкладка «Что выгоднее усилить»](../src/character/features/stat-worth/README.md) `src/character/features/stat-worth`: Прирост урона и выживания от одной строки каждой характеристики против игрока, монстра и босса.
   - [Панель характеристик](../src/character/features/stats-panel/README.md) `src/character/features/stats-panel`: Все характеристики игры у любого класса: пять основных чисел, здоровье, мана и группы.
-  - [Раздел «Оружие 50 уровня»](../src/character/features/weapons/README.md) `src/character/features/weapons`: Пять видов оружия выбранного класса.
+  - [Вкладка «Оружие 50 уровня»](../src/character/features/weapons/README.md) `src/character/features/weapons`: Пять видов оружия выбранного класса.
   - [Расчет героя](../src/character/rules/README.md) `src/character/rules`: Очки, сила вещи, сумма характеристик, защита, урон.
     - [Сравнение особых свойств боями](../src/character/rules/best-special/README.md) `src/character/rules/best-special`: Какое особое свойство дает герою больше побед в его вещах.
     - [Подбор вещей](../src/character/rules/best/README.md) `src/character/rules/best`: Лучшая отдельная замена и лучший полный набор под цель: урон, выживание или вместе.

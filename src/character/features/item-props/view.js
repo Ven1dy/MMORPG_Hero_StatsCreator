@@ -8,6 +8,7 @@ import { panel } from './panel-state.js';
 import { placesHtml } from './places.js';
 import { wholeHero } from './preview.js';
 import { specialsHtml } from './specials.js';
+import { renderGrowth } from '../growth/view.js';
 import { variantChips } from '../item-card/variants.js';
 import { QUALITY } from '../../data/quality.js';
 import { SLOT_BY_ID } from '../../data/slots.js';
@@ -76,4 +77,5 @@ export function renderItemProps() {
     ${specialsHtml(it)}
     ${resetHtml(it)}`;
   renderDiff();
+  renderGrowth(it.s);
 }

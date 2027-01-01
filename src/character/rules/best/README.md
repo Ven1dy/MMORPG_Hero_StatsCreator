@@ -37,5 +37,5 @@
 
 ## Нужна для
 
-[Раздел «Что надеть лучше»](../../features/best-item/README.md)
+[Вкладка «Что надеть лучше»](../../features/best-item/README.md)
 <!-- index:end -->

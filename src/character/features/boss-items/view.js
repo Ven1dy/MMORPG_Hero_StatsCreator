@@ -1,5 +1,5 @@
 /**
- * Раздел «Вещи с боссов»: семь имморталок и набор из трех.
+ * Вкладка «Вещи с боссов»: семь имморталок и набор из трех.
  */
 import { BOSS_ITEMS, BOSS_TRIO } from '../../data/boss-items.js';
 import { SET_SLOTS } from '../../data/slots.js';

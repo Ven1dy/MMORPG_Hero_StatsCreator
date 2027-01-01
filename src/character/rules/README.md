@@ -10,7 +10,7 @@
 - Характеристика с числом 0 объясняется полностью: пример на одной лучшей строке вещи (`explain/secondary.js`), а урон и основная характеристика чужого класса показаны на герое этого класса (`explain/foreign.js`).
 - Расчет по строкам собирает `ledger` из `explain/format.js`: каждое слагаемое названо, сумма видимых чисел равна итогу.
 - Новая доп. характеристика попадает в объяснение сама: имя, пояснение и сумма берутся из `SECONDARY`. Что она дает в бою, впиши в `explain/effects.js`, место на экране задай в `explain/groups.js`. Есть предел в `data/caps.js` - добавь строку шкалы в `explain/secondary-scale.js`.
-- Поменял формулу в `calc.js` или в `src/duel/engine` - поменяй и объяснение: здоровье и мана в `explain/main.js`, урон в `damage.js`, защита в `defense.js`, остальное в `effects.js`. Пределы берутся из `data/caps.js`.
+- Поменял формулу в `calc.js` или в `src/duel/engine` - поменяй и объяснение: основные характеристики в `explain/main.js`, здоровье, мана и восстановление в `pools.js`, урон в `damage.js`, защита в `defense.js`, остальное в `effects.js`. Пределы берутся из `data/caps.js`.
 
 <!-- index:start -->
 
@@ -33,10 +33,11 @@
 | [explain/foreign.js](explain/foreign.js) | Объяснение силы, ловкости, интеллекта и видов урона, которых у класса героя нет: у него 0, а расчет показан на герое того класса, чья это характеристика. | 64 |
 | [explain/format.js](explain/format.js) | Запись чисел в объяснениях: единицы, множители и расчет по строкам. | 56 |
 | [explain/groups.js](explain/groups.js) | Все характеристики героя по группам: порядок строк на экране. Доп. характеристика, которой нет в раскладке, сама попадает в группу по SECONDARY_GROUPS. | 44 |
-| [explain/index.js](explain/index.js) | explainStat(id): сколько у героя характеристики, что она дает, как растет, из чего сложилась и на каких вещах стоит. | 61 |
+| [explain/index.js](explain/index.js) | explainStat(id): сколько у героя характеристики, что она дает, как растет, из чего сложилась и на каких вещах стоит. | 62 |
 | [explain/labels.js](explain/labels.js) | Имя, иконка и цвет каждой характеристики. | 42 |
 | [explain/limits.js](explain/limits.js) | Пределы характеристик в бою из data/caps.js и средний множитель крита. | 33 |
-| [explain/main.js](explain/main.js) | Объяснение пяти основных характеристик, здоровья, маны и их восстановления. | 159 |
+| [explain/main.js](explain/main.js) | Объяснение пяти основных характеристик: сколько дает очко и откуда очки. Здоровье и мана в pools.js. | 87 |
+| [explain/pools.js](explain/pools.js) | Объяснение здоровья, маны и их восстановления раз в несколько секунд. | 88 |
 | [explain/scale.js](explain/scale.js) | Шкала характеристики: линия графика, точка героя и числа под делениями. | 74 |
 | [explain/secondary-scale.js](explain/secondary-scale.js) | Шкалы доп. характеристик, у которых есть предел: правый край шкалы и есть предел. | 92 |
 | [explain/secondary.js](explain/secondary.js) | Объяснение доп. характеристики: база, вещи, сеты, раса. Подходит любому ключу SECONDARY. | 67 |
@@ -57,5 +58,5 @@
 
 ## Нужна для
 
-[Числа баланса](../../balance/README.md), [Вкладка «Герой»](../README.md), [Раздел «Что надеть лучше»](../features/best-item/README.md), [Раздел «Какое особое свойство лучше»](../features/best-special/README.md), [Раздел «Мои сборки»](../features/builds/README.md), [Раздел «Три класса рядом»](../features/class-compare/README.md), [Раздел «Пять характеристик»](../features/five-stats/README.md), [Раздел «Как растет вещь»](../features/growth/README.md), [Первый экран героя](../features/hero-screen/README.md), [Карточка вещи героя](../features/item-card/README.md), [Раздел «Настройка вещи»](../features/item-props/README.md), [Раздел «Восстановление»](../features/regen/README.md), [Раздел «Все доп. характеристики»](../features/secondary-list/README.md), [Раздел «Что выгоднее усилить»](../features/stat-worth/README.md), [Панель характеристик](../features/stats-panel/README.md), [Вкладка «Арена»](../../duel/README.md), [Расчет боя](../../duel/engine/README.md)
+[Числа баланса](../../balance/README.md), [Вкладка «Герой»](../README.md), [Вкладка «Что надеть лучше»](../features/best-item/README.md), [Вкладка «Какое особое свойство лучше»](../features/best-special/README.md), [Раздел «Мои сборки»](../features/builds/README.md), [Раздел «Три класса рядом»](../features/class-compare/README.md), [Таблица «Как растет вещь»](../features/growth/README.md), [Первый экран героя](../features/hero-screen/README.md), [Карточка вещи героя](../features/item-card/README.md), [Раздел «Настройка вещи»](../features/item-props/README.md), [Раздел «Все доп. характеристики»](../features/secondary-list/README.md), [Вкладка «Что выгоднее усилить»](../features/stat-worth/README.md), [Панель характеристик](../features/stats-panel/README.md), [Вкладка «Арена»](../../duel/README.md), [Расчет боя](../../duel/engine/README.md)
 <!-- index:end -->

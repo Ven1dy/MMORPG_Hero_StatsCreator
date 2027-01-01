@@ -1,21 +1,10 @@
 /* Крылья, питомцы, скакуны и духи */
 
-.co {
-  display: grid;
-  gap: 30px;
-  margin-top: 30px;
-}
-
-.cog h3 {
-  font-size: 30px;
-  color: #ffe9bd;
-}
-
-.cog > div {
+.cog {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 12px;
-  margin-top: 12px;
+  margin-top: 30px;
 }
 
 .cc {
@@ -85,16 +74,16 @@
 }
 
 @media (max-width: 1180px) {
-  .cog > div {
+  .cog {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 760px) {
-  .cog > div {
+  .cog {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .cog > div > :last-child {
+  .cog > :last-child {
     grid-column: 1/-1;
   }
   .cc.wings .ci {

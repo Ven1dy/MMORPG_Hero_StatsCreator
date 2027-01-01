@@ -41,3 +41,17 @@ for (const h of HEROES)
       assert.doesNotMatch(all, /NaN|undefined|Infinity|\[object/, id);
     }
   });
+
+test('в подсказках сказано, откуда очки характеристики и как идет восстановление', () => {
+  resetHero({ cls: 'w' });
+  recalc();
+  const notes = id => explainStat(id).notes.join(' ');
+  for (const id of ['str', 'vit', 'spi']) assert.match(notes(id), /50 на старте и по 5 за уровень/, id);
+  for (const id of ['HPR', 'MPR']) {
+    assert.match(notes(id), /за 15 мин/, id);
+    assert.match(notes(id), /одно у всех классов/, id);
+    assert.match(notes(id), /только бижутерия/, id);
+  }
+  assert.match(notes('HPR'), /В бою/);
+  assert.doesNotMatch(notes('MPR'), /В бою/);
+});

@@ -1,5 +1,5 @@
 /**
- * Раздел «Что выгоднее усилить»: прирост урона и выживания от каждой характеристики.
+ * Вкладка «Что выгоднее усилить»: прирост урона и выживания от каждой характеристики.
  */
 import { MAIN_POINTS, leftOut, lineQuality, mainRows, pointSize, worthRows } from './rows.js';
 import { statWorth } from './actions.js';
