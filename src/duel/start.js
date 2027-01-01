@@ -21,6 +21,14 @@ import { mountDuel } from './shell.js';
 import { duel } from './state.js';
 import { afterFrame, openTab } from '../core/tabs.js';
 
+/* Разделы под ареной заполняются по одному после показа вкладки: вместе они дают долгую раскладку страницы */
+async function fillBelow() {
+  for (const render of [renderReport, renderLog, renderWorkshop, renderBalanceMap, renderRulebook]) {
+    await afterFrame();
+    render();
+  }
+}
+
 /* Порядок важен: сначала разметка, потом события, потом первая отрисовка. Вкладка показывается следующим кадром:
    разметка и раскладка вместе - долгая остановка */
 export function startDuel() {
@@ -35,12 +43,8 @@ export function startDuel() {
   bindFighters();
   $('dlive').checked = !!duel.live;
   renderFighters();
-  renderRulebook();
-  renderWorkshop();
-  renderBalanceMap();
-  renderLog();
-  renderReport();
   addEventListener('hashchange', routeDuel);
   if (openTab() === 'duel' && document.readyState !== 'complete') routeDuel();
   else afterFrame().then(routeDuel);
+  fillBelow();
 }

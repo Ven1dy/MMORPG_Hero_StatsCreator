@@ -77,20 +77,32 @@ export function createArena(canvas, { room, onLost } = {}) {
     ),
   ]).catch(e => console.warn(e));
   let dressing = painted,
+    building = painted,
     rehearsal = null,
     passes = null;
+  /* Пока строилось одно, могли заказать другое: ждать надо последний заказ */
+  const settled = async now => {
+    for (let last; last !== now(); ) await (last = now());
+  };
   return {
-    /* Герои строятся по очереди: заготовки материалов у сборки общие */
+    /* Формы героев строятся по очереди: заготовки материалов у сборки общие. Шейдеры первого собираются,
+       пока строится второй. Одного и того же бойца две постройки сразу не одевают */
     set(looks) {
       stage.slots.forEach((s, i) => wantLook(s, looks[i]));
-      for (const s of stage.slots) dressing = dressing.then(() => dressFighter(s));
+      for (const s of stage.slots) {
+        const before = Promise.all([building, s.dressed]);
+        building = new Promise(built => {
+          s.dressed = before.then(() => dressFighter(s, built)).finally(built);
+        });
+        dressing = Promise.all([dressing, s.dressed]);
+      }
     },
     async ready() {
-      await Promise.all([shaders, dressing]);
+      await Promise.all([shaders, settled(() => dressing)]);
       await (rehearsal ??= rehearse(stage, stage.scene, breather()));
-      /* Пока строилась одна арена, могли выбрать другую */
-      for (let last; last !== place; ) await (last = place);
+      await settled(() => place);
       await (passes ??= rehearsePasses(stage, breather()));
+      await settled(() => dressing);
       return !stage.dead && !!stage.room && stage.slots.every(s => s.rig);
     },
     async setRoom(id) {

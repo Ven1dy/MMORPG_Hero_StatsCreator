@@ -88,6 +88,24 @@ test('общие модули ранней части лежат в main.js, р�
   assert.deepEqual(await play(packed, 'main.js'), await play(sources(), 'src/main.js'));
 });
 
+test('долгие модули запускаются порциями: между ними страница получает управление, порядок прежний', async () => {
+  const slow = name => `import "./first.js";\nconst end = performance.now() + 30;\nwhile (performance.now() < end);\nlog("${name}", globalThis.turns > 0);\n`;
+  const more = {
+    'src/main.js': `import "./one.js";\nimport "./two.js";\nlog("main", globalThis.turns > 1);\n`,
+    'src/one.js': slow('one'),
+    'src/two.js': slow('two'),
+  };
+  globalThis.turns = 0;
+  const timer = setInterval(() => globalThis.turns++, 1);
+  try {
+    const lines = await play(bundle(sources(more)), 'main.js');
+    assert.deepEqual(lines.map(x => x.split(' ')[0]), ['first', 'one', 'two', 'main']);
+    assert.ok(lines[2].endsWith('true'));
+  } finally {
+    clearInterval(timer);
+  }
+});
+
 test('файл потока работает отдельно от страницы', async () => {
   assert.deepEqual(await play(bundle(sources()), 'job.js'), ['поток 16']);
 });

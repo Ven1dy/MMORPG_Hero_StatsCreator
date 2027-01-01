@@ -7,7 +7,7 @@ import { VISIBLE } from './layers.js';
 import { T } from '../kit/three.js';
 import { applyBloom } from '../render/bloom.js';
 import { ghost } from '../render/compile.js';
-import { markSent, waitTurn } from '../render/compile-queue.js';
+import { markSent, waitDrawn, waitTurn } from '../render/compile-queue.js';
 
 /* Слой, на котором ничего не стоит */
 const ALONE = 20;
@@ -15,19 +15,23 @@ const ALONE = 20;
 const LAYERS = new T.Layers();
 LAYERS.mask = VISIBLE;
 
+/* Детали, которые уже нарисованы: герои и зал приходят в сцену готовыми */
+const shown = new WeakSet();
+
 /* Нарисовать детали группы o в холст кадра: его содержимое следующий кадр все равно стирает.
    Свет берется со сцены, поэтому o может в ней еще не стоять */
 export async function rehearse(stage, o, rest) {
   const { renderer: r, camera } = stage,
     gl = r.getContext(),
     list = [];
-  o.traverse(x => (x.isMesh || x.isSprite || x.isPoints) && x.layers.test(LAYERS) && list.push(x));
+  o.traverse(x => (x.isMesh || x.isSprite || x.isPoints) && x.layers.test(LAYERS) && !shown.has(x) && list.push(x));
   for (const x of list) {
     /* Границы большой формы считаются отдельным шагом, иначе их посчитает отрисовка */
     if (!x.geometry.boundingSphere) x.geometry.computeBoundingSphere();
     await rest();
-    await waitTurn(gl);
+    await waitDrawn(gl);
     if (stage.dead) return;
+    shown.add(x);
     /* Та же деталь, но видимая и без вложенных: сама деталь не меняется */
     const probe = Object.create(x, {
         visible: { value: true },

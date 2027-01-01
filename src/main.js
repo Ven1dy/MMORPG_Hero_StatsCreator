@@ -19,7 +19,12 @@ catchBuildLink();
    Не загрузились - сцена сообщит об этом сама при показе */
 const warm = () => loadStage().catch(() => {});
 if (openTab() === 'char') warm();
-else addEventListener('load', () => (window.requestIdleCallback ?? setTimeout)(warm));
+else {
+  const later = () => (window.requestIdleCallback ?? setTimeout)(warm);
+  /* В собранном сайте модули запускаются порциями, и страница может загрузиться раньше */
+  if (document.readyState === 'complete') later();
+  else addEventListener('load', later);
+}
 
 bindGraphics();
 bindItemWindow();

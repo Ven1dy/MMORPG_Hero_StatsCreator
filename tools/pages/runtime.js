@@ -57,8 +57,20 @@ const __finish = m => {
   for (const importer of new Set(m.late.splice(0))) __link(importer);
 };
 
-/* Выполнить модуль со всем, что он импортирует. Обещание возвращается, только если встретился await верхнего уровня */
-const __run = id => {
+/* Сколько миллисекунд подряд запускаются модули страницы. Дольше - страница не успевает показать кадр */
+const __SLICE = 12;
+
+/* Отдать управление браузеру. У setTimeout во вложенных вызовах пауза не меньше 4 мс, у сообщения ее нет */
+const __rest = () =>
+  new Promise(ok => {
+    const { port1, port2 } = new MessageChannel();
+    port1.onmessage = () => (port1.close(), ok());
+    port2.postMessage(0);
+  });
+
+/* Выполнить модуль со всем, что он импортирует. Обещание возвращается, если встретился await верхнего уровня
+   или задано slices: тогда между порциями модулей браузер рисует кадры */
+const __run = (id, slices = false) => {
   const list = __collect(id, []);
   const failed = (i, error) => {
     list[i].error = error ?? new Error('Модуль не выполнился');
@@ -66,7 +78,9 @@ const __run = id => {
     throw error;
   };
   const from = start => {
+    const begun = performance.now();
     for (let i = start; i < list.length; i++) {
+      if (slices && i > start && performance.now() - begun > __SLICE) return __rest().then(() => from(i));
       const m = list[i];
       let result;
       try {
@@ -83,5 +97,5 @@ const __run = id => {
       __finish(m);
     }
   };
-  return from(0);
+  return slices ? __rest().then(() => from(0)) : from(0);
 };

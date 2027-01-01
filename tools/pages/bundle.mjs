@@ -73,7 +73,7 @@ export function bundle(sources, { start = 'src/main.js', early = [] } = {}) {
     }
     const table = entries.map(e => [idOf(e), [...new Set([...reach(links, e)].map(f => home.get(f)))].filter(f => f !== name).map(f => './' + f)]);
     const tools = `${part('runtime.js')}\nconst __FILES = ${JSON.stringify(Object.fromEntries(table))};\n${part('loader.js')}\n`;
-    out.set(name, `${head}${tools}${body}export { ${[...TOOLS, ...mine].join(', ')} };\n${run(start)}`);
+    out.set(name, `${head}${tools}${body}export { ${[...TOOLS, ...mine].join(', ')} };\nawait __run(${idOf(start)}, true);\n`);
   }
 
   /* Поток не видит модули страницы, поэтому его файл содержит все нужное сам */

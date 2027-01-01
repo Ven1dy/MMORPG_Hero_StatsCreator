@@ -1,6 +1,7 @@
 /**
  * Подготовка холста для 3D до загрузки сцены.
  */
+import { gpuFree } from './gpu-probe.js';
 
 /* Свойства холста те же, что запросит three.js r152: на том же холсте браузер отдаст ему уже готовый контекст */
 const OPTIONS = {
@@ -60,7 +61,8 @@ async function othersDone() {
     free = [...works].some(f => f()) ? 0 : free + 1;
     await pause(25);
   }
-  if (last) await contextReady(last);
+  /* Первому холсту страницы спросить не у кого: видеокарту проверяет поток */
+  await (last ? contextReady(last) : gpuFree());
 }
 
 /* Создать контекст холста заранее, пока загружаются модули сцены. antialias - как у рисовальщика сцены */
