@@ -35,9 +35,12 @@
 | [arena-rooms.test.js](arena-rooms.test.js) | Места боя: описания арен полны, имена форм и рисунков существуют, расстановка повторяется, старая запись открывает зал. | 65 |
 | [balance/direction.test.js](balance/direction.test.js) | Направление правок: какое число мастерской что меняет у героя, а что обязано остаться прежним. | 98 |
 | [balance/fields.test.js](balance/fields.test.js) | Мастерская: исходные числа игры и id полей, пределы правок, применение и точный возврат, правки текстом. | 144 |
-| [character/advice-card.test.js](character/advice-card.test.js) | Карточка вещи из советов «Что надеть лучше»: есть у каждой ячейки и показывает новую вещь, а не надетую. | 65 |
+| [character/advice-card.test.js](character/advice-card.test.js) | Карточка вещи из советов «Что надеть лучше»: есть у каждой ячейки и показывает новую вещь, а не надетую. | 91 |
 | [character/best-item-brute.test.js](character/best-item-brute.test.js) | Подбор вещей против полного перебора: на малом числе свободных слотов ответ должен быть лучшим из возможных. | 82 |
-| [character/best-item.test.js](character/best-item.test.js) | Подбор вещей: совет не хуже надетого, числа совпадают с calcBuild, правила вещей соблюдены. | 113 |
+| [character/best-item.test.js](character/best-item.test.js) | Подбор вещей: совет не хуже надетого, числа совпадают с calcBuild, правила вещей соблюдены. Полный набор: best-set-*.test.js. | 53 |
+| [character/best-set-boss.test.js](character/best-set-boss.test.js) | Подбор полного набора, воин против босса: правила соблюдены, прирост честный, повторный подбор лучшего не находит. | 7 |
+| [character/best-set-mob.test.js](character/best-set-mob.test.js) | Подбор полного набора, маг против моба: правила соблюдены, прирост честный, повторный подбор лучшего не находит. | 7 |
+| [character/best-set-player.test.js](character/best-set-player.test.js) | Подбор полного набора, воин и лучник против игрока: правила соблюдены, прирост честный, повторный подбор лучшего не находит. | 8 |
 | [character/best-special.test.js](character/best-special.test.js) | Сравнение особых свойств боями: что сравнивается, кто выбывает, равный противник, установка лучших и возврат. | 101 |
 | [character/build-link-specials.test.js](character/build-link-specials.test.js) | Особые свойства в ссылке на сборку: своя часть записи, порядок таблицы, чужие и повторные знаки, обмен текстом. | 55 |
 | [character/build-link.test.js](character/build-link.test.js) | Ссылка на сборку: запись и чтение, испорченные и чужие строки, имя, адрес, надеть и вернуть героя. | 154 |
@@ -80,7 +83,8 @@
 | [duel/weapons.test.js](duel/weapons.test.js) | Особенности оружия 50 уровня: каждая срабатывает с тем числом, что в описании. | 149 |
 | [helpers.test.js](helpers.test.js) | Проверка самих помощников: заглушка браузера, сравнение контрольных чисел, временная подмена. | 46 |
 | [helpers/balance.js](helpers/balance.js) | Правки мастерской в тестах: поля собраны один раз, правки действуют только внутри проверки. | 19 |
-| [helpers/browser.js](helpers/browser.js) | Заглушка браузера для node: память localStorage, пустая страница, адрес. Импортируется в тесте первой строкой. | 54 |
+| [helpers/best.js](helpers/best.js) | Подбор вещей для тестов: герои, прирост по полному расчету, правила вещей и проверка полного набора. | 76 |
+| [helpers/browser.js](helpers/browser.js) | Заглушка браузера для node: память localStorage, пустая страница, адрес. Импортируется в тесте первой строкой. | 56 |
 | [helpers/hero.js](helpers/hero.js) | Герой для тестов: сброс состояния вкладки героя и расчет без лишних аргументов. | 15 |
 | [helpers/snapshot.js](helpers/snapshot.js) | Контрольные числа: сравнение расчета с tests/snapshots/<имя>.json и осознанное обновление этих файлов. | 55 |
 | [helpers/temporary.js](helpers/temporary.js) | Временная подмена данных и случая: после проверки прежние значения возвращаются. | 30 |

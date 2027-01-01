@@ -29,6 +29,8 @@ define('history', { state: null, replaceState() {}, pushState() {} });
 define('document', {
   baseURI: 'http://localhost/',
   hidden: false,
+  /* Страница уже загружена: иначе src/core/webgl.js ждет ее 4 с и держит процесс теста */
+  readyState: 'complete',
   getElementById: id => elements.get(id) ?? null,
   querySelector: () => null,
   querySelectorAll: () => [],
