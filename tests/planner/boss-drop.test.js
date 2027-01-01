@@ -6,13 +6,13 @@ import assert from 'node:assert/strict';
 import { beforeEach, test } from 'node:test';
 import { BOSS_ITEMS } from '../../src/character/data/boss-items.js';
 import { plannerModel } from '../../src/item3d/match.js';
-import { BOSSES, UNIQUE_CHANCE } from '../../src/planner/data/bosses.js';
+import { BOSSES, UNIQUE_CHANCE, UNIQUE_POWER } from '../../src/planner/data/bosses.js';
 import { ITEMS } from '../../src/planner/data/items.js';
 import { itemFacts } from '../../src/planner/features/simulator/item-facts.js';
 import { LOOT, runLoot } from '../../src/planner/features/simulator/loot.js';
 import { bossCodes, makeUnique, rollBossItem } from '../../src/planner/rules/boss-drop.js';
-import { placeItem } from '../../src/planner/rules/equip.js';
-import { itemPower } from '../../src/planner/rules/power.js';
+import { placeItem, wearItem } from '../../src/planner/rules/equip.js';
+import { itemPower, uniqueBonus } from '../../src/planner/rules/power.js';
 import { uniqueOf } from '../../src/planner/rules/unique.js';
 import { itemAt } from '../../src/planner/rules/upgrade.js';
 import { freshState, replaceState, state } from '../../src/planner/state.js';
@@ -81,4 +81,25 @@ test('у мастера и после сохранения именная вещ
   assert.deepEqual(uniqueOf(JSON.parse(JSON.stringify(it))), uniqueOf(it));
   assert.equal(uniqueOf({ u: 'w:нет' }), null);
   assert.equal(uniqueOf({ u: 'm:weapon:99' }), null);
+});
+
+test('уникальный эффект прибавляет силу, и вещь с ним лучше такой же обычной', () => {
+  for (const u of ['w:head', 'a:weapon:1', 'm:weapon:2'])
+    for (const q of [6, 10]) {
+      const it = { ...makeUnique(u, q), r: 1, p: [] },
+        plain = { ...it, id: it.id + 1e6, u: undefined };
+      assert.equal(itemPower(it), Math.round(itemPower(plain) * (1 + UNIQUE_POWER / 100)), `${u}, ${q}`);
+      assert.ok(itemFacts(it, true).includes(`+${UNIQUE_POWER}%`));
+      state.worn = {};
+      wearItem(plain);
+      assert.match(itemFacts(it, true), new RegExp(`\\+${itemPower(it) - itemPower(plain)}\\b`));
+    }
+});
+
+test('ниже Legendary эффект не работает и силы не дает', () => {
+  const it = makeUnique('w:head', 6);
+  assert.equal(uniqueBonus(itemAt(it, 5)), 0);
+  assert.equal(uniqueBonus(itemAt(it, 7)), UNIQUE_POWER);
+  assert.equal(uniqueBonus({ ...it, u: undefined }), 0);
+  assert.equal(uniqueBonus({ ...it, u: 'w:нет' }), 0);
 });

@@ -5,7 +5,7 @@
 ## Как править
 
 - Раскладка трех колонок и размеры: `stage.css`, разметка: `template.js`. Стили крафта: `../professions/craft.css`.
-- Что дает одна попытка: `loot.js`. Вещь с мирового босса: `src/planner/rules/boss-drop.js`, шансы имморталки и уникального оружия: `UNIQUE_CHANCE` в `src/planner/data/bosses.js`.
+- Что дает одна попытка: `loot.js`. Вещь с мирового босса: `src/planner/rules/boss-drop.js`, шансы имморталки и уникального оружия: `UNIQUE_CHANCE` в `src/planner/data/bosses.js`. Там же `UNIQUE_POWER`: сколько силы дает уникальный эффект.
 - Описание вещи: `item-facts.js`. Кнопки, которые появляются после щелчка: `item-card.js`. Вид ячеек и карточки: `src/items`.
 - Кнопки под сумкой: `renderBulkButtons` в `view.js`. «Разобрать все» и второй щелчок для подтверждения: `salvage-all.js`.
 - Мастер возвышения: `../upgrade`.

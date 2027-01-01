@@ -13,7 +13,7 @@
 
 | Файл | Что внутри | Строк |
 | --- | --- | ---: |
-| [bosses.js](bosses.js) | Мировые боссы: id - имя модели в src/stage3d/bosses и снимка в img/bosses, n - имя из src/character/data/boss-items.js, i - иконка, c - цвет в разделе. | 14 |
+| [bosses.js](bosses.js) | Мировые боссы: id - имя модели в src/stage3d/bosses и снимка в img/bosses, n - имя из src/character/data/boss-items.js, i - иконка, c - цвет в разделе. | 17 |
 | [branches.js](branches.js) | Ветки ремесел: имена, иконки, задания рангов, развилки и именные приемы. Редкости по рангам лежат в craft-costs.js, в RANK_REQUIRED. | 110 |
 | [craft-costs.js](craft-costs.js) | Цены и условия по редкостям. Номер в списке - качество от 0 до 10. | 18 |
 | [hero-models.js](hero-models.js) | Какие 3D-модели стоят за вещами планировщика: крылья, питомец, скакун, дух. | 11 |

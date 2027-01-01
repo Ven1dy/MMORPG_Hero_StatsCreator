@@ -8,7 +8,7 @@ import { QUALITY } from '../../data/quality.js';
 import { slotName } from '../../data/slots.js';
 import { SOURCES } from '../../data/sources.js';
 import { placeItem, wornSlot } from '../../rules/equip.js';
-import { itemPower } from '../../rules/power.js';
+import { itemPower, uniqueBonus } from '../../rules/power.js';
 import { state } from '../../state.js';
 import { uniqueOf } from '../../rules/unique.js';
 import { lootPicture } from '../../ui/item-cell.js';
@@ -32,9 +32,9 @@ const propRow = (it, [i, v, from]) =>
   cardRow({ text: `+${v}% ${PROPS[ITEMS[it.t].k][i]}`, note: from ? PROP_FROM[from] : 'Доп.', color: QUALITY[it.q].c });
 
 /* Эффект именной вещи и набор, в который она входит */
-const uniqueHtml = x =>
+const uniqueHtml = (it, x) =>
   x
-    ? `${effectBlock('Уникальный эффект', x.effect, x.text)}${x.trio ? effectBlock('Набор с боссов', BOSS_TRIO[x.cls][0], 'Шлем, перчатки и сапоги вместе дают бонус набора.') : ''}`
+    ? `${effectBlock(`Уникальный эффект, к силе вещи +${uniqueBonus(it)}%`, x.effect, x.text)}${x.trio ? effectBlock('Набор с боссов', BOSS_TRIO[x.cls][0], 'Шлем, перчатки и сапоги вместе дают бонус набора.') : ''}`
     : '';
 
 /* Имморталка помнит своего босса, остальное - только источник */
@@ -49,6 +49,6 @@ export function itemFacts(it, pinned) {
     ${lookButton(plannerModel(it, T))}
     ${cardSummary([{ text: itemPower(it), name: MAIN_STAT[T.k] }, comparison(it)])}
     ${it.p?.length ? `<ul class="ilines">${it.p.map(x => propRow(it, x)).join('')}</ul>` : '<p class="nosec">Без дополнительных свойств</p>'}
-    ${uniqueHtml(x)}
+    ${uniqueHtml(it, x)}
     <p class="nosec">Откуда: ${fromText(it, x)}</p>`;
 }
