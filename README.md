@@ -93,7 +93,7 @@
 <img src="img/gear/icon/necklace-0.webp" width="9%" alt="Амулет, Broken" title="Broken"><img src="img/gear/icon/necklace-1.webp" width="9%" alt="Амулет, Common" title="Common"><img src="img/gear/icon/necklace-2.webp" width="9%" alt="Амулет, Uncommon" title="Uncommon"><img src="img/gear/icon/necklace-3.webp" width="9%" alt="Амулет, Magic" title="Magic"><img src="img/gear/icon/necklace-4.webp" width="9%" alt="Амулет, Rare" title="Rare"><img src="img/gear/icon/necklace-5.webp" width="9%" alt="Амулет, Epic" title="Epic"><img src="img/gear/icon/necklace-6.webp" width="9%" alt="Амулет, Legendary" title="Legendary"><img src="img/gear/icon/necklace-7.webp" width="9%" alt="Амулет, Mythic" title="Mythic"><img src="img/gear/icon/necklace-8.webp" width="9%" alt="Амулет, Ancient" title="Ancient"><img src="img/gear/icon/necklace-9.webp" width="9%" alt="Амулет, Divine" title="Divine"><img src="img/gear/icon/necklace-10.webp" width="9%" alt="Амулет, Celestial" title="Celestial">
 </div>
 
-От Broken до Celestial. Планировщик показывает, откуда падает каждое качество, сколько силы дает вещь на уровнях 1-50, во что обходится крафт и улучшение у мастера. Симулятор лута выдает вещи из шести источников по тем же шансам.
+От Broken до Celestial. Планировщик показывает, откуда падает каждое качество, сколько силы дает вещь на уровнях 1-50, во что обходится крафт и улучшение у мастера. Раздел «Персонаж и лут» выдает вещи из шести источников по тем же шансам.
 
 ## Запуск у себя
 

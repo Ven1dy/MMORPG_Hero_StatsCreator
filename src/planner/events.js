@@ -3,7 +3,6 @@
  * а само действие лежит в actions.js своего раздела.
  */
 import { $ } from '../core/dom.js';
-import { gearActions } from './features/gear/actions.js';
 import { heroActions } from './features/hero/actions.js';
 import { professionActions } from './features/professions/actions.js';
 import { bindNodeTip } from './features/professions/node-tip.js';
@@ -11,6 +10,7 @@ import { bindRoad } from './features/road/events.js';
 import { simulatorActions } from './features/simulator/actions.js';
 import { bindSimulator } from './features/simulator/events.js';
 import { newItems } from './features/simulator/loot.js';
+import { slotActions } from './features/simulator/slot-actions.js';
 import { sourceActions } from './features/sources/actions.js';
 import { upgradeActions } from './features/upgrade/actions.js';
 import { renderAll } from './render.js';
@@ -19,7 +19,7 @@ export const ACTIONS = {
   ...heroActions,
   ...sourceActions,
   ...simulatorActions,
-  ...gearActions,
+  ...slotActions,
   ...upgradeActions,
   ...professionActions,
 };

@@ -37,7 +37,7 @@ test('из пяти особых слотов остается сильнейш�
   assert.deepEqual(state.worn, { head, tal: tal[1], eye });
   assert.equal(state.bag.length, 34, 'вещи сохраняются, даже если сумка полная');
   for (const i of [0, 2, 3, 4]) assert.ok(state.bag.includes(tal[i]));
-  assert.equal(state.gs, 'tal');
+  assert.equal(state.gs, null);
   const before = structuredClone(state);
   fixSlots();
   assert.deepEqual(state, before, 'повторный перенос ничего не меняет');
@@ -50,7 +50,7 @@ test('одна серьга и одно кольцо прежних версий
   fixSlots();
   assert.deepEqual(state.worn, { ring1: ring, ear1 });
   assert.deepEqual(state.bag, [ear], 'место занято - вещь в сумке');
-  assert.equal(state.gs, 'wings');
+  assert.equal(state.gs, null);
 });
 
 test('спутники и особые предметы падают в данжах и с боссов, но не с мобов и не за квесты', () => {

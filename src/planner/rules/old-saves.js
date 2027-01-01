@@ -42,5 +42,5 @@ export function fixSlots() {
     if (best) state.worn[f] = best;
     state.bag.push(...rest);
   }
-  if (!SLOTS.includes(state.gs)) state.gs = SPECIAL_FAMILIES.find(f => f === slotFamily(state.gs)) ?? 'wings';
+  if (!SLOTS.includes(state.gs)) state.gs = null;
 }

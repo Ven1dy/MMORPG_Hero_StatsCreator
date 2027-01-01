@@ -36,13 +36,11 @@
 @import "./planner/features/road/style.css";
 @import "./planner/features/road/motes.css";
 @import "./planner/features/road/power.css";
+@import "./planner/features/simulator/stage.css";
 @import "./planner/features/simulator/item-card.css";
 @import "./planner/features/simulator/bag.css";
 @import "./planner/features/simulator/worn.css";
 @import "./planner/features/simulator/style.css";
-@import "./planner/features/gear/doll.css";
-@import "./planner/features/gear/special.css";
-@import "./planner/features/gear/style.css";
 @import "./planner/features/upgrade/comparison.css";
 @import "./planner/features/upgrade/master.css";
 @import "./planner/features/upgrade/style.css";

@@ -1,7 +1,6 @@
 /**
  * Перерисовка всех разделов.
  */
-import { renderGear } from './features/gear/view.js';
 import { renderHero } from './features/hero/view.js';
 import { renderProfessions } from './features/professions/view.js';
 import { renderRoad } from './features/road/view.js';
@@ -18,7 +17,6 @@ export function renderAll() {
   renderSources();
   renderRoad();
   renderSimulator();
-  renderGear();
   renderUpgrade();
   renderProfessions();
   saveState();

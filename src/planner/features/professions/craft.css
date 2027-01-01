@@ -1,42 +1,88 @@
-/* Крафт в симуляторе: класс вещи и редкость */
+/* Крафт в добыче: класс вещи, редкость и цена */
 
 .wt {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 7px;
-  margin-top: 8px;
+  flex: 1 1 auto;
+  display: flex;
+  gap: 5px;
 }
 
 .wt button {
-  min-height: 44px;
+  flex: 1 1 auto;
+  min-height: 34px;
+  padding: 2px 7px;
+  font-size: 15.5px;
+  line-height: 1.1;
+}
+
+/* Ремесло и вес брони в одну строку */
+.craft-kind {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+}
+
+/* Настройки крафта идут столбиком с одинаковым шагом */
+.craft-set {
+  display: grid;
+  gap: 7px;
+}
+
+.craft-set .pick,
+.craft-set .pf-chips {
+  margin: 0;
+  gap: 5px;
+}
+
+.craft-set .pick {
+  display: grid;
+  grid-template-columns: repeat(14, minmax(0, 44px));
+}
+
+.craft-set .pick button {
+  width: auto;
+  height: auto;
+  aspect-ratio: 1;
+}
+
+.craft-set .pick .pi {
+  width: 88%;
+  height: 88%;
+}
+
+.craft-set .pf-chips button {
+  min-height: 32px;
+  padding: 2px 8px;
+  font-size: 15px;
+  gap: 5px;
 }
 
 .rars {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 6px;
-  margin-top: 6px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px;
 }
 
-.rar {
+.sim-col .rar {
   justify-content: flex-start;
+  gap: 6px;
+  min-height: 42px;
+  padding: 2px 5px;
   text-align: left;
-  line-height: 1.1;
-  padding-inline: 8px;
-  min-height: 50px;
+  font-size: 15px;
+  line-height: 1.05;
 }
 
 .rar svg {
-  width: 32px;
-  height: 32px;
+  width: 26px;
+  height: 26px;
   flex: none;
 }
 
 .rar small {
   display: block;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 500;
-  opacity: 0.88;
+  opacity: 0.9;
 }
 
 .rar[aria-pressed=true] {
@@ -44,4 +90,42 @@
   color: #0b1517;
   text-shadow: none;
   font-weight: 700;
+}
+
+/* Цена крафта: нужно и есть */
+.craft-price {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 16px;
+  padding-top: 8px;
+  border-top: 1px solid #6fa4ad66;
+  color: var(--mute);
+}
+
+.craft-price b {
+  color: var(--bone);
+}
+
+.craft-price .no,
+.craft-price .no b {
+  color: #ff9d8f;
+}
+
+/* Под настройками крафта журнал короче */
+.craft-price ~ #log {
+  flex-basis: 44px;
+  min-height: 44px;
+}
+
+@media (max-width: 560px) {
+  .craft-set .pick {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+  .rars {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .wt button,
+  .craft-set .pf-chips button {
+    min-height: 42px;
+  }
 }

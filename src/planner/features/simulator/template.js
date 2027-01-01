@@ -1,14 +1,9 @@
 /**
- * Разметка раздела «Симулятор лута».
+ * Разметка раздела «Персонаж и лут»: добыча, сумка с карточкой вещи и герой со слотами в одной панели.
  */
 import { dollTemplate } from '../../ui/doll.js';
 
-export const simulatorTemplate = `<section id="sim" class="band">
-    <div class="in">
-      <h2>Симулятор лута</h2>
-      <p class="lead">Полный цикл: добыл вещь, надел лучшее, остальное разобрал на 30% ресурсов или продал торговцу. В сумке 30 мест, и когда она полная, лут не падает.</p>
-      <div class="simg">
-        <div class="frame">
+const LOOT = `<div class="sim-col sim-loot">
           <h3>Добыча</h3>
           <div class="srcs" id="ssrc">
           </div>
@@ -20,35 +15,52 @@ export const simulatorTemplate = `<section id="sim" class="band">
           </div>
           <ul id="log" aria-live="polite">
           </ul>
-        </div>
-        <div class="frame">
-          <div class="baghead">
-            <h3>Сумка</h3>
-            <span id="bagn" class="small"></span>
-          </div>
-          <div class="res" id="res">
-          </div>
-          <div id="bag">
+        </div>`;
+
+const BAG = `<div class="sim-col sim-bag">
+          <div>
+            <div class="baghead">
+              <h3>Сумка</h3>
+              <span id="bagn" class="small"></span>
+            </div>
+            <div class="res" id="res">
+            </div>
+            <div id="bag">
+            </div>
+            <div class="bulk" id="bulk">
+            </div>
           </div>
           <div id="card">
           </div>
-          <div class="bulk" id="bulk">
-          </div>
-        </div>
-        <div class="frame">
-          <h3>Герой</h3>
-          <div class="dollw">
-            ${dollTemplate('sim')}
-            <div>
-              <div class="power">
-                <span>Сила экипировки</span><b id="pw"></b>
-              </div>
-              <div class="bulk">
-                <button class="btn" id="best"><i class="ra ra-helmet"></i>Надеть лучшее</button><button class="btn" id="wipe">Начать заново</button><a class="btn" href="#gear">Все 26 слотов</a>
-              </div>
+        </div>`;
+
+const HERO = `<div class="sim-col sim-hero" id="gear">
+          <div class="baghead">
+            <h3>Герой</h3>
+            <div class="bulk">
+              <button class="btn" id="best"><i class="ra ra-helmet"></i>Надеть лучшее</button><button class="btn" id="wipe" title="Вещи и ресурсы станут начальными, профессии и уровень останутся">Начать заново</button>
             </div>
           </div>
-        </div>
+          ${dollTemplate}
+          <div class="sim-extra">
+            <div class="fams" id="fams" role="group" aria-label="Особые предметы">
+            </div>
+            <div class="power">
+              <span>Сила<br>экипировки</span><b id="pw"></b>
+            </div>
+          </div>
+        </div>`;
+
+export const simulatorTemplate = `<section id="sim" class="band">
+    <div class="in">
+      <div class="sim-top">
+        <h2>Персонаж и лут</h2>
+        <p class="lead">Добыл вещь, надел лучшее, остальное разобрал на 30% ресурсов или продал торговцу. В сумке 30 мест, и когда она полная, лут не падает. Нажми на слот у героя: вещь можно снять или возвысить, а для пустого видно, что в него надевают.</p>
+      </div>
+      <div class="sim-stage">
+        ${LOOT}
+        ${BAG}
+        ${HERO}
       </div>
     </div>
   </section>`;

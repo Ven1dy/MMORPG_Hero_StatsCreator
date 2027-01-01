@@ -33,7 +33,7 @@ export const professionsTemplate = `<section id="prof" class="band">
           <div class="pf-sparks" aria-hidden="true">${sparks}</div>
           <div class="pf-tree" id="pftree">
           </div>
-          <p class="pf-note">Щелчок засчитывает вещи без цены, чтобы проверить ветку. Крафт за ресурсы - в симуляторе.</p>
+          <p class="pf-note">Щелчок засчитывает вещи без цены, чтобы проверить ветку. Крафт за ресурсы - в разделе «Персонаж и лут».</p>
         </div>
       </div>
       <div class="pg">

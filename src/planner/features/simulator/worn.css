@@ -1,38 +1,81 @@
-/* Симулятор: надетые вещи и сила героя */
+/* Герой: слоты вокруг него, пять особых и сила экипировки */
 
-.doll .slot {
-  font-size: 27px;
+.sim-hero .doll {
+  flex: 1;
+  grid-template-rows: minmax(0, 1fr) auto;
 }
 
-.dollw .bulk a {
-  color: inherit;
-  text-decoration: none;
+.sim-hero .doll,
+.sim-extra {
+  --cell: clamp(44px, 3.3vw, 72px);
+  gap: 8px;
+}
+
+.sim-hero .slot {
+  font-size: calc(var(--cell) * 0.56);
+}
+
+.sim-hero .doll-col {
+  gap: 6px;
+}
+
+/* Место, куда встанет вещь из сумки */
+.slot.goal {
+  outline: 2px dashed #fff;
+  outline-offset: 2px;
+}
+
+button.slot.gh:hover {
+  filter: brightness(1.4);
+}
+
+.sim-extra {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.fams {
+  flex: 0 1 auto;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, var(--cell)));
+  gap: 8px;
 }
 
 .power {
+  flex: none;
   display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  margin-top: 14px;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  line-height: 1.1;
+  color: var(--mute);
 }
 
 .power b {
-  font: 400 54px/1 Forum, serif;
+  font: 400 44px/1 Forum, serif;
   color: #ffe3a6;
   text-shadow: 0 2px 0 #0009, 0 0 26px #e8b45c99;
 }
 
-@media (max-width: 1080px) {
-  .dollw {
-    display: grid;
-    grid-template-columns: minmax(0, 440px) minmax(0, 1fr);
-    gap: 24px;
-    align-items: center;
+@media (max-width: 1700px) {
+  .power {
+    gap: 6px;
+    font-size: 13px;
+  }
+  .power b {
+    font-size: 34px;
   }
 }
 
 @media (max-width: 860px) {
-  .dollw {
-    grid-template-columns: minmax(0, 1fr);
+  .sim-hero .doll .fig {
+    min-height: 380px;
+  }
+}
+
+@media (max-width: 560px) {
+  .sim-extra {
+    flex-wrap: wrap;
   }
 }

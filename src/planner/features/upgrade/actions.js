@@ -47,9 +47,6 @@ export const openUpgrade = id => {
 };
 
 export const upgradeActions = {
-  gup() {
-    return openUpgrade(state.worn[state.gs].id);
-  },
   toup() {
     return openUpgrade(state.sel);
   },

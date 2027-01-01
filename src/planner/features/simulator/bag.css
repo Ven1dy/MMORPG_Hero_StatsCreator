@@ -1,57 +1,57 @@
-/* Сумка, журнал и кнопки «продать все» */
-
-#log {
-  list-style: none;
-  margin: 14px 0 0;
-  padding: 0;
-  font-size: 15.5px;
-  display: grid;
-  gap: 5px;
-  align-content: start;
-  height: 124px;
-  overflow: hidden;
-  color: var(--mute);
-}
-
-#log li:first-child {
-  color: #fff;
-}
+/* Сумка: счетчик мест, ячейки и кнопки «продать все» */
 
 .baghead {
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
-  gap: 10px;
+  align-items: center;
+  gap: 4px 10px;
   flex-wrap: wrap;
 }
 
 #bag {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 7px;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 6px;
+}
+
+#bag .slot,
+.fromb .slot {
+  font-size: 30px;
 }
 
 .bulk {
   display: flex;
   flex-wrap: wrap;
-  gap: 7px;
-  margin-top: 12px;
+  align-items: center;
+  gap: 6px;
 }
 
-.bulk .btn {
-  flex: 1 1 200px;
-  padding-inline: 10px;
+.sim-bag .bulk {
+  margin-top: 10px;
 }
 
-@media (max-width: 1080px) {
-  #log {
-    height: auto;
-    max-height: 96px;
+.sim-bag .bulk span {
+  margin-right: 6px;
+  color: var(--mute);
+}
+
+.sim-bag .bulk b {
+  color: #fff;
+}
+
+.sim-bag .bulk .btn {
+  flex: 1 1 auto;
+}
+
+@media (min-width: 2200px) {
+  #bag {
+    grid-template-columns: repeat(15, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 560px) {
   #bag {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: 5px;
   }
 }

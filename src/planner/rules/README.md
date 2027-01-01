@@ -35,5 +35,5 @@
 
 ## Нужна для
 
-[Планировщик](../README.md), [Раздел «Персонаж»](../features/gear/README.md), [Раздел «Качество»](../features/hero/README.md), [Раздел «Профессии»](../features/professions/README.md), [Раздел «Путь 1-50»](../features/road/README.md), [Раздел «Симулятор лута»](../features/simulator/README.md), [Раздел «Источники»](../features/sources/README.md), [Раздел «Возвышение»](../features/upgrade/README.md), [Детали интерфейса планировщика](../ui/README.md)
+[Планировщик](../README.md), [Раздел «Качество»](../features/hero/README.md), [Раздел «Профессии»](../features/professions/README.md), [Раздел «Путь 1-50»](../features/road/README.md), [Раздел «Персонаж и лут»](../features/simulator/README.md), [Раздел «Источники»](../features/sources/README.md), [Раздел «Возвышение»](../features/upgrade/README.md), [Детали интерфейса планировщика](../ui/README.md)
 <!-- index:end -->

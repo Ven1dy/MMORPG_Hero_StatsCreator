@@ -1,0 +1,104 @@
+/* Персонаж и лут: фон раздела, заголовок в одну строку с пояснением и общая панель из трех колонок */
+
+#sim {
+  background-color: #0a1417;
+  padding-block: clamp(26px, 2.6vw, 44px);
+  --light:
+    radial-gradient(46% 520px at 50% 6%, #46b8c933, transparent),
+    radial-gradient(40% 480px at 92% 40%, #ffab4f24, transparent),
+    linear-gradient(180deg, #050b0dcc, #050b0da6 50%, #050b0de6);
+}
+
+.sim-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 36px;
+}
+
+.sim-top .lead {
+  flex: 1 1 480px;
+  max-width: none;
+  margin: 0;
+  font-size: 16.5px;
+  line-height: 1.35;
+}
+
+.sim-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.3fr) minmax(0, 1fr);
+  margin-top: 12px;
+  border-radius: 14px;
+  border: 2px solid #b98842;
+  background: linear-gradient(180deg, #14292f, #0a1417);
+  box-shadow: 0 0 44px #e8b45c26, 0 18px 40px -10px #000c;
+}
+
+.sim-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 16px 16px;
+}
+
+.sim-col + .sim-col {
+  border-left: 2px solid #b9884255;
+}
+
+.sim-col h3 {
+  font-size: 23px;
+  color: #ffe9bd;
+  text-shadow: 0 2px 3px #000;
+}
+
+.sim-col .btn {
+  min-height: 38px;
+  padding: 5px 12px;
+  font-size: 16px;
+  line-height: 1.15;
+}
+
+@media (min-width: 1241px) and (max-width: 1700px) {
+  .sim-bag .btn {
+    padding-inline: 9px;
+    font-size: 15px;
+  }
+}
+
+/* Добыча и герой рядом, сумка и карточка под ними */
+@media (max-width: 1240px) {
+  .sim-stage {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .sim-bag {
+    grid-area: 2 / 1 / 3 / 3;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 28px;
+    align-items: start;
+  }
+  .sim-stage .sim-bag {
+    border-left: 0;
+    border-top: 2px solid #b9884255;
+  }
+}
+
+@media (max-width: 860px) {
+  .sim-stage,
+  .sim-bag {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sim-stage .sim-col {
+    grid-area: auto;
+    border-left: 0;
+  }
+  .sim-col + .sim-col {
+    border-top: 2px solid #b9884255;
+  }
+  .sim-col {
+    padding-inline: 12px;
+  }
+  .sim-col .btn {
+    min-height: 44px;
+  }
+}

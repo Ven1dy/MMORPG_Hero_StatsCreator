@@ -1,46 +1,25 @@
-/* Симулятор: источники и настройки */
-
-#sim {
-  background-color: #0a1417;
-  --light:
-    radial-gradient(46% 520px at 50% 6%, #46b8c933, transparent),
-    radial-gradient(40% 480px at 92% 40%, #ffab4f24, transparent),
-    linear-gradient(180deg, #050b0dcc, #050b0da6 50%, #050b0de6);
-}
-
-.simg {
-  display: grid;
-  grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.35fr) minmax(0, 0.95fr);
-  gap: 22px;
-  margin-top: 34px;
-  align-items: stretch;
-}
-
-.simg h3 {
-  margin-bottom: 12px;
-  color: #ffe9bd;
-  text-shadow: 0 2px 3px #000;
-}
+/* Персонаж и лут: источники, ползунок, кнопки добычи и журнал */
 
 .srcs {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 7px;
+  gap: 6px;
 }
 
 .srcs button {
-  display: grid;
-  justify-items: center;
-  gap: 6px;
-  padding: 12px 4px 9px;
-  font-size: 15px;
-  line-height: 1.15;
-  min-height: 94px;
-  align-content: center;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 4px 9px;
+  font-size: 15.5px;
+  line-height: 1.05;
+  text-align: left;
 }
 
 .srcs i {
-  font-size: 38px;
+  flex: none;
+  font-size: 25px;
   color: #e9bd70;
 }
 
@@ -49,59 +28,68 @@
 }
 
 .opt {
-  margin-top: 14px;
   --trk: #2c545d;
+  line-height: 1.35;
 }
 
-.opt label {
-  display: flex;
-  justify-content: space-between;
-  gap: 8px;
+/* Подпись, ползунок и число в одну строку */
+.sim-range {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) 2ch;
+  gap: 14px;
+  align-items: center;
+}
+
+.sim-range b {
+  text-align: right;
+}
+
+.sim-range input[type=range] {
+  height: 38px;
+}
+
+.sim-loot .chance {
+  margin: 0;
+  padding-top: 8px;
+  gap: 2px;
+}
+
+.sim-loot .chance u {
+  height: 13px;
 }
 
 .go {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 7px;
-  margin-top: 10px;
+  grid-template-columns: minmax(0, 1fr) 62px 62px;
+  gap: 6px;
 }
 
-.go .btn:first-child {
-  grid-column: 1/-1;
-  min-height: 60px;
-  font-size: 21px;
+.sim-loot .go .btn {
+  min-height: 50px;
 }
 
-.go .btn:first-child i {
-  font-size: 26px;
+.sim-loot .go .main {
+  font-size: 20px;
 }
 
-.go .btn {
-  padding-inline: 8px;
+.go .main i {
+  font-size: 25px;
 }
 
-@media (max-width: 1080px) {
-  .simg {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .simg > :nth-child(2) {
-    grid-column: 1/-1;
-    order: -1;
-  }
-  .simg > :nth-child(1) {
-    order: -2;
-    grid-column: 1/-1;
-  }
-  .simg > :nth-child(3) {
-    grid-column: 1/-1;
-  }
-  .srcs {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-  }
+/* Журнал занимает остаток колонки: сколько строк поместилось, столько и видно */
+#log {
+  flex: 1 1 66px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  height: 0;
+  min-height: 66px;
+  overflow: hidden;
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--mute);
 }
 
-@media (max-width: 700px) {
-  .srcs {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
+#log li:first-child {
+  color: #fff;
 }

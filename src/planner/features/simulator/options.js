@@ -42,9 +42,11 @@ export const craftOptions = () => {
     cq = pickQuality(p.lv, rk),
     op = openedQualities(p.lv, rk);
 
-  return `<div class="wt" style="margin:0">
-      ${['Оружие', 'Броня', 'Украшения'].map((n, i) => `<button data-ck="${i}" aria-pressed="${i === T.k}">${n}</button>`).join('')}
-    </div>
+  const choice = (key, names, now) =>
+    `<div class="wt">${names.map((n, i) => `<button data-${key}="${i}" aria-pressed="${i === now}">${n}</button>`).join('')}</div>`;
+
+  return `<div class="craft-set">
+    <div class="craft-kind">${choice('ck', ['Оружие', 'Броня', 'Украшения'], T.k)}${T.k === 1 ? choice('w', ['Легкая', 'Средняя', 'Тяжелая'], state.cw) : ''}</div>
     <div class="pick">
       ${ITEMS.map((_, i) => i)
         .filter(i => ITEMS[i].k === T.k)
@@ -54,22 +56,14 @@ export const craftOptions = () => {
         })
         .join('')}
     </div>
-    ${
-      T.k === 1
-        ? `<div class="wt">
-            ${['Легкая', 'Средняя', 'Тяжелая'].map((n, i) => `<button data-w="${i}" aria-pressed="${i === state.cw}">${n}</button>`).join('')}
-          </div>`
-        : ''
-    }
-    <p class="small" style="margin-top:10px">${branchLine(T.k, b, { t: state.ci, w: state.cw, q: cq, l })}</p>
-    <label for="craftlv" style="margin-top:12px"><span>Уровень вещи</span><b id="clo">${l}</b></label><input type="range" id="craftlv" min="1" max="${top}" value="${l}">
-    <p class="small">Вещи до ${top} уровня.${top < 50 ? ' Выше - после шедевра в разделе профессий.' : ''}</p>
-    ${TREATMENTS[T.k] ? `<b style="display:block;margin-top:12px">${TREATMENTS[T.k].n}</b>${treatmentChips(T.k, b)}` : ''}
-    <b style="display:block;margin-top:12px">Редкость</b>${rarityButtons(p, rk, cq, op)}`;
+    <p class="small">${branchLine(T.k, b, { t: state.ci, w: state.cw, q: cq, l })}</p>
+    <label class="sim-range" title="${top < 50 ? `Выше ${top} уровня - после шедевра в разделе профессий` : ''}"><span>Уровень вещи, до ${top}</span><input type="range" id="craftlv" min="1" max="${top}" value="${l}"><b id="clo">${l}</b></label>
+    ${TREATMENTS[T.k] ? `${treatmentChips(T.k, b)}` : ''}
+    ${rarityButtons(p, rk, cq, op)}</div>`;
 };
 
 export const levelOptions =
-  () => `<label for="slv"><span>Уровень героя</span><b id="slo">${state.lv}</b></label><input type="range" id="slv" min="1" max="50" value="${state.lv}">
+  () => `<label class="sim-range"><span>Уровень героя</span><input type="range" id="slv" min="1" max="50" value="${state.lv}"><b id="slo">${state.lv}</b></label>
     <p class="small">
       ${state.src === 'mob' ? `Шанс вещи с моба ${String(MOB_CHANCE).replace('.', ',')}%. Уровень вещи ${Math.max(1, state.lv - 3)}-${state.lv}.` : state.src === 'quest' ? `Награда ${[...QUEST_LEVELS].reverse().find(x => x <= state.lv)} уровня, качество Broken${state.lv >= 40 ? ', плюс по 15 ресурсов' : ''}.` : `Уровень вещи ${Math.max(1, state.lv - 2)}-${state.lv}, от Uncommon до ${QUALITY[dungeonMaxQuality(state.lv)].n}. Кристаллы за проход: 1-2, руды, кожи и эссенции по ${dungeonResources(state.lv).ore}.`}
     </p>`;

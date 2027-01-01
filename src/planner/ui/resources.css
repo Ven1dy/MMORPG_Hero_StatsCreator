@@ -1,44 +1,60 @@
-/* Счетчики материалов и золота */
+/* Счетчики материалов и золота: все семь в одну строку */
 
 .res {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 6px;
-  margin: 0 0 12px;
+  grid-template-columns: repeat(7, auto);
+  gap: 5px;
+  margin: 8px 0 10px;
 }
 
 .res div {
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: center;
+  align-items: center;
+  gap: 0 6px;
   border-radius: 7px;
   background: linear-gradient(180deg, #081216, #10242a);
   box-shadow: inset 0 3px 7px #000b, 0 1px 0 #9fd0d833;
-  padding: 8px 4px;
-  text-align: center;
-  font-size: 14px;
+  padding: 4px 6px 5px;
+  font-size: 13.5px;
+  line-height: 1.1;
   color: var(--mute);
-  line-height: 1.15;
 }
 
 .res b {
-  display: block;
   color: #fff;
-  font-size: 21px;
+  font-size: 18px;
   font-variant-numeric: lining-nums tabular-nums;
 }
 
 .res i {
   color: #e9bd70;
-  font-size: 25px;
+  font-size: 19px;
 }
 
-.res div:last-child {
-  grid-column: span 2;
+.res span {
+  grid-column: 1/-1;
+  text-align: center;
 }
 
-@media (max-width: 700px) {
-  .res div:last-child {
-    grid-column: 1/-1;
+@media (max-width: 1500px) {
+  .res div {
+    gap: 0 4px;
+    padding-inline: 3px;
+    font-size: 13px;
   }
+  .res b,
+  .res i {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 560px) {
   .res {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .res div:last-child {
+    grid-column: span 2;
   }
 }

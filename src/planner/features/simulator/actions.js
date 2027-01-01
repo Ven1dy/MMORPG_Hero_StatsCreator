@@ -1,5 +1,5 @@
 /**
- * Кнопки симулятора.
+ * Кнопки раздела «Персонаж и лут».
  */
 import { ITEMS } from '../../data/items.js';
 import { runLoot } from './loot.js';
@@ -36,11 +36,11 @@ export const simulatorActions = {
   },
   salv() {
     salvage([findItem(state.sel)]);
-    state.sel = null;
+    state.sel = state.gs = null;
   },
   sell() {
     sell([findItem(state.sel)]);
-    state.sel = null;
+    state.sel = state.gs = null;
   },
   bulk(v) {
     const l = state.bag.filter(x => x.q < 3);

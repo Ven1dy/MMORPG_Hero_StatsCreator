@@ -1,5 +1,5 @@
 /**
- * Раздел «Симулятор лута»: порядок отрисовки.
+ * Раздел «Персонаж и лут»: порядок отрисовки.
  */
 import { $ } from '../../../core/dom.js';
 import { SOURCES } from '../../data/sources.js';
@@ -32,10 +32,10 @@ export const renderLootLog = () => {
 export const renderBulkButtons = () => {
   const low = state.bag.filter(x => x.q < 3).length;
   $('bulk').innerHTML =
-    `<button class="btn" data-bulk="salv" ${low ? '' : 'disabled'}><i class="ra ra-recycle"></i>Разобрать ниже Magic: ${low}</button><button class="btn" data-bulk="sell" ${low ? '' : 'disabled'}><i class="ra ra-gold-bar"></i>Продать ниже Magic: ${low}</button><button class="btn" data-gather="1"><i class="ra ra-mine-wagon"></i>Добыть ресурсы: +300</button>`;
+    `<span>Ниже Magic: <b>${low}</b></span><button class="btn" data-bulk="salv" aria-label="Разобрать все ниже Magic: ${low}" ${low ? '' : 'disabled'}><i class="ra ra-recycle"></i>Разобрать</button><button class="btn" data-bulk="sell" aria-label="Продать все ниже Magic: ${low}" ${low ? '' : 'disabled'}><i class="ra ra-gold-bar"></i>Продать</button><button class="btn" data-gather="1"><i class="ra ra-mine-wagon"></i>Ресурсы +300</button>`;
 };
 
-/* Весь раздел «Симулятор лута» */
+/* Весь раздел «Персонаж и лут» */
 export function renderSimulator() {
   const end = state.src === 'hard' || state.src === 'boss',
     craft = state.src === 'craft';

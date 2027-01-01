@@ -61,7 +61,7 @@ export function renderUpgrade() {
   renderItemStrip(it);
   if (!it) {
     $('upl').innerHTML = $('hold').innerHTML = $('pay').innerHTML = '';
-    $('upv').innerHTML = '<p>Вещей нет. Добудь любую в симуляторе лута, и ее можно будет улучшить здесь.</p>';
+    $('upv').innerHTML = '<p>Вещей нет. Добудь любую в разделе «Персонаж и лут», и ее можно будет улучшить здесь.</p>';
     $('upsay').textContent = 'Приходи с вещью, хоть со сломанной.';
     return;
   }

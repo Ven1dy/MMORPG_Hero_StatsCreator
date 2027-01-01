@@ -2,7 +2,6 @@
  * Каркас: порядок разделов.
  */
 import { $ } from '../core/dom.js';
-import { gearTemplate } from './features/gear/template.js';
 import { heroTemplate } from './features/hero/template.js';
 import { professionsTemplate } from './features/professions/template.js';
 import { roadTemplate } from './features/road/template.js';
@@ -17,7 +16,6 @@ export function mountPlanner() {
     sourcesTemplate,
     roadTemplate,
     simulatorTemplate,
-    gearTemplate,
     upgradeTemplate,
     professionsTemplate,
   ].join('');

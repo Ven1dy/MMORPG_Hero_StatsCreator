@@ -19,18 +19,11 @@ export const renderCraftPrice = () => {
     q = pickQuality(p.lv, rk),
     { res } = branchBonus(T.k, branchOf(T, state.cw)),
     c = craftCost(T.k, Math.min(state.cl, craftLimit(p)), q, res);
-  $('chance').className = 'odds chance need';
+  $('chance').className = 'craft-price';
   $('chance').innerHTML =
-    `<b>Цена ${QUALITY[q].n}: есть и нужно${res < 1 ? '. Ветка: ресурсы -5%' : ''}</b>` +
+    `<b>Цена ${QUALITY[q].n}: нужно / есть${res < 1 ? ', ветка дает -5%' : ''}</b>` +
     RESOURCES.filter(([k]) => c[k])
-      .map(
-        ([
-          k,
-          n,
-        ]) => `<div class="${state.res[k] < c[k] ? 'no' : ''}" style="--c:${state.res[k] < c[k] ? '#e0604f' : '#72cf5f'}">
-            <span>${n}</span><u><span style="width:${Math.min(100, (state.res[k] / c[k]) * 100)}%"></span></u><span>${state.res[k]} / ${c[k]}</span>
-          </div>`,
-      )
+      .map(([k, n]) => `<span class="${state.res[k] < c[k] ? 'no' : ''}">${n} <b>${c[k]}</b> / ${state.res[k]}</span>`)
       .join('');
 };
 
