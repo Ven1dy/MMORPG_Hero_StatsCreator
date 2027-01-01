@@ -58,14 +58,15 @@ export function wantLook(s, look) {
 }
 
 /* Одеть бойца s в заказанное. Сменились класс или доспех - новая модель, сменилась одна вещь - только она.
-   До готовности нового на арене стоит прежний. Если за время постройки заказ сменился, готовое не надевается */
-export async function dressFighter(s) {
+   До готовности нового на арене стоит прежний. Если за время постройки заказ сменился, готовое не надевается.
+   built вызывается, когда формы готовы и осталась работа видеокарты: в это время уже можно строить другого бойца */
+export async function dressFighter(s, built = () => {}) {
   const { stage, want: look } = s,
     keys = keysOf(look),
     names = PART_NAMES.filter(k => keys[k] !== s.keys[k]);
   if (stage.dead) return;
   try {
-    if (keys.body !== s.keys.body || !s.rig) await newBody(s, look);
+    if (keys.body !== s.keys.body || !s.rig) await newBody(s, look, built);
     else if (names.length) await newParts(s, look, names);
     if (stage.dead || s.want !== look) return;
     s.keys = keys;
@@ -86,7 +87,7 @@ function clear({ rig, figure, parts }) {
 }
 
 /* renderer в buildHero не передается: затенение щелей считается для стоящего героя и в движении дает темные пятна */
-async function newBody(s, look) {
+async function newBody(s, look, built) {
   const { stage } = s,
     u = revealUniforms(look.color, look.q),
     rest = breather(),
@@ -100,6 +101,7 @@ async function newBody(s, look) {
   await rest();
   wearParts(next, await buildParts(stage, look, PART_NAMES, rest), look);
   figure.userData.u = u;
+  built();
   await compileAhead(stage, figure);
   await uploadTextures(stage, figure);
   /* Слепки добавляются после сборки шейдеров: сами они на экран не выводятся */

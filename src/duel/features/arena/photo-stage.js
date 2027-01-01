@@ -23,22 +23,31 @@ export const snapshots = {};
 /* Что рисовать для левого и правого бойца */
 export const sprites = [null, null];
 
-/* Готовый снимок модели из img/hero, пока сцена собирает бойца в его вещах */
-export const readySprite = f =>
-  new Promise(ok => {
-    const im = new Image();
-    im.onload = () => {
-      const c = document.createElement('canvas');
-      c.width = 900;
-      c.height = 720;
-      const h = 600,
-        w = (h * im.width) / im.height;
-      c.getContext('2d').drawImage(im, (900 - w) / 2, 55, w, h);
-      ok({ body: c });
-    };
-    im.onerror = () => ok(null);
-    im.src = `img/hero/${fighterLook(f)}.webp`;
-  });
+/* Готовый снимок модели из img/hero, пока сцена собирает бойца в его вещах. Картинка распаковывается заранее,
+   иначе это останавливает страницу при первом рисовании */
+export async function readySprite(f) {
+  const im = new Image();
+  im.src = `img/hero/${fighterLook(f)}.webp`;
+  try {
+    await im.decode();
+  } catch {
+    return null;
+  }
+  const c = document.createElement('canvas');
+  c.width = 900;
+  c.height = 720;
+  const h = 600,
+    w = (h * im.width) / im.height;
+  c.getContext('2d').drawImage(im, (900 - w) / 2, 55, w, h);
+  return { body: c };
+}
+
+/* Поставить снимок бойцу i и перерисовать арену, если снимок новый */
+function putSprite(i, sprite) {
+  if (sprites[i] === sprite) return;
+  sprites[i] = sprite;
+  drawStill();
+}
 
 /* Снять обоих бойцов. До снимка в своих вещах стоит готовый. Хранится не больше 14 снимков */
 export async function loadSprites() {
@@ -47,16 +56,14 @@ export async function loadSprites() {
     const v = fighterVisual(duel.f[i]),
       k = JSON.stringify(v) + i;
     if (!snapshots[k]) {
-      sprites[i] = snapshots['p' + k] ??= await readySprite(duel.f[i]);
-      drawStill();
+      putSprite(i, (snapshots['p' + k] ??= await readySprite(duel.f[i])));
       if (photo.stage) {
         const o = await photo.stage.snap(v, i ? -0.36 : 0.36);
         if (o) snapshots[k] = o;
       }
     }
     if (photo.wantedPair !== me) return;
-    sprites[i] = snapshots[k] || snapshots['p' + k] || (await readySprite(duel.f[i]));
-    drawStill();
+    putSprite(i, snapshots[k] || snapshots['p' + k] || (await readySprite(duel.f[i])));
   }
   const ks = Object.keys(snapshots);
   if (ks.length > 14)
