@@ -20,7 +20,7 @@ export function renderPrice(it, tq, c, no) {
   const [title, text] = freeText(it, tq);
   $('pay').innerHTML = tq <= it.q
     ? `<h3>${title}</h3>
-      <p style="margin-top:12px">${text} ${it.q > 9 ? 'Улучшить можно другую вещь из ряда сверху.' : 'Чтобы увидеть цену, выбери камень выше нынешнего.'}</p>
+      <p style="margin-top:12px">${text} ${it.q > 9 ? 'Улучшить можно другую вещь.' : 'Чтобы увидеть цену, выбери камень выше нынешнего.'}</p>
       <p class="small">${src}</p>`
     : `<h3>Цена до ${QUALITY[tq].n}</h3>
       <div class="odds need">

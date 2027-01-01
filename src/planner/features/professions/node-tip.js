@@ -2,7 +2,7 @@
  * Всплывающая карточка у узла дерева: наведение, фокус и касание. В карточку можно зайти указателем.
  */
 import { $ } from '../../../core/dom.js';
-import { keepInside, placeTip } from '../../../character/ui/tip-place.js';
+import { keepInside, placeTip } from '../../../items/tip-place.js';
 import { state } from '../../state.js';
 import { nodeCard } from './node-card.js';
 

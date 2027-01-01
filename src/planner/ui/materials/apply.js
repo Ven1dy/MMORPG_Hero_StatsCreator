@@ -5,7 +5,7 @@ import { TILES } from './tiles.js';
 
 /* Имя плитки -> стиль с ее картинкой. Стена и сланец нужны всем вкладкам */
 const COMMON = {
-  wall: w => `#src,#prof,#sim,#up,.cband{background-image:${w}}`,
+  wall: w => `#src,#prof,#sim,.cband{background-image:${w}}`,
   slate: s => `.frame,.plate{background-image:linear-gradient(180deg,rgba(120,190,200,.10),rgba(0,0,0,.28)),${s}}`,
 };
 

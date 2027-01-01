@@ -47,10 +47,6 @@ button.bc:hover {
   color: #ffe3a6;
 }
 
-.bc.tri .cs {
-  --c: #ffc34d !important;
-}
-
 .bc.trio {
   border-color: #b98842;
   background: linear-gradient(100deg, #4a3310, #10201f 65%);

@@ -10,9 +10,7 @@
 }
 
 .cmp .slot {
-  width: 104px;
   margin: 0 auto 10px;
-  font-size: 60px;
 }
 
 .cmp > svg {
@@ -73,14 +71,4 @@
 
 .diff .st b {
   font: 400 32px/1 Forum, serif;
-}
-
-@media (max-width: 700px) {
-  .cmp .slot {
-    width: 84px;
-    font-size: 48px;
-  }
-  .cmp > svg {
-    margin-top: 22px;
-  }
 }

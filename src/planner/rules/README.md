@@ -25,9 +25,10 @@
 | [practice.js](practice.js) | Проба ветки без цены: засчитать вещь, закрыть ранг или взять все ранги до нужного. | 51 |
 | [professions.js](professions.js) | Очки ремесел, звание мастера и уровень вещей, которые он создает. | 22 |
 | [props.js](props.js) | Какие свойства у вещи и насколько они велики. | 33 |
+| [source-power.js](source-power.js) | Сила вещей каждого источника на уровне героя. | 47 |
 | [trade.js](trade.js) | Разбор на ресурсы и продажа торговцу. | 39 |
 | [treatments.js](treatments.js) | Заточка, подкладка и камни: что открыто мастеру, сколько стоит и как применяется. | 82 |
-| [upgrade.js](upgrade.js) | Улучшение у мастера: шаг качества и цена. | 65 |
+| [upgrade.js](upgrade.js) | Улучшение у мастера: шаг качества и цена. | 63 |
 
 ## Берет из
 
@@ -35,5 +36,5 @@
 
 ## Нужна для
 
-[Планировщик](../README.md), [Раздел «Качество»](../features/hero/README.md), [Раздел «Профессии»](../features/professions/README.md), [Раздел «Путь 1-50»](../features/road/README.md), [Раздел «Персонаж и лут»](../features/simulator/README.md), [Раздел «Источники»](../features/sources/README.md), [Раздел «Возвышение»](../features/upgrade/README.md), [Детали интерфейса планировщика](../ui/README.md)
+[Планировщик](../README.md), [Раздел «Профессии»](../features/professions/README.md), [Раздел «Персонаж и лут»](../features/simulator/README.md), [Раздел «Источники»](../features/sources/README.md), [Мастер возвышения](../features/upgrade/README.md), [Детали интерфейса планировщика](../ui/README.md)
 <!-- index:end -->

@@ -9,8 +9,13 @@ export const afterFrame = () =>
     setTimeout(ok, 200);
   });
 
+/* Адрес вкладки «Все классы» в проверке баланса: на нее ведет ссылка с «Героя» */
+export const MAP_HASH = '#balance-map';
+
+const TABS = { '#char': 'char', '#duel': 'duel', [MAP_HASH]: 'duel' };
+
 /* Вкладка по адресу: char, duel или planner. У планировщика много якорей, поэтому он - все остальное */
-export const openTab = () => /^#(char|duel)$/.exec(location.hash)?.[1] ?? 'planner';
+export const openTab = () => TABS[location.hash] ?? 'planner';
 
 /* Выполнить start, когда откроется вкладка tab: сразу, если она уже открыта. Закрытая вкладка не занимает время запуска */
 export function onFirstShow(tab, start) {

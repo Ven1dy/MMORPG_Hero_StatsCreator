@@ -2,9 +2,13 @@
  * Подсказки: реестр видов, показ, скрытие и обновление после перерисовки экрана.
  */
 import { keepInside, placeTip } from './tip-place.js';
-import { $ } from '../../core/dom.js';
+import { $ } from '../core/dom.js';
 
-/* вид -> { layer: 'item' | 'stat', html(код, закреплена), side: 'x' сбоку | 'y' сверху или снизу | код => сторона } */
+/* Вкладки, где есть подсказки */
+export const TIP_HOSTS = '#char, #planner';
+
+/* вид -> { layer: 'item' | 'stat', html(код, закреплена), side: 'x' сбоку | 'y' сверху или снизу | код => сторона,
+   away - щелчок убирает подсказку: он открывает карточку этой вещи на странице } */
 export const tipViews = {};
 
 /* открытые слои: слой -> { key, pinned } */
@@ -21,12 +25,12 @@ export const tipView = key => tipViews[key.slice(0, key.indexOf(':'))];
 const codeOf = key => key.slice(key.indexOf(':') + 1);
 
 /* Элемент страницы, у которого открыт слой */
-export const anchorOf = layer => $('char').querySelector(`[data-tip-on="${layer}"]`);
+export const anchorOf = layer => document.querySelector(`[data-tip-on="${layer}"]`);
 
-export const findTip = key => $('char').querySelector(`[data-tip="${CSS.escape(key)}"]`);
+export const findTip = key => document.querySelector(`[data-tip="${CSS.escape(key)}"]`);
 
 const mark = (layer, el) => {
-  for (const x of $('char').querySelectorAll(`[data-tip-on="${layer}"]`)) delete x.dataset.tipOn;
+  for (const x of document.querySelectorAll(`[data-tip-on="${layer}"]`)) delete x.dataset.tipOn;
   if (el) el.dataset.tipOn = layer;
 };
 
@@ -64,7 +68,10 @@ export function showTip(el, pinned = false) {
   if (v.layer === 'item') hideTip('stat');
   mark(v.layer, el);
   openTips[v.layer] = { key, pinned };
-  const b = tipBox(v.layer);
+  const b = tipBox(v.layer),
+    host = el.closest(TIP_HOSTS);
+  /* стили вкладки действуют только внутри нее, поэтому окно подсказки переезжает к своей вещи */
+  if (host && b.parentElement !== host) host.append(b);
   b.innerHTML = html;
   b.classList.toggle('pinned', pinned);
   b.hidden = false;

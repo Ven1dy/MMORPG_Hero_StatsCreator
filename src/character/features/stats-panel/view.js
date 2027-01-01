@@ -6,7 +6,7 @@ import { readStat } from './read-stat.js';
 import { statTip } from './stat-tip.js';
 import { MAIN_STATS, POOL_STATS, STAT_GROUPS } from '../../rules/explain/index.js';
 import { icon } from '../../ui/icon.js';
-import { tipViews } from '../../ui/tip.js';
+import { tipViews } from '../../../items/tip.js';
 import { $ } from '../../../core/dom.js';
 
 tipViews.stat = { layer: 'stat', side: 'x', html: statTip };

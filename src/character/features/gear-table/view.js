@@ -7,7 +7,7 @@ import { CAPS } from '../../data/caps.js';
 import { QUALITY } from '../../data/quality.js';
 import { hero } from '../../state.js';
 import { totals } from '../../totals.js';
-import { itemImage } from '../../ui/item-image.js';
+import { slotCell } from '../../ui/slot-cell.js';
 import { $ } from '../../../core/dom.js';
 import { byPlace } from '../../../core/slot-places.js';
 import { lookButton } from '../../../item3d/button.js';
@@ -32,7 +32,7 @@ function itemRow(it, cols) {
   const on = hero.sel === it.s,
     about = [it.ar && ARMOR_TYPES[it.ar].n, !it.dur && 'сломана, ничего не дает'].filter(Boolean).join(', ');
   return `<tr class="gtbl-item${on ? ' gtbl-on' : ''}" style="--c:${QUALITY[it.q][1]}">
-      <th scope="row"><div class="gtbl-name"><button class="gtbl-pick" data-c="sel:${it.s}" aria-pressed="${on}"><img src="${itemImage(it)}" alt="" loading="lazy"><span><b>${it.n}</b><small>${it.sn}, <i>${QUALITY[it.q][0]}</i>${about ? `. ${about}` : ''}</small></span></button>${lookButton(heroModel(it, hero.by[it.c]), 'look3d-mini', '3D')}</div></th>
+      <th scope="row"><div class="gtbl-name"><button class="gtbl-pick" data-c="sel:${it.s}" aria-pressed="${on}">${slotCell(it.s, { tag: 'span' })}<span><b>${it.n}</b><small>${it.sn}, <i>${QUALITY[it.q][0]}</i>${about ? `. ${about}` : ''}</small></span></button>${lookButton(heroModel(it, hero.by[it.c]), 'look3d-mini', '3D')}</div></th>
       ${cols
         .map(x => {
           const v = x.slots[it.s];

@@ -27,9 +27,9 @@
 
 ## Берет из
 
-[Числа баланса](../../../balance/README.md), [Данные героя](../../../character/data/README.md), [Детали интерфейса героя](../../../character/ui/README.md), [Общее ядро](../../../core/README.md), [Вкладка «Арена»](../../README.md), [Показ боя](../arena/README.md), [Карта баланса](../balance-map/README.md), [Панели бойцов](../fighters/README.md), [Правила боя словами](../rulebook/README.md), [Проверка на тысячах боев](../tests/README.md)
+[Числа баланса](../../../balance/README.md), [Данные героя](../../../character/data/README.md), [Детали интерфейса героя](../../../character/ui/README.md), [Общее ядро](../../../core/README.md), [Вкладка «Арена»](../../README.md), [Показ боя](../arena/README.md), [Карта баланса](../balance-map/README.md), [Панели бойцов](../fighters/README.md), [Правила боя словами](../rulebook/README.md), [Раздел «Проверка баланса»](../tests/README.md)
 
 ## Нужна для
 
-[Вкладка «Арена»](../../README.md), [Проверка на тысячах боев](../tests/README.md)
+[Вкладка «Арена»](../../README.md), [Раздел «Проверка баланса»](../tests/README.md)
 <!-- index:end -->

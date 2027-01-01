@@ -47,9 +47,9 @@
 
 ## Берет из
 
-[Данные героя](../../../character/data/README.md), [Общее ядро](../../../core/README.md), [Вкладка «Арена»](../../README.md), [Расчет боя](../../engine/README.md), [Проверка на тысячах боев](../tests/README.md), [3D-сцена героя](../../../stage3d/README.md), [Места боя](../../../stage3d/arena/themes/README.md)
+[Данные героя](../../../character/data/README.md), [Общее ядро](../../../core/README.md), [Вкладка «Арена»](../../README.md), [Расчет боя](../../engine/README.md), [Раздел «Проверка баланса»](../tests/README.md), [3D-сцена героя](../../../stage3d/README.md), [Места боя](../../../stage3d/arena/themes/README.md)
 
 ## Нужна для
 
-[Вкладка «Арена»](../../README.md), [Панели бойцов](../fighters/README.md), [Проверка на тысячах боев](../tests/README.md), [Мастерская](../workshop/README.md)
+[Вкладка «Арена»](../../README.md), [Панели бойцов](../fighters/README.md), [Раздел «Проверка баланса»](../tests/README.md), [Мастерская](../workshop/README.md)
 <!-- index:end -->

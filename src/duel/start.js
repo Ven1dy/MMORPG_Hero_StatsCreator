@@ -5,6 +5,7 @@ import { $ } from '../core/dom.js';
 import { bindCanvas } from './features/arena/canvas.js';
 import { bindArena } from './features/arena/playback.js';
 import { bindRoomPicker } from './features/arena/room-picker.js';
+import { showBalanceMap } from './features/balance-map/open.js';
 import { renderBalanceMap } from './features/balance-map/view.js';
 import { bindFighters } from './features/fighters/events.js';
 import { renderFighters } from './features/fighters/view.js';
@@ -19,7 +20,7 @@ import { renderWorkshop } from './features/workshop/view.js';
 import { routeDuel } from './route.js';
 import { mountDuel } from './shell.js';
 import { duel } from './state.js';
-import { afterFrame, openTab } from '../core/tabs.js';
+import { MAP_HASH, afterFrame, openTab } from '../core/tabs.js';
 
 /* Разделы под ареной заполняются по одному после показа вкладки: вместе они дают долгую раскладку страницы */
 async function fillBelow() {
@@ -27,6 +28,8 @@ async function fillBelow() {
     await afterFrame();
     render();
   }
+  /* Разделы выше карты заполнились и сдвинули ее */
+  if (location.hash === MAP_HASH) showBalanceMap();
 }
 
 /* Порядок важен: сначала разметка, потом события, потом первая отрисовка. Вкладка показывается следующим кадром:

@@ -1,5 +1,5 @@
 /**
- * Кнопки мастера: выбор, оплата, выдача для пробы.
+ * Кнопки мастера: открыть и закрыть, выбор качества, оплата, выдача для пробы.
  */
 import { $ } from '../../../core/dom.js';
 import { ITEMS } from '../../data/items.js';
@@ -9,7 +9,7 @@ import { master } from './view.js';
 import { addLog } from '../../log.js';
 import { renderAll } from '../../render.js';
 import { itemPower } from '../../rules/power.js';
-import { missingResources, raiseTo, upgradeCost, upgradeItem, upgradeTarget } from '../../rules/upgrade.js';
+import { firstToUpgrade, missingResources, raiseTo, upgradeCost, upgradeItem, upgradeTarget } from '../../rules/upgrade.js';
 import { state } from '../../state.js';
 
 /* Оплатить и поднять качество */
@@ -22,7 +22,6 @@ export function payAndRaise() {
   const a = itemPower(it);
   for (const k in c) state.res[k] -= c[k];
   Object.assign(it, raiseTo(it, q));
-  state.fid = it.id;
   state.ft = null;
   master.message = `Готово: ${it.n}. ${MAIN_STAT[ITEMS[it.t].k]} ${a} → ${itemPower(it)}.`;
   addLog(`Улучшено до ${QUALITY[q].n}: ${it.n}`);
@@ -37,25 +36,30 @@ export function grantMissing() {
   addLog('Выданы ресурсы для пробы улучшения');
 }
 
-/* Открыть мастера с этой вещью */
-export const openUpgrade = id => {
-  state.fid = id;
+/* Показать мастера на экране: на телефоне кнопка «Возвысить» стоит ниже его */
+function openMaster() {
+  master.open = true;
   state.ft = null;
   renderAll();
-  $('up').scrollIntoView();
+  $('up').scrollIntoView({ block: 'nearest' });
   return false;
-};
+}
+
+/* Ссылка #up из прежних версий: мастер открывается с выбранной вещью или с первой подходящей */
+export function masterByLink() {
+  if (location.hash !== '#up') return;
+  state.sel = (upgradeItem() ?? firstToUpgrade())?.id ?? null;
+  master.open = true;
+}
 
 export const upgradeActions = {
   toup() {
-    return openUpgrade(state.sel);
+    return openMaster();
   },
-  fit(v) {
-    state.fid = +v;
-    state.ft = null;
+  leave() {
+    master.open = false;
   },
   ft(v) {
-    state.fid = upgradeItem().id;
     state.ft = +v;
   },
   rise() {

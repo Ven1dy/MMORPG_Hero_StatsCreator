@@ -7,7 +7,6 @@ import { professionsTemplate } from './features/professions/template.js';
 import { roadTemplate } from './features/road/template.js';
 import { simulatorTemplate } from './features/simulator/template.js';
 import { sourcesTemplate } from './features/sources/template.js';
-import { upgradeTemplate } from './features/upgrade/template.js';
 
 /* Порядок разделов на странице */
 export function mountPlanner() {
@@ -16,7 +15,6 @@ export function mountPlanner() {
     sourcesTemplate,
     roadTemplate,
     simulatorTemplate,
-    upgradeTemplate,
     professionsTemplate,
   ].join('');
 }

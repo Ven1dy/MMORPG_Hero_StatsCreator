@@ -1,7 +1,7 @@
 /* Путь 1-50: панорама во всю ширину, темнота над непройденными землями, ползунок поверх */
 
 #road {
-  padding-block: 0 24px;
+  padding-block: 0;
   background-color: #060c10;
   --light: radial-gradient(80% 90% at 50% 0, #24444d66, transparent);
 }

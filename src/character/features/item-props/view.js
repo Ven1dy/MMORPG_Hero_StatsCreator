@@ -14,7 +14,7 @@ import { QUALITY } from '../../data/quality.js';
 import { SLOT_BY_ID } from '../../data/slots.js';
 import { hero, slotsFor } from '../../state.js';
 import { totals } from '../../totals.js';
-import { itemImage, slotImage } from '../../ui/item-image.js';
+import { slotCell } from '../../ui/slot-cell.js';
 import { qualityGem } from '../../ui/quality-gem.js';
 import { $ } from '../../../core/dom.js';
 import { byPlace } from '../../../core/slot-places.js';
@@ -24,7 +24,7 @@ import { plural } from '../../../core/text.js';
 const slotName = s => SLOT_BY_ID[s][1] + (/\d$/.test(s) ? ' ' + s.slice(-1) : '');
 
 const headHtml = it => `<div class="iphead" style="--c:${QUALITY[it.q][1]}">
-    <span class="cs big"><img src="${itemImage(it)}" alt=""></span>
+    ${slotCell(it.s, { tag: 'span', more: ' big' })}
     <div>
       <h3>${it.n}</h3>
       <p>${slotName(it.s)}, ${it.l} уровень, <b>${QUALITY[it.q][0]}</b></p>
@@ -67,7 +67,11 @@ export function renderItemProps() {
   $('ipslots').innerHTML = byPlace(slotsFor(hero.cls))
     .map(
       s =>
-        `<button data-c="sel:${s}" aria-pressed="${s === it.s}"><img src="${slotImage(s)}" alt="">${slotName(s)}${changed.includes(s) ? '<i class="ipmark" title="Настроена вручную" role="img" aria-label="настроена вручную"></i>' : ''}</button>`,
+        `<span class="ipslot">${slotCell(s, {
+          name: slotName(s) + (changed.includes(s) ? ', настроена вручную' : ''),
+          more: s === it.s ? ' sel' : '',
+          attrs: `data-c="sel:${s}" aria-pressed="${s === it.s}"`,
+        })}${changed.includes(s) ? '<i class="ipmark" title="Настроена вручную"></i>' : ''}</span>`,
     )
     .join('');
   $('ipitem').innerHTML = `${headHtml(it)}

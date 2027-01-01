@@ -2,7 +2,7 @@
  * Полный набор: прирост, список замен по слотам и «было - стало».
  */
 import { changeText, signed, slotTitle, tone } from './labels.js';
-import { blindHtml, imageOf, wordsHtml } from './rows.js';
+import { blindHtml, adviceCell, imageOf, wordsHtml } from './rows.js';
 import { changesOf } from '../../rules/best/choice.js';
 import { GOALS } from '../../rules/best/model.js';
 import { diffHeroes } from '../../rules/compare.js';
@@ -25,7 +25,7 @@ function slotRow(slot, list, value) {
     on = names(1, choice),
     shut = lines.length && !off.length && !on.length;
   return `<li class="bi-s">
-      <img src="${imageOf(model, slot, choice)}" alt="" loading="lazy">
+      ${adviceCell(model, slot, imageOf(model, slot, choice))}
       <div>
         <h4>${slotTitle(slot)}</h4>
         ${list

@@ -3,10 +3,8 @@
  */
 import { $ } from '../../../core/dom.js';
 import { QUALITY } from '../../data/quality.js';
-import { SOURCES } from '../../data/sources.js';
 import { ITEM_KINDS, renderArt } from './art.js';
 import { renderBackdrop } from './backdrop.js';
-import { qualityRange } from '../../rules/power.js';
 import { state } from '../../state.js';
 import { qualityGem } from '../../ui/quality-gem.js';
 
@@ -20,16 +18,6 @@ export function renderHero() {
   $('qsub').innerHTML = QUALITY.map(
     (x, i) =>
       `<div class="${i === state.q ? 'on' : ''}">${x.r[0].toUpperCase() + x.r.slice(1)}. ${x.d}</div>`,
-  ).join('');
-  $('qwhere').innerHTML = QUALITY.map(
-    (_, i) => `<div class="where ${i === state.q ? 'on' : ''}">
-        ${SOURCES.filter(s => {
-          const [a, b] = qualityRange(s.id);
-          return i >= a && i <= b;
-        })
-          .map(s => `<span><i class="ra ra-${s.i}"></i>${s.n}</span>`)
-          .join('')}
-      </div>`,
   ).join('');
   $('kinds').innerHTML = ITEM_KINDS.map(
     (k, i) =>

@@ -1,5 +1,11 @@
 /* Проверка на тысячах боев: доли побед и урона */
 
+.bh {
+  font-size: 34px;
+  color: #ffe9bd;
+  margin: 40px 0 14px;
+}
+
 .dwin {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;

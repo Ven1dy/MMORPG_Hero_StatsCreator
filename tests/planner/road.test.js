@@ -9,7 +9,7 @@ import { farRidges, ground } from '../../src/planner/features/road/map/ridges.js
 import { beacons } from '../../src/planner/features/road/map/route.js';
 import { landmarks, roadside } from '../../src/planner/features/road/map/scenery.js';
 import { ZONES, zoneValue } from '../../src/planner/features/road/map/zones.js';
-import { powerRows } from '../../src/planner/features/road/view.js';
+import { powerRows, sourcePowers } from '../../src/planner/rules/source-power.js';
 
 test('края мира идут по порядку, высота гор между ними меняется плавно', () => {
   ZONES.slice(1).forEach((z, i) => assert.ok(z.l > ZONES[i].l));
@@ -35,10 +35,15 @@ test('горят только пройденные вехи, под героем
   assert.doesNotMatch(beacons(l => l, () => 0, 1, 30), />30<\/text>/);
 });
 
-test('плашек столько, сколько источников, худшая вещь не выше лучшей', () => {
+test('у каждого источника своя строка силы, худшая вещь не выше лучшей', () => {
   for (let l = 1; l <= 50; l++) {
     const rows = powerRows(l);
     assert.deepEqual(rows.map(r => r[0]), SOURCES.map(s => s.id));
     for (const [id, l1, q1, l2, q2] of rows) assert.ok(l1 <= l2 && q1 <= q2, `${id}, уровень ${l}`);
   }
+});
+
+test('до 50 уровня сложнейшие данжи и боссы закрыты, дальше у каждого источника есть сила', () => {
+  assert.deepEqual(Object.entries(sourcePowers(49)).filter(x => !x[1]).map(x => x[0]), ['hard', 'boss']);
+  for (const x of Object.values(sourcePowers(50))) assert.ok(x.low > 0 && x.low <= x.high);
 });

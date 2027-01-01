@@ -19,12 +19,12 @@
 | [footer.css](footer.css) | Подвал с указанием авторов | 14 |
 | [frame.css](frame.css) | Каменная панель в золотой раме | 42 |
 | [graphics.css](graphics.css) | Список "Графика" рядом с 3D-сценами | 30 |
-| [icons.css](icons.css) | Иконки: размер и рельеф | 45 |
+| [icons.css](icons.css) | Иконки: размер и рельеф | 44 |
 | [motion.css](motion.css) | Отключение анимации по настройке системы | 10 |
 | [nav.css](nav.css) | Меню сверху | 61 |
 | [range.css](range.css) | Ползунок | 47 |
 | [reset.css](reset.css) | Основа страницы | 64 |
 | [scrollbar.css](scrollbar.css) | Полоса прокрутки | 32 |
-| [tokens.css](tokens.css) | Цвета и общие переменные | 16 |
+| [tokens.css](tokens.css) | Цвета и общие переменные | 19 |
 | [typography.css](typography.css) | Заголовки и подписи | 55 |
 <!-- index:end -->

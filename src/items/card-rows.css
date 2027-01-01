@@ -1,4 +1,4 @@
-/* Карточка вещи: строки свойств с ромбиками и уникальный эффект */
+/* Карточка вещи: строки свойств с ромбиками, уникальный эффект и подсказка про щелчок */
 
 .ilines li {
   display: grid;
@@ -9,8 +9,8 @@
   border-radius: 3px;
 }
 
-.tip-item [data-tip]:hover,
-.tip-item [data-tip-on] {
+.icard [data-tip]:hover,
+.icard [data-tip-on] {
   background: #ffffff14;
 }
 
@@ -90,4 +90,31 @@
   width: 21px;
   height: 21px;
   font-size: 12.5px;
+}
+
+.ihint {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  padding-top: 7px;
+  font: 500 14px/1.2 "Alegreya Sans", "Segoe UI", sans-serif;
+  color: #a89f90;
+  border-top: 1px solid #2e2923;
+}
+
+.ihint svg {
+  width: 12px;
+  height: 18px;
+  fill: none;
+  stroke: #8a8174;
+}
+
+.ihint .on {
+  fill: #c9a04f;
+  stroke: #d8c078;
+}
+
+.ihint small {
+  font-size: 12.5px;
+  color: #8a8174;
 }

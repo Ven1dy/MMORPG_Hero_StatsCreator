@@ -6,17 +6,17 @@ import { SET_SLOTS } from '../../data/slots.js';
 import { QUALITY } from '../../data/quality.js';
 import { SPECIAL_QUALITY } from '../../data/specials.js';
 import { numbersHtml } from './numbers.js';
-import { clickHint, durabilityHtml, repairButtons, setProgress } from './progress.js';
+import { durabilityHtml, repairButtons, setProgress } from './progress.js';
 import { variantChips } from './variants.js';
 import { chosenSpecial } from '../../rules/specials.js';
 import { hero } from '../../state.js';
 import { totals } from '../../totals.js';
+import { cardHead, clickHint, effectBlock } from '../../../items/card.js';
+import { itemPicture } from '../../../items/cell.js';
 import { lookButton } from '../../../item3d/button.js';
 import { heroModel } from '../../../item3d/match.js';
 import { itemImage } from '../../ui/item-image.js';
 import { qualityGem } from '../../ui/quality-gem.js';
-
-const effectBlock = (label, name, text) => `<div class="ieff"><small>${label}</small>${name ? `<b>${name}</b>` : ''}<p>${text}</p></div>`;
 
 /* Имморталка или фишка оружия, особенность спутника */
 const effectHtml = it =>
@@ -36,15 +36,15 @@ const lockedNote = (it, pinned) =>
       </p>`
     : '';
 
-const headHtml = (it, pinned) => `<div class="ihead" style="--c:${QUALITY[it.q][1]}">
-    <img src="${itemImage(it)}" alt="">
-    <div>
-      <h3>${it.n}</h3>
-      <p class="iq0">${QUALITY[it.q][0]}</p>
-      <p class="icat"><span>${it.sn}${it.ar ? `, ${ARMOR_TYPES[it.ar].n.toLowerCase()}` : ''}</span><span>Уровень ${it.l}</span></p>
-    </div>
-    ${pinned ? '<button class="iclose" data-tip-close aria-label="Закрыть карточку" title="Закрыть (Esc)">✕</button>' : ''}
-  </div>`;
+const headHtml = (it, pinned) =>
+  cardHead({
+    pic: itemPicture(itemImage(it)),
+    name: it.n,
+    q: it.q,
+    kind: `${it.sn}${it.ar ? `, ${ARMOR_TYPES[it.ar].n.toLowerCase()}` : ''}`,
+    level: it.l,
+    pinned,
+  });
 
 const qualityHtml = it => `<div class="iq" role="group" aria-label="Качество этой вещи">
     ${QUALITY.map((x, i) => `<button data-c="iq:${i}:${it.s}" aria-pressed="${i === it.q}" title="${x[0]}" aria-label="${x[0]}">${qualityGem(i)}</button>`).join('')}
@@ -67,7 +67,7 @@ export function itemCardHtml(slot, pinned) {
     ${lockedNote(it, pinned)}
     ${durabilityHtml(it)}
     ${pinned ? repairButtons() : ''}
-    ${pinned ? '' : clickHint()}`;
+    ${pinned ? '' : clickHint('Настроить вещь')}`;
 }
 
 /* Слоты под героем: карточка над рядом, у остальных сбоку */

@@ -1,5 +1,5 @@
 /**
- * Раздел «Три класса рядом» и грубая проверка баланса.
+ * Раздел «Три класса рядом»: характеристики в одинаковом шмоте.
  */
 import { CLASSES } from '../../data/classes.js';
 import { QUALITY } from '../../data/quality.js';
@@ -44,34 +44,6 @@ export function classCards(A) {
     `Все трое: ${hero.lv} уровень, ${RACES[hero.race][0].toLowerCase()}, весь шмот ${QUALITY[hero.q][0]}.`;
 }
 
-/* Грубая проверка баланса: насколько самый сильный класс обгоняет самый слабый */
-export function balanceBars(A) {
-  const mx = Math.max(...A.map(x => x.all)),
-    mn = Math.min(...A.map(x => x.all)),
-    gap = Math.round((mx / mn - 1) * 100),
-    F = [
-      ['Урон в секунду', 'dps', '#ffb14d'],
-      ['Сколько урона выдержит', 'ehp', '#e0404f'],
-      ['Общая мощь', 'all', '#8be07a'],
-    ];
-  $('bal').innerHTML = `<div class="bt">
-      ${F.map(
-        ([n, f, c]) => `<div>
-            <h3>${n}</h3>
-            ${A.map(
-              x => `<p>
-                  <span>${CLASSES[x.c].n}</span><i><u style="width:${(x[f] / Math.max(...A.map(y => y[f]))) * 100}%;background-color:${c}"></u></i><b>${f === 'all' ? Math.round((x.all / mx) * 100) + '%' : formatFixed(Math.round(x[f]))}</b>
-                </p>`,
-            ).join('')}
-          </div>`,
-      ).join('')}
-    </div>
-    <p class="bv ${gap > 15 ? 'bad' : ''}">
-      <b>Разрыв между самым сильным и самым слабым классом: ${gap}%.</b> ${gap > 15 ? 'Это много: игроки уйдут в один класс. Числа нужно править.' : 'Это нормально: никто не выбивается вперед.'} Расчет грубый: он знает урон, защиту и дистанцию, но не умения.</p>`;
-}
-
 export function renderClassCompare() {
-  const A = Object.keys(CLASSES).map(k => calcHero(k, hero.race, hero.lv, () => hero.q));
-  classCards(A);
-  balanceBars(A);
+  classCards(Object.keys(CLASSES).map(k => calcHero(k, hero.race, hero.lv, () => hero.q)));
 }

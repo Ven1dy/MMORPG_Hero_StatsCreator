@@ -1,31 +1,19 @@
 /**
- * Раздел «Мастер возвышения»: выбор вещи и цели.
+ * Мастер возвышения: выбранная вещь, ряд качеств и слова мастера.
  */
 import { $ } from '../../../core/dom.js';
-import { ITEMS } from '../../data/items.js';
 import { QUALITY } from '../../data/quality.js';
 import { renderComparison } from './comparison.js';
 import { renderPrice } from './price.js';
-import { wornItems } from '../../rules/equip.js';
 import { itemAt, missingResources, upgradeCost, upgradeItem, upgradeTarget } from '../../rules/upgrade.js';
-import { state } from '../../state.js';
-import { cellLook, itemIcon } from '../../ui/icon.js';
+import { lootCell } from '../../ui/item-cell.js';
 import { qualityGem } from '../../ui/quality-gem.js';
 
 export const master = {
   /* Что скажет мастер при следующей отрисовке */
   message: '',
+  open: false,
 };
-
-/* Ряд вещей: надетые и из сумки. it - та, что на алтаре */
-export function renderItemStrip(it) {
-  const cell = x =>
-      `<button ${cellLook(x.q, x === it ? ' sel' : '')} data-fit="${x.id}" aria-pressed="${x === it}" title="${x.n}" aria-label="${x.n}, ${QUALITY[x.q].n}, ${x.l} уровень">${itemIcon(ITEMS[x.t], x.q)}<small>${x.l}</small></button>`,
-    wl = wornItems();
-  $('ups').innerHTML =
-    (wl.length ? '<span>Надето</span>' + wl.map(cell).join('') : '') +
-    (state.bag.length ? '<span>Сумка</span>' + state.bag.map(cell).join('') : '');
-}
 
 /* Ряд качеств: с каким сравнить. Выбрать можно любое, и ниже нынешнего тоже */
 export function renderQualitySteps(it, tq) {
@@ -35,11 +23,8 @@ export function renderQualitySteps(it, tq) {
   ).join('');
 }
 
-export const bigSlot = (
-  x,
-  k = '',
-) => `<div ${cellLook(x.q, k)}>${itemIcon(ITEMS[x.t], x.q)}<small>${x.l}</small>
-  </div>`;
+/* now - вещь уже есть, и при наведении видна ее карточка */
+export const bigSlot = (x, now, more = '') => lootCell(x, { tag: 'div', more: ` big${more}`, tip: now });
 
 /* Что говорит мастер о выбранном качестве */
 function masterSay(it, tq, no) {
@@ -53,24 +38,21 @@ function masterSay(it, tq, no) {
     : `Всего хватает. Сделаю из нее ${QUALITY[tq].n}, без риска сломать.`;
 }
 
-/* Весь раздел «Мастер возвышения» */
+/* Мастер открыт: он занимает место добычи и сумки */
 export function renderUpgrade() {
-  const it = upgradeItem(),
+  const it = master.open && upgradeItem(),
     m = master.message;
+  master.open = !!it;
   master.message = '';
-  renderItemStrip(it);
-  if (!it) {
-    $('upl').innerHTML = $('hold').innerHTML = $('pay').innerHTML = '';
-    $('upv').innerHTML = '<p>Вещей нет. Добудь любую в разделе «Персонаж и лут», и ее можно будет улучшить здесь.</p>';
-    $('upsay').textContent = 'Приходи с вещью, хоть со сломанной.';
-    return;
-  }
+  $('up').hidden = !it;
+  $('sim').classList.toggle('at-master', !!it);
+  if (!it) return;
   const tq = upgradeTarget(it),
     c = upgradeCost(it, tq),
     no = missingResources(c);
   $('up').style.setProperty('--tc', QUALITY[tq].c);
   renderQualitySteps(it, tq);
-  $('hold').innerHTML = bigSlot(it, m ? ' new' : '');
+  $('hold').innerHTML = bigSlot(it, true, m ? ' new' : '');
   $('upsay').textContent = m || masterSay(it, tq, no);
   renderComparison(it, itemAt(it, tq));
   renderPrice(it, tq, c, no);

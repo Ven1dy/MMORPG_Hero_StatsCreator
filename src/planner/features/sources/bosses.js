@@ -1,7 +1,7 @@
 /**
  * Мировые боссы справа от таблицы: кнопки с именами, снимок или 3D-модель, вещи выбранного босса.
  */
-import { slotImage } from '../../../character/ui/item-image.js';
+import { bossCell } from '../../../character/features/boss-items/tip.js';
 import { CLASSES } from '../../../character/data/classes.js';
 import { $ } from '../../../core/dom.js';
 import { BOSSES } from '../../data/bosses.js';
@@ -10,9 +10,6 @@ import { SOURCES } from '../../data/sources.js';
 import { bossLoot } from '../../rules/bosses.js';
 import { qualityRange } from '../../rules/power.js';
 import { showBoss } from './boss-scene.js';
-
-/* Качество имморталок на рисунках - Mythic, как в разделе "Вещи с боссов" */
-const LOOK = 7;
 
 /* Номер выбранного босса. В сохранение не попадает */
 let now = 0;
@@ -34,7 +31,7 @@ function card(b) {
         .map(
           ({ cls, items, set }) => `<div style="--cls:${CLASSES[cls].c}">
         <dt>${CLASSES[cls].n}${set ? `<small>набор "${set}"</small>` : ''}</dt>
-        ${items.map(x => `<dd${x.trio ? ' class="trio-part"' : ''}><img src="${slotImage(x.slot, LOOK, cls)}" alt="" loading="lazy" width="34" height="34">${x.name}</dd>`).join('')}
+        ${items.map(x => `<dd>${bossCell(cls, x.slot)}${x.name}</dd>`).join('')}
       </div>`,
         )
         .join('')}

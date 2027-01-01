@@ -1,32 +1,27 @@
 /**
- * Разметка раздела «Мастер возвышения».
+ * Разметка мастера возвышения: место в панели «Персонаж и лут» вместо добычи и сумки, пока мастер открыт.
  */
 import { masterSvg } from './master-svg.js';
 
-export const upgradeTemplate = `<section id="up" class="band">
-    <div class="in">
-      <h2>Мастер возвышения</h2>
-      <p class="lead">Любой игрок может довести любую вещь, даже сюжетный хлам, до Celestial. Профессия для этого не нужна. Кладешь ее на алтарь, добавляешь ресурсы, и мастер еще до оплаты показывает, какой она станет. Выбери вещь, а потом любой камень качества: выше нынешнего увидишь еще и цену, ниже - только сравнение.</p>
-      <div class="strip" id="ups" role="group" aria-label="Вещи для улучшения">
-      </div>
-      <div class="ladder" id="upl" role="group" aria-label="С каким качеством сравнить">
-      </div>
-      <div class="upg">
-        <div class="npc">
-          <div class="nw">${masterSvg}<div id="hold">
+export const upgradeTemplate = `<div class="sim-col sim-master" id="up" hidden>
+          <div class="baghead">
+            <h3>Мастер возвышения</h3>
+            <button class="btn" data-leave="1">К добыче и сумке</button>
+          </div>
+          <p class="small">Мастер доводит до Celestial любую вещь, даже сюжетный хлам, профессия для этого не нужна. Выше нынешнего качества видна цена, ниже - только сравнение. Другую вещь выбери на герое или в сумке.</p>
+          <div class="ladder" id="upl" role="group" aria-label="С каким качеством сравнить">
+          </div>
+          <div class="upg">
+            <div class="npc">
+              <div class="nw">${masterSvg}<div id="hold">
+                </div>
+              </div>
+              <p class="say" id="upsay" aria-live="polite">
+              </p>
+            </div>
+            <div id="upv">
+            </div>
+            <div id="pay">
             </div>
           </div>
-          <p class="say" id="upsay" aria-live="polite">
-          </p>
-        </div>
-        <div class="frame">
-          <div id="upv">
-          </div>
-        </div>
-        <div class="frame">
-          <div id="pay">
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>`;
+        </div>`;

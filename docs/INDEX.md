@@ -11,7 +11,7 @@
   - [Вкладка «Вещи с боссов»](../src/character/features/boss-items/README.md) `src/character/features/boss-items`: Семь имморталок класса и набор из трех частей.
   - [Раздел «Мои сборки»](../src/character/features/builds/README.md) `src/character/features/builds`: Сохраненные сборки героя: надеть, заменить, скопировать, передать ссылкой или текстом и сравнить две между собой.
   - [Раздел «Каталог вещей»](../src/character/features/catalog/README.md) `src/character/features/catalog`: Оружие, сеты, вещи с боссов, крылья, питомцы, скакуны и духи вкладками.
-  - [Раздел «Три класса рядом»](../src/character/features/class-compare/README.md) `src/character/features/class-compare`: Характеристики трех классов в одинаковом шмоте и грубая проверка баланса.
+  - [Раздел «Три класса рядом»](../src/character/features/class-compare/README.md) `src/character/features/class-compare`: Характеристики трех классов в одинаковом шмоте.
   - [Вкладки спутников](../src/character/features/companions/README.md) `src/character/features/companions`: Крылья, питомцы, скакуны и духи.
   - [Раздел «Вся одежда в таблице»](../src/character/features/gear-table/README.md) `src/character/features/gear-table`: Все вещи героя строками, характеристики столбцами.
   - [Таблица «Как растет вещь»](../src/character/features/growth/README.md) `src/character/features/growth`: Выбранная вещь по всем одиннадцати качествам.
@@ -29,25 +29,26 @@
     - [Подбор вещей](../src/character/rules/best/README.md) `src/character/rules/best`: Лучшая отдельная замена и лучший полный набор под цель: урон, выживание или вместе.
   - [Детали интерфейса героя](../src/character/ui/README.md) `src/character/ui`: Иконки, камни качества, рисунки вещей, панели и ячейки, общие для разделов вкладки и арены.
 - [Общее ядро](../src/core/README.md) `src/core`: Мелочи, которыми пользуются все части сайта: доступ к элементам, числа по-русски, запись в браузер, загрузка Three.js.
-- [Вкладка «Арена»](../src/duel/README.md) `src/duel`: Бой один на один, тесты на тысячах боев, карта баланса и мастерская чисел.
+- [Вкладка «Арена»](../src/duel/README.md) `src/duel`: Бой один на один, проверка баланса на тысячах боев и мастерская чисел.
   - [Расчет боя](../src/duel/engine/README.md) `src/duel/engine`: Бой двух героев шаг за шагом.
   - [Показ боя](../src/duel/features/arena/README.md) `src/duel/features/arena`: Холст с залом и героями, полоски здоровья, вспышки, числа, кнопки боя.
     - [Живой 3D-бой](../src/duel/features/arena/live/README.md) `src/duel/features/arena/live`: Журнал боя превращается в позы, места бойцов и положение камеры для сцены из `src/stage3d/arena`.
   - [Карта баланса](../src/duel/features/balance-map/README.md) `src/duel/features/balance-map`: Каждый класс против каждого на шести ступенях игры.
   - [Панели бойцов](../src/duel/features/fighters/README.md) `src/duel/features/fighters`: Выбор класса, расы, вещей и оружия двух бойцов.
   - [Правила боя словами](../src/duel/features/rulebook/README.md) `src/duel/features/rulebook`: Пояснение, как считается бой.
-  - [Проверка на тысячах боев](../src/duel/features/tests/README.md) `src/duel/features/tests`: Доля побед, средняя длина боя, из чего сложился урон, журнал последних запусков.
+  - [Раздел «Проверка баланса»](../src/duel/features/tests/README.md) `src/duel/features/tests`: Две вкладки: «Эта пара» и «Все классы» (карта баланса).
   - [Мастерская](../src/duel/features/workshop/README.md) `src/duel/features/workshop`: Правка всех чисел игры с поиском, вкладками и возвратом к исходным.
 - [Окно вещи в 3D](../src/item3d/README.md) `src/item3d`: Кнопка "Посмотреть в 3D" и окно с моделью вещи: вращение, масштаб, лента из одиннадцати качеств.
-- [Планировщик](../src/planner/README.md) `src/planner`: Основная страница из шести разделов: качество, источники, путь, персонаж и лут, возвышение и профессии.
+- [Вещь на экране](../src/items/README.md) `src/items`: Как выглядит вещь в любом месте сайта: ячейка одного размера и карточка при наведении.
+- [Планировщик](../src/planner/README.md) `src/planner`: Основная страница из пяти разделов: качество, источники, путь, персонаж и лут вместе с мастером возвышения, профессии.
   - [Данные планировщика](../src/planner/data/README.md) `src/planner/data`: Числа, имена и тексты без логики.
   - [Раздел «Качество»](../src/planner/features/hero/README.md) `src/planner/features/hero`: Первый экран: предмет выбранного качества и лестница из одиннадцати камней.
     - [3D-предмет первого экрана](../src/planner/features/hero/scene3d/README.md) `src/planner/features/hero/scene3d`: Меч, щит или амулет на Three.js.
   - [Раздел «Профессии»](../src/planner/features/professions/README.md) `src/planner/features/professions`: Три ремесла в одном блоке: слева 3D-комната, путь званий, шедевр и итог, справа дерево из трех веток, карточка навыка всплывает у узла.
   - [Раздел «Путь 1-50»](../src/planner/features/road/README.md) `src/planner/features/road`: Панорама мира от деревни до замка: герой идет за мышью и освещает земли.
   - [Раздел «Персонаж и лут»](../src/planner/features/simulator/README.md) `src/planner/features/simulator`: Добыча вещей из шести источников, сумка, карточка вещи, разбор и продажа, герой с 26 слотами.
-  - [Раздел «Источники»](../src/planner/features/sources/README.md) `src/planner/features/sources`: Один экран: слева таблица, какое качество откуда падает, и пояснение к источнику, справа мировые боссы: 3D-модель и вещи каждого.
-  - [Раздел «Возвышение»](../src/planner/features/upgrade/README.md) `src/planner/features/upgrade`: Мастер улучшает любую вещь до Celestial: выбор вещи, цена, сравнение «было и стало».
+  - [Раздел «Источники»](../src/planner/features/sources/README.md) `src/planner/features/sources`: Один экран: слева таблица, какое качество и какой силы вещь откуда падает, и пояснение к источнику, справа мировые боссы: 3D-модель и вещи каждого.
+  - [Мастер возвышения](../src/planner/features/upgrade/README.md) `src/planner/features/upgrade`: Часть раздела «Персонаж и лут»: мастер улучшает выбранную вещь до Celestial, показывает цену и сравнение «было и стало».
   - [Правила планировщика](../src/planner/rules/README.md) `src/planner/rules`: Расчеты без экрана: сила вещи, шансы дропа, цена крафта и улучшения, очки, задания и шедевры ремесел, обработка вещей.
   - [Детали интерфейса планировщика](../src/planner/ui/README.md) `src/planner/ui`: Кусочки, которые нужны нескольким разделам: камень качества, иконка вещи, ячейка, фигура героя, фоны.
 - [3D-сцена героя](../src/stage3d/README.md) `src/stage3d`: Зал, герой, оружие, крылья и спутники на Three.js.

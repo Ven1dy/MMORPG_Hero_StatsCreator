@@ -26,7 +26,7 @@
 
 .sim-stage {
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.3fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1.06fr);
   margin-top: 12px;
   border-radius: 14px;
   border: 2px solid #b98842;

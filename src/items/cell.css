@@ -1,4 +1,4 @@
-/* Ячейка вещи: рамка по качеству, блик и вспышка новой вещи */
+/* Ячейка вещи, одна на весь сайт: рамка по качеству, уровень, пустой и закрытый слот */
 
 .slot {
   aspect-ratio: 1;
@@ -9,8 +9,16 @@
   position: relative;
   display: grid;
   place-items: center;
-  font-size: clamp(28px, 3.1vw, 40px);
-  width: 100%;
+  flex: none;
+  width: var(--item);
+  max-width: 100%;
+  font-size: calc(var(--item) * 0.56);
+}
+
+/* Одна вещь крупно: в шапке настройки, у мастера */
+.slot.big {
+  width: var(--item-big);
+  font-size: calc(var(--item-big) * 0.56);
 }
 
 /* Металлическая рамка цвета качества. --stud - размер уголков, у простых вещей их нет */
@@ -70,7 +78,9 @@
   outline-offset: 2px;
 }
 
-.slot small {
+.slot > .lvl {
+  display: block;
+  margin: 0;
   position: absolute;
   right: 4px;
   bottom: 2px;
@@ -80,52 +90,14 @@
   text-shadow: 0 1px 2px #000, 0 0 3px #000, 0 0 3px #000;
 }
 
-.slot.hi::after {
-  content: "";
-  position: absolute;
-  inset: -20% -60%;
-  background: linear-gradient(105deg, transparent 42%, #ffffff8c 50%, transparent 58%);
-  transform: translateX(-60%);
-  animation: shine 4.5s ease-in-out infinite;
+/* Слот закрыт двуручным оружием */
+.slot.none {
+  opacity: 0.4;
 }
 
-@keyframes shine {
-  0%,
-  55% {
-    transform: translateX(-60%);
-  }
-  85%,
-  100% {
-    transform: translateX(60%);
-  }
-}
-
-.slot.new {
-  animation: drop 0.5s cubic-bezier(0.2, 1.5, 0.5, 1);
-}
-
-.slot.new::before {
-  content: "";
-  position: absolute;
-  inset: -10%;
-  background: radial-gradient(circle, #fff, color-mix(in srgb, var(--c) 80%, #fff) 40%, transparent 72%);
-  animation: flash 0.9s ease-out forwards;
-  pointer-events: none;
-  z-index: 1;
-}
-
-@keyframes drop {
-  from {
-    transform: translateY(-30px) scale(1.4);
-    opacity: 0;
-  }
-}
-
-@keyframes flash {
-  to {
-    opacity: 0;
-    transform: scale(1.8);
-  }
+.slot.none .pi {
+  width: 82%;
+  height: 82%;
 }
 
 .slot.gh .pi {
@@ -133,16 +105,4 @@
   filter: grayscale(1);
   width: 66%;
   height: 66%;
-}
-
-@media (max-width: 700px) {
-  .slot {
-    font-size: 7vw;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .slot.new::before {
-    display: none;
-  }
 }

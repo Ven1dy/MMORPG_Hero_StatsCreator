@@ -5,7 +5,7 @@ import '../helpers/browser.js';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { ACTIONS, actionOf } from '../../src/planner/events.js';
-import { cellLook } from '../../src/planner/ui/icon.js';
+import { cellLook } from '../../src/items/cell.js';
 
 /* data-атрибуты из разметки в том же порядке, как в element.dataset */
 const datasetOf = html => Object.fromEntries([...html.matchAll(/data-(\w+)="([^"]*)"/g)].map(m => [m[1], m[2]]));
@@ -17,5 +17,5 @@ test('атрибут рамки не совпадает с именем дейс
 });
 
 test('нажатие на вещь выбирает ее, хотя рамка записана первой', () => {
-  for (const key of ['it', 'fit', 'gw']) assert.deepEqual(actionOf(datasetOf(`${cellLook(3)} data-${key}="12"`)), [key, '12']);
+  for (const key of ['it', 'gw']) assert.deepEqual(actionOf(datasetOf(`${cellLook(3)} data-${key}="12"`)), [key, '12']);
 });

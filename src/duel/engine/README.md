@@ -40,5 +40,5 @@
 
 ## Нужна для
 
-[Числа баланса](../../balance/README.md), [Расчет героя](../../character/rules/README.md), [Сравнение особых свойств боями](../../character/rules/best-special/README.md), [Вкладка «Арена»](../README.md), [Показ боя](../features/arena/README.md), [Живой 3D-бой](../features/arena/live/README.md), [Карта баланса](../features/balance-map/README.md), [Правила боя словами](../features/rulebook/README.md), [Проверка на тысячах боев](../features/tests/README.md)
+[Числа баланса](../../balance/README.md), [Расчет героя](../../character/rules/README.md), [Сравнение особых свойств боями](../../character/rules/best-special/README.md), [Вкладка «Арена»](../README.md), [Показ боя](../features/arena/README.md), [Живой 3D-бой](../features/arena/live/README.md), [Карта баланса](../features/balance-map/README.md), [Правила боя словами](../features/rulebook/README.md), [Раздел «Проверка баланса»](../features/tests/README.md)
 <!-- index:end -->

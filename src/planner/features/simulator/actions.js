@@ -27,6 +27,7 @@ export const simulatorActions = {
   },
   /* выбранная вещь и что с ней сделать */ it(v) {
     state.sel = +v;
+    state.ft = null;
   },
   wear() {
     wearItem(findItem(state.sel));

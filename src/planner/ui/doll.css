@@ -1,9 +1,8 @@
-/* Герой со слотами вокруг: по семь слева, справа и снизу. --cell - ширина ячейки */
+/* Герой со слотами вокруг: по семь слева, справа и снизу. */
 
 .doll {
-  --cell: 50px;
   display: grid;
-  grid-template-columns: var(--cell) minmax(0, 1fr) var(--cell);
+  grid-template-columns: var(--item) minmax(0, 1fr) var(--item);
   gap: 12px;
   width: 100%;
   margin-inline: auto;
@@ -18,8 +17,8 @@
 .doll-row {
   grid-column: 1/-1;
   display: grid;
-  grid-template-columns: repeat(7, minmax(0, var(--cell)));
-  gap: 8px;
+  grid-template-columns: repeat(7, minmax(0, var(--item)));
+  gap: 8px 2px;
   justify-content: space-between;
 }
 
@@ -31,10 +30,9 @@
 
 @media (max-width: 700px) {
   .doll {
-    --cell: 46px;
     gap: 9px;
   }
   .doll-row {
-    gap: 4px;
+    gap: 4px 2px;
   }
 }

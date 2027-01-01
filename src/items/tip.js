@@ -2,8 +2,8 @@
  * Подсказки при наведении. Элемент помечается data-tip="вид:код", вид регистрируется в tipViews.
  * Два слоя: карточка вещи (в нее можно зайти мышью, щелчок закрепляет) и пояснение к характеристике поверх нее.
  */
-import { anchorOf, findTip, hideLater, hideTip, keepTip, moveTip, openTips, showTip, tipBox, tipView } from './tip-show.js';
-import { $ } from '../../core/dom.js';
+import { anchorOf, findTip, hideLater, hideTip, keepTip, moveTip, openTips, showTip, tipBox, tipView, TIP_HOSTS } from './tip-show.js';
+import { $ } from '../core/dom.js';
 
 export { hideTip, openTips, refreshTips, showTip, tipViews } from './tip-show.js';
 
@@ -72,6 +72,10 @@ function onLeave(e) {
 function onClick(e) {
   if (e.target.closest('[data-tip-close]')) return dismissTips();
   const el = tipAt(e.target);
+  if (el && tipView(el.dataset.tip)?.away) {
+    hideTip('item');
+    muted = el.dataset.tip;
+  }
   if (!pointer.touch || !el?.isConnected || layerAt(el) !== 'stat') return;
   if (openTips.stat?.key === el.dataset.tip) hideTip('stat');
   else showTip(el);
@@ -97,16 +101,17 @@ function onScroll(e) {
 }
 
 export function bindTips() {
-  const host = $('char');
-  host.insertAdjacentHTML(
+  $('char').insertAdjacentHTML(
     'beforeend',
-    '<div class="tip tip-item" id="tip-item" role="dialog" aria-label="Вещь" hidden></div><div class="tip tip-stat" id="tip-stat" role="tooltip" hidden></div>',
+    '<div class="tip tip-item icard" id="tip-item" role="dialog" aria-label="Вещь" hidden></div><div class="tip tip-stat" id="tip-stat" role="tooltip" hidden></div>',
   );
-  host.addEventListener('pointerover', onEnter);
-  host.addEventListener('pointerout', onLeave);
-  host.addEventListener('focusin', e => e.target.matches(':focus-visible') && onEnter(e));
-  host.addEventListener('focusout', onLeave);
-  host.addEventListener('click', onClick);
+  for (const host of document.querySelectorAll(TIP_HOSTS)) {
+    host.addEventListener('pointerover', onEnter);
+    host.addEventListener('pointerout', onLeave);
+    host.addEventListener('focusin', e => e.target.matches(':focus-visible') && onEnter(e));
+    host.addEventListener('focusout', onLeave);
+    host.addEventListener('click', onClick);
+  }
   document.addEventListener('pointermove', onMove, { passive: true });
   document.addEventListener('pointerdown', onPointerDown);
   document.addEventListener('keydown', e => e.key === 'Escape' && LAYERS.some(l => openTips[l]) && dismissTips());

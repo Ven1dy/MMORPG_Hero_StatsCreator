@@ -61,12 +61,6 @@
   font-size: 22px;
 }
 
-.bsp-card h3 img {
-  width: 40px;
-  height: 40px;
-  object-fit: contain;
-}
-
 .bsp-card ol {
   display: grid;
   gap: 8px;

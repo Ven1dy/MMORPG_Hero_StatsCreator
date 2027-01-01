@@ -12,5 +12,8 @@
   --ink: #2a1a0e;
   --q: #ff8f33;
   --side: 10px;
+  /* Ячейка вещи: одна и та же в сумке, на герое и в списках. --item-big - та же вещь крупно */
+  --item: clamp(46px, 3.75vw, 72px);
+  --item-big: calc(var(--item) * 1.4);
   --gold: linear-gradient(180deg, #fff3cf 0, #eecb84 28%, #b27f38 58%, #e9c27a 80%, #8a5c25 100%);
 }

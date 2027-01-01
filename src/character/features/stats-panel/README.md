@@ -6,7 +6,7 @@
 
 - Группы, порядок строк, имена и источники: `src/character/rules/explain`. Панель рисует все, что есть в `STAT_GROUPS`.
 - Открыть подсказку в другом месте вкладки: атрибут `data-tip="stat:код"`, код тот же, что в `explainStat(код)`.
-- Разметка подсказки: `stat-tip.js`, шкала с графиком: `stat-scale.js`. Показ и место на экране: `src/character/ui/tip.js`.
+- Разметка подсказки: `stat-tip.js`, шкала с графиком: `stat-scale.js`. Показ и место на экране: `src/items/tip.js`.
 - Длительность пометки об изменении: `SHOW_MS` в `changes.js` и анимация `cdelta-show` в `marks.css`, значения должны совпадать.
 - Предел характеристики: поля `cap` и `over` из `explainStat`, полоска `.capline` под числом. В подсказке предел пишет `limitNote` из `explain/secondary-scale.js`.
 - Число колонок задает ширина панели: `columns` в `groups.css`.
@@ -31,7 +31,7 @@
 
 ## Берет из
 
-[Данные героя](../../data/README.md), [Расчет героя](../../rules/README.md), [Детали интерфейса героя](../../ui/README.md), [Общее ядро](../../../core/README.md)
+[Данные героя](../../data/README.md), [Расчет героя](../../rules/README.md), [Детали интерфейса героя](../../ui/README.md), [Общее ядро](../../../core/README.md), [Вещь на экране](../../../items/README.md)
 
 ## Нужна для
 

@@ -7,12 +7,7 @@
 
 .sim-hero .doll,
 .sim-extra {
-  --cell: clamp(44px, 3.3vw, 72px);
   gap: 8px;
-}
-
-.sim-hero .slot {
-  font-size: calc(var(--cell) * 0.56);
 }
 
 .sim-hero .doll-col {
@@ -36,10 +31,10 @@ button.slot.gh:hover {
 }
 
 .fams {
-  flex: 0 1 auto;
+  flex: none;
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, var(--cell)));
-  gap: 8px;
+  grid-template-columns: repeat(5, var(--item));
+  gap: 8px 5px;
 }
 
 .power {
@@ -65,6 +60,17 @@ button.slot.gh:hover {
   }
   .power b {
     font-size: 34px;
+  }
+}
+
+/* Рядом с пятью ячейками не хватает места: надпись меньше, ячейки прежние */
+@media (min-width: 861px) and (max-width: 1400px) {
+  .power {
+    gap: 4px;
+    font-size: 11px;
+  }
+  .power b {
+    font-size: 27px;
   }
 }
 

@@ -30,7 +30,6 @@ i.ra {
 .mname i,
 .res i,
 .prow b i,
-.where i,
 #srcinfo i,
 .pf-choice i {
   filter: url(#emb);

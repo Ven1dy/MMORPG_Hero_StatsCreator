@@ -2,10 +2,10 @@
 
 .hb {
   display: grid;
-  grid-template-columns: 62px minmax(0, 1fr) 62px;
+  grid-template-columns: var(--item) minmax(0, 1fr) var(--item);
   gap: 8px;
   width: 100%;
-  height: clamp(470px, calc(100vh - 476px), 760px);
+  height: clamp(max(470px, var(--item) * 7 + 48px), calc(100vh - 476px), 760px);
 }
 
 .cv {
@@ -18,22 +18,16 @@
 
 .ch {
   display: grid;
-  grid-template-columns: repeat(7, minmax(0, 62px));
+  grid-template-columns: repeat(7, minmax(0, var(--item)));
   gap: 9px;
   justify-content: center;
   width: 100%;
 }
 
-.ch .cs {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 1;
-}
-
 /* Блок героя заходит под слоты: размер 3D-героя зависит от ширины блока */
 #cbox {
   position: relative;
-  margin-inline: -70px;
+  margin-inline: calc(-8px - var(--item));
   cursor: grab;
   touch-action: pan-y;
   display: grid;
@@ -97,12 +91,11 @@
 
 @media (max-width: 760px) {
   .hb {
-    grid-template-columns: 50px minmax(0, 1fr) 50px;
     gap: 4px;
     height: 470px;
   }
   #cbox {
-    margin-inline: -54px;
+    margin-inline: calc(-4px - var(--item));
   }
   .ch {
     gap: 5px;

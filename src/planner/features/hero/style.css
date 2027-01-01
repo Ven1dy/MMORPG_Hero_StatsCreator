@@ -98,27 +98,6 @@
   margin-top: 22px;
 }
 
-.where {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 18px;
-  margin-top: 18px;
-  min-height: 32px;
-  align-content: start;
-  text-shadow: 0 1px 4px #000;
-}
-
-.where span {
-  display: inline-flex;
-  gap: 8px;
-  align-items: center;
-}
-
-.where i {
-  font-size: 24px;
-  color: var(--q);
-}
-
 @keyframes bob {
   50% {
     transform: translateY(-9px);

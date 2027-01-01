@@ -21,7 +21,7 @@ import { refreshTexts } from './rules/effect-texts.js';
 import { hero, saveHero } from './state.js';
 import { recalc } from './totals.js';
 import { heroLook } from './ui/hero-look.js';
-import { refreshTips } from './ui/tip.js';
+import { refreshTips } from '../items/tip.js';
 import { $ } from '../core/dom.js';
 import { afterFrame } from '../core/tabs.js';
 

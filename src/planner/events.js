@@ -12,7 +12,7 @@ import { bindSimulator } from './features/simulator/events.js';
 import { newItems } from './features/simulator/loot.js';
 import { slotActions } from './features/simulator/slot-actions.js';
 import { sourceActions } from './features/sources/actions.js';
-import { upgradeActions } from './features/upgrade/actions.js';
+import { masterByLink, upgradeActions } from './features/upgrade/actions.js';
 import { renderAll } from './render.js';
 
 export const ACTIONS = {
@@ -50,4 +50,9 @@ export function bindPlanner() {
   bindRoad();
   bindSimulator();
   bindNodeTip();
+  addEventListener('hashchange', () => {
+    if (location.hash !== '#up') return;
+    masterByLink();
+    renderAll();
+  });
 }

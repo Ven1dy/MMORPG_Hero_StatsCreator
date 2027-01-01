@@ -7,7 +7,7 @@ import { SUFFIXES, adjectiveFor } from '../data/item-names.js';
 import { ITEMS } from '../data/items.js';
 import { RESOURCES } from '../data/resources.js';
 import { craftCost } from './craft.js';
-import { wornItems } from './equip.js';
+import { findItem, wornItems } from './equip.js';
 import { craftedProps } from './props.js';
 import { state } from '../state.js';
 
@@ -47,15 +47,13 @@ export const upgradeCost = (it, q) => {
   return t;
 };
 
-/* Вещь на алтаре: выбранная или первая подходящая */
-export const upgradeItem = () => {
+/* Вещь на алтаре - та, что выбрана в сумке или на герое */
+export const upgradeItem = () => findItem(state.sel);
+
+/* Что возвысить, если ничего не выбрано: самое слабое оружие, потом любая вещь не на вершине */
+export const firstToUpgrade = () => {
   const a = [...wornItems(), ...state.bag];
-  return (
-    a.find(x => x.id === state.fid) ||
-    a.filter(x => x.q < 10 && ITEMS[x.t].s === 'weapon').sort((x, y) => x.q - y.q)[0] ||
-    a.find(x => x.q < 10) ||
-    a[0]
-  );
+  return a.filter(x => x.q < 10 && ITEMS[x.t].s === 'weapon').sort((x, y) => x.q - y.q)[0] || a.find(x => x.q < 10) || a[0];
 };
 
 /* Выбранное качество, любое из одиннадцати. Пока не выбрано - следующее */

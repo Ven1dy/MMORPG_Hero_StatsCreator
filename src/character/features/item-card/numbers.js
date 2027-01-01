@@ -4,6 +4,7 @@
 import { QUALITY } from '../../data/quality.js';
 import { SECONDARY, unitOf } from '../../data/secondary.js';
 import { STATS } from '../../data/stats.js';
+import { cardRow, cardSummary } from '../../../items/card.js';
 import { formatNumber } from '../../../core/text.js';
 
 /* Код итоговой характеристики для основного числа вещи. Урон у каждого класса свой: ATKW, ATKA, ATKM */
@@ -34,21 +35,21 @@ function mainNumbers(it) {
   return [{ id: sec[0], name: SECONDARY[sec[0]][0], text: secondaryText(sec), from: sec }];
 }
 
-const summaryHtml = (it, main, pinned) => `<div class="isum">
-    ${main.map(x => `<div ${tipOf(x.id, pinned)}><b>${x.text}</b><span>${x.name}</span></div>`).join('')}
-    <div class="ipow"><b>${formatNumber(it.pow)}</b><span>Сила предмета</span></div>
-  </div>`;
+const summaryHtml = (it, main, pinned) =>
+  cardSummary([
+    ...main.map(x => ({ text: x.text, name: x.name, attrs: tipOf(x.id, pinned) })),
+    { text: formatNumber(it.pow), name: 'Сила предмета', look: 'ipow' },
+  ]);
 
-const statRow = ([id, v], pinned) =>
-  `<li ${tipOf(id, pinned)}><span>+${formatNumber(v)} ${STATS[id].n}</span></li>`;
+const statRow = ([id, v], pinned) => cardRow({ text: `+${formatNumber(v)} ${STATS[id].n}`, attrs: tipOf(id, pinned) });
 
 const armorRow = ([id, n, v], pinned) =>
-  `<li class="iarm" ${tipOf(id, pinned)}><span>+${formatNumber(v)}${unitOf(id)} ${SECONDARY[id][0]}</span><small>${n.split(': ')[0]}</small></li>`;
+  cardRow({ text: `+${formatNumber(v)}${unitOf(id)} ${SECONDARY[id][0]}`, note: n.split(': ')[0], look: 'iarm', attrs: tipOf(id, pinned) });
 
 /* Доп. характеристика [код, число, усилена ли]: цвет качества вещи. Код без описания в SECONDARY пропускается */
 const secondaryRow = (x, it, pinned) =>
   SECONDARY[x[0]]
-    ? `<li ${tipOf(x[0], pinned)} style="--p:${QUALITY[it.q][1]}"><span>${secondaryText(x)} ${SECONDARY[x[0]][0]}</span><small>${x[2] ? 'Усилена' : 'Доп.'}</small></li>`
+    ? cardRow({ text: `${secondaryText(x)} ${SECONDARY[x[0]][0]}`, note: x[2] ? 'Усилена' : 'Доп.', color: QUALITY[it.q][1], attrs: tipOf(x[0], pinned) })
     : '';
 
 /* Сет и особенность оружия описаны своими блоками ниже, здесь только босс или пометка обычной вещи */

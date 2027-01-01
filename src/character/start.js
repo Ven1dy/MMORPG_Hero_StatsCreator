@@ -2,6 +2,7 @@
  * Запуск вкладки «Герой».
  */
 import { bindCharacterEvents } from './actions.js';
+import { bossTip } from './features/boss-items/tip.js';
 import { bindBuilds } from './features/builds/events.js';
 import { bindLinkBar } from './features/builds/link-view.js';
 import { bindGearTable } from './features/gear-table/view.js';
@@ -10,7 +11,7 @@ import { openCharacter } from './render.js';
 import { routeCharacter } from './route.js';
 import { refreshTexts } from './rules/effect-texts.js';
 import { mountCharacter } from './shell.js';
-import { bindTips, tipViews } from './ui/tip.js';
+import { bindTips, tipViews } from '../items/tip.js';
 import { onFirstShow } from '../core/tabs.js';
 
 /* Порядок важен: сначала тексты и разметка, потом подсказки и события, потом первая отрисовка */
@@ -18,6 +19,7 @@ export function startCharacter() {
   refreshTexts();
   mountCharacter();
   tipViews.item = itemTip;
+  tipViews.boss = bossTip;
   bindTips();
   bindCharacterEvents();
   bindGearTable();

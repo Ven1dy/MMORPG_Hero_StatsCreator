@@ -8,8 +8,8 @@ import { QUALITY } from '../../data/quality.js';
 import { bigSlot } from './view.js';
 import { itemPower } from '../../rules/power.js';
 
-export const comparisonSide =
-  x => `<div style="--c:${QUALITY[x.q].c}">${bigSlot(x)}<b>${x.n}</b><span class="small">${QUALITY[x.q].n}, ${x.l} уровень</span>
+/* now - вещь, которая уже есть */
+const comparisonSide = (x, now) => `<div style="--c:${QUALITY[x.q].c}">${bigSlot(x, now)}<b>${x.n}</b><span class="small">${QUALITY[x.q].n}, ${x.l} уровень</span>
     </div>`;
 
 /* Заголовок: вещь поднимают, смотрят ниже или оставляют как есть */
@@ -35,10 +35,10 @@ export function renderComparison(it, nx) {
   $('upv').innerHTML = `<h3>${comparisonTitle(it, nx)}</h3>
     ${
       same
-        ? `<div class="cmp" style="grid-template-columns:minmax(0,1fr)">${comparisonSide(it)}</div>`
-        : `<div class="cmp">${comparisonSide(it)}<svg viewBox="0 0 44 40" aria-hidden="true">
+        ? `<div class="cmp" style="grid-template-columns:minmax(0,1fr)">${comparisonSide(it, true)}</div>`
+        : `<div class="cmp">${comparisonSide(it, true)}<svg viewBox="0 0 44 40" aria-hidden="true">
               <path d="M2 13h20V3l20 17-20 17V27H2z" fill="url(#gold)" stroke="#1b0f04" stroke-width="1.500"/>
-            </svg>${comparisonSide(nx)}</div>`
+            </svg>${comparisonSide(nx, false)}</div>`
     }
     <div class="diff">${row(MAIN_STAT[T.k], a, b, signedDiff(b - a), 'st')}${places
       .map(i => {

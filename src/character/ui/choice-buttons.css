@@ -1,4 +1,4 @@
-/* Кнопки выбора: раса, вид вещи, слот */
+/* Кнопки выбора: раса, вид вещи, ряд слотов */
 
 .race {
   display: flex;
@@ -18,8 +18,7 @@
 }
 
 .race button,
-.kch button,
-.gsl button {
+.kch button {
   min-height: 44px;
   padding: 5px 11px;
   border: 1px solid #6d8b91;
@@ -29,13 +28,11 @@
 }
 
 .race button:hover,
-.kch button:hover,
-.gsl button:hover {
+.kch button:hover {
   filter: brightness(1.25);
 }
 
-.race [aria-pressed=true],
-.gsl [aria-pressed=true] {
+.race [aria-pressed=true] {
   background: linear-gradient(180deg, #ffeebf, #e8bd6c 46%, #c58d3d);
   color: #281606;
   border-color: #3b2408;
@@ -74,20 +71,6 @@
 .gsl {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 8px;
   margin-top: 26px;
-}
-
-.gsl button {
-  display: flex;
-  gap: 7px;
-  align-items: center;
-  padding: 3px 10px 3px 5px;
-  font-size: 15px;
-}
-
-.gsl img {
-  width: 30px;
-  height: 30px;
-  object-fit: contain;
 }

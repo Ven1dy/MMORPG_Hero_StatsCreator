@@ -6,13 +6,12 @@ import { ITEMS } from '../../data/items.js';
 import { EXISTING_COUNT, SLOT_ABOUT } from '../../data/slot-info.js';
 import { slotFamily, slotName } from '../../data/slots.js';
 import { state } from '../../state.js';
-import { cellLook, itemIcon } from '../../ui/icon.js';
+import { lootCell } from '../../ui/item-cell.js';
 
 /* Слот выбран, пока он пустой и не выбрана вещь */
 export const chosenSlot = () => (!state.sel && state.gs && !state.worn[state.gs] ? state.gs : null);
 
-const bagButton = x =>
-  `<button ${cellLook(x.q)} data-gw="${x.id}" title="${x.n}" aria-label="Надеть: ${x.n}">${itemIcon(ITEMS[x.t], x.q)}<small>${x.l}</small></button>`;
+const bagButton = x => lootCell(x, { attrs: `data-gw="${x.id}" aria-label="Надеть: ${x.n}"` });
 
 export function slotCard(k) {
   const f = slotFamily(k),

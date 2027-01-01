@@ -8,7 +8,7 @@ import { choicesFor, propsOf } from '../../rules/props.js';
 import { hero, slotsFor } from '../../state.js';
 import { totals } from '../../totals.js';
 import { icon } from '../../ui/icon.js';
-import { slotImage } from '../../ui/item-image.js';
+import { slotCell } from '../../ui/slot-cell.js';
 import { $ } from '../../../core/dom.js';
 import { byPlace } from '../../../core/slot-places.js';
 import { formatNumber } from '../../../core/text.js';
@@ -25,7 +25,7 @@ const slotsAllow = (c, id) => slotsFor(c).filter(s => choicesFor(c, s).includes(
 const words = list => [...new Set(list.map(slotName))].join(', ').toLowerCase();
 
 const slotButton = s =>
-  `<button data-c="sel:${s}" title="${slotName(s)}" aria-label="${slotName(s)}"><img src="${slotImage(s)}" alt=""></button>`;
+  slotCell(s, { name: slotName(s), attrs: `data-c="sel:${s}"` });
 
 /* Слоты сборки - кнопки, остальные места своего класса и других классов - строка текста */
 function whereFound(id) {

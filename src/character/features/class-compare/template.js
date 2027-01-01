@@ -9,8 +9,6 @@ export const compareTemplate = `<section class="band cband">
       </p>
       <div class="tg" id="tgrid">
       </div>
-      <h3 class="bh">Проверка баланса</h3>
-      <div class="frame" id="bal">
-      </div>
+      <p class="cmp-link">Кто из них сильнее в бою, показывает арена: она проводит бои с умениями, критами и дистанцией. <a href="#balance-map">Карта баланса</a></p>
     </div>
   </section>`;

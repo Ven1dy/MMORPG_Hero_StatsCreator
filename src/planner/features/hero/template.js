@@ -16,8 +16,6 @@ export const heroTemplate = `<section id="hero" class="band" style="padding-bloc
             <div id="qsub" class="stk">
             </div>
           </div>
-          <div class="stk" id="qwhere">
-          </div>
           <div class="kinds" id="kinds">
           </div>
         </div>

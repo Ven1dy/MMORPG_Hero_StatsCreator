@@ -8,6 +8,7 @@ import { isDraft, qualityRange } from '../../rules/power.js';
 import { state } from '../../state.js';
 import { qualityGem } from '../../ui/quality-gem.js';
 import { renderBosses } from './bosses.js';
+import { renderSourcePower } from './power.js';
 
 /* Отрезок луча: качества от a до b включительно */
 const ray = (a, b, kind) => {
@@ -31,10 +32,10 @@ function beam(id) {
 }
 
 const head = () =>
-  `<div class="mhead"><span></span><div class="beam">${QUALITY.map(x => `<span style="--c:${x.c}">${x.n}</span>`).join('')}</div></div>`;
+  `<div class="mhead"><span></span><div class="beam">${QUALITY.map(x => `<span style="--c:${x.c}">${x.n}</span>`).join('')}</div><span id="mxlv"></span></div>`;
 
 const row = s =>
-  `<button class="mrow" data-src="${s.id}" aria-pressed="${s.id === state.src}"><span class="mname"><i class="ra ra-${s.i}"></i><span><b>${s.n}</b><span class="small">${s.lv}</span></span></span><span class="beam">${beam(s.id)}</span></button>`;
+  `<button class="mrow" data-src="${s.id}" aria-pressed="${s.id === state.src}"><span class="mname"><i class="ra ra-${s.i}"></i><span><b>${s.n}</b><span class="small">${s.lv}</span></span></span><span class="beam">${beam(s.id)}</span><b class="mpow" id="mpow-${s.id}"></b></button>`;
 
 const info = s => {
   const [a, b] = qualityRange(s.id);
@@ -42,6 +43,7 @@ const info = s => {
       <div>
         <h3>${s.n}: ${a === b ? `только ${QUALITY[a].n}` : `от ${QUALITY[a].n} до ${QUALITY[b].n}`}</h3>
         <p>${s.t}</p>
+        <p class="small" id="mnote-${s.id}"></p>
       </div>
       <button class="btn main" data-try="1">Попробовать добыть</button>
     </div>`;
@@ -51,5 +53,6 @@ const info = s => {
 export function renderSources() {
   $('mx').innerHTML = head() + SOURCES.map(row).join('');
   $('srcinfo').innerHTML = SOURCES.map(info).join('');
+  renderSourcePower();
   renderBosses();
 }

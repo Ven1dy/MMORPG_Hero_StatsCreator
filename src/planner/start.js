@@ -8,12 +8,15 @@ import { PROFESSIONS } from './data/professions.js';
 import { QUALITY } from './data/quality.js';
 import { bindPlanner } from './events.js';
 import { loadItemScene } from './features/hero/item-scene.js';
+import { gapTip, lootTip } from './features/simulator/item-facts.js';
+import { masterByLink } from './features/upgrade/actions.js';
 import { drawMap } from './features/road/map/view.js';
 import { renderAll } from './render.js';
 import { emptyCraftFields, fixCrafts, fixSlots } from './rules/old-saves.js';
 import { mountPlanner } from './shell.js';
 import { addSlotExamples, seedItems } from './starter-items.js';
 import { STORAGE_KEY, freshState, replaceState, state } from './state.js';
+import { tipViews } from '../items/tip.js';
 import { mixColor } from './ui/color.js';
 import { applyMaterials } from './ui/materials/apply.js';
 
@@ -44,6 +47,7 @@ export function loadState() {
 
 /* Первый показ планировщика: разделы, их фоны и 3D-предмет */
 function openPlanner() {
+  masterByLink();
   renderAll();
   new ResizeObserver(() => drawMap()).observe($('map').parentElement);
   /* тяжелое - после первой отрисовки */
@@ -53,6 +57,8 @@ function openPlanner() {
 export function startPlanner() {
   mountPlanner();
   bindPlanner();
+  tipViews.loot = lootTip;
+  tipViews.gap = gapTip;
   loadState();
   renderGradients();
   applyMaterials();

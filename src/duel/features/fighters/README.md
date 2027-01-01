@@ -21,9 +21,9 @@
 
 ## Берет из
 
-[Данные героя](../../../character/data/README.md), [Детали интерфейса героя](../../../character/ui/README.md), [Общее ядро](../../../core/README.md), [Вкладка «Арена»](../../README.md), [Показ боя](../arena/README.md), [Живой 3D-бой](../arena/live/README.md), [Проверка на тысячах боев](../tests/README.md)
+[Данные героя](../../../character/data/README.md), [Детали интерфейса героя](../../../character/ui/README.md), [Общее ядро](../../../core/README.md), [Вкладка «Арена»](../../README.md), [Показ боя](../arena/README.md), [Живой 3D-бой](../arena/live/README.md), [Раздел «Проверка баланса»](../tests/README.md)
 
 ## Нужна для
 
-[Вкладка «Арена»](../../README.md), [Проверка на тысячах боев](../tests/README.md), [Мастерская](../workshop/README.md)
+[Вкладка «Арена»](../../README.md), [Раздел «Проверка баланса»](../tests/README.md), [Мастерская](../workshop/README.md)
 <!-- index:end -->

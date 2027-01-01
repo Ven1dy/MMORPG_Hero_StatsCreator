@@ -3,6 +3,7 @@
  */
 import { $ } from '../../../core/dom.js';
 import { renderRoad } from './view.js';
+import { renderSourcePower } from '../sources/power.js';
 import { renderSimulator } from '../simulator/view.js';
 import { saveState, state } from '../../state.js';
 
@@ -10,6 +11,7 @@ export function bindRoad() {
   $('lv').addEventListener('input', e => {
     state.lv = +e.target.value;
     renderRoad();
+    renderSourcePower();
     renderSimulator();
     saveState();
   });

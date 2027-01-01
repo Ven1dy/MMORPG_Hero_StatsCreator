@@ -11,7 +11,7 @@ import { FOES } from '../../rules/best-special/fights.js';
 import { hasBest, optionsOf } from '../../rules/best-special/options.js';
 import { currentBuild } from '../../rules/compare.js';
 import { hero } from '../../state.js';
-import { slotImage } from '../../ui/item-image.js';
+import { slotCell } from '../../ui/slot-cell.js';
 import { $ } from '../../../core/dom.js';
 import { formatNumber, plural } from '../../../core/text.js';
 
@@ -43,7 +43,7 @@ function cardHtml(g, top, done) {
   const on = hasBest(hero.by[hero.cls], g),
     many = g.slots.length > 1;
   return `<section class="bsp-card">
-      <h3><img src="${slotImage(g.slots[0])}" alt="" loading="lazy">${titleOf(g)}</h3>
+      <h3>${slotCell(g.slots[0], { tag: 'span' })}${titleOf(g)}</h3>
       <ol>${g.rows.map(x => rowHtml(x, top, done)).join('')}</ol>
       ${
         !done

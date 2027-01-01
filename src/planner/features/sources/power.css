@@ -1,0 +1,40 @@
+/* Источники: сила вещей на уровне героя, последний столбец таблицы */
+
+.mpow {
+  text-align: right;
+  white-space: nowrap;
+  font: 400 25px/1 Forum, "Palatino Linotype", serif;
+  color: #ffe2a8;
+  text-shadow: 0 1px 3px #000;
+}
+
+.mpow.off {
+  font: 400 14px/1.1 "Alegreya Sans", "Segoe UI", sans-serif;
+  color: var(--mute);
+}
+
+#mxlv {
+  text-align: right;
+  white-space: nowrap;
+  font-size: 14px;
+  color: #ffe2a8;
+}
+
+@media (max-width: 1500px) {
+  .mpow {
+    font-size: 22px;
+  }
+  #mxlv {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 700px) {
+  .mrow .mpow {
+    grid-area: 1/2;
+    padding-left: 12px;
+  }
+  .mrow .beam {
+    grid-column: 1/-1;
+  }
+}

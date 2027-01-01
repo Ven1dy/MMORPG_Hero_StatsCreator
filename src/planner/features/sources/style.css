@@ -68,7 +68,7 @@
 .mrow,
 .mhead {
   display: grid;
-  grid-template-columns: 226px minmax(0, 1fr);
+  grid-template-columns: 226px minmax(0, 1fr) 84px;
   gap: 10px;
   align-items: center;
   padding-inline: 12px;
@@ -132,11 +132,11 @@
 @media (max-width: 1500px) {
   .mrow,
   .mhead {
-    grid-template-columns: 188px minmax(0, 1fr);
+    grid-template-columns: 188px minmax(0, 1fr) 62px;
     padding-inline: 8px;
   }
   .src-duo {
-    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
   }
   .mname {
     gap: 8px;
