@@ -64,10 +64,33 @@ function showNodeTip(el) {
 export function refreshNodeTip() {
   if (!open) return;
   if (open.k !== state.ps) return hideNodeTip();
-  const tip = $('pftip');
+  const tip = $('pftip'),
+    inside = tip.contains(document.activeElement);
   tip.innerHTML = nodeCard(open.i, open.r);
   keepInside(tip);
   mark();
+  /* нажатой кнопки в новой карточке может не быть: ранг взят */
+  if (inside) focusSpot();
+}
+
+const focusSpot = () => spotOf(open).querySelector('button:last-of-type').focus({ preventScroll: true });
+
+/* Клавиатура: Tab ведет с узла на кнопку "+1 вещь", с нее на следующий узел, Shift+Tab и Esc - обратно на узел */
+function onKey(e) {
+  if (!open) return;
+  const tip = $('pftip'),
+    add = tip.querySelector('[data-bu]'),
+    nodes = [...$('pftree').querySelectorAll('[data-node]')],
+    last = nodes.findLastIndex(el => spotOf(open).contains(el));
+  if (e.key === 'Escape') {
+    if (tip.contains(e.target)) focusSpot();
+    return hideNodeTip();
+  }
+  if (e.key !== 'Tab' || !add) return;
+  const to = e.target === add ? (e.shiftKey ? nodes[last] : nodes[last + 1]) : e.target === nodes[last] && !e.shiftKey ? add : null;
+  if (!to) return;
+  e.preventDefault();
+  to.focus();
 }
 
 function onOver(e) {
@@ -100,7 +123,7 @@ export function bindNodeTip() {
     touch = e.pointerType === 'touch';
     if (open && !e.target.closest?.('#pftip') && !nodeAt(e.target)) hideNodeTip();
   });
-  document.addEventListener('keydown', e => e.key === 'Escape' && hideNodeTip());
+  document.addEventListener('keydown', onKey);
   addEventListener('scroll', e => open && e.target === document && place(), { passive: true, capture: true });
   addEventListener('resize', hideNodeTip);
   addEventListener('hashchange', hideNodeTip);
