@@ -38,12 +38,14 @@ const asking = new WeakMap();
 
 const step = (gl, n) => asking.set(gl, (asking.get(gl) ?? 0) + n);
 
-/* Дождаться, пока непринятых шейдеров станет меньше depth. Дольше 5 с не ждем: вкладка могла уйти в фон */
+/* Дождаться, пока непринятых шейдеров станет меньше depth. Дольше 5 с не ждем: вкладка могла уйти в фон.
+   Флаг SYNC_FLUSH_COMMANDS_BIT не ставить: с ним опрос в Firefox останавливает страницу до конца сборки.
+   Отправку делает gl.flush() в markSent, предупреждение Firefox об этом флаге неважно */
 async function drain(gl, depth, free) {
   const list = listOf(gl);
   for (let i = 0; i < 1200 && (list.length >= depth || !free()); i++) {
     if (gl.isContextLost()) return;
-    if (!list.length || gl.clientWaitSync(list[0], gl.SYNC_FLUSH_COMMANDS_BIT, 0) === gl.TIMEOUT_EXPIRED) await pause(4);
+    if (!list.length || gl.clientWaitSync(list[0], 0, 0) === gl.TIMEOUT_EXPIRED) await pause(4);
     else gl.deleteSync(list.shift());
   }
 }
@@ -67,7 +69,8 @@ export async function askWhenIdle(gl, f) {
 
 /* Отметить, что шейдер отправлен. programs - программы WebGL, сборка которых началась */
 export function markSent(gl, programs = []) {
-  if (programs.length) building.set(gl, [...(building.get(gl) ?? []), ...programs]);
+  /* Без расширения число сборок узнать нельзя, остается глубина очереди */
+  if (programs.length && gl.getExtension('KHR_parallel_shader_compile')) building.set(gl, [...(building.get(gl) ?? []), ...programs]);
   listOf(gl).push(gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0));
   gl.flush();
 }

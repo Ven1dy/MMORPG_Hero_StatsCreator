@@ -93,12 +93,14 @@ async function start(stage, gl, o, scene, target, rest) {
   return [...twins.values()];
 }
 
-/* Дождаться программ list и заполнить их списки величин. Часть программ могла начать собирать другая группа */
+/* Дождаться программ list и заполнить их списки величин. Часть программ могла начать собирать другая группа.
+   done - признак готовности. В Firefox его нет: там программа готова, когда видеокарта дошла до конца очереди,
+   и этого ждет askWhenIdle */
 async function finish(stage, gl, done, list, rest) {
   const left = new Set(list.filter(p => hollow.has(p)));
   for (let i = 0; i < 600 && left.size && !stage.dead; i++) {
     for (const p of left) {
-      if (hollow.has(p) && !gl.getProgramParameter(p.program, done)) continue;
+      if (done && hollow.has(p) && !gl.getProgramParameter(p.program, done)) continue;
       left.delete(p);
       if (hollow.has(p)) await askWhenIdle(gl, () => fill(gl, p));
       await rest();
@@ -109,17 +111,16 @@ async function finish(stage, gl, done, list, rest) {
   if (!stage.dead) left.forEach(p => fill(gl, p));
 }
 
-/* Подготовить шейдеры группы o. Настоящие материалы получают программы, собранные для копий. Без расширения браузера
-   шейдеры соберет первый кадр. scene - сцена, чьим светом освещена группа, target - холст, куда она рисуется */
+/* Подготовить шейдеры группы o. Настоящие материалы получают программы, собранные для копий.
+   scene - сцена, чьим светом освещена группа, target - холст, куда она рисуется */
 export async function compileAhead(stage, o, scene = ghost(stage, o), target = stage.post.target) {
   const r = stage.renderer,
     gl = r.getContext(),
     ext = gl.getExtension('KHR_parallel_shader_compile'),
     rest = breather();
-  if (!ext) return;
   const twins = await start(stage, gl, o, scene, target, rest),
     programs = twins.flatMap(m => [...(r.properties.get(m).programs?.values() || [])]);
-  await finish(stage, gl, ext.COMPLETION_STATUS_KHR, programs, rest);
+  await finish(stage, gl, ext?.COMPLETION_STATUS_KHR, programs, rest);
   if (stage.dead) return;
   compile(stage, scene, target);
   /* Копии удаляются последними, иначе вместе с ними удалятся и программы */
