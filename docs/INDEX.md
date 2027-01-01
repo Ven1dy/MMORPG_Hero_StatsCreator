@@ -45,9 +45,9 @@
   - [Раздел «Качество»](../src/planner/features/hero/README.md) `src/planner/features/hero`: Первый экран: предмет выбранного качества и лестница из одиннадцати камней.
     - [3D-предмет первого экрана](../src/planner/features/hero/scene3d/README.md) `src/planner/features/hero/scene3d`: Меч, щит или амулет на Three.js.
   - [Раздел «Профессии»](../src/planner/features/professions/README.md) `src/planner/features/professions`: Три ремесла в одном блоке: слева 3D-комната, путь званий, шедевр и итог, справа дерево из трех веток, карточка навыка всплывает у узла.
-  - [Раздел «Путь 1-50»](../src/planner/features/road/README.md) `src/planner/features/road`: Карта уровней на пергаменте, ползунок уровня и полосы силы вещей.
+  - [Раздел «Путь 1-50»](../src/planner/features/road/README.md) `src/planner/features/road`: Панорама мира от деревни до замка: герой идет за мышью и освещает земли.
   - [Раздел «Симулятор лута»](../src/planner/features/simulator/README.md) `src/planner/features/simulator`: Добыча вещей из шести источников, сумка, карточка вещи, разбор и продажа.
-  - [Раздел «Источники»](../src/planner/features/sources/README.md) `src/planner/features/sources`: Таблица: какое качество откуда падает, пояснение к выбранному источнику и мировые боссы: 3D-модель и вещи каждого.
+  - [Раздел «Источники»](../src/planner/features/sources/README.md) `src/planner/features/sources`: Один экран: слева таблица, какое качество откуда падает, и пояснение к источнику, справа мировые боссы: 3D-модель и вещи каждого.
   - [Раздел «Возвышение»](../src/planner/features/upgrade/README.md) `src/planner/features/upgrade`: Мастер улучшает любую вещь до Celestial: выбор вещи, цена, сравнение «было и стало».
   - [Правила планировщика](../src/planner/rules/README.md) `src/planner/rules`: Расчеты без экрана: сила вещи, шансы дропа, цена крафта и улучшения, очки, задания и шедевры ремесел, обработка вещей.
   - [Детали интерфейса планировщика](../src/planner/ui/README.md) `src/planner/ui`: Кусочки, которые нужны нескольким разделам: камень качества, иконка вещи, ячейка, фигура героя, фоны.

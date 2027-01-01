@@ -9,12 +9,6 @@ const COMMON = {
   slate: s => `.frame,.plate{background-image:linear-gradient(180deg,rgba(120,190,200,.10),rgba(0,0,0,.28)),${s}}`,
 };
 
-/* Остальное видно только в планировщике */
-const PLANNER = {
-  parch: p => `.sheet{background-image:${p}}`,
-  wood: w => `#road{background-image:${w}}`,
-};
-
 let worker = null;
 
 /* Поток рисования. Браузер не умеет - плитки рисует сама страница */
@@ -42,5 +36,3 @@ async function paint(rules) {
 }
 
 export const applyMaterials = () => paint(COMMON);
-
-export const applyPlannerMaterials = () => paint(PLANNER);

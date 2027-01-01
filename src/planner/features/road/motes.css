@@ -1,0 +1,77 @@
+/* Путь 1-50: живые огоньки над панорамой - светлячки, снег, искры вулкана */
+
+.motes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.mote {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  opacity: 0;
+}
+
+.mote.firefly {
+  top: 72%;
+  background: #eaff9a;
+  box-shadow: 0 0 8px 2px #c8f05a;
+  animation: firefly 7s ease-in-out infinite;
+}
+
+.mote.snow {
+  top: 22%;
+  background: #fff;
+  animation: snowfall 7s linear infinite;
+}
+
+.mote.ember {
+  top: 62%;
+  background: #ffb35c;
+  box-shadow: 0 0 7px 1px #ff6a2c;
+  animation: ember 5s ease-out infinite;
+}
+
+@keyframes firefly {
+  25% {
+    opacity: 1;
+    transform: translate(12px, -18px);
+  }
+  55% {
+    opacity: 0.2;
+    transform: translate(-8px, -34px);
+  }
+  75% {
+    opacity: 0.9;
+    transform: translate(10px, -22px);
+  }
+}
+
+@keyframes snowfall {
+  15%,
+  80% {
+    opacity: 0.85;
+  }
+  to {
+    opacity: 0;
+    transform: translate(-34px, 170px);
+  }
+}
+
+@keyframes ember {
+  12% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translate(26px, -110px) scale(0.4);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motes {
+    display: none;
+  }
+}

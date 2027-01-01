@@ -25,6 +25,6 @@
 | [range.css](range.css) | Ползунок | 47 |
 | [reset.css](reset.css) | Основа страницы | 64 |
 | [scrollbar.css](scrollbar.css) | Полоса прокрутки | 32 |
-| [tokens.css](tokens.css) | Цвета и общие переменные | 18 |
+| [tokens.css](tokens.css) | Цвета и общие переменные | 16 |
 | [typography.css](typography.css) | Заголовки и подписи | 55 |
 <!-- index:end -->

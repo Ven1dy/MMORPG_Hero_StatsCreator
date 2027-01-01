@@ -1,6 +1,7 @@
-/* Источники: строки таблицы «откуда какое качество» */
+/* Источники: заголовок, две колонки и строки таблицы «откуда какое качество» */
 
 #src {
+  padding-block: 24px 20px;
   background-color: #15292d;
   --light:
     radial-gradient(60% 420px at 14% 0, #ffb65a3d, transparent),
@@ -8,89 +9,150 @@
     linear-gradient(180deg, #070f1266, #070f12b8);
 }
 
-.mx {
-  margin-top: 30px;
-  display: grid;
+.src-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 30px;
+}
+
+#src h2,
+#road h2 {
+  font-size: clamp(28px, 2.5vw, 44px);
+}
+
+.src-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 20px;
+}
+
+.src-key span {
+  display: flex;
+  align-items: center;
   gap: 9px;
 }
 
-.mrow {
+.src-key span::before {
+  content: "";
+  width: 34px;
+  height: 12px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #35dcc4, #ff9fe5);
+}
+
+.src-key .draft::before {
+  border: 2px dashed #ff8f33;
+  background: none;
+}
+
+.src-duo {
   display: grid;
-  grid-template-columns: minmax(0, 284px) minmax(0, 1fr);
-  gap: 14px;
+  grid-template-columns: minmax(0, 1.34fr) minmax(0, 1fr);
+  gap: 18px;
+  margin-top: 12px;
+}
+
+.src-side {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 12px;
+}
+
+.mx {
+  display: grid;
+  gap: 5px;
+}
+
+.mrow,
+.mhead {
+  display: grid;
+  grid-template-columns: 226px minmax(0, 1fr);
+  gap: 10px;
   align-items: center;
-  padding: 9px 14px;
-  text-align: left;
+  padding-inline: 12px;
+}
+
+.mrow {
+  height: 52px;
   width: 100%;
+  text-align: left;
   border-radius: 9px;
-  border: 1px solid #081215;
-  box-shadow: inset 0 1px 0 #a9dbe04d, inset 0 -4px 8px #0007, 0 8px 16px -4px #000c;
-  transition: filter 0.15s;
+  border: 1px solid #0a1a1e;
+  background: linear-gradient(90deg, #24505aeb, #0d2127eb 34%, #081317eb);
+  box-shadow: inset 0 1px 0 #a9dbe033, 0 4px 10px -2px #000a;
+  transition: border-color 0.2s, background-color 0.2s;
 }
 
 .mrow:hover {
-  filter: brightness(1.18);
+  border-color: #6fa4ad;
 }
 
 .mrow[aria-pressed=true] {
-  box-shadow:
-    inset 0 0 0 2px #f0c878,
-    inset 0 0 34px #e8b45c40,
-    0 0 26px #e8b45c38,
-    0 8px 16px -4px #000c;
+  border-color: #f0c878;
+  background: linear-gradient(90deg, #6b4d20eb, #1b2a2aeb 34%, #0a171beb);
+  box-shadow: inset 0 0 0 1px #f0c878, 0 0 24px #e8b45c40;
 }
 
 .mname {
   display: flex;
-  gap: 14px;
+  gap: 11px;
   align-items: center;
 }
 
 .mname i {
-  font-size: 40px;
-  color: #e9bd70;
-  width: 46px;
-  text-align: center;
   flex: none;
+  width: 36px;
+  font-size: 31px;
+  text-align: center;
+  color: #e9bd70;
 }
 
-.mname b {
+.mname b,
+.mname .small {
   display: block;
-  font-size: 19.5px;
   line-height: 1.2;
   text-shadow: 0 1px 3px #000;
 }
 
-.mhead {
-  display: grid;
-  grid-template-columns: minmax(0, 284px) minmax(0, 1fr);
-  gap: 14px;
-  padding: 0 14px;
-  color: var(--mute);
+.mname .small {
   font-size: 14px;
-  align-items: end;
+}
+
+.mhead .beam span {
+  overflow: hidden;
+  text-align: center;
+  text-overflow: ellipsis;
+  font-size: 14px;
+  color: color-mix(in srgb, var(--c) 72%, #fff);
   text-shadow: 0 1px 2px #000;
 }
 
-.mhead .cells span {
-  text-align: center;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-@media (max-width: 860px) {
+@media (max-width: 1500px) {
   .mrow,
   .mhead {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 9px;
+    grid-template-columns: 188px minmax(0, 1fr);
+    padding-inline: 8px;
   }
-  .mhead > :first-child {
-    display: none;
+  .src-duo {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  }
+  .mname {
+    gap: 8px;
+  }
+  .mname i {
+    width: 30px;
+    font-size: 27px;
+  }
+  .mhead .beam span {
+    overflow: visible;
+    font-size: 12px;
   }
 }
 
-@media (max-width: 700px) {
-  .mhead {
-    display: none;
+@media (max-width: 1180px) {
+  .src-duo {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

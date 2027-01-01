@@ -1,70 +1,48 @@
 /**
- * Подвижный слой карты: дорога, точки дропа, флаги, метка героя.
+ * Дорога, вехи сюжетных наград и метка героя.
  */
 import { QUEST_LEVELS } from '../../../data/sources.js';
 
-/* Уровни точек дропа с мобов */
-export const MOB_LEVELS = [4, 7, 13, 15, 17, 23, 26, 28, 33, 36, 38, 43, 47];
-
-/* Дорога: вся и пройденная часть */
-export const roadLine = (X, Y, c, q) => {
-  const path = (a, b) => {
-    let d = '';
-    for (let l = a; l <= b + 0.001; l += 0.5) d += (d ? 'L' : 'M') + X(l).toFixed(1) + ' ' + Y(l).toFixed(1);
-    return d;
-  };
-  return `<g fill="none" stroke-linecap="round" stroke-linejoin="round">
-      <path d="${path(1, 50)}" stroke="#3b2408" stroke-width="${19 * q}" opacity=".35" transform="translate(0 3)"/>
-      <path d="${path(1, 50)}" stroke="#4a2f14" stroke-width="${17 * q}"/>
-      <path d="${path(1, 50)}" stroke="#f7e6b8" stroke-width="${13 * q}"/>
-      <path d="${path(1, 50)}" stroke="#b68c50" stroke-width="2.500" stroke-dasharray="7 9"/>
-      <path d="${path(1, c)}" stroke="#ff7a4d" stroke-width="${22 * q}" opacity=".35"/>
-      <path d="${path(1, c)}" stroke="#a3221f" stroke-width="${10 * q}"/>
-      <path d="${path(1, c)}" stroke="#ffb08c" stroke-width="${2.5 * q}" transform="translate(0 -2)"/>
-    </g>`;
+/* Линия дороги от уровня a до b */
+const line = (X, Y, a, b) => {
+  let d = '';
+  for (let l = a; l <= b + 0.001; l += 0.5) d += `${d ? 'L' : 'M'}${X(l).toFixed(1)} ${Y(l).toFixed(1)}`;
+  return d;
 };
 
-/* Точки дропа с мобов */
-export const mobDots = (X, Y, c, sm) =>
-  MOB_LEVELS.map(l => {
-    const x = X(l),
-      y = Y(l),
-      r = sm ? 5 : 8.5,
-      on = l <= c;
-    return `<circle cx="${x}" cy="${y + 2}" r="${r + 1}" fill="#2a1c10" opacity=".5"/>
-      <circle cx="${x}" cy="${y}" r="${r}" fill="${on ? '#4f9a3e' : '#a88c55'}" stroke="#2a1c10" stroke-width="2"/>
-      <ellipse cx="${x - r * 0.25}" cy="${y - r * 0.35}" rx="${r * 0.45}" ry="${r * 0.3}" fill="#fff" opacity=".7"/>
-      ${sm ? '' : `<text x="${x}" y="${y + 30}" font-size="16" font-weight="700" text-anchor="middle" stroke="#f3e0b0" stroke-width="4" paint-order="stroke">${l}</text>`}`;
-  }).join('');
+/* Вся дорога: темное полотно под светящейся частью. Тянется за края карты */
+export const roadBed = (X, Y, k) => {
+  const d = line(X, Y, -3, 54);
+  return `<g fill="none" stroke-linejoin="round"><path d="${d}" stroke="#000" stroke-width="${15 * k}" opacity=".5"/><path d="${d}" stroke="#6b5537" stroke-width="${10 * k}"/><path d="${d}" stroke="#c2a26b" stroke-width="${1.6 * k}" stroke-dasharray="${5 * k} ${9 * k}" opacity=".8"/></g>`;
+};
 
-/* Флаги сюжетных наград */
-export const questFlags = (X, Y, c, sm) =>
+/* Пройденная часть: золотой свет */
+export const roadLight = (X, Y, k, c) => {
+  const d = line(X, Y, -3, c);
+  return `<g fill="none" stroke-linejoin="round"><path d="${d}" stroke="#ffb13d" stroke-width="${24 * k}" opacity=".2"/><path d="${d}" stroke="#ffab2e" stroke-width="${12 * k}" opacity=".6"/><path d="${d}" stroke="#ffe3a1" stroke-width="${6.5 * k}"/><path d="${d}" stroke="#fffaf0" stroke-width="${2.2 * k}"/></g>`;
+};
+
+/* Вехи: кристалл на столбе. Пройденные горят, остальные ждут в темноте */
+export const beacons = (X, Y, k, c) =>
   QUEST_LEVELS.map(l => {
-    const x = X(l),
-      y = Y(l),
-      on = l <= c,
-      h = sm && l === 45 ? 96 : sm ? 50 : 66,
-      d = l === 50 ? -1 : 1,
-      w = (sm ? 28 : 42) * d,
-      t = sm ? 20 : 28;
-    return `<ellipse cx="${x + 3}" cy="${y + 2}" rx="11" ry="4" fill="#2a1c10" opacity=".45"/>
-      <path d="M${x} ${y}V${y - h}" stroke="#2f1b0c" stroke-width="5" stroke-linecap="round"/>
-      <path d="M${x - 1} ${y - 2}V${y - h}" stroke="#c99a55" stroke-width="1.600"/>
-      <circle cx="${x}" cy="${y - h - 3}" r="4.500" fill="#f0c878" stroke="#2f1b0c" stroke-width="1.500"/>
-      <path d="M${x} ${y - h}q${w * 0.3}-6 ${w * 0.55} 0t${w * 0.45} 0l${-w * 0.18} ${t / 2} ${w * 0.18} ${t / 2}q${-w * 0.2} 5 ${-w * 0.45} 0t${-w * 0.55} 0z" fill="${on ? 'url(#mr)' : '#c4a565'}" stroke="#2f1b0c" stroke-width="2" stroke-linejoin="round"/>
-      <text x="${x + w * 0.42}" y="${y - h + t * 0.72}" font-size="${sm ? 15 : 20}" font-weight="800" text-anchor="middle" style="fill:${on ? '#fff3d0' : '#2a1c10'}">${l}</text>`;
+    const on = l <= c;
+    return `<g transform="translate(${X(l).toFixed(1)} ${Y(l).toFixed(1)}) scale(${k})">
+        ${on ? '<circle cy="-31" r="34" fill="url(#rd-lamp)"/>' : ''}
+        <ellipse rx="9" ry="3.500" fill="#000" opacity=".5"/><path d="M-3.500 0L-2-22H2L3.500 0z" fill="${on ? '#8a5c25' : '#33414a'}" stroke="#0b0704"/>
+        <path d="M0-43L7-31L0-19L-7-31z" fill="${on ? '#ffc954' : '#5b7480'}" stroke="#120b05" stroke-width="1.500"/><path d="M0-43L-7-31L0-27z" fill="#fff" opacity="${on ? 0.85 : 0.3}"/>
+        ${l === c ? '' : `<text y="-50" font-size="${k < 1 ? 21 : 17}" fill="${on ? '#ffe7ae' : '#a9bcc4'}">${l}</text>`}
+      </g>`;
   }).join('');
 
-/* Метка героя */
-export const heroPin = (
-  cx,
-  cy,
-  c,
-  sm,
-) => `<ellipse cx="${cx + 4}" cy="${cy + 4}" rx="17" ry="6" fill="#2a1c10" opacity=".5"/>
-  <g transform="translate(${cx} ${cy}) scale(${sm ? 0.8 : 1})">
-    <path d="M0 0Q-26-26 -22-46Q-16-66 0-66Q16-66 22-46Q26-26 0 0z" fill="url(#mr)" stroke="#fff3d0" stroke-width="3.500"/>
-    <path d="M0 0Q26-26 22-46Q16-66 0-66z" fill="#000" opacity=".2"/>
-    <circle cy="-43" r="14" fill="#fff3d0"/>
-    <text y="-37" text-anchor="middle" font-size="18" font-weight="800" style="fill:#7d1613">${c}</text>
+/* Метка героя: столб света и медальон с уровнем */
+export const heroPin = (x, y, k, c) => `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${k})">
+    <ellipse rx="46" ry="15" fill="url(#rd-lamp)"/><path d="M-10 0L-4-58H4L10 0z" fill="url(#rd-beam)"/>
+    <circle cy="-82" r="62" fill="url(#rd-lamp)" opacity=".75"/>
+    <path d="M0-45L-9-59H9z" fill="url(#gold)" stroke="#2a1705"/>
+    <circle cy="-82" r="27" fill="url(#gold)" stroke="#2a1705" stroke-width="1.500"/><circle cy="-82" r="21.500" fill="url(#rd-ruby)" stroke="#2a0808" stroke-width="1.500"/>
+    <path d="M-16-90Q-10-101 2-101Q-8-96-12-87z" fill="#fff" opacity=".4"/>
+    <text y="-73.500" font-size="25" fill="#fff6dc">${c}</text>
   </g>`;
+
+export const pinColors = `<defs><linearGradient id="rd-beam" x2="0" y2="1"><stop stop-color="#fff3cf" stop-opacity=".95"/><stop offset="1" stop-color="#ffc954" stop-opacity=".25"/></linearGradient>
+  <radialGradient id="rd-ruby" cy=".3"><stop stop-color="#f2604c"/><stop offset=".6" stop-color="#a5201c"/><stop offset="1" stop-color="#560c0e"/></radialGradient></defs>`;

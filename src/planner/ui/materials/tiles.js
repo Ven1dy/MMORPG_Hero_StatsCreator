@@ -1,5 +1,5 @@
 /**
- * Плитки фонов: кладка, плита, доски, пергамент. Рисуются и в отдельном потоке, и на странице.
+ * Плитки фонов: кладка и плита. Рисуются и в отдельном потоке, и на странице.
  */
 import { layeredNoise } from './noise.js';
 
@@ -55,30 +55,5 @@ const slate = () =>
     (u, v, h) => 0.72 + h * 0.6,
   );
 
-/* Доски */
-const wood = () =>
-  bakeTile(
-    512,
-    [74, 45, 27],
-    1.7,
-    (u, v) => {
-      const p = (v * 5) % 1,
-        i = Math.floor(v * 5) % 5;
-      const g = layeredNoise((u + i * 0.27) % 1, v, 3, 60, 4, 20 + i);
-      return Math.min(1, Math.min(p, 1 - p) * 26) * 0.7 + g * 0.62;
-    },
-    (u, v, h) => 0.4 + h * 0.62,
-  );
-
-/* Пергамент */
-const parch = () =>
-  bakeTile(
-    512,
-    [232, 212, 164],
-    0.55,
-    (u, v) => layeredNoise(u, v, 24, 24, 4, 31),
-    (u, v) => 0.86 + 0.26 * layeredNoise(u, v, 3, 3, 5, 37),
-  );
-
 /* Имя плитки -> рисование */
-export const TILES = { wall, slate, wood, parch };
+export const TILES = { wall, slate };

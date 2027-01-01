@@ -1,0 +1,71 @@
+/* Источники: луч качеств в строке - свечение от худшего к лучшему и камни на нем */
+
+.beam {
+  display: grid;
+  grid-template-columns: repeat(11, minmax(0, 1fr));
+  align-items: center;
+  height: 100%;
+}
+
+.beam > * {
+  grid-row: 1;
+}
+
+.ray {
+  position: relative;
+  height: 26px;
+  border-radius: 13px;
+}
+
+.ray.firm {
+  background:
+    linear-gradient(180deg, #ffffff73, #fff0 46%, #0006),
+    linear-gradient(90deg, var(--ray));
+  opacity: 0.62;
+  box-shadow:
+    -6px 0 22px color-mix(in srgb, var(--from) 45%, transparent),
+    6px 0 26px color-mix(in srgb, var(--to) 60%, transparent);
+  transition: opacity 0.25s;
+}
+
+.mrow:hover .ray.firm,
+.mrow[aria-pressed=true] .ray.firm {
+  opacity: 0.95;
+}
+
+/* черновик стыкуется с залитой частью */
+.ray.draft {
+  margin-right: -13px;
+  border: 2px dashed color-mix(in srgb, var(--to) 75%, transparent);
+  background: linear-gradient(90deg, var(--ray));
+  background-clip: padding-box;
+  opacity: 0.34;
+}
+
+.ray-gem {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.ray-gem svg {
+  width: 40px;
+  height: 40px;
+  max-width: 100%;
+  filter: drop-shadow(0 2px 3px #000b) drop-shadow(0 0 7px var(--c));
+}
+
+.ray-gem.draft svg {
+  opacity: 0.72;
+  filter: drop-shadow(0 2px 3px #000b);
+}
+
+@media (max-width: 700px) {
+  .ray {
+    height: 20px;
+  }
+  .ray-gem svg {
+    width: 28px;
+    height: 28px;
+  }
+}

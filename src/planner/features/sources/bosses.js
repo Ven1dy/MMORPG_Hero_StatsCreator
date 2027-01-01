@@ -1,5 +1,5 @@
 /**
- * Мировые боссы под таблицей: кнопки с именами, снимок или 3D-модель, вещи выбранного босса.
+ * Мировые боссы справа от таблицы: кнопки с именами, снимок или 3D-модель, вещи выбранного босса.
  */
 import { slotImage } from '../../../character/ui/item-image.js';
 import { CLASSES } from '../../../character/data/classes.js';
@@ -28,13 +28,13 @@ function card(b) {
   const [low, high] = qualityRange('boss'),
     { lv } = SOURCES.find(s => s.id === 'boss');
   return `<h3>${b.n}</h3>
-    <p class="foe-where">Мировой босс, уровень: ${lv.toLowerCase()}. За убийство - вещь от ${QUALITY[low].n} до ${QUALITY[high].n} и Сердце босса.</p>
+    <p class="foe-where">Уровень: ${lv.toLowerCase()}. Вещь от ${QUALITY[low].n} до ${QUALITY[high].n} и Сердце босса.</p>
     <dl class="foe-loot">
       ${bossLoot(b.n)
         .map(
           ({ cls, items, set }) => `<div style="--cls:${CLASSES[cls].c}">
         <dt>${CLASSES[cls].n}${set ? `<small>набор "${set}"</small>` : ''}</dt>
-        ${items.map(x => `<dd${x.trio ? ' class="trio-part"' : ''}><img src="${slotImage(x.slot, LOOK, cls)}" alt="" loading="lazy" width="44" height="44">${x.name}</dd>`).join('')}
+        ${items.map(x => `<dd${x.trio ? ' class="trio-part"' : ''}><img src="${slotImage(x.slot, LOOK, cls)}" alt="" loading="lazy" width="34" height="34">${x.name}</dd>`).join('')}
       </div>`,
         )
         .join('')}

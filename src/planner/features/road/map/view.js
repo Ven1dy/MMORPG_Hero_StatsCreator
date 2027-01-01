@@ -1,38 +1,35 @@
 /**
- * Карта уровней: сборка слоев.
+ * Панорама мира: неподвижные слои рисуются один раз на ширину экрана, вехи и метка - на каждый уровень.
  */
 import { $ } from '../../../../core/dom.js';
-import { mapBackground } from './background.js';
-import { heroPin, mobDots, questFlags, roadLine } from './route.js';
 import { state } from '../../../state.js';
+import { farRidges, ground, ridgeColors } from './ridges.js';
+import { beacons, heroPin, pinColors, roadBed, roadLight } from './route.js';
+import { landmarks, roadside } from './scenery.js';
+import { sky } from './sky.js';
 
-/* Ширина карты и поля: нужны, чтобы перевести нажатие в уровень */
-export let mapGeometry = null;
-
-export let drawnWidth = 0;
+let drawn = '';
 
 export function drawMap() {
-  const svg = $('map'),
-    W = svg.clientWidth || 900,
+  const host = $('map').parentElement,
+    W = host.clientWidth || 900,
+    H = host.clientHeight || 280,
     sm = W < 620,
-    H = sm ? 330 : 470,
-    pad = sm ? 26 : 58,
-    waves = sm ? 2 : 3,
-    mid = H * (sm ? 0.52 : 0.5),
-    amp = H * 0.14;
+    k = sm ? 0.62 : 1,
+    pad = sm ? 28 : 64;
   const X = l => pad + ((l - 1) / 49) * (W - pad * 2),
-    Y = l => mid + Math.sin(((l - 1) / 49) * Math.PI * waves + 0.4) * amp;
-  mapGeometry = { W, pad };
-  if (drawnWidth !== W) {
-    drawnWidth = W;
-    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
-    svg.style.height = H + 'px';
-    svg.innerHTML = `<g>${mapBackground(W, H, sm, X, Y)}</g><g id="mapd"></g>`;
+    L = x => 1 + ((x - pad) / (W - pad * 2)) * 49,
+    Y = l => H * 0.84 + Math.sin(((l - 1) / 49) * Math.PI * (sm ? 3 : 5)) * H * 0.028;
+  const size = `${W} ${H}`;
+  if (drawn !== size) {
+    drawn = size;
+    $('map').setAttribute('viewBox', `0 0 ${size}`);
+    $('marks').setAttribute('viewBox', `0 0 ${size}`);
+    $('map').innerHTML =
+      ridgeColors(W, X) + sky(W, H, k, X) + farRidges(W, H, k, L) + landmarks(k, sm, H, X, Y) + ground(W, H, k, Y, L) + roadside(k, sm, X, Y) + roadBed(X, Y, k);
+    host.style.setProperty('--pad', pad + 'px');
   }
   const c = state.lv;
-  $('mapd').innerHTML =
-    roadLine(X, Y, c, sm ? 0.66 : 1) +
-    mobDots(X, Y, c, sm) +
-    questFlags(X, Y, c, sm) +
-    heroPin(X(c), Y(c), c, sm);
+  host.style.setProperty('--x', X(c).toFixed(1) + 'px');
+  $('marks').innerHTML = pinColors + roadLight(X, Y, k, c) + beacons(X, Y, k, c) + heroPin(X(c), Y(c), k, c);
 }

@@ -1,80 +1,117 @@
-/* Путь 1-50: лист пергамента и карта */
+/* Путь 1-50: панорама во всю ширину, темнота над непройденными землями, ползунок поверх */
 
 #road {
-  background-color: #3a2415;
-  --light:
-    radial-gradient(70% 60% at 30% 12%, #ffbf6b47, transparent),
-    radial-gradient(120% 90% at 50% 50%, transparent 45%, #0a0502d9);
+  padding-block: 0 24px;
+  background-color: #060c10;
+  --light: radial-gradient(80% 90% at 50% 0, #24444d66, transparent);
 }
 
-#road .lead {
-  color: #ecdcc0;
-}
-
-.sheetw {
-  margin-top: 32px;
-  filter: drop-shadow(0 26px 22px #000b) drop-shadow(0 3px 3px #0009);
-}
-
-.sheet {
-  color: var(--ink);
-  background-color: var(--parch);
-  background-size: 512px;
-  padding: clamp(20px, 3.4vw, 46px);
+.land {
   position: relative;
+  height: 280px;
+  margin-inline: calc(var(--side) * -1);
+  overflow: hidden;
+  content-visibility: auto;
+  background: #0a1620;
 }
 
-.sheet::before {
-  content: "";
+.land > svg {
   position: absolute;
   inset: 0;
-  pointer-events: none;
-  box-shadow: inset 0 0 70px #7a4a1a8c, inset 0 0 18px #5a2f0c80;
-  background:
-    radial-gradient(circle at 92% 8%, #8a5a2426, transparent 18%),
-    radial-gradient(circle at 6% 88%, #8a5a2430, transparent 22%);
-}
-
-.sheet > * {
-  position: relative;
-}
-
-.sheet .small {
-  color: #583a20;
-}
-
-#map {
   width: 100%;
-  display: block;
-  overflow: visible;
+  height: 100%;
+}
+
+#marks {
+  pointer-events: none;
+}
+
+#marks text {
+  font-family: Forum, "Palatino Linotype", serif;
+  text-anchor: middle;
+  paint-order: stroke;
+  stroke: #0b0704;
+  stroke-width: 3.5px;
+  stroke-linejoin: round;
+}
+
+/* впереди героя краски гаснут */
+.veil {
+  position: absolute;
+  inset: 0 0 0 var(--x);
+  pointer-events: none;
+  background: #050b12a6;
+  backdrop-filter: grayscale(0.75);
+  mask-image: linear-gradient(90deg, transparent, #000 min(150px, 30vw));
+}
+
+.road-head {
+  position: absolute;
+  inset: 20px auto auto var(--side);
+  pointer-events: none;
+}
+
+.road-head p {
+  margin-top: 6px;
+  color: #dbe6e2;
+  text-shadow: 0 1px 4px #000, 0 0 12px #000;
+}
+
+/* середина невидимой ручки совпадает с героем: отступ на полручки меньше полей карты */
+#lv {
+  position: absolute;
+  inset: 0 auto auto calc(var(--pad) - 15px);
+  width: calc(100% - var(--pad) * 2 + 30px);
+  height: 100%;
+  cursor: grab;
   touch-action: pan-y;
-  cursor: pointer;
 }
 
-#map text {
-  font-family: "Alegreya Sans", sans-serif;
-  fill: var(--ink);
+#lv:active {
+  cursor: grabbing;
 }
 
-.lvl {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: 22px;
-  align-items: center;
-  margin-top: 14px;
+#lv::-webkit-slider-runnable-track {
+  height: 100%;
+  background: none;
+  box-shadow: none;
 }
 
-.lvl output {
-  font: 400 68px/1 Forum, serif;
-  min-width: 2ch;
-  text-align: center;
-  display: block;
-  color: #7d1613;
-  text-shadow: 0 1px 0 #fff6;
+#lv::-moz-range-track {
+  height: 100%;
+  background: none;
+  box-shadow: none;
+}
+
+#lv::-webkit-slider-thumb {
+  width: 30px;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  transform: none;
+}
+
+#lv::-moz-range-thumb {
+  width: 30px;
+  height: 100%;
+  border: 0;
+  opacity: 0;
+  transform: none;
+}
+
+#lv:focus-visible {
+  outline: 0;
+}
+
+#lv:focus-visible ~ #marks {
+  filter: drop-shadow(0 0 5px #fff);
 }
 
 @media (max-width: 700px) {
-  .sheetw {
-    margin-inline: -8px;
+  .land {
+    height: 250px;
+  }
+  .road-head {
+    top: 16px;
   }
 }

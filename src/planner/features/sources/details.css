@@ -1,31 +1,49 @@
-/* Источники: пояснение к выбранному источнику */
+/* Источники: пояснение к выбранному источнику и таблица на телефоне */
 
 #srcinfo {
-  margin-top: 26px;
+  align-items: center;
 }
 
 #srcinfo > div {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   gap: 8px 26px;
   align-items: center;
-  padding: 8px 14px;
+  padding-inline: 12px;
   text-shadow: 0 1px 3px #000;
 }
 
-#srcinfo > div > i {
-  font-size: 82px;
-  color: #e9bd70;
+#srcinfo p {
+  max-width: none;
+  margin-top: 4px;
+  line-height: 1.4;
+  text-wrap: pretty;
 }
 
 @media (max-width: 700px) {
+  .mhead {
+    display: none;
+  }
+  .mrow {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    height: auto;
+    padding-block: 5px 6px;
+  }
+  .mname i {
+    width: 26px;
+    font-size: 22px;
+  }
+  .mname > span {
+    flex: 1;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0 10px;
+  }
   #srcinfo > div {
-    grid-template-columns: auto minmax(0, 1fr);
-  }
-  #srcinfo > div > i {
-    font-size: 60px;
-  }
-  #srcinfo .btn {
-    grid-column: 1/-1;
+    grid-template-columns: minmax(0, 1fr);
+    padding-inline: 4px;
   }
 }
