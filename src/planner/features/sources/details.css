@@ -21,8 +21,8 @@
 }
 
 @media (max-width: 700px) {
-  .mhead {
-    display: none;
+  .src-key {
+    grid-auto-flow: row;
   }
   .mrow {
     grid-template-columns: minmax(0, 1fr) auto;

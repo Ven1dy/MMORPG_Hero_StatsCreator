@@ -1,0 +1,32 @@
+/* Таблица качеств: пояснение, что значат сплошной, пунктирный и бледный луч */
+
+.src-key {
+  display: grid;
+  gap: 5px;
+  line-height: 1.15;
+}
+
+.src-key span {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  white-space: nowrap;
+}
+
+.src-key span::before {
+  content: "";
+  flex: none;
+  width: 30px;
+  height: 12px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #35dcc4, #ff9fe5);
+}
+
+.src-key .draft::before {
+  border: 2px dashed #ff8f33;
+  background: none;
+}
+
+.src-key .later::before {
+  opacity: 0.3;
+}

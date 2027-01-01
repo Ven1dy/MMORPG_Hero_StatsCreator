@@ -40,14 +40,15 @@
   - [Мастерская](../src/duel/features/workshop/README.md) `src/duel/features/workshop`: Правка всех чисел игры с поиском, вкладками и возвратом к исходным.
 - [Окно вещи в 3D](../src/item3d/README.md) `src/item3d`: Кнопка "Посмотреть в 3D" и окно с моделью вещи: вращение, масштаб, лента из одиннадцати качеств.
 - [Вещь на экране](../src/items/README.md) `src/items`: Как выглядит вещь в любом месте сайта: ячейка одного размера и карточка при наведении.
-- [Планировщик](../src/planner/README.md) `src/planner`: Основная страница из пяти разделов: качество, источники, путь, персонаж и лут вместе с мастером возвышения, профессии.
+- [Планировщик](../src/planner/README.md) `src/planner`: Основная страница из трех разделов: прогрессия (дорога с уровнем, таблица качеств, предмет, мировые боссы), персонаж и лут вместе с мастером возвышения, профессии.
   - [Данные планировщика](../src/planner/data/README.md) `src/planner/data`: Числа, имена и тексты без логики.
-  - [Раздел «Качество»](../src/planner/features/hero/README.md) `src/planner/features/hero`: Первый экран: предмет выбранного качества и лестница из одиннадцати камней.
+  - [Предмет выбранного качества](../src/planner/features/hero/README.md) `src/planner/features/hero`: Правая часть экрана «Прогрессия»: 3D-предмет, его виды и где это качество взять.
     - [3D-предмет первого экрана](../src/planner/features/hero/scene3d/README.md) `src/planner/features/hero/scene3d`: Меч, щит или амулет на Three.js.
   - [Раздел «Профессии»](../src/planner/features/professions/README.md) `src/planner/features/professions`: Три ремесла в одном блоке: слева 3D-комната, путь званий, шедевр и итог, справа дерево из трех веток, карточка навыка всплывает у узла.
-  - [Раздел «Путь 1-50»](../src/planner/features/road/README.md) `src/planner/features/road`: Панорама мира от деревни до замка: герой идет за мышью и освещает земли.
+  - [Экран «Прогрессия»](../src/planner/features/progress/README.md) `src/planner/features/progress`: Первый экран планировщика.
+  - [Дорога 1-50](../src/planner/features/road/README.md) `src/planner/features/road`: Верх экрана «Прогрессия»: панорама мира от деревни до замка.
   - [Раздел «Персонаж и лут»](../src/planner/features/simulator/README.md) `src/planner/features/simulator`: Добыча вещей из шести источников, сумка, карточка вещи, разбор и продажа, герой с 26 слотами.
-  - [Раздел «Источники»](../src/planner/features/sources/README.md) `src/planner/features/sources`: Один экран: слева таблица, какое качество и какой силы вещь откуда падает, и пояснение к источнику, справа мировые боссы: 3D-модель и вещи каждого.
+  - [Раздел «Источники»](../src/planner/features/sources/README.md) `src/planner/features/sources`: Таблица экрана «Прогрессия»: какое качество и какой силы вещь откуда падает.
   - [Мастер возвышения](../src/planner/features/upgrade/README.md) `src/planner/features/upgrade`: Часть раздела «Персонаж и лут»: мастер улучшает выбранную вещь до Celestial, показывает цену и сравнение «было и стало».
   - [Правила планировщика](../src/planner/rules/README.md) `src/planner/rules`: Расчеты без экрана: сила вещи, шансы дропа, цена крафта и улучшения, очки, задания и шедевры ремесел, обработка вещей.
   - [Детали интерфейса планировщика](../src/planner/ui/README.md) `src/planner/ui`: Кусочки, которые нужны нескольким разделам: камень качества, иконка вещи, ячейка, фигура героя, фоны.

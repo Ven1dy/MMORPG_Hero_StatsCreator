@@ -38,5 +38,5 @@
 
 ## Нужна для
 
-[Планировщик](../README.md), [Раздел «Качество»](../features/hero/README.md), [Раздел «Профессии»](../features/professions/README.md), [Раздел «Персонаж и лут»](../features/simulator/README.md), [Раздел «Источники»](../features/sources/README.md), [Мастер возвышения](../features/upgrade/README.md)
+[Планировщик](../README.md), [Предмет выбранного качества](../features/hero/README.md), [Раздел «Профессии»](../features/professions/README.md), [Раздел «Персонаж и лут»](../features/simulator/README.md), [Раздел «Источники»](../features/sources/README.md), [Мастер возвышения](../features/upgrade/README.md)
 <!-- index:end -->

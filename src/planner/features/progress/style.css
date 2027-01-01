@@ -1,0 +1,108 @@
+/* Прогрессия: весь экран помещается в окно. Дорога, под ней таблица и предмет. Открыты боссы - список источников и сцена */
+
+#prog {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-height: min(calc(100svh - 57px), 1060px);
+  padding-block: 0 12px;
+  background-color: #15292d;
+  --light:
+    radial-gradient(60% 420px at 14% 200px, #ffb65a3d, transparent),
+    radial-gradient(60% 420px at 88% 200px, #ffb65a2e, transparent),
+    linear-gradient(180deg, #070f1266, #070f12b8);
+}
+
+.board {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(350px, 26.5vw, 560px);
+  gap: 14px;
+  margin-top: 12px;
+}
+
+.board:not(.boss) .foes,
+.board:not(.boss) .src-back {
+  display: none;
+}
+
+@media (min-width: 1241px) {
+  .board.boss {
+    grid-template-columns: clamp(300px, 21vw, 420px) minmax(0, 1fr);
+  }
+  .board.boss #hero,
+  .board.boss .mhead,
+  .board.boss .mcol,
+  .board.boss .beam,
+  .board.boss #srcinfo {
+    display: none;
+  }
+  .board.boss #src {
+    grid-template-rows: 1fr auto;
+  }
+  .board.boss .mrow {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .board.boss .mspan {
+    display: flex;
+  }
+}
+
+/* низкое окно ноутбука */
+@media (min-width: 1241px) and (max-height: 800px) {
+  .land {
+    height: clamp(150px, 21svh, 180px);
+  }
+  .board {
+    gap: 10px;
+    margin-top: 8px;
+  }
+  #prog {
+    padding-bottom: 8px;
+  }
+  .mx {
+    gap: 3px;
+  }
+  .mrow {
+    min-height: 34px;
+  }
+  .ladder svg {
+    width: 34px;
+    height: 34px;
+  }
+  #srcinfo p {
+    font-size: 15px;
+    line-height: 1.25;
+  }
+  #srcinfo h3 {
+    font-size: 22px;
+  }
+  #hero {
+    padding-block: 10px 6px;
+  }
+  .ways {
+    min-height: 168px;
+  }
+  .way {
+    min-height: 32px;
+  }
+  .kinds {
+    gap: 6px;
+  }
+}
+
+/* узкое окно: предмет, таблица и боссы друг под другом */
+@media (max-width: 1240px) {
+  #prog {
+    min-height: 0;
+  }
+  .board,
+  .board.boss {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .board #hero {
+    order: -1;
+  }
+  .board .src-back,
+  .foe-card .btn {
+    display: none;
+  }
+}

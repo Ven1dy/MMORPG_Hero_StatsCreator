@@ -1,0 +1,42 @@
+/* Мировые боссы: шансы качеств полосами */
+
+.foe-odds h3 {
+  margin-bottom: 4px;
+  font-size: 24px;
+}
+
+.odd {
+  display: grid;
+  grid-template-columns: 30px 80px minmax(0, 1fr) 52px;
+  gap: 8px;
+  align-items: center;
+  min-height: 34px;
+  font-size: 16px;
+  color: color-mix(in srgb, var(--c) 72%, #fff);
+}
+
+.odd svg {
+  width: 30px;
+  height: 30px;
+}
+
+.odd i {
+  height: 12px;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #ffffff73, #fff0 46%, #0006), linear-gradient(90deg, var(--c), var(--c));
+  background-repeat: no-repeat;
+  background-size: var(--w) 100%;
+  box-shadow: inset 0 0 0 20px #ffffff14;
+}
+
+.odd.draft i {
+  width: var(--w);
+  border: 2px dashed var(--c);
+  background: color-mix(in srgb, var(--c) 25%, transparent);
+  box-shadow: none;
+}
+
+.odd b {
+  text-align: right;
+  color: #fff;
+}

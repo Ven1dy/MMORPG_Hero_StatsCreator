@@ -21,7 +21,7 @@
 | [dust/shader.js](dust/shader.js) | Шейдеры искр. | 40 |
 | [dust/view.js](dust/view.js) | Искры вокруг предмета. | 32 |
 | [environment.js](environment.js) | Окружение: что отражается в металле. | 34 |
-| [frame.js](frame.js) | Кадр: размер, движение, отрисовка. | 102 |
+| [frame.js](frame.js) | Кадр: размер, движение, отрисовка. | 104 |
 | [input.js](input.js) | Мышь, перетаскивание, размер окна. | 44 |
 | [items/amulet.js](items/amulet.js) | Амулет. | 127 |
 | [items/shield-shape.js](items/shield-shape.js) | Форма щита: контур и выпуклая поверхность. | 74 |
@@ -43,5 +43,5 @@
 
 ## Нужна для
 
-[Раздел «Качество»](../README.md)
+[Предмет выбранного качества](../README.md)
 <!-- index:end -->

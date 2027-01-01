@@ -31,5 +31,5 @@
 
 ## Нужна для
 
-[Окно вещи в 3D](../../item3d/README.md), [Планировщик](../README.md), [Раздел «Качество»](../features/hero/README.md), [3D-предмет первого экрана](../features/hero/scene3d/README.md), [Раздел «Профессии»](../features/professions/README.md), [Раздел «Путь 1-50»](../features/road/README.md), [Раздел «Персонаж и лут»](../features/simulator/README.md), [Раздел «Источники»](../features/sources/README.md), [Мастер возвышения](../features/upgrade/README.md), [Правила планировщика](../rules/README.md), [Детали интерфейса планировщика](../ui/README.md)
+[Окно вещи в 3D](../../item3d/README.md), [Планировщик](../README.md), [Предмет выбранного качества](../features/hero/README.md), [3D-предмет первого экрана](../features/hero/scene3d/README.md), [Раздел «Профессии»](../features/professions/README.md), [Дорога 1-50](../features/road/README.md), [Раздел «Персонаж и лут»](../features/simulator/README.md), [Раздел «Источники»](../features/sources/README.md), [Мастер возвышения](../features/upgrade/README.md), [Правила планировщика](../rules/README.md), [Детали интерфейса планировщика](../ui/README.md)
 <!-- index:end -->

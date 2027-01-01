@@ -25,7 +25,7 @@
 
 ## Новый раздел планировщика
 
-1. Создай папку `src/planner/features/имя` с файлами `template.js` и `view.js`. Проще всего скопировать небольшой раздел `road`.
+1. Создай папку `src/planner/features/имя` с файлами `template.js` и `view.js`. Часть экрана «Прогрессия» вставляется в `src/planner/features/progress/template.js`.
 2. Добавь шаблон в список в `src/planner/shell.js`: место в списке и есть место на странице.
 3. Вызови отрисовку в `renderAll()` в `src/planner/render.js`.
 4. Если есть кнопки, создай `actions.js` и добавь его в `ACTIONS` в `src/planner/events.js`.

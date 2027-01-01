@@ -2,18 +2,14 @@
  * Каркас: порядок разделов.
  */
 import { $ } from '../core/dom.js';
-import { heroTemplate } from './features/hero/template.js';
 import { professionsTemplate } from './features/professions/template.js';
-import { roadTemplate } from './features/road/template.js';
+import { progressTemplate } from './features/progress/template.js';
 import { simulatorTemplate } from './features/simulator/template.js';
-import { sourcesTemplate } from './features/sources/template.js';
 
 /* Порядок разделов на странице */
 export function mountPlanner() {
   $('planner').innerHTML = [
-    heroTemplate,
-    sourcesTemplate,
-    roadTemplate,
+    progressTemplate,
     simulatorTemplate,
     professionsTemplate,
   ].join('');

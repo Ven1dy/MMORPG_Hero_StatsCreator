@@ -8,6 +8,8 @@ import { TAU } from '../../../../stage3d/kit/math.js';
 export function resize(view) {
   const a = view.host.getBoundingClientRect(),
     b = view.box.getBoundingClientRect();
+  /* предмет спрятан: открыты мировые боссы */
+  if (a.width < 2) return;
   view.width = a.width;
   view.height = a.height;
   const d = Math.min(devicePixelRatio || 1, 2);

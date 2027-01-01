@@ -33,6 +33,12 @@
   opacity: 0.95;
 }
 
+/* на этом уровне героя еще не открыто */
+.mrow .ray.firm.off {
+  opacity: 0.2;
+  box-shadow: none;
+}
+
 /* черновик стыкуется с залитой частью */
 .ray.draft {
   margin-right: -13px;
@@ -58,6 +64,11 @@
 .ray-gem.draft svg {
   opacity: 0.72;
   filter: drop-shadow(0 2px 3px #000b);
+}
+
+.ray-gem.off svg {
+  opacity: 0.5;
+  filter: saturate(0.55) drop-shadow(0 2px 3px #000b);
 }
 
 @media (max-width: 700px) {

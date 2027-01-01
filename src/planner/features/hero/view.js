@@ -1,5 +1,5 @@
 /**
- * Первый экран: предмет выбранного качества и лестница камней.
+ * Предмет выбранного качества и лестница камней над таблицей источников.
  */
 import { $ } from '../../../core/dom.js';
 import { QUALITY } from '../../data/quality.js';
@@ -7,8 +7,9 @@ import { ITEM_KINDS, renderArt } from './art.js';
 import { renderBackdrop } from './backdrop.js';
 import { state } from '../../state.js';
 import { qualityGem } from '../../ui/quality-gem.js';
+import { renderWays } from './ways.js';
 
-/* Весь первый экран */
+/* Предмет, лестница и где качество взять */
 export function renderHero() {
   const q = QUALITY[state.q];
   document.documentElement.style.setProperty('--q', q.c);
@@ -27,4 +28,5 @@ export function renderHero() {
     (x, i) =>
       `<button style="--c:${x.c}" data-q="${i}" aria-pressed="${i === state.q}">${qualityGem(i)}${x.n}</button>`,
   ).join('');
+  renderWays();
 }

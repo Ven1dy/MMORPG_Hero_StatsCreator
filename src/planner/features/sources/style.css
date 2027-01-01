@@ -1,72 +1,25 @@
-/* Источники: заголовок, две колонки и строки таблицы «откуда какое качество» */
+/* Таблица «откуда какое качество»: заголовок с камнями, строки источников, рамка выбранного столбца */
 
 #src {
-  padding-block: 24px 20px;
-  background-color: #15292d;
-  --light:
-    radial-gradient(60% 420px at 14% 0, #ffb65a3d, transparent),
-    radial-gradient(60% 420px at 88% 0, #ffb65a2e, transparent),
-    linear-gradient(180deg, #070f1266, #070f12b8);
-}
-
-.src-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 4px 30px;
-}
-
-#src h2,
-#road h2 {
-  font-size: clamp(28px, 2.5vw, 44px);
-}
-
-.src-key {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 2px 20px;
-}
-
-.src-key span {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-}
-
-.src-key span::before {
-  content: "";
-  width: 34px;
-  height: 12px;
-  border-radius: 6px;
-  background: linear-gradient(90deg, #35dcc4, #ff9fe5);
-}
-
-.src-key .draft::before {
-  border: 2px dashed #ff8f33;
-  background: none;
-}
-
-.src-duo {
   display: grid;
-  grid-template-columns: minmax(0, 1.34fr) minmax(0, 1fr);
-  gap: 18px;
-  margin-top: 12px;
-}
-
-.src-side {
-  display: grid;
-  grid-template-rows: auto 1fr;
-  gap: 12px;
+  grid-template-rows: auto 1fr auto;
+  gap: 8px;
+  padding: 10px 10px 8px;
+  border-radius: 14px;
+  border: 1px solid #35606a;
+  background: #081317b8;
 }
 
 .mx {
+  position: relative;
   display: grid;
+  grid-auto-rows: 1fr;
   gap: 5px;
 }
 
 .mrow,
-.mhead {
+.mhead,
+.mcol {
   display: grid;
   grid-template-columns: 226px minmax(0, 1fr) 84px;
   gap: 10px;
@@ -75,7 +28,7 @@
 }
 
 .mrow {
-  height: 52px;
+  min-height: clamp(40px, 5.9svh, 70px);
   width: 100%;
   text-align: left;
   border-radius: 9px;
@@ -93,6 +46,26 @@
   border-color: #f0c878;
   background: linear-gradient(90deg, #6b4d20eb, #1b2a2aeb 34%, #0a171beb);
   box-shadow: inset 0 0 0 1px #f0c878, 0 0 24px #e8b45c40;
+}
+
+/* рамка продолжает выбранный камень вниз */
+.mcol {
+  position: absolute;
+  inset: -8px 0 0;
+  align-items: stretch;
+  pointer-events: none;
+}
+
+.mcol .beam {
+  align-items: stretch;
+}
+
+.mcol .beam span {
+  margin-inline: 3px;
+  border: 1px solid color-mix(in srgb, var(--q) 75%, transparent);
+  border-top: 0;
+  border-radius: 0 0 9px 9px;
+  background: color-mix(in srgb, var(--q) 9%, transparent);
 }
 
 .mname {
@@ -120,39 +93,52 @@
   font-size: 14px;
 }
 
-.mhead .beam span {
-  overflow: hidden;
-  text-align: center;
-  text-overflow: ellipsis;
+.mspan {
+  display: none;
+  align-items: center;
+  gap: 5px;
+  margin-top: 2px;
   font-size: 14px;
-  color: color-mix(in srgb, var(--c) 72%, #fff);
-  text-shadow: 0 1px 2px #000;
+  color: var(--mute);
+}
+
+.mspan svg {
+  width: 24px;
+  height: 24px;
 }
 
 @media (max-width: 1500px) {
   .mrow,
-  .mhead {
-    grid-template-columns: 188px minmax(0, 1fr) 62px;
+  .mhead,
+  .mcol {
+    grid-template-columns: 182px minmax(0, 1fr) 62px;
+    gap: 6px;
     padding-inline: 8px;
   }
-  .src-duo {
-    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  .src-key {
+    font-size: 12.5px;
   }
   .mname {
     gap: 8px;
   }
   .mname i {
-    width: 30px;
-    font-size: 27px;
-  }
-  .mhead .beam span {
-    overflow: visible;
-    font-size: 12px;
+    width: 28px;
+    font-size: 25px;
   }
 }
 
-@media (max-width: 1180px) {
-  .src-duo {
+/* лестница камней в несколько рядов: столбец под ней не виден */
+@media (max-width: 1000px) {
+  .mhead {
     grid-template-columns: minmax(0, 1fr);
+    padding-inline: 0;
+  }
+  .mcol {
+    display: none;
+  }
+  .src-key {
+    grid-auto-flow: column;
+    justify-content: start;
+    gap: 4px 14px;
   }
 }

@@ -1,0 +1,96 @@
+/* Где взять выбранное качество: строки под предметом */
+
+.ways {
+  align-self: end;
+  min-height: 200px;
+}
+
+.ways-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 42px;
+}
+
+.ways-top h3 {
+  font-size: clamp(20px, 1.35vw, 26px);
+  text-shadow: 0 2px 4px #000;
+}
+
+.ways-top .btn {
+  min-height: 36px;
+  padding: 4px 12px;
+  white-space: nowrap;
+  font-size: 16px;
+}
+
+.way {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr) auto 84px;
+  gap: 8px;
+  align-items: center;
+  width: 100%;
+  min-height: 38px;
+  padding-inline: 6px;
+  text-align: left;
+  line-height: 1.1;
+  border-top: 1px solid #6fa4ad40;
+  text-shadow: 0 1px 3px #000, 0 0 8px #000;
+  transition: background-color 0.2s;
+}
+
+.way:hover {
+  background-color: #ffffff14;
+}
+
+.way i {
+  font-size: 22px;
+  color: #e9bd70;
+}
+
+.way > span:nth-of-type(1) {
+  font-weight: 700;
+}
+
+.way small {
+  font-size: 15px;
+  color: var(--mute);
+}
+
+.way .way-to {
+  text-align: right;
+  white-space: nowrap;
+  font-size: 15px;
+  color: #ffe2a8;
+}
+
+.way-to b {
+  font: 400 23px/1 Forum, "Palatino Linotype", serif;
+}
+
+.way.off i,
+.way.off > span:nth-of-type(1) {
+  opacity: 0.72;
+}
+
+.way.off .way-to {
+  color: var(--mute);
+}
+
+@media (max-width: 1500px) {
+  .way {
+    grid-template-columns: 24px minmax(0, 1fr) auto 70px;
+    font-size: 15px;
+  }
+  .way small {
+    font-size: 13px;
+  }
+}
+
+/* названия источников и шанс в одну строку не помещаются */
+@media (min-width: 1241px) and (max-width: 1500px), (max-width: 420px) {
+  .way small {
+    max-width: 92px;
+  }
+}

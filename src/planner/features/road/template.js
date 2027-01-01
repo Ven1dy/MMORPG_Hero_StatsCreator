@@ -1,5 +1,5 @@
 /**
- * Разметка раздела «Путь от 1 до 50 уровня»: панорама с ползунком поверх.
+ * Разметка дороги от 1 до 50 уровня: панорама с ползунком поверх и заголовок экрана.
  */
 
 /* Огоньки над краями: [вид, сколько, левый край и ширина полосы в процентах] */
@@ -14,16 +14,14 @@ const motes = MOTES.map(([kind, n, left, width]) =>
   Array.from({ length: n }, (_, i) => `<i class="mote ${kind}" style="left:${(left + ((i * 0.618) % 1) * width).toFixed(1)}%;animation-delay:-${((i * 1.37) % 7).toFixed(1)}s"></i>`).join(''),
 ).join('');
 
-export const roadTemplate = `<section id="road" class="band">
-    <div class="land">
+export const roadTemplate = `<div id="road" class="land">
       <svg id="map" aria-hidden="true"></svg>
       <div class="veil"></div>
       <div class="motes" aria-hidden="true">${motes}</div>
       <input type="range" id="lv" min="1" max="50" aria-label="Уровень героя">
       <svg id="marks" aria-hidden="true"></svg>
       <div class="road-head">
-        <h2>Путь от 1 до 50 уровня</h2>
-        <p>Тяни героя по дороге. Кристаллы - сюжетные награды. Сила вещей в таблице выше меняется вместе с уровнем.</p>
+        <h1>Прогрессия шмота</h1>
+        <p>Тяни героя по дороге: таблица ниже сразу меняется. Кристаллы - сюжетные награды.</p>
       </div>
-    </div>
-  </section>`;
+    </div>`;

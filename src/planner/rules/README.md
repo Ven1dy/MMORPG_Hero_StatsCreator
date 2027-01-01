@@ -21,6 +21,7 @@
 | [make-item.js](make-item.js) | Новая вещь: вид, имя, разброс силы, свойства. | 40 |
 | [masterpiece.js](masterpiece.js) | Шедевр: одна вещь и очки за следующую ступень ремесла. Вещь остается на витрине. | 79 |
 | [old-saves.js](old-saves.js) | Старые сохранения: лишние очки, уровни между ступенями и опыт веток, слоты прежних версий. | 46 |
+| [open-levels.js](open-levels.js) | С какого уровня источник дает качество и где его взять на уровне героя. | 40 |
 | [power.js](power.js) | Сила вещи: уровень, качество, источник. | 28 |
 | [practice.js](practice.js) | Проба ветки без цены: засчитать вещь, закрыть ранг или взять все ранги до нужного. | 51 |
 | [professions.js](professions.js) | Очки ремесел, звание мастера и уровень вещей, которые он создает. | 22 |
@@ -36,5 +37,5 @@
 
 ## Нужна для
 
-[Планировщик](../README.md), [Раздел «Профессии»](../features/professions/README.md), [Раздел «Персонаж и лут»](../features/simulator/README.md), [Раздел «Источники»](../features/sources/README.md), [Мастер возвышения](../features/upgrade/README.md), [Детали интерфейса планировщика](../ui/README.md)
+[Планировщик](../README.md), [Предмет выбранного качества](../features/hero/README.md), [Раздел «Профессии»](../features/professions/README.md), [Раздел «Персонаж и лут»](../features/simulator/README.md), [Раздел «Источники»](../features/sources/README.md), [Мастер возвышения](../features/upgrade/README.md), [Детали интерфейса планировщика](../ui/README.md)
 <!-- index:end -->

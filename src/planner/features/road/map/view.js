@@ -15,7 +15,8 @@ export function drawMap() {
     W = host.clientWidth || 900,
     H = host.clientHeight || 280,
     sm = W < 620,
-    k = sm ? 0.62 : 1,
+    /* на низкой панораме рисунок мельче, иначе метка героя задевает заголовок */
+    k = sm ? 0.62 : Math.min(1, H / 200),
     pad = sm ? 28 : 64;
   const X = l => pad + ((l - 1) / 49) * (W - pad * 2),
     L = x => 1 + ((x - pad) / (W - pad * 2)) * 49,

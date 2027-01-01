@@ -1,19 +1,35 @@
-/* Источники: вещи выбранного босса по классам */
+/* Мировые боссы: полка с вещами выбранного босса, по классам */
 
 .foe-loot {
+  grid-column: 1/-1;
+  display: flex;
+  gap: 10px 26px;
+  margin: 0;
+  padding: 8px 20px 10px;
+  border-top: 1px solid color-mix(in srgb, var(--foe) 35%, #16292e);
+  background: linear-gradient(180deg, #10262ce6, #081216e6);
+}
+
+/* ширина класса - по числу его вещей */
+.foe-loot > div {
+  flex: var(--n) 1 0;
   display: grid;
-  gap: 6px;
-  margin: 8px 0 0;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  gap: 4px 12px;
 }
 
 .foe-loot dt {
+  grid-column: 1/-1;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
   font-weight: 700;
   line-height: 1.25;
   color: var(--cls);
 }
 
 .foe-loot small {
-  display: block;
+  margin-left: 10px;
   font-weight: 400;
   font-size: 14px;
   color: var(--mute);
@@ -24,13 +40,17 @@
   align-items: center;
   gap: 9px;
   margin: 0;
-  padding-top: 3px;
-  font-size: 15.5px;
+  font-size: 16px;
   line-height: 1.15;
 }
 
-@media (max-width: 700px) {
+@media (max-width: 1000px) {
   .foe-loot {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    flex-wrap: wrap;
+    padding-inline: 14px;
+  }
+  .foe-loot > div {
+    flex: 1 1 100%;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
   }
 }
