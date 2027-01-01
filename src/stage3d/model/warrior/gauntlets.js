@@ -5,12 +5,13 @@ import { lerp } from '../../../core/math.js';
 import { vec3 } from '../../kit/math.js';
 import { smoothCurve } from '../../kit/shapes.js';
 import { tube } from '../../kit/tube.js';
+import { grip } from '../body-hands.js';
 import { LIMB, RIG, SIDES } from '../rig.js';
 import { RAD, arch, limb, surface } from './surfaces.js';
 import { dent } from './wear.js';
 
 /* Направление рукояти в кисти: правая держит меч, левая за щитом */
-const GRIP = { r: [-0.267, 0.96, 0.02], l: [0.15, 0.98, 0] };
+const GRIP = { r: grip('w', 'r').up.toArray(), l: [0.15, 0.98, 0] };
 
 export function buildHands(bag, { q, rich }) {
   for (const [side, x] of SIDES) {
