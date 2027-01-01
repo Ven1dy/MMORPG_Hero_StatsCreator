@@ -1,31 +1,24 @@
 /* Мастерская: строка с числом */
 
-.rst {
-  min-height: 44px;
-  padding: 6px 14px;
-  border: 1px solid #6d8b91;
-  border-radius: 4px;
-  background: linear-gradient(180deg, #1f434c, #0f262c);
-}
-
 .field-row {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto 0;
   align-items: center;
   gap: 0 8px;
-  min-height: 54px;
+  min-height: var(--tap);
   border-top: 1px solid #5f929b33;
 }
 
 .field-row label {
-  line-height: 1.15;
+  font-size: 15px;
+  line-height: 1.1;
 }
 
 .field-row small {
   display: flex;
   flex-wrap: wrap;
   gap: 0 10px;
-  font-size: 14px;
+  font-size: 13px;
   color: #a9bab8;
 }
 
@@ -35,7 +28,7 @@
 }
 
 .field-row.chg {
-  grid-template-columns: minmax(0, 1fr) auto 38px;
+  grid-template-columns: minmax(0, 1fr) auto 28px;
   background: linear-gradient(90deg, #e0b87026, transparent);
 }
 
@@ -50,6 +43,8 @@
 
 .rst {
   visibility: hidden;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #1f434c, #0f262c);
   width: 0;
   min-width: 0;
   padding: 0;
@@ -59,17 +54,18 @@
 
 .chg .rst {
   visibility: visible;
-  width: 38px;
+  min-height: calc(var(--tap) - 8px);
+  width: 28px;
   border: 1px solid #6d8b91;
   display: grid;
   place-items: center;
-  font-size: 19px;
+  font-size: 16px;
   color: #ffd98a;
 }
 
 .stp {
   display: grid;
-  grid-template-columns: 40px 66px auto 40px;
+  grid-template-columns: 28px 48px 30px 28px;
   align-items: center;
   background: #04090bd9;
   border: 1px solid #6d8b91;
@@ -77,8 +73,8 @@
 }
 
 .stp button {
-  height: 44px;
-  font-size: 24px;
+  height: calc(var(--tap) - 8px);
+  font-size: 18px;
   line-height: 1;
   color: #ffe3a6;
   background: linear-gradient(180deg, #1f434c, #0f262c);
@@ -93,11 +89,11 @@
 
 .stp input {
   width: 100%;
-  height: 44px;
+  height: calc(var(--tap) - 8px);
   border: 0;
   background: none;
   color: #fff;
-  font: 700 18px "Alegreya Sans", sans-serif;
+  font: 700 15.5px "Alegreya Sans", sans-serif;
   font-variant-numeric: lining-nums tabular-nums;
   text-align: right;
   padding: 0 3px;
@@ -111,26 +107,50 @@
 
 .stp i {
   font-style: normal;
-  padding-right: 8px;
   color: #a9bab8;
   min-width: 12px;
-  font-size: 15px;
+  font-size: 13px;
 }
 
 .field-row select {
-  width: min(230px, 46vw);
-  height: 44px;
+  width: min(210px, 46vw);
+  height: calc(var(--tap) - 8px);
   padding: 0 8px;
   font: inherit;
-  font-size: 16px;
+  font-size: 15px;
   color: #fff;
   background: #0b1a1e;
   border: 1px solid #6d8b91;
   border-radius: 4px;
 }
 
-@media (max-width: 760px) {
+/* Для пальца: крупнее кнопки и строки */
+@media (max-width: 760px), (pointer: coarse) {
+  .field-row {
+    min-height: 52px;
+  }
+  .field-row label {
+    font-size: 16px;
+  }
+  .field-row.chg {
+    grid-template-columns: minmax(0, 1fr) auto 38px;
+  }
+  .chg .rst {
+    width: 38px;
+    min-height: 44px;
+  }
   .stp {
-    grid-template-columns: 40px 56px auto 40px;
+    grid-template-columns: 42px 48px 30px 42px;
+  }
+  .stp button,
+  .stp input,
+  .field-row select {
+    height: 44px;
+  }
+  .stp button {
+    font-size: 22px;
+  }
+  .stp input {
+    font-size: 17px;
   }
 }

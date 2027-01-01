@@ -17,7 +17,7 @@
   flex-wrap: wrap;
   gap: 8px 16px;
   align-items: center;
-  min-height: 48px;
+  min-height: var(--tap);
   margin: 10px 0 12px;
 }
 

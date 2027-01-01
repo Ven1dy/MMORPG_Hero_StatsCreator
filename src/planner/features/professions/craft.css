@@ -114,7 +114,7 @@
 /* Под настройками крафта журнал короче */
 .craft-price ~ #log {
   flex-basis: 44px;
-  min-height: 44px;
+  min-height: var(--tap);
 }
 
 @media (max-width: 560px) {

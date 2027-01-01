@@ -1,6 +1,8 @@
 /* Цвета и общие переменные */
 
 :root {
+  /* высота кнопок и полей: для мыши компактная, для пальца ниже, в @media */
+  --tap: 36px;
   --deep: #070f12;
   --night: #0d1d21;
   --stone: #17323a;
@@ -16,4 +18,10 @@
   --item: clamp(46px, 3.75vw, 72px);
   --item-big: calc(var(--item) * 1.4);
   --gold: linear-gradient(180deg, #fff3cf 0, #eecb84 28%, #b27f38 58%, #e9c27a 80%, #8a5c25 100%);
+}
+
+@media (max-width: 760px), (pointer: coarse) {
+  :root {
+    --tap: 44px;
+  }
 }

@@ -82,7 +82,8 @@
 
 #dgo {
   min-width: 190px;
-  font-size: 20px;
+  min-height: max(42px, var(--tap));
+  font-size: 19px;
 }
 
 .dsp {
@@ -91,8 +92,8 @@
 }
 
 .dsp button {
-  min-height: 44px;
-  min-width: 48px;
+  min-height: var(--tap);
+  min-width: 42px;
   padding: 4px 10px;
   border: 1px solid #6d8b91;
   border-radius: 4px;

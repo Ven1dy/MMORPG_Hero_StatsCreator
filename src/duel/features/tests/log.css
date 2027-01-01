@@ -1,8 +1,9 @@
 /* Журнал проверок */
 
 .dlog button {
-  min-height: 44px;
-  padding: 6px 14px;
+  min-height: var(--tap);
+  padding: 4px 12px;
+  font-size: 15.5px;
   border: 1px solid #6d8b91;
   border-radius: 4px;
   background: linear-gradient(180deg, #1f434c, #0f262c);

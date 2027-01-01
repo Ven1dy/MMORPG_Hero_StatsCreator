@@ -7,16 +7,16 @@
 }
 
 .iq button {
-  padding: 5px 0;
+  padding: 3px 0;
   border-radius: 5px;
   display: grid;
   place-items: center;
-  min-height: 44px;
+  min-height: var(--tap);
   background: #04090b8c;
 }
 
 .iq svg {
-  width: min(34px, 96%);
+  width: min(30px, 96%);
   transition: transform 0.15s;
 }
 

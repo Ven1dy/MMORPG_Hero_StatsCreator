@@ -38,7 +38,7 @@
 }
 
 .irep button {
-  min-height: 44px;
+  min-height: var(--tap);
   padding: 4px 10px;
   font: 500 15px/1.2 "Alegreya Sans", "Segoe UI", sans-serif;
   border: 1px solid #94733d;

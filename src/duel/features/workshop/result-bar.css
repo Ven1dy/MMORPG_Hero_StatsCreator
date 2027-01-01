@@ -8,8 +8,8 @@
   grid-template-columns: minmax(0, 1fr) auto auto auto;
   gap: 14px;
   align-items: center;
-  margin: 20px calc(var(--side) * -1) 0;
-  padding: 10px var(--side);
+  margin: 16px calc(var(--side) * -1) 0;
+  padding: 6px var(--side);
   background: linear-gradient(180deg, #16313af7, #08131700 0), #0a171bf7;
   border: 1px solid #c0914c;
   box-shadow: 0 -14px 30px #000b, inset 0 0 0 3px #060d10;
@@ -23,14 +23,14 @@
 }
 
 .wres b {
-  font: 400 27px/1 Forum, serif;
+  font: 400 22px/1 Forum, serif;
   color: #fff;
 }
 
 .wres i {
   position: relative;
   display: flex;
-  height: 20px;
+  height: 14px;
   border: 1px solid #c0914c;
 }
 
@@ -51,8 +51,8 @@
 
 .wres em {
   position: absolute;
-  top: -6px;
-  bottom: -6px;
+  top: -4px;
+  bottom: -4px;
   width: 3px;
   margin-left: -1px;
   background: #fff;
@@ -61,7 +61,7 @@
 
 .wres small {
   grid-column: 1/-1;
-  font-size: 14.5px;
+  font-size: 13.5px;
   color: #c9d6d4;
 }
 

@@ -9,8 +9,8 @@
 }
 
 .gfxpick select {
-  min-height: 40px;
-  padding: 6px 10px;
+  min-height: var(--tap);
+  padding: 4px 10px;
   font: inherit;
   color: #ffe9bd;
   background: #16323a;

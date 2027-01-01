@@ -6,9 +6,9 @@
   gap: 10px;
   align-items: center;
   width: 100%;
-  min-height: 50px;
-  margin-top: 6px;
-  padding: 5px 12px;
+  min-height: calc(var(--tap) + 4px);
+  margin-top: 5px;
+  padding: 3px 12px;
   text-align: left;
   font-size: 16px;
   line-height: 1.15;
@@ -101,7 +101,7 @@ button.ipplace:hover {
   grid-template-columns: 20px minmax(0, 1fr) auto;
   gap: 8px;
   align-items: center;
-  min-height: 46px;
+  min-height: var(--tap);
   padding: 4px 9px;
   text-align: left;
   font-size: 15px;

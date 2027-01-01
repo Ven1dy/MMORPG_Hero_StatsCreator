@@ -42,7 +42,7 @@
 }
 
 .sc h3 {
-  font-size: 32px;
+  font-size: 27px;
   color: color-mix(in srgb, var(--c) 55%, #fff);
   text-shadow: 0 2px 8px #000;
 }

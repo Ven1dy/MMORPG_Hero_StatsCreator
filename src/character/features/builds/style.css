@@ -18,8 +18,8 @@
 .bldren input,
 .bldbox textarea,
 .bldpick select {
-  min-height: 46px;
-  padding: 6px 13px;
+  min-height: var(--tap);
+  padding: 4px 12px;
   font: inherit;
   color: #fff;
   background: #04090be0;
@@ -47,7 +47,7 @@
   flex-wrap: wrap;
   gap: 8px 16px;
   align-items: center;
-  min-height: 46px;
+  min-height: var(--tap);
   margin-top: 8px;
   color: #ffe3a6;
 }

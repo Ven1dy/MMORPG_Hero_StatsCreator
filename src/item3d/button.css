@@ -5,9 +5,9 @@
   gap: 8px;
   align-items: center;
   justify-content: center;
-  min-height: 44px;
-  padding: 6px 12px;
-  font: 700 16px/1.15 "Alegreya Sans", "Segoe UI", sans-serif;
+  min-height: var(--tap);
+  padding: 4px 12px;
+  font: 700 15.5px/1.15 "Alegreya Sans", "Segoe UI", sans-serif;
   color: #ffe9bd;
   border: 1px solid #6d8b91;
   border-radius: 4px;

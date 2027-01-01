@@ -1,8 +1,8 @@
 /* Панели бойцов */
 
 .dnote button {
-  min-height: 44px;
-  min-width: 48px;
+  min-height: var(--tap);
+  min-width: 42px;
   padding: 4px 10px;
   border: 1px solid #6d8b91;
   border-radius: 4px;

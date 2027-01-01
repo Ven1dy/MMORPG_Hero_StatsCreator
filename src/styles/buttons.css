@@ -21,13 +21,14 @@
 }
 
 .btn {
-  min-height: 46px;
-  padding: 8px 18px;
+  min-height: var(--tap);
+  padding: 5px 14px;
+  font-size: 16px;
   font-weight: 700;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 9px;
+  gap: 8px;
 }
 
 .btn:hover:not(:disabled),
@@ -72,5 +73,5 @@
 }
 
 .btn i {
-  font-size: 20px;
+  font-size: 18px;
 }
