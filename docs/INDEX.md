@@ -37,6 +37,7 @@
   - [Панели бойцов](../src/duel/features/fighters/README.md) `src/duel/features/fighters`: Выбор класса, расы, вещей и оружия двух бойцов.
   - [Правила боя словами](../src/duel/features/rulebook/README.md) `src/duel/features/rulebook`: Пояснение, как считается бой.
   - [Раздел «Проверка баланса»](../src/duel/features/tests/README.md) `src/duel/features/tests`: Две вкладки: «Эта пара» и «Все классы» (карта баланса).
+  - [Сравнение бойцов](../src/duel/features/versus/README.md) `src/duel/features/versus`: Окно с двумя вкладками: все статы и шмот обоих бойцов.
   - [Мастерская](../src/duel/features/workshop/README.md) `src/duel/features/workshop`: Правка всех чисел игры с поиском, вкладками и возвратом к исходным.
 - [Окно вещи в 3D](../src/item3d/README.md) `src/item3d`: Кнопка "Посмотреть в 3D" и окно с моделью вещи: вращение, масштаб, лента из одиннадцати качеств.
 - [Вещь на экране](../src/items/README.md) `src/items`: Как выглядит вещь в любом месте сайта: ячейка одного размера и карточка при наведении.

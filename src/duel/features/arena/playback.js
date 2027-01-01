@@ -1,6 +1,7 @@
 /**
  * Показ боя: старт, пауза, итог.
  */
+import { onCover } from '../../../core/cover.js';
 import { $ } from '../../../core/dom.js';
 import { reducedMotion } from '../../../core/motion.js';
 import { formatNumber, percent } from '../../../core/text.js';
@@ -110,4 +111,5 @@ export function bindArena() {
     else startFight(true);
   };
   document.addEventListener('visibilitychange', resumeLoop);
+  onCover(resumeLoop);
 }

@@ -18,6 +18,7 @@
 - [Панели бойцов](features/fighters/README.md)
 - [Правила боя словами](features/rulebook/README.md)
 - [Раздел «Проверка баланса»](features/tests/README.md)
+- [Сравнение бойцов](features/versus/README.md)
 - [Мастерская](features/workshop/README.md)
 
 ## Файлы
@@ -28,8 +29,9 @@
 | [route.js](route.js) | Показ вкладки по адресу #duel. По адресу #balance-map страница прокручивается к карте баланса. | 34 |
 | [rules/fighter.js](rules/fighter.js) | Из настроек арены в бойца для симулятора. | 35 |
 | [rules/specials.js](rules/specials.js) | Особые свойства бойца арены: какие действуют и менялся ли выбор на вкладке героя. | 21 |
+| [rules/versus.js](rules/versus.js) | Сравнение двух бойцов: все характеристики по группам и вещи по слотам. R - расчет героя из calcHero. | 111 |
 | [shell.js](shell.js) | Каркас вкладки: порядок разделов. | 17 |
-| [start.js](start.js) | Запуск вкладки «Арена». | 53 |
+| [start.js](start.js) | Запуск вкладки «Арена». | 55 |
 | [state.js](state.js) | Настройки арены, которые хранятся в браузере. | 31 |
 | [style.css](style.css) | Вкладка «Арена»: показ вкладки и сетка | 84 |
 | [ui/look.js](ui/look.js) | Имя, цвета и облик бойца. | 46 |

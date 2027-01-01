@@ -122,6 +122,10 @@
 @import "./duel/features/arena/style.css";
 @import "./duel/features/fighters/style.css";
 @import "./duel/features/fighters/specials.css";
+@import "./duel/features/versus/style.css";
+@import "./duel/features/versus/portraits.css";
+@import "./duel/features/versus/stats.css";
+@import "./duel/features/versus/gear.css";
 @import "./duel/features/tests/log.css";
 @import "./duel/features/tests/style.css";
 @import "./duel/features/balance-map/style.css";

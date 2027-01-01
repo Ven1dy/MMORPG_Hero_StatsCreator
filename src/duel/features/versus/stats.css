@@ -1,0 +1,112 @@
+/* Сравнение бойцов: таблица характеристик, числа прижаты к имени посередине */
+
+.vsw-stats {
+  --mid: 250px;
+}
+
+.vsw-stats :is(td, th) {
+  padding: 4px 14px;
+  border-bottom: 1px solid #5f929b2e;
+}
+
+.vsw-stats tbody tr:hover :is(td, th[scope=row]) {
+  background: #ffffff0d;
+}
+
+.vsw-stats th[scope=row] {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  font-weight: 500;
+  line-height: 1.2;
+  color: #d5dfdc;
+}
+
+.vsw-stats th .gi {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  fill: var(--c, #c9a04f);
+}
+
+.vsw-n > * {
+  display: inline-block;
+  vertical-align: baseline;
+}
+
+.vsw-n b {
+  font-size: 18px;
+  color: #fff;
+}
+
+.vsw-n small {
+  margin-inline: 10px;
+  font-size: 13.5px;
+  color: var(--mute);
+}
+
+.vsw-n em {
+  font-style: normal;
+  font-size: 14px;
+  opacity: 0.85;
+}
+
+/* Слева число последнее, справа первое: оба стоят рядом с именем */
+.vsw-n:first-child {
+  text-align: right;
+}
+
+.vsw-n:first-child em {
+  margin-right: 12px;
+}
+
+.vsw-n:last-child {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+  align-items: baseline;
+}
+
+.vsw-n:last-child em {
+  margin-left: 12px;
+}
+
+.vsw-zero {
+  opacity: 0.5;
+}
+
+.vsw-stats .vsw-group th {
+  grid-column: 1/-1;
+  padding-top: 16px;
+  text-align: center;
+  font: 400 21px/1.1 Forum, serif;
+  color: #f1cf8d;
+}
+
+@media (max-width: 760px) {
+  .vsw-stats {
+    --mid: 36%;
+  }
+  .vsw-stats :is(td, th) {
+    padding: 5px 6px;
+  }
+  .vsw-stats th[scope=row] {
+    font-size: 14.5px;
+  }
+  .vsw-stats th .gi {
+    display: none;
+  }
+  .vsw-n b {
+    font-size: 16px;
+  }
+  .vsw-n small,
+  .vsw-n em {
+    display: block;
+    margin: 0 !important;
+    font-size: 12.5px;
+  }
+  .vsw-n:last-child {
+    flex-direction: column-reverse;
+  }
+}

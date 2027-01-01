@@ -13,6 +13,7 @@ import { renderRulebook } from './features/rulebook/view.js';
 import { bindTests } from './features/tests/events.js';
 import { renderLog } from './features/tests/log.js';
 import { renderReport } from './features/tests/view.js';
+import { bindVersus } from './features/versus/window.js';
 import { bindFields } from './features/workshop/events-fields.js';
 import { bindShare } from './features/workshop/events-share.js';
 import { bindShop } from './features/workshop/events.js';
@@ -44,6 +45,7 @@ export function startDuel() {
   bindShare();
   bindTests();
   bindFighters();
+  bindVersus();
   $('dlive').checked = !!duel.live;
   renderFighters();
   addEventListener('hashchange', routeDuel);

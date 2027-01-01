@@ -5,13 +5,14 @@ import { arena } from './arena-state.js';
 import { drawFrame } from './draw-frame.js';
 import { drawStill } from './draw-still.js';
 import { live } from './live/state.js';
+import { isCovered } from '../../../core/cover.js';
 import { reducedMotion } from '../../../core/motion.js';
 import { duel } from '../../state.js';
 
 /* Что сейчас меняется на арене само: идет бой, либо живые герои стоят до боя или после него.
-   На паузе и вне экрана кадры не рисуются */
+   На паузе, под окном и вне экрана кадры не рисуются */
 const isMoving = () => {
-  if (document.hidden || !document.body.classList.contains('duelon')) return false;
+  if (document.hidden || isCovered() || !document.body.classList.contains('duelon')) return false;
   return arena.playing || (live.on && live.seen && !reducedMotion && (!arena.fighters || arena.over));
 };
 

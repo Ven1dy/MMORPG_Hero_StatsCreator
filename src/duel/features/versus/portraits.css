@@ -1,0 +1,58 @@
+/* Сравнение бойцов: портреты над столбцами */
+
+.vsw-duo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  padding: 10px 16px;
+  border-bottom: 1px solid #c0914c80;
+}
+
+.vsw-duo > div {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.vsw-duo > :last-child {
+  flex-direction: row-reverse;
+  text-align: right;
+}
+
+.vsw-face {
+  flex: none;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  border: 2px solid #e2b468;
+  background:
+    var(--im) 50% 3%/265% no-repeat,
+    radial-gradient(circle, color-mix(in srgb, var(--c) 70%, #000), #060d10);
+}
+
+.vsw-duo h3 {
+  font-size: 25px;
+  color: color-mix(in srgb, var(--c) 60%, #fff);
+}
+
+.vsw-duo p {
+  font-size: 15px;
+  line-height: 1.25;
+  color: var(--mute);
+}
+
+@media (max-width: 760px) {
+  .vsw-duo {
+    gap: 8px;
+    padding: 8px 10px;
+  }
+  .vsw-face {
+    display: none;
+  }
+  .vsw-duo h3 {
+    font-size: 21px;
+  }
+  .vsw-duo p {
+    font-size: 14px;
+  }
+}

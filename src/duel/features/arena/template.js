@@ -2,6 +2,7 @@
  * Разметка арены: бойцы по бокам, холст и кнопки боя.
  */
 import { roomPicker } from './room-picker.js';
+import { versusButtons } from '../versus/template.js';
 import { graphicsPicker } from '../../../core/graphics-picker.js';
 
 export const fighterSlot = i => `<div class="gp dp" id="dp${i}"></div>`;
@@ -24,6 +25,7 @@ export const arenaTemplate = `<section class="stage dstage" id="dstage">
           </div>
           <button class="btn" id="dend"><span>Сразу итог</span></button>
         </div>
+        ${versusButtons}
         <div class="dgo2">
           <label class="tg0"><input type="checkbox" id="dsame"><i></i>Одинаковые уровень и шмот</label><a class="btn" href="#shop" id="dshop"><span>Настроить числа</span></a>
           ${roomPicker()}

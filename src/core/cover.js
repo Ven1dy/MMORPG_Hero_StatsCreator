@@ -11,6 +11,9 @@ export function onCover(f) {
   f(covered);
 }
 
+/* Закрыта ли страница окном сейчас */
+export const isCovered = () => covered;
+
 export function setCover(on) {
   if (covered === on) return;
   covered = on;
