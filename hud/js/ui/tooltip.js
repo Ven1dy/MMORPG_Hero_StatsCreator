@@ -2,10 +2,12 @@
  * Подсказка над панелями: название, школа, каст, откат, мана и урон умения.
  */
 import { h, seconds, spaced, toggle } from '../core/dom.js';
-import { tipPlace } from '../core/place.js';
+import { aroundAll, tipPlace } from '../core/place.js';
 import { SCHOOLS, SKILLS } from '../data/skills.js';
 import { infoOf } from './slot.js';
 
+/* Наибольшая высота рядов, которые стоят вместе */
+const TOGETHER = 440;
 const fact = (name, value) => h('span.fact', {}, name, h('b', {}, value));
 
 export function skillFacts(s) {
@@ -32,11 +34,12 @@ export function createTooltip(game) {
       skill && h('div.facts', {}, ...skillFacts(skill)),
       skill?.range && h('p.tooltip-bad', {}, `Ціль за ${game.dummies[game.target].far}: зараз не дістає`),
     ].filter(Boolean));
-    /* Над панелями, а если их переставили к верхнему краю - под ними */
+    /* Над всеми рядами, а если их развели по экрану - над своим. У верхнего края подсказка снизу */
     const hud = node.parentNode;
     const k = hud.getBoundingClientRect().width / hud.offsetWidth;
     const cell = slot.node.getBoundingClientRect();
-    const all = slot.node.closest('.panels').getBoundingClientRect();
+    const rows = aroundAll([...hud.querySelectorAll('.row')].map(r => r.getBoundingClientRect()));
+    const all = (rows.bottom - rows.top) / k > TOGETHER ? slot.node.closest('.row').getBoundingClientRect() : rows;
     const at = tipPlace({ top: all.top / k, bottom: all.bottom / k }, (cell.left + cell.width / 2) / k, { width: node.offsetWidth, height: node.offsetHeight }, { width: hud.offsetWidth });
     Object.assign(node.style, { left: `${at.left}px`, top: `${at.top}px` });
   }

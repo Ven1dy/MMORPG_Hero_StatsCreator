@@ -1,5 +1,5 @@
 /**
- * Переключатель вариантов мини-карты вверху экрана: десять номеров и название выбранного.
+ * Переключатель вариантов мини-карты вверху экрана: два номера и название выбранного.
  */
 import { createChoice } from '../core/choice.js';
 import { h, setText } from '../core/dom.js';
@@ -22,5 +22,5 @@ export function createMapPicker(show) {
   }
   const first = mapChoice.start();
   set(MAPS.find(m => m.id === first));
-  return { node: h('div.map-pick', { role: 'group', 'aria-label': 'Варіант карти' }, h('div.map-pick-name', {}, 'Карта: ', name), h('div.map-pick-list', {}, ...buttons)) };
+  return { node: h('div.map-pick', { role: 'group', 'aria-label': 'Варіант карти' }, h('div.map-pick-name', { 'data-grip': true }, 'Карта: ', name), h('div.map-pick-list', {}, ...buttons)) };
 }

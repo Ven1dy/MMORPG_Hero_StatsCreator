@@ -1,11 +1,10 @@
 /* Место и время, общие стили карты, кнопки масштаба, большая карта, метки заданий. Варианты мини-карты - в maps.css. */
-.corner { position: absolute; right: 28px; top: 16px; }
-.place { position: relative; display: flex; justify-content: flex-end; gap: 12px; height: 24px; font-size: 18px; font-weight: 700; line-height: 24px; white-space: nowrap; }
+.place { position: absolute; right: 28px; top: 16px; display: flex; justify-content: flex-end; gap: 12px; height: 24px; font-size: 18px; font-weight: 700; line-height: 24px; white-space: nowrap; }
 .place b { font-weight: 800; }
 .place-safe { color: #B6EE9C; }
 .place span:last-child { font-variant-numeric: tabular-nums; }
 
-.minimap { position: absolute; right: -14px; top: 30px; width: var(--wide, 216px); height: var(--tall, 216px); }
+.minimap { position: absolute; right: 14px; top: 46px; }
 .map-view { position: relative; overflow: hidden; cursor: grab; touch-action: none; }
 .map-view:active { cursor: grabbing; }
 .map-sheet { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
@@ -30,10 +29,11 @@
 .zoom { display: grid; place-items: center; width: 30px; height: 30px; border-radius: calc(50% * var(--round)); background: rgba(13, 16, 24, .74); transition: background .15s; }
 .zoom:hover { background: rgba(52, 62, 84, .92); }
 .zoom:disabled { opacity: 1; color: #8490a6; cursor: default; background: rgba(13, 16, 24, .74); }
-.minimap > .zoom { position: absolute; left: var(--zoom-x, -22px); top: var(--zoom-y, 140px); }
-.minimap > .zoom + .zoom { margin-top: 33px; }
-.minimap.is-soft > .zoom { left: -8px; }
-.minimap.is-soft > .zoom + .zoom { left: 16px; margin-top: 32px; }
+/* Кнопки идут вдоль нижнего левого края карты любого размера */
+.minimap > .zoom { position: absolute; left: -8px; bottom: 46px; }
+.minimap > .zoom + .zoom { left: 16px; bottom: 14px; }
+.minimap > .zoom + .map-hold { left: 46px; bottom: -8px; cursor: move; opacity: 0; transition: opacity .16s, background .15s; }
+.minimap:is(:hover, .is-held) > .map-hold, .minimap > .map-hold:focus-visible { opacity: 1; }
 
 .bigmap { position: relative; }
 .bigmap .map-view { background: #2b3a30; border-radius: calc(8px * var(--round)); box-shadow: 0 0 0 1px #0A0D14, 0 0 0 2px rgba(214, 226, 250, .28); }

@@ -48,5 +48,5 @@ export function createCastbar(game) {
     tip.tabIndex = tip.classList.contains('is-on') ? 0 : -1;
     toggle(refuse, 'is-on', game.now < refuseUntil);
   }
-  return { nodes: [cast, tip, refuse, news], update, announce };
+  return { node: h('div.casting', { 'data-grip': true }, cast, tip, refuse), news, update, announce };
 }

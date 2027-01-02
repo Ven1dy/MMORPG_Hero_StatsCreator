@@ -1,29 +1,33 @@
-/* Герой слева вверху и цель по центру: имя, полосы, эффекты. */
-.me { position: absolute; left: 28px; top: 18px; width: 330px; }
-.foe { position: absolute; left: calc(50% - 200px); top: 18px; width: 400px; }
+/* Герой слева вверху и цель по центру: имя, полосы, эффекты. Каждая часть стоит отдельно, ширину и высоту полос --w и --h ставит js/ui/mover.js. */
+.unit { position: absolute; left: 28px; }
+.unit-name { top: 18px; width: 330px; }
+.unit-hp { top: 56px; width: var(--w, 330px); height: var(--h, 24px); --text: calc(var(--h, 24px) * .71); }
+.unit-mana { top: 84px; width: var(--w, 330px); height: var(--h, 18px); --text: calc(var(--h, 18px) * .83); }
+.unit-buffs { top: 114px; width: 330px; }
+.unit-debuffs { top: 162px; width: 330px; }
+/* Высота имени цели постоянная, остальное занимает полоса */
+.unit-foe { left: calc(50% - 200px); top: 18px; width: var(--w, 400px); height: var(--h, 62px); --bar: calc(var(--h, 62px) - 38px); --text: calc(var(--bar) * .71); }
+.unit-foefx { left: calc(50% - 200px); top: 92px; width: 400px; }
 .who { display: flex; align-items: baseline; gap: 9px; height: 34px; line-height: 34px; white-space: nowrap; }
 .who .level { font-size: 32px; font-weight: 800; color: var(--accent); }
 .who .name { font-size: 22px; font-weight: 800; }
 .who .class { margin-left: auto; font-size: 16px; font-weight: 700; color: #D5C3FF; }
-.foe .level { font-size: 28px; }
-.foe .name { font-size: 21px; }
+.unit-foe .level { font-size: 28px; }
+.unit-foe .name { font-size: 21px; }
 .who .far { margin-left: auto; font-size: 17px; font-weight: 700; color: #98DB7C; }
 
-.bars { display: grid; gap: 4px; margin-top: 4px; }
-.bar { position: relative; overflow: hidden; height: 24px; border-radius: calc(12px * var(--round)); background: rgba(9, 13, 24, .78); box-shadow: 0 0 0 1px rgba(5, 7, 13, .8); }
+.bar { position: relative; overflow: hidden; height: 100%; border-radius: calc(99px * var(--round)); background: rgba(9, 13, 24, .78); box-shadow: 0 0 0 1px rgba(5, 7, 13, .8); }
 .bar-fill { position: absolute; inset: 0; transform: translateX(calc((var(--part, 1) - 1) * 100%)); transition: transform .22s ease-out; }
 .bar-hp .bar-fill { background: linear-gradient(180deg, #77C654, #5FAF42 55%, #4C9434); }
 .bar-mana .bar-fill { background: linear-gradient(180deg, #5A9BE0, #3F82CE 55%, #3169AC); }
 .bar-foe .bar-fill { background: linear-gradient(180deg, #DE6254, #C9483C 55%, #A5372D); }
-.bar-text { position: absolute; inset: 0; display: grid; place-items: center; font-size: 17px; font-weight: 700; line-height: 1; text-shadow: var(--soft-shadow); font-variant-numeric: tabular-nums; }
-.bar-mana { height: 18px; border-radius: calc(9px * var(--round)); }
-.bar-mana .bar-text { font-size: 15px; }
+.bar-text { position: absolute; inset: 0; display: grid; place-items: center; font-size: min(var(--text), 30px); font-weight: 700; line-height: 1; white-space: nowrap; text-shadow: var(--soft-shadow); font-variant-numeric: tabular-nums; }
+.unit-foe .bar { height: var(--bar); margin-top: 4px; }
 
-.effects { display: flex; gap: 10px; height: 34px; margin-top: 12px; }
-.effects + .effects { margin-top: 14px; }
+.effects { display: flex; gap: 10px; height: 34px; }
 .effect { position: relative; width: 34px; height: 34px; border-radius: calc(9px * var(--round)); box-shadow: 0 0 0 1px var(--line), 0 0 0 2.5px #8FD873, 0 0 0 3.5px rgba(5, 7, 13, .7); animation: effect-in .2s ease-out; }
 .effect img { display: block; width: 100%; height: 100%; border-radius: calc(9px * var(--round)); object-fit: cover; }
 .effect.bad { box-shadow: 0 0 0 1px var(--line), 0 0 0 2.5px #F28B7D, 0 0 0 3.5px rgba(5, 7, 13, .7); }
 .effect-time { position: absolute; left: 50%; bottom: -5px; transform: translateX(-50%); font-size: 14px; font-weight: 800; line-height: 1; white-space: nowrap; }
-.foe .effect { width: 32px; height: 32px; }
+.unit-foefx .effect { width: 32px; height: 32px; }
 @keyframes effect-in { from { opacity: 0; transform: scale(.6); } }

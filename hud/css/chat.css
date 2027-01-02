@@ -1,13 +1,18 @@
-/* Чат: в покое только текст. Вкладки и поле ввода проявляются при наведении и вводе. */
-.chat { position: absolute; left: 28px; bottom: calc(28px + var(--floor)); width: 500px; }
-.chat::before { content: ''; position: absolute; inset: -52px -12px -20px -28px; z-index: -1; }
-.chat-log { height: 255px; overflow: hidden; display: flex; flex-direction: column; gap: 6px; font-size: 18px; line-height: 23px; -webkit-user-select: text; user-select: text; scrollbar-width: thin; scrollbar-color: rgba(242, 244, 248, .55) transparent; }
+/* Чат: в покое только текст. Затемнение, вкладки и поле ввода плавно проявляются при наведении и вводе. Высоту вкладок --tabs ставит js/ui/chat.js. */
+.chat { position: absolute; left: 28px; bottom: calc(28px + var(--floor)); width: var(--w, 500px); height: var(--h, 255px); isolation: isolate; }
+/* Подложка ловит наведение всегда, видна только у открытого чата. Края прозрачные */
+.chat::before { content: ''; position: absolute; inset: calc(-26px - var(--tabs, 42px)) -34px -28px; z-index: -1; background: rgba(8, 11, 18, .58); opacity: 0; transition: opacity .35s ease; --soft: transparent, #000 26px calc(100% - 26px), transparent; mask-image: linear-gradient(90deg, var(--soft)), linear-gradient(var(--soft)); mask-composite: intersect; }
+.chat.is-open::before { opacity: 1; }
+/* Верхняя сторона для размера стоит над вкладками */
+.chat > .pull:is(.is-n, .is-nw, .is-ne) { top: calc(-8px - var(--tabs, 42px)); }
+.chat > .pull:is(.is-e, .is-w) { top: calc(8px - var(--tabs, 42px)); }
+.chat-log { height: 100%; transition: height .3s ease; overflow: hidden; display: flex; flex-direction: column; gap: 6px; font-size: 18px; line-height: 23px; -webkit-user-select: text; user-select: text; scrollbar-width: thin; scrollbar-color: rgba(242, 244, 248, .55) transparent; }
 /* Короткая вкладка прижата к низу, как и полная */
 .chat-log::before { content: ''; margin: auto 0 -6px; }
 .chat-log p { flex: none; overflow-wrap: anywhere; }
 .chat-log b { font-weight: 700; }
 .chat-log .mine { color: #FFFFFF; }
-.chat.is-open .chat-log { height: 211px; margin-bottom: 44px; overflow-y: auto; }
+.chat.is-open .chat-log { height: calc(100% - 44px); overflow-y: auto; }
 
 .chat-tabs { position: absolute; left: 0; bottom: 100%; display: flex; align-items: flex-end; gap: 20px; width: max-content; max-width: 100%; padding-bottom: 10px; }
 .chat-list { display: flex; flex-wrap: wrap; gap: 0 20px; }
@@ -20,7 +25,7 @@
 .chat-form input::placeholder { color: #C3CCDD; opacity: 1; }
 .chat-channel, .chat-send { font-weight: 700; }
 .chat-send:hover { color: var(--accent); }
-.chat-tabs, .chat-form { opacity: 0; visibility: hidden; transition: opacity .16s, visibility .16s; }
+.chat-tabs, .chat-form { opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s; }
 .chat.is-open :is(.chat-tabs, .chat-form) { opacity: 1; visibility: visible; }
 /* Без наведения поле доступно всегда */
 @media (hover: none) {

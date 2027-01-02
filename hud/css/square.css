@@ -2,5 +2,6 @@
 .is-square { --round: 0; }
 .is-square .hud svg { stroke-linecap: butt; stroke-linejoin: miter; }
 
-.is-square .minimap.is-soft > .zoom, .is-square .minimap.is-soft > .zoom + .zoom { left: -22px; }
+.is-square .minimap > .zoom, .is-square .minimap > .zoom + .zoom { left: -22px; }
+.is-square .minimap > .zoom + .map-hold { bottom: -18px; }
 .is-square .bigmap-zoom { gap: 2px; }

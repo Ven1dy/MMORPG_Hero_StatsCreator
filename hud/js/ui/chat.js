@@ -1,7 +1,7 @@
 /**
- * Чат: в покое прозрачный текст, при наведении или вводе появляются вкладки, поле и прокрутка истории. Плюс рядом с вкладками создает новую.
+ * Чат: в покое прозрачный текст, при наведении или вводе появляются затемнение, вкладки, поле и прокрутка истории. Плюс рядом с вкладками создает новую.
  */
-import { h, icon, spaced, toggle } from '../core/dom.js';
+import { h, icon, setVar, spaced, toggle } from '../core/dom.js';
 import { ICONS } from '../core/icons.js';
 import { readJson, writeJson } from '../core/store.js';
 import { CHANNELS, FIRST, REPLIES, TALK } from '../data/chat.js';
@@ -105,8 +105,17 @@ export function createChat(game) {
   const setOpen = on => {
     if (node.classList.contains('is-open') === on) return;
     toggle(node, 'is-open', on);
+    last = true;
     toEnd();
   };
+  /* Высота истории меняется плавно или перетаскиванием: последние строки остаются на виду */
+  let last = true;
+  log.addEventListener('scroll', () => (last = atEnd()));
+  const watch = new ResizeObserver(() => {
+    setVar(node, '--tabs', `${strip.offsetHeight}px`);
+    if (last) toEnd();
+  });
+  for (const part of [log, strip]) watch.observe(part);
   const check = () => setOpen(node.matches(':hover') || node.contains(document.activeElement) || maker.isOpen());
   for (const name of ['pointerenter', 'pointerleave', 'focusin']) node.addEventListener(name, check);
   node.addEventListener('focusout', () => requestAnimationFrame(check));

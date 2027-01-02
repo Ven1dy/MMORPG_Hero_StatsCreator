@@ -41,7 +41,7 @@ export function createPanels(game) {
   const fill = () => slots.forEach((slot, i) => slot.put(read(i)));
 
   const half = (row, side) => h('div.half', {}, ...slots.slice(row * 12 + side * 6, row * 12 + side * 6 + 6).map(s => s.node));
-  const grid = h('div.panels', { role: 'group', 'aria-label': 'Панелі здібностей' }, ...[0, 1, 2].map(r => h('div.row', {}, half(r, 0), half(r, 1))));
+  const rows = [0, 1, 2].map(r => h(`div.row.is-row${r + 1}`, { role: 'group', 'aria-label': `Вміння, ряд ${r + 1}` }, half(r, 0), half(r, 1)));
 
   const number = h('span', {}, '1');
   const turn = by => {
@@ -66,6 +66,10 @@ export function createPanels(game) {
     }
   }
 
+  const hold = h('button.panels-hold', { 'data-grip': 'panels', title: 'Тягни, щоб пересунути всі вміння', 'aria-label': 'Пересунути всі вміння' }, icon(ICONS.move, 18, 2));
+  /* Страницы листают нижний ряд, поэтому стрелки и замок двигаются вместе с ним */
+  rows[2].append(pager, lock, hold);
+
   const codes = new Map(slots.filter(s => !BROWSER_KEYS.has(s.cell.code)).map(s => [s.cell.code, s]));
   addEventListener('keydown', e => {
     if (e.repeat || e.metaKey || e.target.closest?.('input, [role="dialog"]')) return;
@@ -78,7 +82,8 @@ export function createPanels(game) {
   setLock(true);
   fill();
   return {
-    nodes: [grid, pager, lock, tooltip.node],
+    rows,
+    tooltip: tooltip.node,
     /* Подсвечивает умения, которые нужны текущим заданиям */
     hint(ids) {
       for (const s of slots) s.hint = Boolean(s.id && ids.has(s.id));

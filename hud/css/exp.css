@@ -1,15 +1,16 @@
-/* Полоса опыта по макету 2А1: золотая линия во всю ширину нижнего края, десять делений. Числа только при наведении. */
-.exp { position: absolute; left: 0; right: 0; bottom: 0; height: 10px; background: rgba(7, 11, 20, .88); box-shadow: 0 0 0 1px var(--line); outline: 0; }
+/* Полоса опыта по макету 2А1: золотая линия во всю ширину нижнего края, десять делений. Числа только при наведении. Ширину и высоту --w и --h ставит js/ui/mover.js. */
+.exp { position: absolute; left: 0; bottom: 0; width: var(--w, 100%); height: var(--h, 10px); background: rgba(7, 11, 20, .88); box-shadow: 0 0 0 1px var(--line); outline: 0; }
 /* Полоса тонкая, поэтому наведение ловится и чуть выше нее */
-.exp::before { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 22px; }
-.exp-fill { position: absolute; left: 0; top: 2px; width: calc(var(--part, 0) * 100%); height: 6px; background: linear-gradient(180deg, #F1CB73, #B97F2A); transition: width .6s ease-out, filter .15s; }
+.exp::before { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: calc(100% + 12px); }
+.exp-fill { position: absolute; left: 0; top: 2px; bottom: 2px; width: calc(var(--part, 0) * 100%); background: linear-gradient(180deg, #F1CB73, #B97F2A); transition: width .6s ease-out, filter .15s; }
 .exp-marks { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(10, 1fr); }
 .exp-marks i + i { border-left: 1px solid rgba(7, 11, 20, .9); }
 .exp.is-still .exp-fill { transition: none; }
 .exp:is(:hover, :focus-visible) .exp-fill { filter: brightness(1.3) saturate(1.1); }
 
-.exp-tip { position: absolute; left: var(--x, 50%); bottom: 20px; transform: translateX(-50%); display: grid; justify-items: center; padding: 9px 16px 10px; border-radius: calc(8px * var(--round)); background: var(--glass); box-shadow: 0 0 0 1px var(--line), inset 0 0 0 1px rgba(214, 226, 250, .2); line-height: 22px; white-space: nowrap; text-shadow: none; font-variant-numeric: tabular-nums; pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .12s; z-index: 6; }
+.exp-tip { position: absolute; left: var(--x, 50%); bottom: calc(100% + 10px); transform: translateX(-50%); display: grid; justify-items: center; padding: 9px 16px 10px; border-radius: calc(8px * var(--round)); background: var(--glass); box-shadow: 0 0 0 1px var(--line), inset 0 0 0 1px rgba(214, 226, 250, .2); line-height: 22px; white-space: nowrap; text-shadow: none; font-variant-numeric: tabular-nums; pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .12s; z-index: 6; }
 .exp:is(:hover, :focus-visible) .exp-tip { opacity: 1; visibility: visible; }
+.exp[data-near='top'] .exp-tip { bottom: auto; top: calc(100% + 10px); }
 .exp-tip b { font-size: 17px; font-weight: 800; color: var(--gold); }
 .exp-tip span { font-size: 20px; font-weight: 800; line-height: 26px; }
 .exp-tip small { font-size: 16px; color: #C3CCDD; }

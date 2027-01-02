@@ -42,23 +42,29 @@ function effectRow(bad) {
   };
 }
 
+/* Каждая полоса и каждый ряд эффектов - отдельная часть: игрок двигает и растягивает их порознь */
 export function createVitals(game) {
   const { hero } = game;
+  const unit = (kind, label, ...children) => h(`div.unit.unit-${kind}`, { role: 'group', 'aria-label': label, 'data-grip': true }, ...children);
   const hp = bar('hp');
   const mana = bar('mana');
   const good = effectRow(false);
   const bad = effectRow(true);
   const level = h('b.level');
-  const me = h('div.me', { role: 'group', 'aria-label': 'Мій герой' },
-    h('div.who', {}, level, h('span.name', {}, hero.name), h('span.class', {}, 'Маг')),
-    h('div.bars', {}, hp.node, mana.node), good.node, bad.node);
 
   const foeHp = bar('foe');
   const foeBad = effectRow(true);
   const foeName = h('span.name');
   const foeFar = h('span.far');
-  const foe = h('div.foe', { role: 'group', 'aria-label': 'Ціль' },
-    h('div.who', {}, h('b.level', {}, '40'), foeName, foeFar), h('div.bars', {}, foeHp.node), foeBad.node);
+  const parts = {
+    name: unit('name', 'Мій герой', h('div.who', {}, level, h('span.name', {}, hero.name), h('span.class', {}, 'Маг'))),
+    hp: unit('hp', 'Здоров\'я', hp.node),
+    mana: unit('mana', 'Мана', mana.node),
+    buffs: unit('buffs', 'Бафи', good.node),
+    debuffs: unit('debuffs', 'Дебафи', bad.node),
+    aim: unit('foe', 'Ціль', h('div.who', {}, h('b.level', {}, '40'), foeName, foeFar), foeHp.node),
+    aimfx: unit('foefx', 'Ефекти цілі', foeBad.node),
+  };
 
   function update() {
     setText(level, String(hero.level));
@@ -71,8 +77,8 @@ export function createVitals(game) {
     setText(foeFar, aim.far);
     showBar(foeHp, aim.hp, aim.hpMax);
     if (aim.down) setText(foeHp.text, 'Зламано');
-    toggle(foe, 'is-down', Boolean(aim.down));
+    toggle(parts.aim, 'is-down', Boolean(aim.down));
     foeBad.update(aim.effects, game.now);
   }
-  return { nodes: [me, foe], update };
+  return { parts, update };
 }

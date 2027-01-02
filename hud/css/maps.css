@@ -1,60 +1,9 @@
-/* Десять вариантов мини-карты: края, цвет, форма и место кнопок масштаба. Вариант задает data-map, размеры - js/data/maps.js. */
-/* 1, 2, 6, 7: края плавно прозрачные, по кругу или по квадрату. Маска на картинке, метки и стрелка непрозрачные */
-.is-soft .map-view { border-radius: calc(50% * var(--round)); }
-.is-soft .map-sheet { mask-image: radial-gradient(closest-side, #000 60%, rgba(0, 0, 0, .86) 70%, rgba(0, 0, 0, .5) 82%, rgba(0, 0, 0, .15) 93%, transparent); }
+/* Два варианта мини-карты: края плавно прозрачные, по кругу или по квадрату. Маска на картинке, метки и стрелка непрозрачные. */
+.minimap .map-view { border-radius: calc(50% * var(--round)); }
+.minimap .map-sheet { mask-image: radial-gradient(closest-side, #000 60%, rgba(0, 0, 0, .86) 70%, rgba(0, 0, 0, .5) 82%, rgba(0, 0, 0, .15) 93%, transparent); }
 .is-square { --fade: transparent, rgba(0, 0, 0, .15) 4%, rgba(0, 0, 0, .5) 9%, rgba(0, 0, 0, .86) 15%, #000 20% 80%, rgba(0, 0, 0, .86) 85%, rgba(0, 0, 0, .5) 91%, rgba(0, 0, 0, .15) 96%, transparent; }
-.is-square .is-soft .map-sheet { mask-image: linear-gradient(90deg, var(--fade)), linear-gradient(var(--fade)); mask-composite: intersect; }
+.is-square .minimap .map-sheet { mask-image: linear-gradient(90deg, var(--fade)), linear-gradient(var(--fade)); mask-composite: intersect; }
 
+/* Второй вариант виден полностью только при наведении */
 [data-map='2'] .map-sheet { opacity: .5; transition: opacity .2s; }
 [data-map='2']:hover .map-sheet { opacity: 1; }
-
-/* 3: карта занимает весь угол экрана, видимая граница только слева и снизу */
-[data-map='3'] { right: -28px; top: -16px; --zoom-x: 52px; --zoom-y: 196px; }
-[data-map='3'] .map-sheet { mask-image: radial-gradient(100% 100% at 100% 0, #000 58%, rgba(0, 0, 0, .84) 69%, rgba(0, 0, 0, .46) 82%, rgba(0, 0, 0, .13) 93%, transparent); }
-[data-map='3'] .map-sheet::after { content: ''; position: absolute; inset: 0 0 auto; height: 72px; background: linear-gradient(rgba(8, 11, 18, .72), transparent); }
-
-/* 4: рисунок маски лежит в img/hud/map-brush.webp, путь ставит map-view.js */
-[data-map='4'] { right: -16px; top: 32px; --zoom-x: -14px; }
-[data-map='4'] .map-sheet { mask-size: 100% 100%; }
-
-/* 5: бумага с рваным краем, план чернилами */
-[data-map='5'] { right: -8px; top: 36px; filter: drop-shadow(0 5px 7px rgba(4, 6, 10, .6)); }
-[data-map='5'] .map-view { clip-path: polygon(0% 0%, 5.1% 2.2%, 11.1% 1%, 17.2% 1.2%, 24.3% 1.9%, 30.2% 1%, 34.6% 0.6%, 40.7% 1.2%, 47.2% 1%, 53.6% 1.5%, 58.9% 2%, 64.6% 0.5%, 70.8% 1.5%, 76.6% 1.5%, 81.7% 1.5%, 88.1% 1.6%, 94.3% 0.4%, 99.3% 0%, 99.1% 5.1%, 98.3% 10.8%, 100% 16.7%, 98.6% 23.3%, 98.7% 29.5%, 98.8% 35.9%, 99.8% 40.7%, 99.7% 46.5%, 98.6% 53.1%, 99.5% 59.4%, 99.1% 65.2%, 97.7% 71.1%, 98.8% 77.1%, 97.8% 81.7%, 98.7% 88.4%, 98.4% 94.5%, 100% 98.7%, 94.1% 98.3%, 88.2% 97.5%, 82.4% 99.5%, 76.5% 98.5%, 70.6% 99.2%, 64.7% 99%, 58.8% 98.4%, 52.9% 99.4%, 47.1% 99.5%, 41.2% 98%, 35.3% 99.2%, 29.4% 97.4%, 23.5% 99.2%, 17.6% 98%, 11.8% 98.2%, 5.9% 98.3%, 1.1% 100%, 2.1% 94.1%, 1.2% 88.2%, 2.4% 82.4%, 1.6% 76.5%, 0.9% 70.6%, 1.2% 64.7%, 1.6% 58.8%, 0.3% 52.9%, 0.7% 47.1%, 1% 41.2%, 0.6% 35.3%, 2.4% 29.4%, 0.4% 23.5%, 0.7% 17.6%, 1.2% 11.8%, 1.8% 5.9%); }
-[data-map='5'] .map-sheet { background: #D9C094; }
-[data-map='5'] .map-sheet::after { content: ''; position: absolute; inset: 0; background: radial-gradient(closest-side, transparent 55%, rgba(110, 66, 22, .5) 108%); }
-[data-map='5'] .map-plan { --plan-line: #4A2F18; --plan-ground: #E2CCA0; --plan-grass: #C9BC84; --plan-water: #A9B49A; --plan-stone: #D3BC92; --plan-roof: #B97A4E; --plan-field: #D2AE5C; --plan-tree: #97A068; --plan-wood: #B08D5C; }
-[data-map='5'] .map-mark svg { fill: #B3261A; stroke: #F6E6C2; }
-[data-map='5'] .map-me svg { fill: #2A1A0E; stroke: #F6E6C2; }
-
-/* 6: только линии плана поверх сцены */
-[data-map='6'] .map-sheet { background: rgba(8, 14, 26, .66); }
-[data-map='6'] .map-plan { --plan-line: #EAF3FF; --plan-water: rgba(96, 176, 255, .38); --plan-roof: rgba(220, 235, 255, .26); --plan-wood: rgba(220, 235, 255, .18); --plan-grass: rgba(140, 220, 170, .12); stroke-width: calc(var(--thin) * 1.5); }
-[data-map='6'] .plan-grass { stroke-opacity: .6; }
-
-/* 7: вечерние цвета, метки светятся */
-[data-map='7'] .map-art { filter: grayscale(.75) brightness(.98) contrast(.92); }
-[data-map='7'] .map-sheet::after { content: ''; position: absolute; inset: 0; background: #5B86CC; mix-blend-mode: multiply; }
-[data-map='7'] .map-mark svg { stroke: none; filter: drop-shadow(0 0 3px #FFC766) drop-shadow(0 0 7px #FF9A3C); }
-[data-map='7'] .map-me svg { stroke: none; filter: drop-shadow(0 0 4px #BFE0FF); }
-
-/* 8: плитка лежит в перспективе */
-[data-map='8'] { right: 4px; top: 12px; --zoom-x: -26px; --zoom-y: 142px; }
-[data-map='8'] .map-view { border-radius: calc(10px * var(--round)); transform: perspective(620px) rotateX(46deg); box-shadow: 0 9px 0 #18222B, 0 26px 30px rgba(4, 6, 10, .65); }
-[data-map='8'] :is(.map-mark, .map-me) svg { scale: 1 1.4; }
-
-/* 9: стороны света и риски вокруг круга */
-[data-map='9'] { right: 20px; top: 54px; --zoom-x: -52px; --zoom-y: 142px; }
-[data-map='9'] .map-view { border-radius: 50%; }
-[data-map='9'] .map-sheet { mask-image: radial-gradient(closest-side, #000 86%, transparent); }
-[data-map='9']::before { content: ''; position: absolute; inset: -12px; border-radius: 50%; background: repeating-conic-gradient(from -.7deg, #F2F4F8 0 1.4deg, transparent 1.4deg 15deg); mask-image: radial-gradient(closest-side, transparent calc(100% - 9px), #000 calc(100% - 8px)); filter: drop-shadow(0 0 2px #04060a); }
-.map-sides { display: none; }
-[data-map='9'] .map-sides { display: block; }
-.map-sides span { position: absolute; z-index: 1; display: grid; place-items: center; width: 30px; height: 22px; font-size: 17px; font-weight: 800; }
-.map-sides .is-n { left: calc(50% - 15px); top: -18px; color: var(--accent); }
-.map-sides .is-s { left: calc(50% - 15px); bottom: -18px; }
-.map-sides .is-e { right: -22px; top: calc(50% - 11px); }
-.map-sides .is-w { left: -22px; top: calc(50% - 11px); }
-
-/* 10: ровный срез без рамки, глубину дает тень */
-[data-map='10'] { right: 2px; top: 44px; filter: drop-shadow(0 4px 8px rgba(4, 6, 10, .75)); --zoom-x: -34px; --zoom-y: 158px; }
-[data-map='10'] .map-view { clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }

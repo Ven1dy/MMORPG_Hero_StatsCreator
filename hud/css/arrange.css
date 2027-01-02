@@ -1,4 +1,4 @@
-/* Перемещение частей: курсор, стороны для размера окна и рамки режима расстановки. */
+/* Перемещение частей: курсор, стороны и углы для размера, рамки режима расстановки. */
 [data-grip] { cursor: move; touch-action: none; }
 .is-moving, .is-moving * { cursor: move !important; -webkit-user-select: none !important; user-select: none !important; }
 
@@ -18,6 +18,14 @@
 .pull.is-sw { border-width: 0 0 2px 2px; }
 .pull.is-se { border-width: 0 2px 2px 0; }
 :is(:hover, .is-held) > .pull { opacity: .8; }
+/* У полос и рядов иконок уголки меньше, у меню и карты вынесены наружу */
+.unit > .pull:is(.is-nw, .is-ne, .is-sw, .is-se), .place > .pull, .casting > .pull:is(.is-nw, .is-ne, .is-sw, .is-se) { width: 10px; height: 10px; }
+.unit > .pull:is(.is-n, .is-s), .casting > .pull:is(.is-n, .is-s) { height: 8px; }
+.menu > .pull, .minimap > .pull { margin: -6px; }
+/* Ряд умений тянут за скобки по бокам, между ячейками и кнопками */
+.row > .pull { top: 4px; bottom: 4px; width: 7px; border: 2px solid var(--ink); filter: drop-shadow(0 0 2px #04060a); }
+.row > .pull.is-w { left: -10px; border-right: 0; }
+.row > .pull.is-e { right: -12px; border-left: 0; }
 
 .arrange { position: absolute; inset: 0; z-index: 20; background: rgba(6, 9, 16, .35); }
 .frame { position: absolute; display: grid; place-items: center; background: rgba(13, 16, 24, .42); box-shadow: inset 0 0 0 1px rgba(242, 244, 248, .7); border-radius: calc(6px * var(--round)); cursor: move; touch-action: none; }
@@ -29,3 +37,22 @@
 .arrange-bar button:hover { background: rgba(74, 87, 116, .95); }
 .arrange-bar .is-main { background: var(--accent); color: #16100A; }
 .arrange-bar .is-main:hover { background: #FFB575; }
+
+.frame > .pull { opacity: .9; }
+.frame > .pull:is(.is-nw, .is-ne, .is-sw, .is-se) { width: 14px; height: 14px; }
+.frame > .pull.is-nw, .frame > .pull.is-ne { top: -1px; }
+.frame > .pull.is-sw, .frame > .pull.is-se { bottom: -1px; }
+.frame > .pull.is-nw, .frame > .pull.is-sw { left: -1px; }
+.frame > .pull.is-ne, .frame > .pull.is-se { right: -1px; }
+.frame.is-thin span { padding: 0 8px; font-size: 14px; line-height: 16px; }
+.frame.is-thin.is-floor span { translate: 0 -12px; }
+.frame.is-thin > .pull:is(.is-n, .is-s) { height: 6px; }
+.frame.is-thin > .pull:is(.is-nw, .is-ne, .is-sw, .is-se) { width: 8px; height: 8px; }
+
+/* Общая рамка: сквозь нее доступны рамки частей, тянут ее за название и углы */
+.ring { position: absolute; border: 2px dashed var(--accent); border-radius: calc(10px * var(--round)); pointer-events: none; }
+.ring > * { pointer-events: auto; }
+.ring-name { position: absolute; left: 50%; top: 100%; transform: translateX(-50%); height: 24px; padding: 0 14px; border-radius: 0 0 calc(8px * var(--round)) calc(8px * var(--round)); background: var(--accent); color: #16100A; text-shadow: none; font-size: 16px; font-weight: 800; line-height: 24px; white-space: nowrap; cursor: move; touch-action: none; }
+.ring-name:hover { background: #FFB575; }
+.ring.is-low .ring-name { top: auto; bottom: 100%; border-radius: calc(8px * var(--round)) calc(8px * var(--round)) 0 0; }
+.ring > .pull { opacity: 1; border-color: var(--accent); }

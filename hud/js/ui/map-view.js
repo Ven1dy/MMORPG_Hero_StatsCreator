@@ -4,7 +4,6 @@
  */
 import { calm, h, setVar, toggle } from '../core/dom.js';
 import { look } from '../core/look.js';
-import { PLAN } from '../data/map-plan.js';
 import { leastZoom, toRim } from '../game/map-fit.js';
 
 const WIDE = 750;
@@ -14,11 +13,10 @@ const ARROW = '<svg viewBox="0 0 26 26" role="img" aria-label="Ти на кар�
 const clamp = (v, a, b) => (a > b ? (a + b) / 2 : Math.min(b, Math.max(a, v)));
 
 export function createMapView({ quests, travel, max, ...start }) {
-  const photo = h('img.map-art', { src: '../img/hud/map.webp', alt: 'Карта Ріверфолда', draggable: 'false' });
-  const sheet = h('div.map-sheet');
+  const art = h('img.map-art', { src: '../img/hud/map.webp', alt: 'Карта Ріверфолда', draggable: 'false' });
+  const sheet = h('div.map-sheet', {}, art);
   /* Размер и граница меток меняются вместе с вариантом мини-карты */
   let { width, height, rim, pad } = start;
-  let art = photo;
   const limits = { min: 0, max };
   const arrow = h('span.map-me');
   arrow.innerHTML = ARROW;
@@ -29,18 +27,21 @@ export function createMapView({ quests, travel, max, ...start }) {
 
   const setZoom = value => (view.goal = clamp(value, limits.min, max));
 
-  function reshape(m) {
-    ({ width, height, rim, pad } = m);
-    limits.min = leastZoom(m);
-    view.zoom = setZoom(m.zoom);
-    view.free = null;
+  /* Вид другого размера показывает ту же часть карты: масштаб растет вместе с шириной */
+  function resize(w, tall) {
+    const grow = w / width;
+    width = w;
+    height = tall;
+    limits.min = leastZoom({ width, height });
+    view.zoom = setZoom(view.goal * grow);
     setVar(node, 'width', `${width}px`);
     setVar(node, 'height', `${height}px`);
-    sheet.innerHTML = m.art === 'plan' ? PLAN : '';
-    if (m.art !== 'plan') sheet.append(photo);
-    art = sheet.firstElementChild;
-    /* Путь маски отсчитывается от страницы, поэтому она задана здесь, а не в стилях */
-    sheet.style.maskImage = m.mask ? `url(../img/hud/${m.mask})` : '';
+  }
+  function reshape(m) {
+    ({ width, height, rim, pad } = m);
+    view.goal = m.zoom;
+    view.free = null;
+    resize(width, height);
   }
   node.addEventListener('wheel', e => {
     e.preventDefault();
@@ -63,8 +64,7 @@ export function createMapView({ quests, travel, max, ...start }) {
 
   function place(el, x, y) {
     const at = { x: (x - view.center.x) * view.zoom, y: (y - view.center.y) * view.zoom, out: false };
-    const box = rim === 'box' || (rim === 'look' && look.square);
-    const { x: px, y: py, out } = rim ? toRim(at.x, at.y, { width, height, pad, box }) : at;
+    const { x: px, y: py, out } = rim ? toRim(at.x, at.y, { width, height, pad, box: look.square }) : at;
     toggle(el, 'is-out', out);
     /* У правого края название пишется слева от метки */
     toggle(el, 'is-left', px > width / 2 - 150);
@@ -100,12 +100,11 @@ export function createMapView({ quests, travel, max, ...start }) {
     view.center = { x: clamp(aim.x, hx, WIDE - hx), y: clamp(aim.y, hy, TALL - hy) };
     if (view.free) view.free = { ...view.center };
     setVar(art, 'transform', `translate(${(width / 2 - view.center.x * view.zoom).toFixed(1)}px, ${(height / 2 - view.center.y * view.zoom).toFixed(1)}px) scale(${view.zoom.toFixed(4)})`);
-    setVar(sheet, '--thin', `${(1.3 / view.zoom).toFixed(2)}px`);
     for (const m of syncMarks()) place(buttons.get(m.key), m.x, m.y);
     place(arrow, me.x, me.y);
     setVar(arrow, '--turn', `${me.turn.toFixed(0)}deg`);
   }
   view.center = { x: travel.me.x, y: travel.me.y };
   reshape(start);
-  return { node, view, update, setZoom, reshape, zoomBy: k => setZoom(view.goal * k), home: () => (view.free = null), limits };
+  return { node, view, update, setZoom, reshape, resize, zoomBy: k => setZoom(view.goal * k), home: () => (view.free = null), limits };
 }

@@ -15,6 +15,7 @@ import { createTravel } from './game/travel.js';
 import { createArrange } from './ui/arrange.js';
 import { createCastbar } from './ui/castbar.js';
 import { createChat } from './ui/chat.js';
+import { createDragger } from './ui/dragger.js';
 import { createExpBar } from './ui/exp-bar.js';
 import { createMenu } from './ui/menu.js';
 import { createMinimap } from './ui/minimap.js';
@@ -49,7 +50,13 @@ const panels = createPanels(game);
 const plates = createPlates(game, find('plates'));
 const vitals = createVitals(game);
 const tracker = createTracker(quests, travel, { add: () => windows.open('quests'), grow: by => mover.grow('tracker', by) });
-find('hud').append(...vitals.nodes, ...minimap.nodes, tracker.node, chat.node, ...castbar.nodes, ...panels.nodes, menu.node, createExpBar(level).node, windows.node);
+const [row1, row2, row3] = panels.rows;
+/* Каждая часть двигается и растягивается отдельно, имена - в data/blocks.js */
+const parts = {
+  ...vitals.parts, ...minimap.parts, tracker: tracker.node, chat: chat.node, cast: castbar.node, news: castbar.news,
+  row1, row2, row3, menu: menu.node, exp: createExpBar(level).node, window: windows.node,
+};
+find('hud').append(...Object.values(parts), panels.tooltip);
 
 /* События боя двигают задания */
 game.on('skill', ({ id }) => quests.notify(`cast:${id}`));
@@ -98,13 +105,8 @@ keepFit(find('hud'), [find('scene'), find('plates')], scale => {
 });
 
 /* Сдвиги считаются от размера экрана, поэтому перемещение включается после подгонки */
-const [hero, foe] = vitals.nodes;
-const [corner, maps] = minimap.nodes;
-const mover = createMover(find('hud'), {
-  hero: [hero], foe: [foe], corner: [corner], maps: [maps], tracker: [tracker.node], chat: [chat.node],
-  cast: castbar.nodes.slice(0, 3), panels: panels.nodes.slice(0, 3), menu: [menu.node], window: [windows.node],
-});
-const arrange = createArrange(find('hud'), mover);
+const mover = createMover(find('hud'), parts, { map: minimap.resize });
+const arrange = createArrange(find('hud'), mover, createDragger(find('hud'), mover));
 
 /* Без WebGL или three.js остается неподвижный кадр, интерфейс работает */
 async function startScene() {

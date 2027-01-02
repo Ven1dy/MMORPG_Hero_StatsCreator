@@ -1,6 +1,7 @@
 /* Панели умений: ячейки, откат, страницы, замок и подсказка. */
-.panels { position: absolute; left: calc(50% - 340px); bottom: calc(16px + var(--floor)); display: grid; gap: 4px; }
-.row { display: flex; gap: 8px; }
+.row { position: absolute; left: calc(50% - 340px); bottom: calc(16px + var(--floor)); display: flex; gap: 8px; }
+.row.is-row1 { bottom: calc(128px + var(--floor)); }
+.row.is-row2 { bottom: calc(72px + var(--floor)); }
 .half { display: flex; gap: 4px; }
 .slot { position: relative; width: 52px; height: 52px; border-radius: calc(8px * var(--round)); background: rgba(12, 18, 34, .8); box-shadow: 0 0 0 1px #070b16, 0 2px 6px rgba(5, 9, 20, .4); text-shadow: var(--soft-shadow); --school: #F1CB73; }
 .slot > *, .slot img { position: absolute; }
@@ -29,10 +30,13 @@
 .slot.is-free .slot-frame { box-shadow: inset 0 0 0 2px var(--gold); }
 @keyframes slot-hit { 40% { transform: scale(.88); filter: brightness(1.5); } }
 
-.pager { position: absolute; left: calc(50% - 376px); bottom: calc(28px + var(--floor)); display: grid; justify-items: center; gap: 4px; width: 28px; font-size: 17px; font-weight: 700; line-height: 18px; }
+.pager { position: absolute; left: -38px; top: 0; display: grid; justify-items: center; gap: 4px; width: 28px; font-size: 17px; font-weight: 700; line-height: 18px; }
 .pager button { display: grid; place-items: center; width: 28px; height: 16px; }
 .pager button:hover, .lock:hover { color: var(--accent); }
-.lock { position: absolute; left: calc(50% + 348px); bottom: calc(40px + var(--floor)); display: grid; place-items: center; width: 28px; height: 28px; filter: drop-shadow(0 0 2px #04060a) drop-shadow(0 0 4px #04060a); }
+/* Кнопка переноса всех рядов видна при наведении */
+.panels-hold { position: absolute; right: -44px; bottom: -4px; display: grid; place-items: center; width: 28px; height: 28px; opacity: 0; transition: opacity .16s; filter: drop-shadow(0 0 2px #04060a) drop-shadow(0 0 4px #04060a); }
+.row:is(:hover, .is-held) .panels-hold, .panels-hold:focus-visible { opacity: 1; }
+.lock { position: absolute; right: -44px; top: -2px; display: grid; place-items: center; width: 28px; height: 28px; filter: drop-shadow(0 0 2px #04060a) drop-shadow(0 0 4px #04060a); }
 
 .tooltip { position: absolute; width: 320px; padding: 12px 14px 13px; border-radius: calc(8px * var(--round)); background: var(--glass); box-shadow: 0 0 0 1px var(--line), inset 0 0 0 1px rgba(214, 226, 250, .2); font-size: 16px; line-height: 20px; text-shadow: none; pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .12s .08s; z-index: 5; }
 .tooltip.is-on { opacity: 1; visibility: visible; }
