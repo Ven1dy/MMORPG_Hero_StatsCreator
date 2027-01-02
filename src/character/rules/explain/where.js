@@ -62,6 +62,12 @@ function lockedText(id) {
   return '';
 }
 
+/* Куда характеристику может поставить один класс */
+export function whereOfClass(id, c) {
+  const words = [...new Set(slotsFor(c).filter(s => choicesFor(c, s).includes(id)).map(s => TYPE_WORDS[SLOT_BY_ID[s][3]]))];
+  return words.length ? `У ${OF_CLASS[c]} можно выбрать: ${words.join(', ')}.` : '';
+}
+
 export function whereSecondary(id) {
   const pools = byClass(c =>
       slotsFor(c)

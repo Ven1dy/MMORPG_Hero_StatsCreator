@@ -89,6 +89,7 @@
 @import "./character/features/item-card/swap.css";
 @import "./character/features/stats-panel/style.css";
 @import "./character/features/stats-panel/groups.css";
+@import "./character/features/stats-panel/kinds.css";
 @import "./character/features/stats-panel/marks.css";
 @import "./character/features/stats-panel/stat-tip.css";
 @import "./character/features/stats-panel/stat-scale.css";

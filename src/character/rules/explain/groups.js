@@ -1,7 +1,7 @@
 /**
  * Порядок характеристик на экране героя: пять основных, запасы и группы из data/stat-groups.js.
  */
-export { STAT_GROUPS } from '../../data/stat-groups.js';
+export { KINDS, STAT_GROUPS, groupsFor, isKindStat } from '../../data/stat-groups.js';
 
 export const MAIN_STATS = ['str', 'agi', 'int', 'vit', 'spi'];
 

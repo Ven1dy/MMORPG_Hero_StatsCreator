@@ -26,6 +26,10 @@ export const setBonuses = (c, cnt, tr) =>
       .map(k => [name, +k, ...b[k]]),
   );
 
+/* Основная характеристика: очки уровня и вещей, к ним «Все основные» числом, потом процентом. Чужих классу она не дает */
+export const mainPoints = (c, id, points, sum) =>
+  id in CLASSES[c].s ? (points + sum('all')) * (1 + sum('alp') / 100) : points;
+
 /* Здоровье, мана, урон и защита по суммам. Нужны R.c, R.l и R.t, sum(код) - сколько набрано */
 export function fillMain(R, sum) {
   const { t } = R,
@@ -78,7 +82,7 @@ export function calcHero(c, race, l, qf, by = hero.by[c]) {
   for (const id in RACES[race][2][c][1])
     add(id, RACES[race][2][c][1][id], 'Раса: ' + RACES[race][0].toLowerCase());
   const sum = id => (R.src[id] || []).reduce((a, x) => a + x[1], 0);
-  R.t = Object.fromEntries(Object.keys(STATS).map(k => [k, (lv[k] || 0) + R.gear[k]]));
+  R.t = Object.fromEntries(Object.keys(STATS).map(k => [k, mainPoints(c, k, (lv[k] || 0) + R.gear[k], sum)]));
   R.sum = sum;
   fillMain(R, sum);
   R.v = Object.fromEntries(Object.keys(SECONDARY).map(id => [id, secondaryBase(c, id) + sum(id)]));

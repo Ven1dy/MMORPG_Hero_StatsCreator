@@ -7,7 +7,7 @@ import { GAME } from '../../data/game.js';
 import { QUALITY } from '../../data/quality.js';
 import { SECONDARY, isPlanned, unitOf } from '../../data/secondary.js';
 import { CLASS_POOLS } from '../../data/slot-pools.js';
-import { groupsWith } from '../../data/stat-groups.js';
+import { groupsFor } from '../../data/stat-groups.js';
 import { secondaryValue } from '../../rules/quality.js';
 import { choicesFor, countSame, propsOf, whyNot } from '../../rules/props.js';
 import { hero, slotsFor } from '../../state.js';
@@ -47,7 +47,7 @@ function optionList(it, place) {
             <div class="ipopts">${x.ids.map(id => optionButton(it, place, id, level)).join('')}</div>`;
   return `<div class="iplist" id="iplist">
       <p>${level > it.q ? `Место закрыто, числа показаны для ${qualityName(level)}.` : 'Числа для этой вещи на ее уровне и качестве.'}</p>
-      ${groupsWith(id => can.includes(id))
+      ${groupsFor([it.c], id => can.includes(id))
         .map(g => `<h4>${g.name}</h4>${g.parts.map(optionPart).join('')}`)
         .join('')}
     </div>`;

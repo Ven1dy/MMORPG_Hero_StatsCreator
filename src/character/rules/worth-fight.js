@@ -2,7 +2,7 @@
  * Средний обмен ударами героя и цели: сколько урона в секунду он наносит и получает.
  * Удар считается как в src/duel/engine/strike.js, но в среднем, без случая, бега и маны.
  */
-import { capped, cutHit } from '../data/caps.js';
+import { FLAT_CUTS, capped, cutAnyHit, cutHit, flatCut } from '../data/caps.js';
 import { EFFECTS, GAME } from '../data/game.js';
 import { WEAPONS } from '../data/weapons.js';
 import { halfDamageDefense } from './calc.js';
@@ -43,7 +43,7 @@ export function foeFor(R, target) {
     foe = { target, K, c: '', v: { ...v, acc: 95, cr: 5, cd: 150 }, pd: def, md: def, in: 1, time: T.kill };
   /* удар подобран так, чтобы после защиты героя запас здоровья кончился ровно за kill секунд */
   foe.in = R.hp / T.kill / damageFrom(R, foe)[1];
-  if (R.v.cdrf || R.v.dmrf) foe.in = exactStrength(R, foe, R.hp / T.kill);
+  if (['cdrf', ...FLAT_CUTS].some(id => R.v[id])) foe.in = exactStrength(R, foe, R.hp / T.kill);
   return foe;
 }
 
@@ -130,7 +130,7 @@ export function damageTo(R, foe) {
   if (mag) v *= (1 + A.el / 100) * resistFactor(D);
   if (pvp) v *= 1 - part(D, 'tgh');
   if (foe.c === 'w') v *= blockFactor(D, A);
-  v = cutHit((v + A.gd * hits) * (1 + bonus / 100) * scale, D.dmrf * scale * hits);
+  v = cutHit((v + A.gd * hits) * (1 + bonus / 100) * scale, flatCut(D, R.c) * scale * hits);
   return [v * land * (1 - part(D, 'dmr')), hits * land];
 }
 
@@ -152,6 +152,6 @@ export function damageFrom(R, foe) {
   if (pvp) keep *= 1 - part(D, 'tgh');
   if (war) keep *= blockFactor(D, A);
   const land = hitChance(A, D) * (war ? 1 - part(D, 'par') * MELEE_SHARE[foe.target] : 1) * (1 + A.dbl / 100);
-  const hit = cutHit(raw * keep + A.gd * beat.hits * scale * rage, D.dmrf * scale * beat.hits);
+  const hit = cutAnyHit(raw * keep + A.gd * beat.hits * scale * rage, D, scale * beat.hits, !pvp);
   return [raw, hit * land * (1 - part(D, 'dmr'))];
 }

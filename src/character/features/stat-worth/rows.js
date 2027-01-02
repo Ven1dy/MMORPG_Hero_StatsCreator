@@ -14,7 +14,7 @@ import { totals } from '../../totals.js';
 const NOT_COUNTED = 'mpf mpp mpr mst cost mpk hpk ms mnt luck xp rng back aoe dot stn ctd bfd shp thrt'.split(' ');
 
 /* Что не работает против этой цели */
-const NOT_FOR = { player: ['pve', 'boss'], mob: ['pvp', 'boss', 'tgh', 'sbc'], boss: ['pvp', 'tgh', 'sbc'] };
+const NOT_FOR = { player: ['pve', 'boss', 'pfm', 'pfr', 'pfs'], mob: ['pvp', 'boss', 'tgh', 'sbc'], boss: ['pvp', 'tgh', 'sbc'] };
 
 /* Основные характеристики сравниваются по столько очков */
 export const MAIN_POINTS = 10;

@@ -36,6 +36,7 @@
 | [balance/direction.test.js](balance/direction.test.js) | Направление правок: какое число мастерской что меняет у героя, а что обязано остаться прежним. | 102 |
 | [balance/fields.test.js](balance/fields.test.js) | Мастерская: исходные числа игры и id полей, пределы правок, применение и точный возврат, правки текстом. | 144 |
 | [character/advice-card.test.js](character/advice-card.test.js) | Карточка вещи из советов «Что надеть лучше»: есть у каждой ячейки и показывает новую вещь, а не надетую. | 89 |
+| [character/all-stats.test.js](character/all-stats.test.js) | «Все основные» числом и процентом: расчет героя, оценка, подбор вещей, подсказки и таблица одежды. | 107 |
 | [character/best-item-brute.test.js](character/best-item-brute.test.js) | Подбор вещей против полного перебора: на малом числе свободных слотов ответ должен быть лучшим из возможных. | 80 |
 | [character/best-item.test.js](character/best-item.test.js) | Подбор вещей: совет не хуже надетого, числа совпадают с calcBuild, правила вещей соблюдены. Полный набор: best-set-*.test.js. | 53 |
 | [character/best-set-boss.test.js](character/best-set-boss.test.js) | Подбор полного набора, воин против босса: правила соблюдены, прирост честный, повторный подбор лучшего не находит. | 7 |
@@ -51,11 +52,11 @@
 | [character/heroes.test.js](character/heroes.test.js) | Контрольные числа героя: итоги трех классов на разных уровнях и качествах, обе расы, доп. характеристики, сравнительная польза. | 75 |
 | [character/item.test.js](character/item.test.js) | Вещь, очки характеристик, качество и прочность: границы и рост. | 114 |
 | [character/old-saves.test.js](character/old-saves.test.js) | Герой из прежних версий: рюкзака, крыльев, скакуна, духа и питомца больше нет, остальное в сохранении остается. | 42 |
-| [character/planned.test.js](character/planned.test.js) | Характеристики, которые пока только числа: есть на вещах, подписаны, но силу героя и бой не меняют. | 86 |
+| [character/planned.test.js](character/planned.test.js) | Характеристики, которые пока только числа: есть на вещах, подписаны, но силу героя и бой не меняют. | 87 |
 | [character/props.test.js](character/props.test.js) | Выбор доп. характеристик и типа брони: стандартный набор, ограничения, возврат к стандарту. | 77 |
 | [character/specials-panel.test.js](character/specials-panel.test.js) | Раздел "Настройка вещи": выбор особого свойства, запрет повтора, сброс и панель "Было - стало". | 52 |
 | [character/specials.test.js](character/specials.test.js) | Особые свойства вещей: число по качеству, тексты, запрет повтора, сломанная вещь, id. | 98 |
-| [character/stat-groups.test.js](character/stat-groups.test.js) | Дерево характеристик: группы, подгруппы и пары «число и процент». | 43 |
+| [character/stat-groups.test.js](character/stat-groups.test.js) | Дерево характеристик: виды атаки, группы, подгруппы и пары «число и процент». | 102 |
 | [character/swap.test.js](character/swap.test.js) | Список замен в карточке вещи: есть у каждого слота, только вещи своего класса, выбор надевает показанную вещь. | 60 |
 | [character/tabs.test.js](character/tabs.test.js) | Вкладки внутри раздела: открыта одна, остальные скрыты, в каталоге и советах есть все блоки. | 49 |
 | [character/where.test.js](character/where.test.js) | «Где взять»: у каждой вещи героя есть источник, имморталка ведет к своему боссу, закрытое качество называет уровень. | 69 |
@@ -63,6 +64,7 @@
 | [core/core.test.js](core/core.test.js) | Общее ядро: ограничение и смешивание чисел, случайное целое, числа и слова по-русски. | 50 |
 | [core/graphics.test.js](core/graphics.test.js) | Качество графики: выбор, запись в браузер, пределы четкости и определение мощной видеокарты. | 45 |
 | [core/slot-places.test.js](core/slot-places.test.js) | Места слотов вокруг героя: каждый слот стоит ровно один раз, порядок один для «Героя» и планировщика. | 28 |
+| [duel/absorb.test.js](duel/absorb.test.js) | Поглощение: каждое число режет только свой вид удара, в бою и в оценке. | 75 |
 | [duel/battle.js](duel/battle.js) | Бойцы и бой для тестов: настоящие с арены и "чистые" с круглыми числами, на которых формула видна без округлений. | 75 |
 | [duel/boss-items-mage.test.js](duel/boss-items-mage.test.js) | Вещи с боссов мага и список особенностей, которые в бою один на один ничего не меняют. | 124 |
 | [duel/boss-items.test.js](duel/boss-items.test.js) | Вещи с боссов и тройки: каждая особенность срабатывает в бою и пропадает без вещи. | 154 |

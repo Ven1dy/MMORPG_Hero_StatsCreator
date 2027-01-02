@@ -5,7 +5,7 @@ import { GAME, REGEN_TICK } from '../../data/game.js';
 import { STATS } from '../../data/stats.js';
 import { totals } from '../../totals.js';
 import { bonus, decimal, formatFixed, formatNumber, ledger, percentText, short } from './format.js';
-import { GIVES, knobAdd, pointsGive } from './main.js';
+import { GIVES, knobAdd, pointsGive, sharedAdd, sharedPart } from './main.js';
 import { levelScale } from './scale.js';
 import { brokenNote, extrasOf, fromItems, groupItems, percentAdds, placesOf } from './sources.js';
 
@@ -40,6 +40,7 @@ export function explainPool(id) {
       [
         points(`${STATS[stat].n} с уровня и расы`, totals.lv[stat] || 0),
         points(`${STATS[stat].n} с вещей`, totals.gear[stat]),
+        sharedAdd(stat, per),
         { label: `${name} прямо на вещах`, note: placesOf(flat), add: fromItems(flat) },
         ...extrasOf(flat),
         ...percentAdds(up, base),
@@ -47,8 +48,8 @@ export function explainPool(id) {
       ],
       v,
     ),
-    notes: brokenNote([stat, flat]),
-    items: groupItems([[stat, per, STATS[stat].n.toLowerCase()], [flat, 1, name.toLowerCase()]]),
+    notes: brokenNote([stat, flat, 'all', 'alp']),
+    items: groupItems([[stat, per, STATS[stat].n.toLowerCase()], ...sharedPart(per), [flat, 1, name.toLowerCase()]]),
   };
 }
 

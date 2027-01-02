@@ -7,7 +7,7 @@ import { halfDamageDefense } from '../calc.js';
 import { hero } from '../../state.js';
 import { totals } from '../../totals.js';
 import { bonus, decimal, formatFixed, ledger, passed, percentText } from './format.js';
-import { knobAdd } from './main.js';
+import { knobAdd, sharedAdd, sharedPart } from './main.js';
 import { bestHero, makeScale, niceStep } from './scale.js';
 import { brokenNote, extrasOf, fromItems, groupItems, itemsWith, percentAdds, placesOf } from './sources.js';
 
@@ -52,6 +52,7 @@ export function explainArmor(id) {
         { label: 'С вещей', note: itemsWith(key), add: fromItems(key) },
         points(`${STATS[stat].n} с уровня и расы`, totals.lv[stat] || 0),
         points(`${STATS[stat].n} с вещей`, totals.gear[stat]),
+        sharedAdd(stat, per),
         ...extrasOf(key),
         { label: 'Защита прямо на вещах', note: placesOf(flat), add: fromItems(flat) },
         ...extrasOf(flat),
@@ -62,9 +63,9 @@ export function explainArmor(id) {
     ),
     notes: [
       ...(v ? [`Снижение: ${say(v)} / (${say(v)} + ${say(half)}) = ${percentText(cut)}, против врага ${hero.lv} уровня.`] : []),
-      ...brokenNote([key, stat, flat, up]),
+      ...brokenNote([key, stat, flat, up, 'all', 'alp']),
     ],
-    items: groupItems([[key, 1, 'защита'], [flat, 1, 'прямая защита'], [stat, per, STATS[stat].n.toLowerCase()]]),
+    items: groupItems([[key, 1, 'защита'], [flat, 1, 'прямая защита'], [stat, per, STATS[stat].n.toLowerCase()], ...sharedPart(per)]),
     empty: `Дают доспехи, плащ${phys ? ', щит и живучесть' : ' и дух'}.`,
   };
 }

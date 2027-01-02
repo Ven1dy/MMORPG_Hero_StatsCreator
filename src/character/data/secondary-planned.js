@@ -20,12 +20,6 @@ export const PLANNED = {
   rma: ['Защита от заклинаний', 4.5, '@magic-shield', 'Меньше урона от любой магии, без разницы стихий.'],
   rpa: ['Парирование выстрелов', 4.5, '@bowman', 'Шанс отбить стрелу оружием. Только воин.'],
   thd: ['Снижение угрозы', 9, '@sight-disabled', 'Монстры реже переключаются на тебя. Лучник и маг.'],
-  fme: ['Поглощение удара', 18, '@layered-armor', 'Каждый удар вблизи слабее на это число.', 'fme'],
-  fra: ['Поглощение выстрела', 18, '@arrows-shield', 'Каждый выстрел слабее на это число.', 'fra'],
-  fma: ['Поглощение заклинания', 18, '@lightning-shield', 'Каждое заклинание слабее на это число.', 'fma'],
-  pfm: ['Поглощение удара монстра', 27, '@monster-grasp', 'Каждый удар монстра вблизи слабее на это число.', 'pfm'],
-  pfr: ['Поглощение выстрела монстра', 27, '@arrows-shield', 'Каждый выстрел монстра слабее на это число.', 'pfr'],
-  pfs: ['Поглощение магии монстра', 27, '@fire-shield', 'Каждое заклинание монстра слабее на это число.', 'pfs'],
   wdr: ['Защита от особого урона', 27, '@shield', 'Гасит колющий, рубящий и дробящий урон чужого оружия.', 'wdr'],
   sie: ['Защита от осадных орудий', 9, '@trebuchet', 'Меньше урона от катапульт и пушек.'],
   /* лечение, здоровье и мана */
@@ -33,6 +27,7 @@ export const PLANNED = {
   hsk: ['Сила лечащих умений', 9, '@caduceus', 'Лечащие умения возвращают больше здоровья.'],
   hcr: ['Шанс крита лечения', 4.5, '@sparkles', 'Шанс, что лечение сработает сильнее обычного.'],
   hcd: ['Сила крита лечения', 22.5, '@healing', 'Во сколько раз критическое лечение сильнее обычного.'],
+  hcs: ['Скорость лечения', 9, '@stopwatch', 'Лечащие заклинания читаются быстрее.'],
   pvh: ['Лечение против монстров', 9, '@bandage-roll', 'Лечение сильнее в бою с монстрами и боссами.'],
   hrg: ['Здоровье вне боя', 27, '@health-potion', 'Прямая прибавка к восстановлению здоровья, пока нет боя.', 'hrg'],
   hrc: ['Здоровье в бою', 9, '@heart-beats', 'Здоровье восстанавливается и во время боя.', 'hrc'],
@@ -46,9 +41,6 @@ export const PLANNED = {
   csn: ['Стойкость к оглушению', 13.5, '@knockout', 'Оглушение проходит быстрее.'],
   cim: ['Стойкость к оковам', 13.5, '@handcuffs', 'Удержание на месте проходит быстрее.'],
   cip: ['Стойкость к пронзанию', 13.5, '@spears', 'Пригвождение к месту проходит быстрее.'],
-  /* основные характеристики */
-  all: ['Все основные', 9, '@upgrade', 'Прибавка сразу к силе, ловкости, интеллекту, живучести и духу.', 'all'],
-  alp: ['Все основные, проценты', 1.8, '@sunbeams', 'Процент ко всем пяти основным характеристикам.'],
   /* путешествия */
   swm: ['Скорость плавания', 18, '@swimfins', 'Герой быстрее плывет по воде.'],
   uws: ['Скорость под водой', 18, '@scuba-mask', 'Герой быстрее плывет под водой.'],
@@ -72,10 +64,10 @@ export const PLANNED = {
 /* Куда их можно поставить. Типы слотов те же, что в slot-choices.js */
 export const PLANNED_CHOICES = {
   w: 'ssk foc sbp rad gcd cst dbf wdx',
-  o: 'pdp mdp pvd rme rra rma fme fra fma pfm pfr pfs wdr sie csn ctr',
-  a: 'all alp foc pdp mdp pvd rme rra rma rpa fme fra fma pfm pfr pfs wdr sie thd mpp cfe csl ctr csn cim cip',
-  c: 'all alp mpp fal swm uws brt gls lad det agr thd hrg mrg gol xpl cra crs voc hon hlo dur',
-  j: 'ssk rad gcd cst dbf hpo hsk hcr hcd pvh hrg hrc mrg mrc mpc mpp cfe csl ctr csn cim cip',
+  o: 'pvd rme rra rma wdr sie csn ctr',
+  a: 'foc pvd rme rra rma rpa wdr sie thd cfe csl ctr csn cim cip',
+  c: 'fal swm uws brt gls lad det agr thd hrg mrg gol xpl cra crs voc hon hlo dur',
+  j: 'ssk rad gcd cst dbf hpo hsk hcr hcd hcs pvh hrg hrc mrg mrc mpc cfe csl ctr csn cim cip',
 };
 
 /* Характеристики, которые есть смысл носить только этим классам */

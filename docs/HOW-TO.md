@@ -51,7 +51,7 @@ addField('код', 'вкладка', 'карточка', 'Подпись', ОБ�
 
 1. Добавь строку в `PLANNED` в [secondary-planned.js](../src/character/data/secondary-planned.js), там же впиши код в список слотов.
 2. Впиши код в конец `MORE_STAT_CODES` в [link-code.js](../src/character/features/builds/link-code.js), иначе она потеряется в ссылке на сборку.
-3. Впиши код в подгруппу в [stat-groups.js](../src/character/data/stat-groups.js). Это одно дерево для панели героя, выбора на вещи, таблиц, сравнения бойцов и мастерской. Рисунок: имя из `icon-paths.js` или `icon-paths-more.js`.
+3. Впиши код в подгруппу в [stat-groups.js](../src/character/data/stat-groups.js). Это одно дерево для панели героя, выбора на вещи, таблиц, сравнения бойцов и мастерской. Если у воина, лучника и мага она своя, место ей в `KIND_PARTS`, иначе в `COMMON`. Рисунок: имя из `icon-paths.js` или `icon-paths-more.js`.
 
 Чтобы она заработала, научи бой в `src/duel/engine` и оценку в `src/character/rules/worth-fight.js`, опиши действие в `rules/explain/effects.js` (пары «число и процент» - в `effects-pairs.js`) и перенеси строку из `PLANNED` в конец `SECONDARY`. Слоты и класс перенеси в `slot-choices.js`. В дереве групп и в `MORE_STAT_CODES` код остается на месте.
 

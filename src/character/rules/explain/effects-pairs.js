@@ -1,5 +1,5 @@
 /**
- * Что дают пары «число и процент»: урон, мана, защита, сила крита и снижение урона. Запись такая же, как в effects.js.
+ * Что дают пары «число и процент», поглощение и «Все основные». Запись такая же, как в effects.js.
  */
 import { CLASSES } from '../../data/classes.js';
 import { GAME } from '../../data/game.js';
@@ -7,6 +7,7 @@ import { hero } from '../../state.js';
 import { totals } from '../../totals.js';
 import { bonus, formatFixed, short } from './format.js';
 import { playerShare } from './limits.js';
+import { allGive } from './main.js';
 
 /* Процент ко всему числу героя: сколько единиц дает 1% и сколько дают все проценты. what - "урона" */
 const percentOf = (id, key, what) => {
@@ -23,7 +24,32 @@ const armor = (up, what) => {
 /* На арене прямые числа уменьшаются той же долей, что и весь урон по игроку */
 const onPlayer = v => `по игроку ${short((v * playerShare()) / 100)}`;
 
+const HALF = 'Складывается с прямым снижением урона. Половина удара проходит всегда.';
+
+/* Поглощение: what - "выстрел", whose - чей это удар на арене */
+const absorb = (what, whose) => [
+  () => `-1 урона, когда в тебя попадает ${what}`,
+  v => `${what} слабее на ${short(v)}, на арене ${whose} - на ${short((v * GAME.PVP) / 100)}`,
+  HALF,
+];
+
+const absorbMob = what => [
+  () => `-1 урона, когда в тебя попадает ${what} монстра`,
+  v => `${what} монстра или босса слабее на ${short(v)}`,
+  `${HALF} На арене не действует: там нет монстров.`,
+];
+
+const alpShare = () => bonus(totals.sum('alp'));
+
 export const PAIR_EFFECTS = {
+  fme: absorb('удар вблизи', 'удар воина'),
+  fra: absorb('выстрел', 'выстрел лучника'),
+  fma: absorb('заклинание', 'заклинание мага'),
+  pfm: absorbMob('удар вблизи'),
+  pfr: absorbMob('выстрел'),
+  pfs: absorbMob('заклинание'),
+  all: [() => allGive(alpShare), v => allGive(() => v * alpShare())],
+  alp: [() => allGive(id => totals.t[id] / alpShare() / 100), v => allGive(id => (totals.t[id] / alpShare() / 100) * v)],
   dmg: percentOf('dmg', 'atk', 'урона'),
   mpp: percentOf('mpp', 'mp', 'маны'),
   pdf: armor('pdp', 'физ. защиты'),

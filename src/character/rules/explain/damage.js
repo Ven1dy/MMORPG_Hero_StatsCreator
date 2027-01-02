@@ -8,7 +8,7 @@ import { totals } from '../../totals.js';
 import { bonus, decimal, formatFixed, ledger, percentText } from './format.js';
 import { explainForeignAttack } from './foreign.js';
 import { playerShare } from './limits.js';
-import { knobAdd, levelNote } from './main.js';
+import { knobAdd, levelNote, sharedAdd, sharedPart } from './main.js';
 import { levelScale } from './scale.js';
 import { brokenNote, extrasOf, fromItems, groupItems, itemIn, itemsWith, percentAdds, placesOf } from './sources.js';
 
@@ -36,6 +36,7 @@ export function explainAttack(id) {
       [
         { label: `${name} с уровня и расы`, note: levelNote(stat), add: totals.lv[stat] },
         { label: `${name} с вещей`, note: itemsWith(stat), add: totals.gear[stat] },
+        sharedAdd(stat),
         { label: 'Урон оружия', note: '', add: totals.sum('atk') },
         { label: 'Урон прямо на вещах', note: placesOf('dmf'), add: fromItems('dmf') },
         ...extrasOf('dmf'),
@@ -44,8 +45,8 @@ export function explainAttack(id) {
       ],
       v,
     ),
-    notes: brokenNote([stat, 'atk', 'dmf']),
-    items: groupItems([[stat, 1, name.toLowerCase()], ['atk', 1, 'урон оружия'], ['dmf', 1, 'прямой урон']]),
+    notes: brokenNote([stat, 'atk', 'dmf', 'all', 'alp']),
+    items: groupItems([[stat, 1, name.toLowerCase()], ...sharedPart(), ['atk', 1, 'урон оружия'], ['dmf', 1, 'прямой урон']]),
   };
 }
 

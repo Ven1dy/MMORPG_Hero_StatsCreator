@@ -1,12 +1,16 @@
 /**
- * Объяснение силы, ловкости, интеллекта и видов урона, которых у класса героя нет: у него 0, а расчет показан на герое того класса, чья это характеристика.
+ * Объяснение характеристик чужого вида атаки: силы, ловкости, интеллекта, урона, крита, скорости.
+ * У героя там 0 или база, а пример показан на герое того класса, чья это характеристика.
  */
 import { CLASSES, CLASS_IDS } from '../../data/classes.js';
+import { isPlanned } from '../../data/secondary.js';
 import { STATS } from '../../data/stats.js';
+import { secondaryBase } from '../calc.js';
 import { hero, slotQuality } from '../../state.js';
-import { bonus, decimal, formatFixed } from './format.js';
+import { KINDS } from './groups.js';
+import { amount, bonus, decimal, formatFixed } from './format.js';
 import { heroAt, levelScale } from './scale.js';
-import { OF_CLASS } from './where.js';
+import { OF_CLASS, whereOfClass } from './where.js';
 
 const lower = s => s.toLowerCase();
 
@@ -17,6 +21,9 @@ function ownerOf(stat) {
 }
 
 const perPoint = ({ X, R }) => decimal(bonus(R.sum('dmg')) * (X.k.dmg / 100), 2);
+
+/* Честная пометка: число на вещи есть, а бой его еще не читает */
+export const PLANNED_NOTE = 'Пока только число: бой и оценка силы его не считают.';
 
 const zero = { value: 0, text: '0', steps: [], items: [] };
 
@@ -60,5 +67,30 @@ export function explainForeignMain(stat) {
       levelScale(H => H.t[stat], R.t[stat], [[STATS[stat].n, H => formatFixed(H.t[stat])], ['Урон', H => formatFixed(H.atk)]], cls),
     notes: [`${mine.n} эту характеристику не получает, поэтому здесь 0. Его урон растет от ${STATS[mine.main].g}.`],
     empty: `Только у ${who}: растет с уровнем и бывает на вещах.`,
+  };
+}
+
+/* Атак в секунду у героя R */
+const rateOf = R => ((R.src.wsp?.[0]?.[1] || 1) * R.v[R.c === 'm' ? 'cs' : 'as']) / 100;
+
+/* Крит, скорость и остальное у чужого вида атаки: вещи героя его не растят, остается база. Пример считается при чтении */
+export function explainForeignStat(id, cls) {
+  const who = OF_CLASS[cls],
+    rate = id === 'WSP',
+    v = rate ? 0 : secondaryBase(cls, id),
+    say = x => (rate ? decimal(x, 2) : amount(id, x));
+  return {
+    ...zero,
+    value: v,
+    text: say(v),
+    get gives() {
+      const R = heroAt(hero.lv, slotQuality, cls);
+      return [[`У ${who}`, `${say(rate ? rateOf(R) : R.v[id])} на ${hero.lv} уровне с вещами того же качества`]];
+    },
+    notes: [
+      ...(isPlanned(id) ? [PLANNED_NOTE] : []),
+      `Вид атаки ${OF_CLASS[hero.cls]} - ${KINDS[hero.cls]}, его вещи усиливают только свой вид.${v ? ` Здесь база ${who}.` : ''}`,
+    ],
+    empty: () => (rate ? '' : whereOfClass(id, cls)),
   };
 }

@@ -6,7 +6,7 @@ import { choiceOf } from './choice.js';
 import { RACES } from '../../data/races.js';
 import { SECONDARY } from '../../data/secondary.js';
 import { STATS } from '../../data/stats.js';
-import { fillMain, secondaryBase, setBonuses } from '../calc.js';
+import { fillMain, mainPoints, secondaryBase, setBonuses } from '../calc.js';
 import { BOSS_ITEMS } from '../../data/boss-items.js';
 import { SET_SLOTS } from '../../data/slots.js';
 import { calcBuild } from '../compare.js';
@@ -126,8 +126,9 @@ export function makeModel(build, target, goal, { ref = build, open } = {}) {
     power(S, x) {
       const R = { c, l, t, v, src: { wsp: [[0, S[PLACE.wsp]]] }, items: [part('weapon', x).item, part('head', x).item] };
       for (let i = 0; i < ids.length; i++) v[ids[i]] = base[i] + S[FIRST + i];
-      for (const id in STATS) t[id] = S[PLACE[id]];
-      fillMain(R, id => S[place(id)]);
+      const sum = id => S[place(id)];
+      for (const id in STATS) t[id] = mainPoints(c, id, S[PLACE[id]], sum);
+      fillMain(R, sum);
       return power(R, target, foe);
     },
     score: (S, x) => score(model.power(S, x)),

@@ -44,7 +44,7 @@ export function statTip(id) {
   const x = readStat(id);
   if (!x) return '';
   return `<div class="stcard"${x.color ? ` style="--c:${x.color}"` : ''}>
-      <header>${icon(x.icon || '')}<h4>${x.name}</h4><b>${x.text}${x.sub ? `<small>${x.sub}</small>` : ''}</b></header>
+      <header>${icon(x.icon || '')}<h4>${x.name}${x.kind ? `: ${x.kind}` : ''}</h4><b>${x.text}${x.sub ? `<small>${x.sub}</small>` : ''}</b></header>
       <p>${x.what}</p>
       ${givesBlock(x.gives)}
       ${statScale(x.scale)}

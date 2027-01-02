@@ -1,10 +1,11 @@
 /**
- * Панель характеристик справа от героя: пять основных чисел, здоровье, мана и все группы.
+ * Панель характеристик справа от героя: пять основных чисел, здоровье, мана, четыре колонки видов (воин, лучник, маг, хиллер) и общие группы.
  */
 import { changeMark, clearMarksLater } from './changes.js';
 import { readStat } from './read-stat.js';
 import { statTip } from './stat-tip.js';
 import { MAIN_STATS, POOL_STATS, STAT_GROUPS } from '../../rules/explain/index.js';
+import { hero } from '../../state.js';
 import { icon } from '../../ui/icon.js';
 import { tipViews } from '../../../items/tip.js';
 import { $ } from '../../../core/dom.js';
@@ -13,7 +14,7 @@ tipViews.stat = { layer: 'stat', side: 'x', html: statTip };
 
 /* Общие свойства кнопки: подсказка, цвет и спокойное число у нуля */
 const attrs = (name, x) =>
-  `class="${name}${x.value ? '' : ' zero'}${x.over > 0 ? ' over' : ''}" data-tip="stat:${x.id}" aria-describedby="tip-stat"${x.color ? ` style="--c:${x.color}"` : ''}`;
+  `class="${name}${x.value && !x.foreign ? '' : ' zero'}${x.over > 0 ? ' over' : ''}" data-tip="stat:${x.id}" aria-describedby="tip-stat"${x.color ? ` style="--c:${x.color}"` : ''}`;
 
 /* Строки по списку кодов. Код, которого расчет не знает, пропускается */
 const rows = (ids, draw) => ids.map(readStat).filter(Boolean).map(draw).join('');
@@ -38,6 +39,12 @@ const statRow = x =>
 
 const partHtml = x => `<div class="spart"><h5>${x.name}</h5>${rows(x.ids, statRow)}</div>`;
 
+/* Вид атаки - колонка: «Воин: ближний бой» делится на имя и пояснение. Вид класса героя подсвечен */
+function kindHtml(g) {
+  const [who, what] = g.name.split(': ');
+  return `<section class="skind${g.kind === hero.cls ? ' skind-mine' : ''}"><h4>${who}<small>${what}</small></h4>${g.parts.map(partHtml).join('')}</section>`;
+}
+
 const groupHtml = g => `<section class="sgr"><h4>${g.name}</h4><div class="sparts">${g.parts.map(partHtml).join('')}</div></section>`;
 
 export function renderStatsPanel() {
@@ -45,7 +52,8 @@ export function renderStatsPanel() {
   host.innerHTML = `<div class="five">${rows(MAIN_STATS, mainStat)}</div>
     <div class="vbs">${rows(POOL_STATS, poolBar)}</div>
     <div class="grps">
-      ${STAT_GROUPS.map(groupHtml).join('')}
+      <div class="skinds">${STAT_GROUPS.filter(g => g.kind).map(kindHtml).join('')}</div>
+      ${STAT_GROUPS.filter(g => !g.kind).map(groupHtml).join('')}
     </div>`;
   clearMarksLater(host);
 }

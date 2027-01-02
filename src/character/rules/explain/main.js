@@ -10,7 +10,7 @@ import { totals } from '../../totals.js';
 import { bonus, decimal, formatFixed, ledger, short } from './format.js';
 import { explainForeignMain } from './foreign.js';
 import { bestHero, makeScale, niceStep } from './scale.js';
-import { brokenNote, groupItems, itemsWith } from './sources.js';
+import { brokenNote, extrasOf, fromItems, groupItems, itemsWith, percentAdds, placesOf } from './sources.js';
 
 const knob = k => (k ? CLASSES[hero.cls].k[k] / 100 : 1);
 
@@ -57,13 +57,29 @@ const defenseText = (id, n) => {
 export const pointsGive = (id, n) =>
   `+${short(giveOf(id, n))} ${GIVES[id][0]}${GIVES[id][4] ? `, +${short(regenOf(id, n))} каждые ${REGEN_TICK} с` : ''}`;
 
+/* Что дают очки сразу ко всем основным характеристикам класса. pointsOf(код) - сколько очков получает каждая */
+export const allGive = pointsOf =>
+  Object.keys(CLASSES[hero.cls].s)
+    .map(id => [id, pointsOf(id)])
+    .map(([id, n]) => `+${short(giveOf(id, n))} ${GIVES[id][0]}${defenseText(id, n)}`)
+    .join(', ');
+
+/* Строка расчета: очки, которые дали «Все основные» числом и процентом. per - сколько дает очко */
+export const sharedAdd = (id, per = 1) => {
+  const n = totals.t[id] - (totals.lv[id] || 0) - totals.gear[id];
+  return { label: `${STATS[id].n} от «Все основные»`, note: per === 1 ? '' : `${short(n)} × ${decimal(per)}`, add: n * per };
+};
+
+/* Часть «Все основные» в списке вещей. Без нее строки списка остаются короткими */
+export const sharedPart = (per = 1) => (fromItems('all') ? [['all', per, 'все основные']] : []);
+
 function mainScale(id, v) {
   const best = bestHero().t[id];
   return makeScale({
     axis: STATS[id].n,
     step: niceStep(Math.max(best, v), 4),
     count: 4,
-    now: v,
+    now: Math.round(v),
     y: x => giveOf(id, x),
     rows: [
       [GIVES[id][4] ? (id === 'vit' ? 'Здоровье' : 'Мана') : 'Урон', x => '+' + formatFixed(giveOf(id, x))],
@@ -85,11 +101,14 @@ export function explainMain(id) {
       [
         { label: 'С уровня и расы', note: levelNote(id), add: totals.lv[id] },
         { label: 'С вещей', note: itemsWith(id), add: totals.gear[id] },
+        { label: '«Все основные» на вещах', note: placesOf('all'), add: fromItems('all') },
+        ...extrasOf('all'),
+        ...percentAdds('alp', v / bonus(totals.sum('alp'))),
       ],
       v,
     ),
-    notes: [spreadNote(), ...brokenNote([id])],
-    items: groupItems([[id, 1]]),
+    notes: [spreadNote(), ...brokenNote([id, 'all', 'alp'])],
+    items: groupItems(fromItems('all') ? [[id, 1, STATS[id].n.toLowerCase()], ...sharedPart()] : [[id, 1]]),
     empty: 'Растет с уровнем и бывает на вещах.',
   };
 }

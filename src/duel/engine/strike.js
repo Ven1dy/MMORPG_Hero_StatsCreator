@@ -1,7 +1,7 @@
 /**
  * Один удар: попадание, парирование, крит, защита, блок.
  */
-import { capped, cutHit } from '../../character/data/caps.js';
+import { capped, cutHit, flatCut } from '../../character/data/caps.js';
 import { EFFECTS, GAME } from '../../character/data/game.js';
 import { clamp } from '../../core/math.js';
 import { distance, enemyOf, logEvent } from './battle-log.js';
@@ -83,7 +83,7 @@ export function strike(battle, f, mul, n, x = {}) {
   }
   v += (A.gd * GAME.PVP) / 100;
   v *= (1 + A.pvp / 100) * strikePower(battle, f, e, n);
-  v = cutHit(v, (D.dmrf * GAME.PVP) / 100);
+  v = cutHit(v, (flatCut(D, a.c) * GAME.PVP) / 100);
   v = takeDamage(battle, e, v, f, n, { cr, bl, x: x.k });
   afterHit(battle, f, e, cr, bl);
   if (A.hph) heal(battle, f, A.hph);

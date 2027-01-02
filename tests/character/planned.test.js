@@ -26,16 +26,17 @@ const IDS = Object.keys(PLANNED);
 
 beforeEach(() => resetHero());
 
-test('у каждой характеристики есть имя без повторов, рисунок и ровно одна группа', () => {
+test('у каждой характеристики есть имя без повторов, рисунок и место в группах', () => {
   const names = Object.values(SECONDARY).map(x => x[0]),
     icons = { ...ICON_PATHS, ...MORE_ICON_PATHS },
     grouped = SECONDARY_GROUPS.flatMap(g => g.ids),
     onPanel = STAT_GROUPS.flatMap(g => g.ids);
+  assert.equal(new Set(onPanel).size, onPanel.length, 'строка панели повторяется');
   assert.equal(new Set(names).size, names.length, 'имена повторяются');
   for (const id in SECONDARY) {
     assert.ok(icons[SECONDARY[id][2].slice(1)], `${id}: нет рисунка ${SECONDARY[id][2]}`);
     assert.equal(grouped.filter(x => x === id).length, 1, id);
-    assert.equal(onPanel.filter(x => x === id).length, 1, id);
+    assert.ok(onPanel.some(x => x.split('@')[0] === id), id);
   }
   assert.deepEqual(grouped.filter(id => !SECONDARY[id]), [], 'в дереве есть неизвестный код');
 });

@@ -6,7 +6,7 @@ import { SECONDARY, isPlanned, unitOf } from '../../character/data/secondary.js'
 import { SLOT_BY_ID } from '../../character/data/slots.js';
 import { STATS } from '../../character/data/stats.js';
 import { formatFixed, formatNumber, short } from '../../character/rules/explain/format.js';
-import { MAIN_STATS, POOL_STATS, STAT_GROUPS } from '../../character/rules/explain/groups.js';
+import { MAIN_STATS, POOL_STATS, groupsFor } from '../../character/rules/explain/groups.js';
 import { labelOf } from '../../character/rules/explain/labels.js';
 import { WHAT } from '../../character/rules/explain/what.js';
 import { byPlace } from '../../core/slot-places.js';
@@ -56,17 +56,15 @@ function statRow(id, heroes) {
   };
 }
 
-const oneAttack = ids => [...new Set(ids.map(id => (id.startsWith('ATK') ? 'ATK' : id)))];
-
 const partRows = (ids, A, B) =>
-  oneAttack(ids)
+  ids
     .filter(id => !isPlanned(id) || A.v[id] || B.v[id])
     .map(id => statRow(id, [A, B]));
 
-/* Все характеристики. Те, что пока только числа, видны, если они есть хотя бы у одного бойца.
+/* Все характеристики. Виды атаки бойцов собраны в одну группу. Те, что пока только числа, видны, если они есть хотя бы у одного бойца.
    [{ name, parts: [{ name, rows }], rows: [{ id, name, icon, color, what, sides, best, gap }] }] */
 export const versusStats = (A, B) =>
-  [{ name: 'Основные', parts: [{ name: '', ids: [...MAIN_STATS, ...POOL_STATS] }] }, ...STAT_GROUPS]
+  [{ name: 'Основные', parts: [{ name: '', ids: [...MAIN_STATS, ...POOL_STATS] }] }, ...groupsFor([...new Set([A.c, B.c])])]
     .map(g => {
       const parts = g.parts.map(x => ({ name: x.name, rows: partRows(x.ids, A, B) })).filter(x => x.rows.length);
       return { name: g.name, parts, rows: parts.flatMap(x => x.rows) };

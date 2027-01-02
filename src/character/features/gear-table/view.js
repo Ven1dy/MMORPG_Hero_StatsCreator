@@ -1,7 +1,7 @@
 /**
  * Раздел «Вся одежда в таблице»: вещи строками, характеристики столбцами, внизу итог и предел.
  */
-import { GROUPS, tableColumns } from './columns.js';
+import { tableColumns, tableGroups } from './columns.js';
 import { ARMOR_TYPES } from '../../data/armor-types.js';
 import { CAPS } from '../../data/caps.js';
 import { QUALITY } from '../../data/quality.js';
@@ -69,7 +69,7 @@ const noteText = () =>
 
 export function renderGearTable() {
   const cols = tableColumns(group);
-  $('gtblgroups').innerHTML = GROUPS.map(
+  $('gtblgroups').innerHTML = tableGroups().map(
     ([id, n]) => `<button data-c="gtblgroup:${id}" aria-pressed="${id === group}">${n}</button>`,
   ).join('');
   $('gtblnote').textContent = cols.length ? noteText() : 'Таких характеристик на вещах сейчас нет.';

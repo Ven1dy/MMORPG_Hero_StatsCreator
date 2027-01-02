@@ -34,7 +34,7 @@ export const SPECIAL_CODES = words(
 export const MORE_STAT_CODES = words(
   'skd ssk foc sbc sbp rad gcd cst dbf wdx pdp mdp dmr pvd rme rra rma rpa thd fme fra fma pfm pfr pfs wdr sie ' +
     'hpo hsk hcr hcd pvh hrg hrc mrg mrc mpc mpp cfe csl ctr csn cim cip all alp swm uws brt gls lad fal det agr ' +
-    'gol xpl cra crs voc hon hlo dur dmg pdf mdf cdf cdrf dmrf',
+    'gol xpl cra crs voc hon hlo dur dmg pdf mdf cdf cdrf dmrf hcs',
 );
 const ARMOR_CODES = { p: 'plate', l: 'leather', c: 'cloth' };
 

@@ -36,8 +36,8 @@ for (const h of HEROES)
         assert.ok(Math.abs(sum - numberIn(total.text)) < 1e-6, `${id}: слагаемые дают ${sum}, а итог ${total.text}`);
       }
       /* Шкала - это десятки полных расчетов, поэтому она строится только у героя по умолчанию */
-      const { scale, where, ...rest } = Object.getOwnPropertyDescriptors(e),
-        all = JSON.stringify([Object.values(rest).map(x => x.value), where.get(), full ? scale.get() : 0]);
+      const { scale, where, gives, ...rest } = Object.getOwnPropertyDescriptors(e),
+        all = JSON.stringify([Object.values(rest).map(x => x.value), where.get(), gives.get(), full ? scale.get() : 0]);
       assert.doesNotMatch(all, /NaN|undefined|Infinity|\[object/, id);
     }
   });

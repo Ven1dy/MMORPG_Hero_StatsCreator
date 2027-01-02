@@ -28,12 +28,19 @@ export function withMore(R, id, x) {
     hpShare = share('hp'),
     addHp = n => (B.hp += (n * hpShare * X.k.hp) / 100),
     addAttack = n => (B.atk += (n * share('dmg') * X.k.dmg) / 100),
-    addArmor = (key, up, n) => (B[key] += (n * share(up) * X.k.def) / 100);
-  if (id === X.main || id === 'dmf') addAttack(x);
-  else if (id === 'vit') {
-    addHp(x * GAME.HPV);
-    addArmor('pd', 'pdp', x * GAME.VPD);
-  } else if (id === 'spi') addArmor('md', 'mdp', x * GAME.SMD);
+    addArmor = (key, up, n) => (B[key] += (n * share(up) * X.k.def) / 100),
+    addPoints = (stat, n) => {
+      if (stat === X.main) addAttack(n);
+      if (stat === 'vit') {
+        addHp(n * GAME.HPV);
+        addArmor('pd', 'pdp', n * GAME.VPD);
+      }
+      if (stat === 'spi') addArmor('md', 'mdp', n * GAME.SMD);
+    };
+  if (id in X.s) addPoints(id, x * share('alp'));
+  else if (id === 'all') for (const k in X.s) addPoints(k, x * share('alp'));
+  else if (id === 'alp') for (const k in X.s) addPoints(k, (R.t[k] * x) / 100 / share('alp'));
+  else if (id === 'dmf') addAttack(x);
   else if (id === 'hpf') addHp(x);
   else if (id === 'hp') B.hp *= 1 + x / 100 / hpShare;
   else if (id === 'dmg') B.atk *= 1 + x / 100 / share('dmg');

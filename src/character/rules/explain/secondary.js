@@ -9,6 +9,7 @@ import { secondaryValue } from '../quality.js';
 import { hero } from '../../state.js';
 import { totals } from '../../totals.js';
 import { EFFECTS_OF } from './effects.js';
+import { PLANNED_NOTE } from './foreign.js';
 import { amount, ledger } from './format.js';
 import { labelOf } from './labels.js';
 import { CHANCES, limitOf, overLimit } from './limits.js';
@@ -29,9 +30,6 @@ function lineNote(id) {
   const at = q => `${amount(id, secondaryValue(id, hero.lv, q))} (${QUALITY[q][0]})`;
   return `Одна строка на вещи${isFlat(id) ? ` ${hero.lv} уровня` : ''} дает от ${at(FIRST)} до ${at(QUALITY.length - 1)}.`;
 }
-
-/* Честная пометка: число на вещи есть, а бой его еще не читает */
-const PLANNED_NOTE = 'Пока только число: бой и оценка силы его не считают.';
 
 /* Предел пишет шкала. Без шкалы он идет примечанием, а у характеристик без предела об этом сказано прямо */
 const growthNote = (id, v, scale) =>
