@@ -1,48 +1,33 @@
 /**
- * Полоса опыта по нижнему краю: светлая часть показывает полученное, основная догоняет ее следом.
+ * Полоса опыта по нижнему краю: заполненная часть равна доле опыта до следующего уровня.
  */
-import { h, setText, setVar, spaced, toggle } from '../core/dom.js';
+import { h, setVar, spaced } from '../core/dom.js';
 
-const GAIN_TIME = 2000;
+const PARTS = 10;
 
 export function createExpBar(level) {
-  const fresh = h('div.exp-fresh');
   const fill = h('div.exp-fill');
-  const text = h('div.exp-text');
-  const note = h('div.exp-gain', { 'aria-hidden': 'true' });
-  const track = h('div.exp-track', {}, fresh, fill, h('div.exp-marks'), text, note);
-  const node = h('div.exp', { role: 'progressbar', 'aria-label': 'Досвід', 'aria-valuemin': '0', 'aria-valuemax': '100' }, track);
+  const marks = h('div.exp-marks', {}, ...Array.from({ length: PARTS }, () => h('i')));
+  const node = h('div.exp', { role: 'progressbar', 'aria-label': 'Досвід', 'aria-valuemin': '0', 'aria-valuemax': '100' }, fill, marks);
 
   function show() {
     const part = level.exp / level.need;
-    const percent = Math.floor(part * 100);
-    for (const el of [fresh, fill]) setVar(el, '--part', part.toFixed(4));
-    setText(text, `Рівень ${level.level}: ${spaced(level.exp)} / ${spaced(level.need)} досвіду (${percent} %)`);
-    node.setAttribute('aria-valuenow', String(percent));
+    setVar(fill, '--part', part.toFixed(4));
+    node.setAttribute('aria-valuenow', String(Math.floor(part * 100)));
+    node.setAttribute('aria-valuetext', `Рівень ${level.level}, ${spaced(level.exp)} / ${spaced(level.need)}`);
   }
 
   /* Новый уровень: полоса начинается с нуля без обратного хода */
   function restart() {
     node.classList.add('is-still');
-    for (const el of [fresh, fill]) setVar(el, '--part', '0');
+    setVar(fill, '--part', '0');
     void node.offsetWidth;
     node.classList.remove('is-still');
   }
 
-  /* Награды, полученные подряд, складываются в одну прибавку */
-  let sum = 0;
-  let timer = 0;
-  level.on('gain', ({ amount, up }) => {
+  level.on('gain', ({ up }) => {
     if (up) restart();
     show();
-    sum += amount;
-    setText(note, `+${spaced(sum)}`);
-    toggle(note, 'is-on', true);
-    clearTimeout(timer);
-    timer = setTimeout(() => {
-      sum = 0;
-      toggle(note, 'is-on', false);
-    }, GAIN_TIME);
   });
   show();
   return { node };

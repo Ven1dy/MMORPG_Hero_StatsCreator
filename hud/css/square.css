@@ -1,8 +1,6 @@
-/* Квадратный вид: прямые углы у всего интерфейса, рамка карты и кнопки масштаба встык, полоса опыта во всю ширину. */
+/* Квадратный вид: прямые углы у всего интерфейса, рамка карты и кнопки масштаба встык. */
 .is-square { --round: 0; }
 .is-square .hud svg { stroke-linecap: butt; stroke-linejoin: miter; }
-
-.is-square .exp { left: 0; right: 0; bottom: 0; height: 20px; line-height: 20px; }
 
 .is-square .map-view.is-round { box-shadow: 0 0 0 2px #0A0D14, 0 0 0 5px var(--accent), 0 0 0 7px #0A0D14; }
 .is-square .zoom { box-shadow: 0 0 0 2px #0A0D14; }
