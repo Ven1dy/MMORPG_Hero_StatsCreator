@@ -5,7 +5,6 @@ import { ENDGAME_QUALITY, MAX_LEVEL } from '../../character/data/game.js';
 import { SET_SLOTS } from '../../character/data/slots.js';
 import { calcHero } from '../../character/rules/calc.js';
 import { hero } from '../../character/state.js';
-import { DEFAULT_COMPANIONS } from '../data/companions.js';
 import { makeFighter } from '../engine/fighter.js';
 import { duel } from '../state.js';
 
@@ -29,7 +28,7 @@ export const chosenProps = f => (f.pr ? hero.by[f.c].p : undefined);
 /* Герой с вкладки «Персонаж» превращается в бойца. Прочность не учитывается: на арене все целое */
 export const buildFighter = (f, l = levelQuality(f)[0], q = levelQuality(f)[1]) => {
   const C = hero,
-    by = { k: sameKind(f.kd), wp: f.wp, co: DEFAULT_COMPANIONS[f.c], sx: chosenSpecials(f), p: chosenProps(f) },
+    by = { k: sameKind(f.kd), wp: f.wp, sx: chosenSpecials(f), p: chosenProps(f) },
     d = C.dead;
   C.dead = 0;
   const R = calcHero(f.c, f.race, l, () => q, by);

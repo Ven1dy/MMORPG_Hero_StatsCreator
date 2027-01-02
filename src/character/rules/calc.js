@@ -13,7 +13,7 @@ import { levelStats } from './points.js';
 import { hero, slotsFor } from '../state.js';
 
 /* поправка на дистанцию: кто бьет издалека, реже получает урон; воин часть боя бежит к цели */
-export const RANGE_FACTOR = { w: [0.9, 1], a: [1, 1.25], m: [1, 1.35] };
+const RANGE_FACTOR = { w: [0.9, 1], a: [1, 1.25], m: [1, 1.35] };
 
 /* сколько защиты режет ровно половину урона */
 export const halfDamageDefense = l => (GAME.KD * (22 * l + 40)) / 1140;
@@ -31,14 +31,14 @@ export function fillMain(R, sum) {
   const { t } = R,
     X = CLASSES[R.c];
   R.hp = Math.round(((t.vit * GAME.HPV + sum('hpf')) * (1 + sum('hp') / 100) * X.k.hp) / 100);
-  R.mp = Math.round((t.spi * GAME.MPS + sum('mpf')) * (1 + sum('mp') / 100));
+  R.mp = Math.round((t.spi * GAME.MPS + sum('mpf')) * (1 + sum('mpp') / 100));
   /* % запаса за одно восстановление */
   const tick = (REGEN_TICK * 100) / (GAME.FULL * 60);
   R.hpr = tick * (1 + sum('rgn') / 100);
   R.mpr = tick * (1 + (sum('rgn') + sum('mpr')) / 100);
   R.atk = Math.round(((sum('atk') + sum('dmf') + t[X.main]) * (1 + sum('dmg') / 100) * X.k.dmg) / 100);
-  R.pd = Math.round(((sum('pd') + t.vit * GAME.VPD) * X.k.def) / 100);
-  R.md = Math.round(((sum('md') + t.spi * GAME.SMD) * X.k.def) / 100);
+  R.pd = Math.round(((sum('pd') + sum('pdf') + t.vit * GAME.VPD) * (1 + sum('pdp') / 100) * X.k.def) / 100);
+  R.md = Math.round(((sum('md') + sum('mdf') + t.spi * GAME.SMD) * (1 + sum('mdp') / 100) * X.k.def) / 100);
   const K = halfDamageDefense(R.l);
   R.pdr = (R.pd / (R.pd + K)) * 100;
   R.mdr = (R.md / (R.md + K)) * 100;
@@ -83,10 +83,12 @@ export function calcHero(c, race, l, qf, by = hero.by[c]) {
   fillMain(R, sum);
   R.v = Object.fromEntries(Object.keys(SECONDARY).map(id => [id, secondaryBase(c, id) + sum(id)]));
   /* грубая оценка для баланса: урон в секунду и сколько урона выдержит */
-  const V0 = R.v;
+  const V0 = R.v,
+    speed = c === 'm' ? V0.cs : V0.as,
+    crits = Math.min(100, V0.cr) / 100;
   R.dps =
-    (((R.atk * (1 + V0.el / 100) + sum('gd')) * (c === 'm' ? V0.cs : V0.as)) / 100) *
-    (1 + (Math.min(100, V0.cr) / 100) * (V0.cd / 100 - 1) * (1 + V0.exe / 100)) *
+    ((((R.atk * (1 + V0.el / 100) + sum('gd')) * speed) / 100) * (1 + crits * (V0.cd / 100 - 1) * (1 + V0.exe / 100)) +
+      (crits * V0.cdf * (1 + V0.exe / 100) * speed) / 100) *
     (1 + V0.dbl / 100) *
     RANGE_FACTOR[c][0];
   R.ehp =

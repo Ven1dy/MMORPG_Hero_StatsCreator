@@ -1,9 +1,10 @@
 /**
  * Старые сохранения: лишние очки, уровни между ступенями и опыт веток, слоты прежних версий.
  */
+import { isGoneKind } from '../data/items.js';
 import { CRAFTS, TOTAL_POINTS } from '../data/professions.js';
 import { SLOTS, SPECIAL_FAMILIES, slotFamily } from '../data/slots.js';
-import { state } from '../state.js';
+import { freshState, state } from '../state.js';
 import { fillShowcase } from './masterpiece.js';
 import { itemPower } from './power.js';
 import { pointsUsed, setCraftLevel } from './professions.js';
@@ -26,8 +27,12 @@ export function fixCrafts(s) {
   fillShowcase();
 }
 
-/* Раньше серьга и кольцо были одни, а особых предметов по пять каждого вида */
+/* Раньше серьга и кольцо были одни, особых предметов по пять каждого вида, а рюкзак, крылья, питомец, скакун и дух
+   были вещами: теперь они пропадают и с героя, и из сумки */
 export function fixSlots() {
+  for (const k in state.worn) if (state.worn[k] && isGoneKind(state.worn[k].t)) delete state.worn[k];
+  state.bag = state.bag.filter(x => !isGoneKind(x.t));
+  if (isGoneKind(state.ci)) state.ci = freshState().ci;
   for (const f of ['ring', 'ear'])
     if (state.worn[f]) {
       if (state.worn[f + 1]) state.bag.push(state.worn[f]);

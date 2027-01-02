@@ -60,11 +60,6 @@ button.ipplace:hover {
   background: #0a171b;
 }
 
-.ipplace.ipstrong {
-  border-color: #e0b870;
-  background: linear-gradient(180deg, #4a3a1d, #1f190d);
-}
-
 .ipplace[aria-expanded=true] {
   border-color: #ffe9b8;
   border-radius: 5px 5px 0 0;
@@ -85,9 +80,18 @@ button.ipplace:hover {
 }
 
 .iplist h4 {
-  margin: 12px 0 5px;
-  font: 400 20px/1.1 Forum, serif;
+  margin: 16px 0 0;
+  padding-bottom: 3px;
+  font: 400 22px/1.1 Forum, serif;
   color: #f1cf8d;
+  border-bottom: 1px solid #c0914c73;
+}
+
+.iplist h5 {
+  margin: 8px 0 4px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #a9c6c4;
 }
 
 .ipopts {

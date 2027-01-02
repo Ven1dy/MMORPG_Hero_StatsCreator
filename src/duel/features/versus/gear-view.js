@@ -2,18 +2,15 @@
  * Вкладка «Шмот»: вещи двух бойцов парами по слотам и бонусы наборов.
  */
 import { ARMOR_TYPES } from '../../../character/data/armor-types.js';
-import { COMPANIONS } from '../../../character/data/companions.js';
 import { QUALITY } from '../../../character/data/quality.js';
 import { SPECIAL_BY_ID } from '../../../character/data/specials.js';
-import { companionImage, slotImage, weaponImage } from '../../../character/ui/item-image.js';
+import { slotImage, weaponImage } from '../../../character/ui/item-image.js';
 import { formatFixed } from '../../../core/text.js';
 import { itemCell, itemPicture } from '../../../items/cell.js';
-import { DEFAULT_COMPANIONS } from '../../data/companions.js';
 import { versusGear } from '../../rules/versus.js';
 
-/* Рисунок вещи бойца. Спутники и оружие у бойца свои, а не как у героя с вкладки «Герой» */
+/* Рисунок вещи бойца. Оружие у бойца свое, а не как у героя с вкладки «Герой» */
 export function fighterItemImage(it, f) {
-  if (COMPANIONS[it.s]) return companionImage(it.s, DEFAULT_COMPANIONS[f.c][it.s], it.q);
   if (it.s === 'weapon' && it.eg && f.wp >= 0) return weaponImage(f.c, f.wp);
   return slotImage(it.s, it.q, it.c);
 }
@@ -23,7 +20,6 @@ const effect = (name, text) => `<p class="vsw-fx"><b>${name}.</b> ${text}</p>`;
 const effects = it =>
   [
     it.imm && effect(...it.imm),
-    it.fx && effect('Особенность', it.fx[1]),
     it.sx && effect(it.sx.n + (SPECIAL_BY_ID[it.sx.id].off ? ' (в дуэли не действует)' : ''), it.sx.d),
   ]
     .filter(Boolean)

@@ -1,36 +1,42 @@
-/* Все характеристики по группам */
+/* Все характеристики: группы идут сверху вниз, подгруппы внутри группы - колонками */
 
 .grps {
-  columns: 4 196px;
-  column-gap: 20px;
   margin-top: 8px;
 }
 
-/* Длинная группа продолжается в следующей колонке, заголовок и последние строки одни не остаются */
 .sgr {
-  padding-bottom: 4px;
-}
-
-.sgr h4,
-.sgr .sr:nth-child(2) {
-  break-after: avoid;
-}
-
-.sgr .sr:last-child {
-  break-before: avoid;
+  padding-bottom: 6px;
 }
 
 .sgr h4 {
-  margin: 0;
-  padding: 5px 2px 3px;
-  font: 400 21px/1.1 Forum, serif;
+  margin: 0 0 4px;
+  padding: 7px 2px 3px;
+  font: 400 23px/1.1 Forum, serif;
   color: #f1cf8d;
-  border-bottom: 1px solid #c0914c73;
+  border-bottom: 1px solid #c0914c;
+}
+
+.sparts {
+  columns: 4 196px;
+  column-gap: 20px;
+}
+
+.spart {
+  break-inside: avoid;
+  padding-bottom: 7px;
+}
+
+.spart h5 {
+  margin: 0;
+  padding: 3px 3px 2px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: #a9c6c4;
 }
 
 .sr {
   position: relative;
-  break-inside: avoid;
   display: grid;
   grid-template-columns: 17px minmax(0, 1fr) auto;
   gap: 7px;
@@ -98,16 +104,13 @@
 /* На большом экране пять колонок: характеристик больше сотни, в четырех они уходят далеко за край */
 @media (min-width: 1601px) and (min-height: 900px) {
   @container (min-width: 1060px) {
-    .grps {
+    .sparts {
       columns: 5 196px;
       column-gap: 16px;
     }
     .sr {
       min-height: 27px;
       font-size: 15px;
-    }
-    .sgr h4 {
-      font-size: 20px;
     }
   }
 }

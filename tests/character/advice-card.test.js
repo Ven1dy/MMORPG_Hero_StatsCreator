@@ -10,7 +10,6 @@ import { onesHtml } from '../../src/character/features/best-item/rows.js';
 import { setHtml } from '../../src/character/features/best-item/set-view.js';
 import { adviceTip } from '../../src/character/features/best-item/tip.js';
 import { ARMOR_TYPES } from '../../src/character/data/armor-types.js';
-import { COMPANIONS } from '../../src/character/data/companions.js';
 import { assignPass } from '../../src/character/rules/best/assign.js';
 import { copyChoice } from '../../src/character/rules/best/choice.js';
 import { adviceOf, bestSetOf, singlesOf } from '../../src/character/rules/best/index.js';
@@ -22,7 +21,7 @@ import { recalc } from '../../src/character/totals.js';
 
 const codesOf = html => [...html.matchAll(/data-tip="advice:([^"]+)"/g)].map(m => m[1]);
 
-/* Набор без полного подбора: сразу другие сеты, оружие, броня, спутники и характеристики.
+/* Набор без полного подбора: сразу другие сеты, оружие, броня и характеристики.
    Карточке важен вид ответа, а не то, что он лучший. Настоящий подбор - в одном случае fullSet */
 function quickSet(build) {
   const model = makeModel(build, 'player', 'all'),
@@ -31,7 +30,6 @@ function quickSet(build) {
   x.k = richest(layouts(model))[0]?.k ?? x.k;
   if (model.uniqueWeapon) x.wp = x.wp === 1 ? 2 : 1;
   for (const s in x.ar) x.ar[s] = types[(types.indexOf(x.ar[s]) + 1) % types.length];
-  for (const s in x.co) x.co[s] = (x.co[s] + 1) % COMPANIONS[s].length;
   const [choice] = runNow(assignPass(model, x, -Infinity));
   return { model, choice, better: true, ...adviceOf(model, choice) };
 }

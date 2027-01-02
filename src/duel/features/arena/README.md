@@ -27,7 +27,7 @@
 | [canvas.js](canvas.js) | Холст арены: перо, размер, перевод метров в пиксели. | 39 |
 | [draw-effects.js](draw-effects.js) | Вспышки: попадание, ледяная волна, рывок. | 57 |
 | [draw-frame.js](draw-frame.js) | Один кадр боя: порядок слоев. | 86 |
-| [draw-hero.js](draw-hero.js) | Герой на арене: тело, взмах крыльев, наклон при ударе. | 46 |
+| [draw-hero.js](draw-hero.js) | Герой на арене: тело, наклон при ударе. | 40 |
 | [draw-numbers.js](draw-numbers.js) | Всплывающие числа. | 81 |
 | [draw-room.js](draw-room.js) | Зал арены. | 42 |
 | [draw-shots.js](draw-shots.js) | Дуга меча и все, что летит. | 81 |

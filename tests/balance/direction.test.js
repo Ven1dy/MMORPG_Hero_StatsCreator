@@ -54,6 +54,8 @@ const DIRECT = [
 
 test('правка меняет только свои итоги и в нужную сторону', () => {
   resetHero();
+  /* маны среди стандартных характеристик нет: она поставлена на плащ */
+  hero.by.w.p = { cloak: ['mpf', 'rlt', 'eva', 'hpf'] };
   const a = heroAt('w');
   for (const [id, up = '', down = ''] of EFFECTS) {
     const p = FIELD_BY_ID[id];

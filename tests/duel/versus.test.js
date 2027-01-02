@@ -19,7 +19,7 @@ beforeEach(() => resetHero());
 test('в окне есть все характеристики, каждая один раз', () => {
   const ids = rowsOf(make('w'), make('m')).map(x => x.id);
   assert.equal(new Set(ids).size, ids.length);
-  for (const id of [...Object.keys(SECONDARY).filter(id => !isPlanned(id)), 'str', 'agi', 'int', 'vit', 'spi', 'HP', 'MP', 'ATK', 'PD', 'MD', 'DPS'])
+  for (const id of [...Object.keys(SECONDARY).filter(id => !isPlanned(id)), 'str', 'agi', 'int', 'vit', 'spi', 'HP', 'MP', 'ATK', 'PD', 'MD'])
     assert.ok(ids.includes(id), id);
 });
 
@@ -79,12 +79,10 @@ test('разметка собирается для любых пар, уровн
       }
 });
 
-test('рисунок спутника и оружия - бойца, а не героя', () => {
+test('рисунок оружия - бойца, а не героя', () => {
   const hero = resetHero();
-  hero.by.w.co.wings = 0;
   hero.by.w.wp = 1;
   const R = make('w'),
     at = s => fighterItemImage(R.items.find(x => x.s === s), { c: 'w', wp: 0 });
-  assert.match(at('wings'), /wings4-7/);
   assert.match(at('weapon'), /weapon-w0/);
 });

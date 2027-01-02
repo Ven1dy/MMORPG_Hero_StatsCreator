@@ -49,11 +49,11 @@ addField('код', 'вкладка', 'карточка', 'Подпись', ОБ�
 
 Новая характеристика сначала живет как число: ее видно и можно ставить на вещи, но бой ее не считает.
 
-1. Добавь строку в `PLANNED` в [secondary-planned.js](../src/character/data/secondary-planned.js), там же впиши код в группу и в список слотов.
+1. Добавь строку в `PLANNED` в [secondary-planned.js](../src/character/data/secondary-planned.js), там же впиши код в список слотов.
 2. Впиши код в конец `MORE_STAT_CODES` в [link-code.js](../src/character/features/builds/link-code.js), иначе она потеряется в ссылке на сборку.
-3. Место на панели героя: `LAYOUT` в [groups.js](../src/character/rules/explain/groups.js). Рисунок: имя из `icon-paths.js` или `icon-paths-more.js`.
+3. Впиши код в подгруппу в [stat-groups.js](../src/character/data/stat-groups.js). Это одно дерево для панели героя, выбора на вещи, таблиц, сравнения бойцов и мастерской. Рисунок: имя из `icon-paths.js` или `icon-paths-more.js`.
 
-Чтобы она заработала, научи бой в `src/duel/engine` и оценку в `src/character/rules/worth-fight.js`, опиши действие в `rules/explain/effects.js` и перенеси строку из `PLANNED` в конец `SECONDARY`. Слоты и класс перенеси в `slot-choices.js`, группу в `GROUPS`. В `MORE_STAT_CODES` код остается на месте.
+Чтобы она заработала, научи бой в `src/duel/engine` и оценку в `src/character/rules/worth-fight.js`, опиши действие в `rules/explain/effects.js` (пары «число и процент» - в `effects-pairs.js`) и перенеси строку из `PLANNED` в конец `SECONDARY`. Слоты и класс перенеси в `slot-choices.js`. В дереве групп и в `MORE_STAT_CODES` код остается на месте.
 
 ## Оружие героя
 
@@ -66,7 +66,7 @@ addField('код', 'вкладка', 'карточка', 'Подпись', ОБ�
 
 ## Крылья
 
-Описание лежит в `src/character/data/companions.js`. Вид задают `WING_BUILDERS` и `WING_COLORS` в `src/stage3d/wings/index.js`, номера тоже совпадают.
+Слота крыльев у героя нет, модели остались в запасе. Описание лежит в `src/character/data/companions.js`. Вид задают `WING_BUILDERS` и `WING_COLORS` в `src/stage3d/wings/index.js`, номера тоже совпадают.
 
 ## Поведение в бою
 

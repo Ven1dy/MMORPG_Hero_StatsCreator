@@ -2,15 +2,13 @@
  * Где взять вещь: источники ее вида, которые дают ее качество на ее уровне. Шансы и уровни считает планировщик.
  */
 import { BOSS_ITEMS } from '../data/boss-items.js';
-import { COMPANIONS } from '../data/companions.js';
 import { KIND_SOURCES } from '../data/item-sources.js';
 import { SOURCES } from '../../planner/data/sources.js';
 import { waysTo } from '../../planner/rules/open-levels.js';
 import { qualityRange } from '../../planner/rules/power.js';
 
-/* Вид вещи: set, weapon - уникальное оружие, boss - имморталка, companion - спутник или крылья, plain - обычная */
+/* Вид вещи: set, weapon - уникальное оружие, boss - имморталка, plain - обычная */
 export function kindOf(it) {
-  if (COMPANIONS[it.s]) return 'companion';
   if (it.set !== undefined) return 'set';
   if (!it.imm) return 'plain';
   return it.s === 'weapon' ? 'weapon' : 'boss';
@@ -50,6 +48,6 @@ export function kitSources(items) {
     if (!groups.has(key)) groups.set(key, { kind, ways, items: [] });
     groups.get(key).items.push(it);
   }
-  const order = ['set', 'boss', 'weapon', 'plain', 'companion'];
+  const order = ['set', 'boss', 'weapon', 'plain'];
   return [...groups.values()].sort((a, b) => order.indexOf(a.kind) - order.indexOf(b.kind));
 }

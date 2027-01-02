@@ -8,5 +8,4 @@ export const KIND_SOURCES = {
   set: ['hard'],
   weapon: ['boss'],
   boss: ['boss'],
-  companion: ['dun', 'hard', 'boss'],
 };

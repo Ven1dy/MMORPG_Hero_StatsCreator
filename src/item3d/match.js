@@ -1,5 +1,5 @@
 /**
- * Какая 3D-модель стоит за вещью: герой, планировщик, именное оружие, вещи с боссов, спутники.
+ * Какая 3D-модель стоит за вещью: герой, планировщик, именное оружие, вещи с боссов, питомцы и духи.
  * Описание: { kind - вид из kinds.js, q - качество, name - имя вещи, plain - имя без качества и сета,
  *   fine - отличия, которые действуют с Legendary: { i, c - номер и цвет именного оружия, accent - цвет сета или босса, img } }
  */
@@ -30,7 +30,7 @@ export function weaponModel(cls, i, q = 7) {
   return known({ kind: cls + '-weapon', q, name, plain: 'Обычное оружие', fine: { i, c, img: `img/hero/weapon-${cls}${i}.webp` } });
 }
 
-/* Питомец, скакун, дух или крылья вида i */
+/* Питомец, скакун, дух или крылья вида i. Это не вещи: модель нужна тому, кто покажет их на панели */
 export function companionModel(slot, i, q = 7, name = COMPANIONS[slot][i][0] + (slot === 'wings' ? ' крылья' : '')) {
   const kind = slot === 'wings' ? 'wings' + i : slot === 'spirit' ? 'spirit-' + i : COMPANIONS[slot][i][1];
   return known({ kind, q, name, plain: name });
@@ -42,7 +42,6 @@ export const bossModel = (cls, slot, name, q = 7) =>
 
 /* Надетая вещь героя: it из totals.items, by - выбор вещей этого класса hero.by[класс] */
 export function heroModel(it, by) {
-  if (COMPANIONS[it.s]) return companionModel(it.s, by.co[it.s], it.q, it.n);
   if (it.s === 'weapon' && it.eg && by.wp >= 0) return weaponModel(it.c, by.wp, it.q);
   if (it.set === undefined && it.imm) return bossModel(it.c, it.s, it.n, it.q);
   return known({

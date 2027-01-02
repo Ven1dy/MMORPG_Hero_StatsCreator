@@ -9,7 +9,7 @@ import { hero, slotQuality } from '../state.js';
 import { totals } from '../totals.js';
 
 /* Слоты, из которых собрана 3D-модель, и цвет вещей с боссов */
-export const ARMOR_SLOTS = ['head', 'shoulders', 'chest', 'bracers', 'hands', 'belt', 'legs', 'feet', 'cloak', 'back'];
+export const ARMOR_SLOTS = ['head', 'shoulders', 'chest', 'bracers', 'hands', 'belt', 'legs', 'feet', 'cloak'];
 
 export const BOSS_COLOR = '#ff5560';
 

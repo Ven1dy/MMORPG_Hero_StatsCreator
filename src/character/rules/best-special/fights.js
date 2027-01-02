@@ -4,7 +4,6 @@
 import { calcBuild } from '../compare.js';
 import { SPECIAL_QUALITY } from '../../data/specials.js';
 import { setKinds } from '../../state.js';
-import { DEFAULT_COMPANIONS } from '../../../duel/data/companions.js';
 import { fight } from '../../../duel/engine/fight.js';
 import { makeFighter } from '../../../duel/engine/fighter.js';
 
@@ -38,7 +37,7 @@ export function makeSides(build) {
           lv,
           q: Math.max(q, SPECIAL_QUALITY),
           qs: {},
-          by: { k: setKinds({}, kind), wp, co: DEFAULT_COMPANIONS[cls] },
+          by: { k: setKinds({}, kind), wp },
         }),
       );
   return { me: fighterOf(bareBuild(build)), foes: Object.fromEntries(FOES.map(c => [c, foe(c)])) };

@@ -2,7 +2,7 @@
  * Быстрая оценка сборки для подбора: суммы собираются из готовых частей, вещи не строятся заново.
  * Формулы те же: fillMain из calc.js и power из worth.js, поэтому ответ совпадает с calcBuild.
  */
-import { choiceOf, strongOf } from './choice.js';
+import { choiceOf } from './choice.js';
 import { RACES } from '../../data/races.js';
 import { SECONDARY } from '../../data/secondary.js';
 import { STATS } from '../../data/stats.js';
@@ -25,7 +25,7 @@ export const GOALS = {
   all: { n: 'Вместе', score: p => (Math.log(p.dps) + Math.log(p.ehp)) / 2 },
 };
 
-const NAMES = [...Object.keys(STATS), ...Object.keys(SECONDARY), 'atk', 'pd', 'md', 'dmg', 'mp', 'wsp'];
+const NAMES = [...Object.keys(STATS), ...Object.keys(SECONDARY), 'atk', 'pd', 'md', 'wsp'];
 const PLACE = Object.fromEntries(NAMES.map((id, i) => [id, i]));
 /* доп. характеристики стоят в суммах подряд, сразу после основных */
 const FIRST = Object.keys(STATS).length;
@@ -54,26 +54,22 @@ export function makeModel(build, target, goal, { ref = build, open } = {}) {
   put(start, levelStats(c, race, l));
   put(start, RACES[race][2][c][1]);
 
-  /* Вещь без доп. характеристик: { item, list: [место в суммах, число, ...], strong } */
+  /* Вещь без доп. характеристик: { item, list: [место в суммах, число, ...] } */
   function part(s, x) {
-    const key = s === 'weapon' ? x.wp : s === 'head' ? x.k.head + x.ar.head : (x.ar[s] ?? x.co[s] ?? '');
+    const key = s === 'weapon' ? x.wp : s === 'head' ? x.k.head + x.ar.head : (x.ar[s] ?? '');
     if (parts[s][key]) return parts[s][key];
-    const item = buildItem(c, s, l, q[s], { wp: x.wp, k: x.k, co: x.co, ar: x.ar }),
-      top = item.sec.find(y => y[2]),
-      pairs = [...Object.entries(item.a), ...item.base.map(y => [y[0], y[2]]), ...(top ? [top] : [])];
+    const item = buildItem(c, s, l, q[s], { wp: x.wp, k: x.k, ar: x.ar }),
+      pairs = [...Object.entries(item.a), ...item.base.map(y => [y[0], y[2]])];
     return (parts[s][key] = { item, list: pairs.flatMap(([id, v]) => [place(id), v]) });
   }
 
-  /* Работающие строки слота: { co, on: места, list: [место в суммах, число, ...] }. Число строк дает качество,
-     повтор усиленной строки спутника не считается */
+  /* Работающие строки слота: { on: места, list: [место в суммах, число, ...] }. Число строк дает качество */
   function linesOf(s, x) {
     const p = x.p[s],
       old = lines.get(p);
-    if (old && old.co === x.co[s]) return old;
-    const strong = strongOf(s, x),
-      n = strong ? Math.max(1, secondaryCount(q[s])) - 1 : secondaryCount(q[s]),
-      on = p.map((_, i) => i).filter(i => p[i] !== strong).slice(0, n),
-      made = { co: x.co[s], on, list: on.flatMap(i => [place(p[i]), model.value(s, p[i])]) };
+    if (old) return old;
+    const on = p.map((_, i) => i).slice(0, secondaryCount(q[s])),
+      made = { on, list: on.flatMap(i => [place(p[i]), model.value(s, p[i])]) };
     lines.set(p, made);
     return made;
   }
@@ -148,7 +144,7 @@ function liveIds(model, start) {
   for (const s of ['weapon', 'chest']) model.addSlot(S, s, x);
   for (const id in SECONDARY) S[place(id)] += 5;
   const was = model.score(S, x),
-    live = new Set(['dmg']);
+    live = new Set();
   for (const id in SECONDARY) {
     const T = S.slice();
     T[place(id)] += 5;

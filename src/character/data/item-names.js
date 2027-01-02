@@ -5,7 +5,6 @@
 export const COMMON_NAMES = {
   off: ['Щит', 0],
   cloak: ['Плащ', 0],
-  back: ['Рюкзак', 0],
   neck: ['Амулет', 0],
   ear1: ['Серьга', 1],
   ear2: ['Серьга', 1],

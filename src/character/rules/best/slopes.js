@@ -9,7 +9,6 @@ export function slopesOf(model, x, step = 1) {
     top = model.slots.reduce((a, s) => (model.q[s] > model.q[a] ? s : a)),
     out = {};
   for (const id of model.live) {
-    if (id === 'dmg') continue;
     const T = S.slice(),
       v = Math.max(0.1, model.value(top, id)) * step;
     T[model.at(id)] += v;

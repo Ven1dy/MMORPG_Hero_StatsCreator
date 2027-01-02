@@ -7,7 +7,6 @@ import { SETS } from '../../character/data/sets.js';
 import { SET_SLOTS } from '../../character/data/slots.js';
 import { WEAPONS } from '../../character/data/weapons.js';
 import { ARMOR_SLOTS, BOSS_COLOR } from '../../character/ui/hero-look.js';
-import { DEFAULT_COMPANIONS } from '../data/companions.js';
 import { isFighterEndgame, levelQuality } from '../rules/fighter.js';
 import { duel } from '../state.js';
 
@@ -37,7 +36,6 @@ export function fighterVisual(f) {
   return {
     cls: f.c,
     armor: Object.fromEntries(ARMOR_SLOTS.map(s => [s, { q, accent: SET_SLOTS.includes(s) ? set ?? null : null }])),
-    wings: q >= 1 ? { k: DEFAULT_COMPANIONS[f.c].wings, q } : null,
     weapon: { i: e && f.wp >= 0 ? f.wp : 0, c: weaponColor(f), q },
     shield: f.c === 'w' ? { c: e ? fighterColor(f) : QUALITY[q][1], q } : null,
     color: fighterColor(f),

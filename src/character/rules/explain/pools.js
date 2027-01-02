@@ -12,7 +12,7 @@ import { brokenNote, extrasOf, fromItems, groupItems, percentAdds, placesOf } fr
 /* [итог, восстановление, имя, основная характеристика, ее «чего», прибавка, прибавка в процентах, ручка баланса] */
 const POOLS = {
   HP: ['hp', 'hpr', 'Здоровье', 'vit', 'живучести', 'hpf', 'hp', 'hp'],
-  MP: ['mp', 'mpr', 'Мана', 'spi', 'духа', 'mpf', 'mp', null],
+  MP: ['mp', 'mpr', 'Мана', 'spi', 'духа', 'mpf', 'mpp', null],
 };
 
 const fullTime = rate => `${formatNumber((REGEN_TICK * 100) / rate / 60)} мин`;

@@ -23,13 +23,13 @@ export function levelNote(id) {
   return `на 1 уровне ${formatFixed(GAME.START * part)}, дальше +${short(GAME.PERLV * part)} за уровень`;
 }
 
-/* [чего прибавится, за одно очко, процентный бонус, ручка баланса, восстановление в процентах запаса, защита, защиты за очко] */
+/* [чего прибавится, за одно очко, процентный бонус, ручка баланса, восстановление в процентах запаса, защита, защиты за очко, процент к ней] */
 export const GIVES = {
   str: ['урона ближнего боя', () => 1, 'dmg', 'dmg'],
   agi: ['урона дальнего боя', () => 1, 'dmg', 'dmg'],
   int: ['урона магией', () => 1, 'dmg', 'dmg'],
-  vit: ['здоровья', () => GAME.HPV, 'hp', 'hp', 'hpr', 'физ. защиты', () => GAME.VPD],
-  spi: ['маны', () => GAME.MPS, 'mp', null, 'mpr', 'маг. защиты', () => GAME.SMD],
+  vit: ['здоровья', () => GAME.HPV, 'hp', 'hp', 'hpr', 'физ. защиты', () => GAME.VPD, 'pdp'],
+  spi: ['маны', () => GAME.MPS, 'mpp', null, 'mpr', 'маг. защиты', () => GAME.SMD, 'mdp'],
 };
 
 /* Число очков одно у всех героев, класс и раса только делят их */
@@ -47,7 +47,7 @@ function giveOf(id, n) {
 const regenOf = (id, n) => (giveOf(id, n) * totals[GIVES[id][4]]) / 100;
 
 /* Сколько защиты дают n очков живучести или духа */
-const defenseOf = (id, n) => n * GIVES[id][6]() * knob('def');
+const defenseOf = (id, n) => n * GIVES[id][6]() * bonus(totals.sum(GIVES[id][7])) * knob('def');
 
 const defenseText = (id, n) => {
   const v = GIVES[id][5] ? defenseOf(id, n) : 0;

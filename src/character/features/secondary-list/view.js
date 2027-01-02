@@ -2,8 +2,9 @@
  * Раздел «Все доп. характеристики»: потолок и слоты, где они живут.
  */
 import { CLASSES, CLASS_IDS } from '../../data/classes.js';
-import { SECONDARY, SECONDARY_GROUPS, isPlanned, unitOf } from '../../data/secondary.js';
+import { SECONDARY, isPlanned, unitOf } from '../../data/secondary.js';
 import { SLOT_BY_ID } from '../../data/slots.js';
+import { SECONDARY_GROUPS } from '../../data/stat-groups.js';
 import { choicesFor, propsOf } from '../../rules/props.js';
 import { hero, slotsFor } from '../../state.js';
 import { totals } from '../../totals.js';
@@ -56,9 +57,11 @@ function secondaryCard(id) {
 
 export function renderSecondaryList() {
   $('dgrid').innerHTML = SECONDARY_GROUPS.map(
-    ([n, l]) => `<div class="dg">
-        <h3>${n}</h3>
-        ${l.split(' ').map(secondaryCard).join('')}
-      </div>`,
+    g => `<section class="dg">
+        <h3>${g.name}</h3>
+        <div class="dgparts">
+          ${g.parts.map(x => `<div class="dgpart"><h4>${x.name}</h4>${x.ids.map(secondaryCard).join('')}</div>`).join('')}
+        </div>
+      </section>`,
   ).join('');
 }

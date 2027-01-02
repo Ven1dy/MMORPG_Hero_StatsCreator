@@ -7,11 +7,12 @@ import { beforeEach, test } from 'node:test';
 import { CLASS_IDS } from '../../src/character/data/classes.js';
 import { ICON_PATHS } from '../../src/character/data/icon-paths.js';
 import { MORE_ICON_PATHS } from '../../src/character/data/icon-paths-more.js';
-import { SECONDARY, SECONDARY_GROUPS, isPlanned } from '../../src/character/data/secondary.js';
-import { PLANNED, PLANNED_GROUPS } from '../../src/character/data/secondary-planned.js';
+import { SECONDARY, isPlanned } from '../../src/character/data/secondary.js';
+import { PLANNED } from '../../src/character/data/secondary-planned.js';
 import { SLOT_POOLS } from '../../src/character/data/slot-pools.js';
+import { SECONDARY_GROUPS, STAT_GROUPS } from '../../src/character/data/stat-groups.js';
 import { worthRows, leftOut } from '../../src/character/features/stat-worth/rows.js';
-import { STAT_GROUPS, explainStat } from '../../src/character/rules/explain/index.js';
+import { explainStat } from '../../src/character/rules/explain/index.js';
 import { choicesFor, setProp } from '../../src/character/rules/props.js';
 import { TARGETS } from '../../src/character/rules/worth-fight.js';
 import { gainOf } from '../../src/character/rules/worth.js';
@@ -28,7 +29,7 @@ beforeEach(() => resetHero());
 test('у каждой характеристики есть имя без повторов, рисунок и ровно одна группа', () => {
   const names = Object.values(SECONDARY).map(x => x[0]),
     icons = { ...ICON_PATHS, ...MORE_ICON_PATHS },
-    grouped = SECONDARY_GROUPS.flatMap(x => x[1].split(' ')),
+    grouped = SECONDARY_GROUPS.flatMap(g => g.ids),
     onPanel = STAT_GROUPS.flatMap(g => g.ids);
   assert.equal(new Set(names).size, names.length, 'имена повторяются');
   for (const id in SECONDARY) {
@@ -36,7 +37,7 @@ test('у каждой характеристики есть имя без пов
     assert.equal(grouped.filter(x => x === id).length, 1, id);
     assert.equal(onPanel.filter(x => x === id).length, 1, id);
   }
-  assert.deepEqual(PLANNED_GROUPS.flatMap(x => x[1].split(' ')).sort(), [...IDS].sort());
+  assert.deepEqual(grouped.filter(id => !SECONDARY[id]), [], 'в дереве есть неизвестный код');
 });
 
 test('каждую можно поставить хотя бы одному классу, в стандартном наборе вещей их нет', () => {

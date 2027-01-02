@@ -22,10 +22,10 @@
 | [groups/bosses.js](groups/bosses.js) | Мастерская, вкладка «Вещи с боссов». | 58 |
 | [groups/classes.js](groups/classes.js) | Мастерская, вкладка «Классы и расы». | 69 |
 | [groups/effect.js](groups/effect.js) | Помощники для чисел внутри эффектов и бонусов. | 35 |
-| [groups/secondary.js](groups/secondary.js) | Мастерская, вкладка «Доп. характеристики». | 26 |
+| [groups/secondary.js](groups/secondary.js) | Мастерская, вкладка «Доп. характеристики». | 27 |
 | [groups/sets.js](groups/sets.js) | Мастерская, вкладка «Сеты». | 47 |
 | [groups/skills.js](groups/skills.js) | Мастерская, вкладка «Умения». | 93 |
-| [groups/slots.js](groups/slots.js) | Мастерская, вкладка «Что на вещах». | 53 |
+| [groups/slots.js](groups/slots.js) | Мастерская, вкладка «Что на вещах». | 51 |
 | [groups/specials.js](groups/specials.js) | Мастерская, вкладка «Особые свойства»: числа на Mythic и Celestial и постоянные числа из текста. | 68 |
 | [groups/weapons.js](groups/weapons.js) | Мастерская, вкладка «Оружие»: скорость и числа фишек. Ключи вида w0v лежат в EFFECTS, src/character/data/game.js. | 66 |
 | [overrides.js](overrides.js) | Правки игрока: хранение, применение к данным игры, возврат к исходным. | 71 |

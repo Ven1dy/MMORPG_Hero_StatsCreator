@@ -1,10 +1,10 @@
 /**
  * Выбор игрока на вкладке героя: класс, раса, уровень, качество и сборка.
- * qs - качество отдельных слотов, by - сборка каждого класса (k вещи, wp оружие, co спутники,
+ * qs - качество отдельных слотов, by - сборка каждого класса (k вещи, wp оружие,
  * p - свои доп. характеристики: слот -> коды по местам, ar - тип брони: слот -> plate, leather, cloth,
  * sx - особое свойство: слот -> id из specials.js).
  */
-import { SET_SLOTS, SLOTS } from './data/slots.js';
+import { SET_SLOTS, SLOTS, SLOT_BY_ID } from './data/slots.js';
 import { readJson, writeJson } from '../core/storage.js';
 
 export const STORAGE_KEY = 'mmo-char-v1';
@@ -20,17 +20,29 @@ export const freshHero = () => ({
   sel: 'weapon',
   st: 'str',
   by: {
-    w: { k: setKinds({ chest: 'b' }), wp: 0, co: { wings: 4, pet: 0, mount: 0, spirit: 0 } },
-    a: { k: setKinds({ bracers: 'b' }), wp: 2, co: { wings: 2, pet: 1, mount: 3, spirit: 2 } },
-    m: { k: setKinds({ head: 'b' }), wp: 2, co: { wings: 3, pet: 4, mount: 2, spirit: 1 } },
+    w: { k: setKinds({ chest: 'b' }), wp: 0 },
+    a: { k: setKinds({ bracers: 'b' }), wp: 2 },
+    m: { k: setKinds({ head: 'b' }), wp: 2 },
   },
 });
+
+/* Сохранение прежней версии: там были рюкзак, крылья, скакун, дух и питомец. Записи о слотах, которых больше нет, убираются */
+export function dropOldSlots(h) {
+  const known = o => o && Object.fromEntries(Object.entries(o).filter(([s]) => SLOT_BY_ID[s]));
+  h.qs = known(h.qs) ?? {};
+  if (!SLOT_BY_ID[h.sel]) h.sel = 'weapon';
+  for (const by of Object.values(h.by)) {
+    delete by.co;
+    for (const part of ['p', 'sx']) if (by[part]) by[part] = known(by[part]);
+  }
+  return h;
+}
 
 export let hero = freshHero();
 
 {
   const s = readJson(STORAGE_KEY);
-  if (s?.by?.m) hero = { ...hero, ...s };
+  if (s?.by?.m) hero = dropOldSlots({ ...hero, ...s });
 }
 
 export const saveHero = () => writeJson(STORAGE_KEY, hero);

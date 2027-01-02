@@ -24,14 +24,15 @@ const fake = power => async ({ sx, k, n }) =>
   n * Math.min(1, 0.5 / k + Object.keys(sx).reduce((sum, id) => sum + (power[id] ?? 0), 0));
 
 test('сравниваются только вещи от Mythic, щит только у воина, свойства не для дуэли пропущены', () => {
-  assert.deepEqual(optionsOf(currentBuild()).map(g => g.family), ['off', 'belt', 'cloak', 'back', 'neck', 'ear', 'ring']);
+  const all = optionsOf(currentBuild());
+  assert.deepEqual(all.map(g => g.family), ['off', 'belt', 'cloak', 'neck', 'ear', 'ring']);
+  assert.deepEqual(all[1].list.map(x => x.sp.id), ['flask', 'opening', 'followUp', 'startShield', 'manaFlask']);
   hero.cls = 'm';
   hero.qs = { belt: 6, ear1: 6, ring2: 9 };
   const groups = optionsOf(currentBuild()),
     by = Object.fromEntries(groups.map(g => [g.family, g]));
-  assert.deepEqual(groups.map(g => g.family), ['cloak', 'back', 'neck', 'ear', 'ring']);
+  assert.deepEqual(groups.map(g => g.family), ['cloak', 'neck', 'ear', 'ring']);
   assert.deepEqual([by.ear.slots, by.ring.slots, by.ring.q], [['ear2'], ['ring2', 'ring1'], 9]);
-  assert.deepEqual(by.back.list.map(x => x.sp.id), ['startShield', 'manaFlask']);
   resetHero({ q: 6 });
   assert.deepEqual(optionsOf(currentBuild()), []);
 });

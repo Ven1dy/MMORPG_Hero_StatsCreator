@@ -15,7 +15,7 @@ import { currentBuild } from '../../src/character/rules/compare.js';
 const sign = body => `${body}.${checksum(body)}`;
 
 /* Свойство в каждом слоте, где оно бывает */
-const SX = { belt: 'flask', cloak: 'mist', back: 'camp', off: 'lastStand', neck: 'rot', ear1: 'echo', ear2: 'whisper', ring1: 'brink', ring2: 'fury' };
+const SX = { belt: 'flask', cloak: 'mist', off: 'lastStand', neck: 'rot', ear1: 'echo', ear2: 'whisper', ring1: 'brink', ring2: 'fury' };
 
 const withSpecials = sx => {
   const b = cleanBuild(currentBuild());
@@ -31,7 +31,7 @@ test('свойства пишутся частью s перед именем, б
     { sx, ...old } = withSpecials({}).by;
   assert.deepEqual(encodeBuild('Танк', { ...withSpecials({}), by: old }).split('.'), without);
   const code = encodeBuild('Танк', withSpecials(SX)).split('.');
-  assert.deepEqual(code.slice(0, -1), [...without.slice(0, -2), 's3396aad2edffgihmik', without.at(-2)]);
+  assert.deepEqual(code.slice(0, -1), [...without.slice(0, -2), 's3396d2edffgihmik', without.at(-2)]);
 });
 
 test('каждое свойство возвращается из ссылки и из текста', () => {

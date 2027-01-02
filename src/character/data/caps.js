@@ -29,3 +29,6 @@ export const CAPS = {
 
 /* Число, которое работает в бою */
 export const capped = (id, v) => (id in CAPS ? Math.min(CAPS[id], v) : v);
+
+/* Прямое снижение урона: удар теряет на это число, но половина его проходит всегда */
+export const cutHit = (hit, flat) => Math.max(hit / 2, hit - flat);

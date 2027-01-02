@@ -1,7 +1,7 @@
 /**
  * Один удар: попадание, парирование, крит, защита, блок.
  */
-import { capped } from '../../character/data/caps.js';
+import { capped, cutHit } from '../../character/data/caps.js';
 import { EFFECTS, GAME } from '../../character/data/game.js';
 import { clamp } from '../../core/math.js';
 import { distance, enemyOf, logEvent } from './battle-log.js';
@@ -58,7 +58,10 @@ export function strike(battle, f, mul, n, x = {}) {
   cr = sureCrit(f, cr);
   if (cr) {
     /* защита от силы крита режет только то, что крит добавляет сверх обычного удара */
+    const plain = v;
     v *= (A.cd - (Math.max(0, A.cd - 100) * capped('cdres', D.cdres)) / 100) / 100;
+    /* прямые числа крита и защиты от него: слабее обычного удара крит от них не станет */
+    v = Math.max(Math.min(plain, v), v + ((A.cdf - D.cdrf) * GAME.PVP) / 100);
     f.st.crit++;
     if (battle.random() * 100 < A.exe) v *= 2;
   }
@@ -80,6 +83,7 @@ export function strike(battle, f, mul, n, x = {}) {
   }
   v += (A.gd * GAME.PVP) / 100;
   v *= (1 + A.pvp / 100) * strikePower(battle, f, e, n);
+  v = cutHit(v, (D.dmrf * GAME.PVP) / 100);
   v = takeDamage(battle, e, v, f, n, { cr, bl, x: x.k });
   afterHit(battle, f, e, cr, bl);
   if (A.hph) heal(battle, f, A.hph);

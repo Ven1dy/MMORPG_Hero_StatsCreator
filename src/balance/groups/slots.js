@@ -3,20 +3,18 @@
  */
 import { FIELDS } from '../fields.js';
 import { QUALITY } from '../../character/data/quality.js';
-import { SECONDARY, SECONDARY_GROUPS } from '../../character/data/secondary.js';
+import { SECONDARY } from '../../character/data/secondary.js';
+import { JEWELRY_IDS } from '../../character/data/slot-choices.js';
 import { SLOT_POOLS } from '../../character/data/slot-pools.js';
 import { SLOTS } from '../../character/data/slots.js';
-
-const JEWELRY_GROUP = SECONDARY_GROUPS.find(x => x[0] === 'Только на бижутерии');
-
-export const JEWELRY_IDS = JEWELRY_GROUP[1].split(' ');
+import { SECONDARY_GROUPS } from '../../character/data/stat-groups.js';
 
 /* Без щита эти характеристики не работают */
 export const SHIELD_IDS = ['blk', 'blp'];
 
-export const GEAR_IDS = SECONDARY_GROUPS.filter(x => x !== JEWELRY_GROUP)
-  .flatMap(x => x[1].split(' '))
-  .filter(x => !['as', 'cs', 'pen', 'mpen', 'eva', 'par', 'el'].includes(x));
+export const GEAR_IDS = SECONDARY_GROUPS.flatMap(x => x.ids).filter(
+  x => ![...JEWELRY_IDS, 'as', 'cs', 'pen', 'mpen', 'eva', 'par', 'el'].includes(x),
+);
 
 export const POOL_NAMES = {
   sp: 'Скорость атаки или заклинаний',

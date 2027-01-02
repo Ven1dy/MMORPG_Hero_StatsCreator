@@ -4,16 +4,15 @@
 
 - [Игровой экран](../hud/README.md) `hud`: Отдельная страница `/hud/`: живой вариант макета «5А1.
 - [Числа баланса](../src/balance/README.md) `src/balance`: Список чисел, которые можно менять в мастерской, и правки игрока поверх исходных данных.
-- [Вкладка «Герой»](../src/character/README.md) `src/character`: 3D-экран героя: три класса, все характеристики, сеты, вещи с боссов, спутники.
-  - [Данные героя](../src/character/data/README.md) `src/character/data`: Классы, расы, оружие, сеты, вещи с боссов, спутники и общие числа игры.
+- [Вкладка «Герой»](../src/character/README.md) `src/character`: 3D-экран героя: три класса, все характеристики, сеты, вещи с боссов.
+  - [Данные героя](../src/character/data/README.md) `src/character/data`: Классы, расы, оружие, сеты, вещи с боссов и общие числа игры.
   - [Раздел «Советы по сборке»](../src/character/features/advisor/README.md) `src/character/features/advisor`: Три подсказки вкладками: что надеть, что усилить, какое особое свойство поставить.
   - [Вкладка «Что надеть лучше»](../src/character/features/best-item/README.md) `src/character/features/best-item`: Лучшая отдельная замена и лучший полный набор под цель: урон, выживание или вместе, против игрока, монстра и босса.
   - [Вкладка «Какое особое свойство лучше»](../src/character/features/best-special/README.md) `src/character/features/best-special`: Бои героя с каждым особым свойством и без него: сколько побед дает каждое и какое поставить.
   - [Вкладка «Вещи с боссов»](../src/character/features/boss-items/README.md) `src/character/features/boss-items`: Семь имморталок класса и набор из трех частей.
   - [Раздел «Мои сборки»](../src/character/features/builds/README.md) `src/character/features/builds`: Сохраненные сборки героя: надеть, заменить, скопировать, передать ссылкой или текстом и сравнить две между собой.
-  - [Раздел «Каталог вещей»](../src/character/features/catalog/README.md) `src/character/features/catalog`: Оружие, сеты, вещи с боссов, крылья, питомцы, скакуны и духи вкладками.
+  - [Раздел «Каталог вещей»](../src/character/features/catalog/README.md) `src/character/features/catalog`: Оружие, сеты и вещи с боссов вкладками.
   - [Раздел «Три класса рядом»](../src/character/features/class-compare/README.md) `src/character/features/class-compare`: Характеристики трех классов в одинаковом шмоте.
-  - [Вкладки спутников](../src/character/features/companions/README.md) `src/character/features/companions`: Крылья, питомцы, скакуны и духи.
   - [Раздел «Вся одежда в таблице»](../src/character/features/gear-table/README.md) `src/character/features/gear-table`: Все вещи героя строками, характеристики столбцами.
   - [Таблица «Как растет вещь»](../src/character/features/growth/README.md) `src/character/features/growth`: Выбранная вещь по всем одиннадцати качествам.
   - [Первый экран героя](../src/character/features/hero-screen/README.md) `src/character/features/hero-screen`: Две колонки: слева 3D-герой, слоты вокруг него и панель `.hctl` под ним: уровень, качество всего шмота, готовые сборки.
@@ -49,7 +48,7 @@
   - [Раздел «Профессии»](../src/planner/features/professions/README.md) `src/planner/features/professions`: Три ремесла в одном блоке: слева 3D-комната, путь званий, шедевр и итог, справа дерево из трех веток, карточка навыка всплывает у узла.
   - [Экран «Прогрессия»](../src/planner/features/progress/README.md) `src/planner/features/progress`: Первый экран планировщика.
   - [Дорога 1-50](../src/planner/features/road/README.md) `src/planner/features/road`: Верх экрана «Прогрессия»: панорама мира от деревни до замка.
-  - [Раздел «Персонаж и лут»](../src/planner/features/simulator/README.md) `src/planner/features/simulator`: Добыча вещей из шести источников, сумка, карточка вещи, разбор и продажа, герой с 26 слотами.
+  - [Раздел «Персонаж и лут»](../src/planner/features/simulator/README.md) `src/planner/features/simulator`: Добыча вещей из шести источников, сумка, карточка вещи, разбор и продажа, герой с 21 слотом.
   - [Раздел «Источники»](../src/planner/features/sources/README.md) `src/planner/features/sources`: Таблица экрана «Прогрессия»: какое качество и какой силы вещь откуда падает.
   - [Мастер возвышения](../src/planner/features/upgrade/README.md) `src/planner/features/upgrade`: Часть раздела «Персонаж и лут»: мастер улучшает выбранную вещь до Celestial, показывает цену и сравнение «было и стало».
   - [Правила планировщика](../src/planner/rules/README.md) `src/planner/rules`: Расчеты без экрана: сила вещи, шансы дропа, цена крафта и улучшения, очки, задания и шедевры ремесел, обработка вещей.

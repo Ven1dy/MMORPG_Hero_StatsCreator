@@ -19,7 +19,7 @@
 | [button.css](button.css) | Кнопка "Посмотреть в 3D": полоса под карточкой, столбик сбоку, короткая в строке таблицы | 95 |
 | [button.js](button.js) | Кнопка "Посмотреть в 3D". Нажатие обрабатывает window.js: описание вещи записано в data-look3d. | 15 |
 | [kinds.js](kinds.js) | Виды вещей, у которых есть 3D-модель, и как их ставить на помост. Имя вида - имя рисунка из img/gear/icon. | 71 |
-| [match.js](match.js) | Какая 3D-модель стоит за вещью: герой, планировщик, именное оружие, вещи с боссов, спутники. Описание: { kind - вид из kinds.js, q - качество, name - имя вещи, plain - имя без качества и сета, fine - отличия, которые действуют с Legendary: { i, c - номер и цвет именного оружия, accent - цвет сета или босса, img } } | 68 |
+| [match.js](match.js) | Какая 3D-модель стоит за вещью: герой, планировщик, именное оружие, вещи с боссов, питомцы и духи. Описание: { kind - вид из kinds.js, q - качество, name - имя вещи, plain - имя без качества и сета, fine - отличия, которые действуют с Legendary: { i, c - номер и цвет именного оружия, accent - цвет сета или босса, img } } | 67 |
 | [scene.js](scene.js) | 3D-часть окна вещи. Загружается при первом открытии окна. | 28 |
 | [stage.css](stage.css) | Окно вещи: холст модели, снимок до ее появления, строка состояния | 55 |
 | [style.css](style.css) | Окно вещи: рамка, шапка, лента камней качества | 153 |
@@ -33,5 +33,5 @@
 
 ## Нужна для
 
-[Вкладка «Вещи с боссов»](../character/features/boss-items/README.md), [Вкладки спутников](../character/features/companions/README.md), [Раздел «Вся одежда в таблице»](../character/features/gear-table/README.md), [Карточка вещи героя](../character/features/item-card/README.md), [Вкладка «Оружие 50 уровня»](../character/features/weapons/README.md), [Раздел «Персонаж и лут»](../planner/features/simulator/README.md)
+[Вкладка «Вещи с боссов»](../character/features/boss-items/README.md), [Раздел «Вся одежда в таблице»](../character/features/gear-table/README.md), [Карточка вещи героя](../character/features/item-card/README.md), [Вкладка «Оружие 50 уровня»](../character/features/weapons/README.md), [Раздел «Персонаж и лут»](../planner/features/simulator/README.md)
 <!-- index:end -->

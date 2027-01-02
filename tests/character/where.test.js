@@ -9,7 +9,7 @@ import { BOSS_ITEMS } from '../../src/character/data/boss-items.js';
 import { ENDGAME_QUALITY } from '../../src/character/data/game.js';
 import { KIND_SOURCES } from '../../src/character/data/item-sources.js';
 import { SET_SLOTS } from '../../src/character/data/slots.js';
-import { kindOf, kitSources, whereToGet } from '../../src/character/rules/where.js';
+import { kitSources, whereToGet } from '../../src/character/rules/where.js';
 import { setKinds } from '../../src/character/state.js';
 import { recalc, totals } from '../../src/character/totals.js';
 import { kitHtml, whereHtml } from '../../src/character/ui/where.js';
@@ -33,8 +33,7 @@ test('у каждой вещи любого уровня и качества е�
           const items = itemsOf(cls, lv, q, kind);
           for (const it of items) {
             const ways = whereToGet(it);
-            /* спутники начинаются с Uncommon */
-            assert.equal(ways.length > 0, kindOf(it) !== 'companion' || q > 1, `${it.n}, ${lv} ур., качество ${q}`);
+            assert.ok(ways.length > 0, `${it.n}, ${lv} ур., качество ${q}`);
             for (const x of ways) assert.ok(x.open || x.from > lv);
             assert.doesNotMatch(whereHtml(it), /undefined|NaN|null/);
           }

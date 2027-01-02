@@ -111,6 +111,19 @@ test('начало совпадает с кадром 5А1', () => {
   assert.deepEqual(['teleport', 'lightning', 'fire-rain'].map(id => game.leftOf(id) / 1000), [11, 6, 14]);
 });
 
+test('скакун, питомец и дух лежат на панели: первое нажатие зовет, второе отпускает', () => {
+  const game = fight();
+  for (const id of ['horse', 'wolf', 'spirit']) {
+    assert.ok(SLOTS.some(s => s.id === id), id);
+    assert.ok(game.use(id));
+    assert.ok(game.hero.effects.has(id), id);
+    wait(game, 60000);
+    assert.ok(game.hero.effects.has(id), `${id} не уходит сам`);
+    assert.ok(game.use(id));
+    assert.ok(!game.hero.effects.has(id), id);
+  }
+});
+
 test('у каждой ячейки есть описание и рисунок, клавиши не повторяются', () => {
   for (const { id } of SLOTS.filter(s => s.id)) {
     assert.ok(SKILLS[id] ?? ITEMS[id], id);

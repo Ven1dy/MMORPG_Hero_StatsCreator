@@ -44,7 +44,7 @@ test('одинаковый герой - одинаковый ответ', () => 
 test('быстрая оценка совпадает с calcBuild', () => {
   for (const cls of ['w', 'a', 'm'])
     for (const q of [0, 1, 2, 4, 7, 10]) {
-      const build = buildFor(cls, 50, q, { pet: 3 }),
+      const build = buildFor(cls, 50, q, { cloak: 3 }),
         model = makeModel(build, 'player', 'all'),
         fast = model.power(model.sums(model.start), model.start);
       near(fast.dps / model.before.dps, 1, `${cls} ${q} урон`);

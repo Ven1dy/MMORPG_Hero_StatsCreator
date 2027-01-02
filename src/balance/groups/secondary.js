@@ -2,12 +2,13 @@
  * Мастерская, вкладка «Доп. характеристики».
  */
 import { FIELDS, round6 } from '../fields.js';
-import { SECONDARY, SECONDARY_GROUPS, isFlat } from '../../character/data/secondary.js';
+import { SECONDARY, isFlat } from '../../character/data/secondary.js';
+import { SECONDARY_GROUPS } from '../../character/data/stat-groups.js';
 
 /* Вкладка «Доп. характеристики»: на экране прибавка за один ранг, в данных потолок за девять */
 export function addSecondaryFields() {
-  for (const [s, l] of SECONDARY_GROUPS)
-    for (const id of l.split(' '))
+  for (const { s, ids } of SECONDARY_GROUPS.flatMap(g => g.parts.map(x => ({ s: `${g.name}: ${x.name.toLowerCase()}`, ids: x.ids }))))
+    for (const id of ids)
       FIELDS.push({
         id: 'sec.' + id,
         g: 'sec',

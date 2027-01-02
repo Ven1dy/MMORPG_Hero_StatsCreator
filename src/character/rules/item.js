@@ -4,7 +4,6 @@
 import { ARMOR_TYPES, armorShares } from '../data/armor-types.js';
 import { BOSS_ITEMS } from '../data/boss-items.js';
 import { CLASSES } from '../data/classes.js';
-import { COMPANIONS } from '../data/companions.js';
 import { GAME } from '../data/game.js';
 import { ADJECTIVES, COMMON_NAMES, ENDINGS, ENDING_KIND } from '../data/item-names.js';
 import { SECONDARY } from '../data/secondary.js';
@@ -85,16 +84,7 @@ export function buildItem(c, s, l, q, by = hero.by[c]) {
   o.sec = propsOf(c, s, by).slice(0, secondaryCount(q)).map(id => [id, secondaryValue(id, l, q)]);
   o.eg = isEndgame(l, q);
   o.n = null;
-  if (COMPANIONS[s]) {
-    const v = COMPANIONS[s][by.co[s]];
-    o.co = v;
-    o.n = v[0] + (s === 'wings' ? ' крылья' : '');
-    o.sec = [
-      [v[2], Math.round(secondaryValue(v[2], l, Math.max(2, q)) * 2 * 10) / 10, 1],
-      ...o.sec.filter(x => x[0] !== v[2]),
-    ].slice(0, Math.max(1, secondaryCount(q)));
-    o.fx = [v[0], v[3]];
-  } else if (s === 'weapon') {
+  if (s === 'weapon') {
     if (o.eg && by.wp >= 0) {
       const v = WEAPONS[c][by.wp];
       o.n = v[0];
@@ -122,7 +112,7 @@ export function buildItem(c, s, l, q, by = hero.by[c]) {
   o.fix = ((o.dm - o.dur) / 10) * repairCost(l, q, W);
   o.f10 = repairCost(l, q, W);
   o.n ??= commonItemName(c, s, q);
-  o.kind ??= o.eg && !COMPANIONS[s] ? 'Обычная вещь, без сета и имморталки' : '';
+  o.kind ??= o.eg ? 'Обычная вещь, без сета и имморталки' : '';
   o.pow = Math.round(
     Object.values(o.a).reduce((a, b) => a + b, 0) * 2 +
       o.base.reduce((a, b) => a + (['atk', 'pd', 'md', 'hpf', 'mpf'].includes(b[0]) ? b[2] : 0), 0) +

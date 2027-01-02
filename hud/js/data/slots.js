@@ -6,7 +6,7 @@ const cell = (key, code, id = null) => ({ key, code, id });
 
 export const SLOTS = [
   cell('F2', 'F2', 'potion-health'), cell('F3', 'F3', 'potion-mana'), cell('F4', 'F4', 'honey'), cell('F5', 'F5', 'scroll'), cell('F6', 'F6'), cell('F7', 'F7'),
-  cell('Alt 1', 'Alt+Digit1', 'horse'), cell('Alt 2', 'Alt+Digit2', 'lantern'), cell('Alt 3', 'Alt+Digit3', 'lute'), cell('Alt 4', 'Alt+Digit4', 'pack'), cell('Alt 5', 'Alt+Digit5'), cell('Alt 6', 'Alt+Digit6'),
+  cell('Alt 1', 'Alt+Digit1', 'horse'), cell('Alt 2', 'Alt+Digit2', 'lantern'), cell('Alt 3', 'Alt+Digit3', 'lute'), cell('Alt 4', 'Alt+Digit4', 'pack'), cell('Alt 5', 'Alt+Digit5', 'wolf'), cell('Alt 6', 'Alt+Digit6', 'spirit'),
   cell('Shift 1', 'Shift+Digit1', 'silence-dome'), cell('Shift 2', 'Shift+Digit2', 'drain-mana'), cell('Shift 3', 'Shift+Digit3', 'power-surge'), cell('Shift 4', 'Shift+Digit4', 'barrier'), cell('Z', 'KeyZ', 'teleport'), cell('X', 'KeyX'),
   cell('R', 'KeyR', 'dodge'), cell('F', 'KeyF', 'break-free'), cell('V', 'KeyV'), cell('G', 'KeyG'), cell('Ctrl 1', 'Control+Digit1', 'staff-ash'), cell('Ctrl 2', 'Control+Digit2', 'staff-ember'),
   cell('1', 'Digit1', 'fireball'), cell('2', 'Digit2', 'ice-spear'), cell('3', 'Digit3', 'lightning'), cell('4', 'Digit4', 'explosion'), cell('5', 'Digit5', 'fire-rain'), cell('6', 'Digit6', 'sparks'),
@@ -25,7 +25,10 @@ export const ITEMS = {
   'potion-mana': { name: 'Зілля мани', about: 'Повертає 1 800 мани.', count: 9, mana: 1800 },
   'honey': { name: 'Мед', about: 'Відновлення здоров\'я вдвічі швидше, 30 хв.', count: 12, buff: 'honey' },
   'scroll': { name: 'Сувій', about: 'Скидає відновлення всіх умінь.', count: 4, reset: true },
-  'horse': { name: 'Кінь', about: 'Їзда верхи.', idle: true },
+  /* Скакун, питомец и дух: их зовут и отпускают с панели, среди вещей героя их нет */
+  'horse': { name: 'Кінь', about: 'Кличе або відпускає скакуна.', toggle: 'horse' },
+  'wolf': { name: 'Вовк', about: 'Кличе або відпускає улюбленця.', toggle: 'wolf' },
+  'spirit': { name: 'Дух вогню', about: 'Кличе або відпускає духа.', toggle: 'spirit' },
   'lantern': { name: 'Ліхтар', about: 'Вмикає або гасить світло.', toggle: 'lantern' },
   'lute': { name: 'Лютня', about: 'Музика для гурту.', idle: true },
   'pack': { name: 'Ноша', about: 'Додаткове місце для речей.', idle: true },

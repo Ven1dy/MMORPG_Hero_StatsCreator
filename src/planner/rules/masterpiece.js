@@ -2,7 +2,7 @@
  * Шедевр: одна вещь и очки за следующую ступень ремесла. Вещь остается на витрине.
  */
 import { RANK_REQUIRED } from '../data/craft-costs.js';
-import { ITEMS } from '../data/items.js';
+import { ITEMS, KINDS } from '../data/items.js';
 import { MASTERPIECES } from '../data/masterpieces.js';
 import { CAP_COST, CRAFTS, TOTAL_POINTS } from '../data/professions.js';
 import { QUALITY } from '../data/quality.js';
@@ -21,7 +21,7 @@ export const stepPoints = m => (m.to > 10 ? CAP_COST[m.to / 10 - 2] : 0);
 
 /* Виды вещей ветки */
 export const branchKinds = (k, i) =>
-  ITEMS.map((_, t) => t).filter(t => ITEMS[t].k === k && (k === 1 || branchOf(ITEMS[t]) === i));
+  KINDS.filter(t => ITEMS[t].k === k && (k === 1 || branchOf(ITEMS[t]) === i));
 
 /* Вид шедевра: выбранный для крафта, если он из этой ветки, иначе первый */
 export const masterpieceKind = (k, i) => {

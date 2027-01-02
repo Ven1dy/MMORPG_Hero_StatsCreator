@@ -25,13 +25,11 @@ function subsets(list, n, from = 0) {
   return list.slice(from).flatMap((id, i) => subsets(list, n - 1, from + i + 1).map(rest => [id, ...rest]));
 }
 
-/* Все варианты слота: тип брони, вид спутника и характеристики на работающих местах */
+/* Все варианты слота: тип брони и характеристики на работающих местах */
 function variants(model, x, s) {
   const bodies = x.ar[s]
     ? Object.keys(ARMOR_TYPES).map(t => ({ ...x, ar: { ...x.ar, [s]: t } }))
-    : s in x.co
-      ? [0, 1, 2, 3, 4].map(i => ({ ...x, co: { ...x.co, [s]: i } }))
-      : [x];
+    : [x];
   return bodies.flatMap(y => {
     const on = model.active(s, y),
       free = y.p[s].map((_, i) => i).filter(i => !on.includes(i));
@@ -55,7 +53,7 @@ function bruteForce(model, slots, x = model.start) {
 for (const [hero, target, goal, open] of [
   [{ cls: 'w', q: 7, qs: { head: 4 } }, 'player', 'all', ['head']],
   [{ cls: 'a', q: 5, qs: { shoulders: 2, ring1: 2 } }, 'boss', 'dps', ['shoulders', 'ring1']],
-  [{ cls: 'm', lv: 10, q: 5, qs: { pet: 3, neck: 2 } }, 'mob', 'ehp', ['pet', 'neck']],
+  [{ cls: 'm', lv: 10, q: 5, qs: { cloak: 3, neck: 2 } }, 'mob', 'ehp', ['cloak', 'neck']],
 ])
   test(`вещи и характеристики: ${hero.cls}, ${open.join(' и ')}, ${goal}`, () => {
     const model = modelFor(hero, target, goal, open),

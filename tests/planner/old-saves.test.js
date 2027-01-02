@@ -7,7 +7,7 @@ import { beforeEach, test } from 'node:test';
 import { withRandom } from '../helpers/temporary.js';
 import { SLOTS, SPECIAL_FAMILIES } from '../../src/planner/data/slots.js';
 import { kindsOf, makeItem, pickItemType } from '../../src/planner/rules/make-item.js';
-import { ITEMS } from '../../src/planner/data/items.js';
+import { ITEMS, KINDS, isGoneKind } from '../../src/planner/data/items.js';
 import { fixSlots } from '../../src/planner/rules/old-saves.js';
 import { itemPower } from '../../src/planner/rules/power.js';
 import { freshState, replaceState, state } from '../../src/planner/state.js';
@@ -16,9 +16,9 @@ const make = (f, q) => withRandom(2, () => makeItem('dun', 30, q, kindsOf(f)[0])
 
 beforeEach(() => replaceState({ ...freshState(), bag: [], worn: {} }));
 
-test('26 слотов: 21 обычный и по одному особому каждого вида', () => {
-  assert.equal(SLOTS.length, 26);
-  assert.deepEqual(SLOTS.slice(21), SPECIAL_FAMILIES);
+test('21 слот: 16 обычных и по одному особому каждого вида', () => {
+  assert.equal(SLOTS.length, 21);
+  assert.deepEqual(SLOTS.slice(16), SPECIAL_FAMILIES);
   for (const f of SPECIAL_FAMILIES) {
     assert.ok(kindsOf(f).length, f + ': нет вида вещи');
     assert.equal(itemPower({ t: kindsOf(f)[0], l: 50, q: 0, src: 'dun' }), 50, f + ': сила обычной вещи');
@@ -53,7 +53,29 @@ test('одна серьга и одно кольцо прежних версий
   assert.equal(state.gs, null);
 });
 
-test('спутники и особые предметы падают в данжах и с боссов, но не с мобов и не за квесты', () => {
+test('рюкзак, крылья, питомец, скакун и дух прежних версий пропадают, остальное остается', () => {
+  const gone = ['back', 'wings', 'pet', 'mount', 'spirit'].map(s => ({ ...make('head', 3), t: ITEMS.findIndex(x => x.s === s), s })),
+    [head, ring] = [make('head', 6), make('ring', 2)];
+  state.worn = { head, ...Object.fromEntries(gone.map(it => [it.s, it])) };
+  state.bag = [gone[0], ring, gone[2]];
+  state.ci = gone[0].t;
+  state.gs = 'wings';
+  fixSlots();
+  assert.deepEqual(state.worn, { head });
+  assert.deepEqual(state.bag, [ring]);
+  assert.ok(!isGoneKind(state.ci));
+  assert.equal(state.gs, null);
+});
+
+test('номера видов прежние, а пропавшие виды не падают и не создаются', () => {
+  assert.deepEqual(ITEMS.slice(36, 44).map(x => x.s), ['belt', 'cloak', 'back', 'wings', 'pet', 'mount', 'spirit', 'tal']);
+  assert.ok(KINDS.every(t => SLOTS.some(k => k.replace(/\d$/, '') === ITEMS[t].s)));
+  withRandom(7, () => {
+    for (let i = 0; i < 1000; i++) assert.ok(KINDS.includes(pickItemType('boss')));
+  });
+});
+
+test('особые предметы падают в данжах и с боссов, но не с мобов и не за квесты', () => {
   withRandom(7, () => {
     const special = src => Array.from({ length: 500 }, () => pickItemType(src)).filter(t => ITEMS[t].k === 3).length;
     for (const src of ['mob', 'quest']) assert.equal(special(src), 0, src);

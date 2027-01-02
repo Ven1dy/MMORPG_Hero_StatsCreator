@@ -1,5 +1,5 @@
 /**
- * Герой на арене: тело, взмах крыльев, наклон при ударе.
+ * Герой на арене: тело, наклон при ударе.
  */
 import { reducedMotion } from '../../../core/motion.js';
 import { floorY, heroHeight, pen, toScreenX } from './canvas.js';
@@ -7,7 +7,7 @@ import { drawCastGlow, drawIceShards, drawShadow, drawShield, drawStunStars } fr
 import { sprites } from './photo-stage.js';
 import { duel } from '../../state.js';
 
-/* герой: тело, крылья со взмахом, наклон при ударе, лед и щит */
+/* герой: тело, наклон при ударе, лед и щит */
 export function drawHero(i, s, t, o = {}) {
   const im = sprites[i];
   if (!im) return;
@@ -27,12 +27,6 @@ export function drawHero(i, s, t, o = {}) {
   pen.translate(0, bob);
   const sy = 1 + (reducedMotion ? 0 : Math.sin(t * 2 + i) * 0.004),
     dy = -h * 0.94;
-  if (im.wings) {
-    pen.save();
-    pen.scale(1 + (reducedMotion ? 0 : Math.sin(t * (s[5] ? 7 : 2.2) + i) * 0.07), 1);
-    pen.drawImage(im.wings, -w / 2, dy, w, h);
-    pen.restore();
-  }
   pen.scale(1, sy);
   if (s[4] === 2) pen.filter = 'saturate(.3) brightness(1.25)';
   else if (o.hit) pen.filter = `brightness(${1 + o.hit * 1.6})`;

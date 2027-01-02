@@ -23,16 +23,11 @@ export const SLOT_POOLS = {
   legs: 'hpf df rli pn',
   feet: 'ms df tgh rdk',
   cloak: 'res rlt eva hpf',
-  back: 'luck mpf xp hpf',
-  wings: 'ms cd cr cdr',
   neck: 'gd exe mst stn',
   ear1: 'exe mpk heal cost',
   ear2: 'stn rgn thr heal',
   ring1: 'dbl gd ls hpk',
   ring2: 'ls dbl ign mst',
-  spirit: 'cdr res cr mpf',
-  pet: 'pve luck cr acc',
-  mount: 'mnt ms xp luck',
 };
 
 for (const k in SLOT_POOLS) SLOT_POOLS[k] = SLOT_POOLS[k].split(' ');

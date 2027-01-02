@@ -3,8 +3,8 @@
  */
 import { SECONDARY } from '../../data/secondary.js';
 import { STATS } from '../../data/stats.js';
-import { explainAttack, explainDps, explainRate } from './damage.js';
-import { explainArmor, explainPower, explainToughness } from './defense.js';
+import { explainAttack, explainRate } from './damage.js';
+import { explainArmor } from './defense.js';
 import { labelOf } from './labels.js';
 import { explainMain } from './main.js';
 import { explainPool, explainRegen } from './pools.js';
@@ -23,11 +23,8 @@ const TOTALS = {
   ATKA: explainAttack,
   ATKM: explainAttack,
   WSP: explainRate,
-  DPS: explainDps,
   PD: explainArmor,
   MD: explainArmor,
-  EHP: explainToughness,
-  POW: explainPower,
 };
 
 /**

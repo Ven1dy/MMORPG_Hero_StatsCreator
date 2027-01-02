@@ -30,4 +30,4 @@ export const hitChance = (acc, eva) => Math.max(MIN_HIT, Math.min(100, acc - lim
 
 /* Во сколько раз криты в среднем увеличивают урон. v - доп. характеристики героя */
 export const critFactor = v =>
-  1 + (limited('cr', v.cr) / 100) * ((v.cd / 100) * (1 + limited('exe', v.exe || 0) / 100) - 1);
+  1 + (limited('cr', v.cr) / 100) * ((v.cd / 100 + (v.cdf || 0) / (totals.atk || 1)) * (1 + limited('exe', v.exe || 0) / 100) - 1);

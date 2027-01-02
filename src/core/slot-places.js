@@ -5,8 +5,8 @@
 /* Слева и справа сверху вниз, под героем слева направо */
 export const SLOT_PLACES = {
   left: ['head', 'shoulders', 'chest', 'bracers', 'hands', 'legs', 'feet'],
-  right: ['wings', 'cloak', 'back', 'belt', 'weapon', 'off', 'spirit'],
-  bottom: ['neck', 'ear1', 'ear2', 'ring1', 'ring2', 'pet', 'mount'],
+  right: ['cloak', 'belt', 'weapon', 'off'],
+  bottom: ['neck', 'ear1', 'ear2', 'ring1', 'ring2'],
 };
 
 const ORDER = Object.values(SLOT_PLACES).flat();

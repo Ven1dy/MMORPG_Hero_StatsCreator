@@ -1,9 +1,8 @@
 /**
- * Объяснение урона: три вида урона, атак в секунду, урон в секунду.
+ * Объяснение урона: три вида урона, атак в секунду.
  */
 import { CLASSES } from '../../data/classes.js';
 import { STATS } from '../../data/stats.js';
-import { RANGE_FACTOR } from '../calc.js';
 import { hero } from '../../state.js';
 import { totals } from '../../totals.js';
 import { bonus, decimal, formatFixed, ledger, percentText } from './format.js';
@@ -74,31 +73,6 @@ export function explainRate() {
       { digits: 2 },
     ),
     notes: brokenNote(['wsp']),
-    items: [],
-  };
-}
-
-/* Та же грубая оценка, что dps в calc.js: каждый множитель показан прибавкой к накопленному урону */
-export function explainDps() {
-  const v = totals.v,
-    cr = Math.min(100, v.cr),
-    crit = 1 + (cr / 100) * (v.cd / 100 - 1) * bonus(v.exe),
-    adds = [{ label: 'Урон героя', note: '1 атака в секунду', add: totals.atk }],
-    sum = () => adds.reduce((a, x) => a + x.add, 0),
-    times = (label, note, k) => adds.push({ label, note, add: sum() * (k - 1) });
-  times('Урон стихиями', `+${percentText(v.el)}`, bonus(v.el));
-  adds.push({ label: 'Глобальный урон', note: '', add: totals.sum('gd') });
-  adds.push(speedAdd(sum()));
-  times('Криты', `шанс ${percentText(cr)}, сила ${percentText(v.cd)}`, crit);
-  times('Двойной удар', `+${percentText(v.dbl)}`, bonus(v.dbl));
-  times('Поправка на дистанцию', `× ${decimal(RANGE_FACTOR[hero.cls][0])}`, RANGE_FACTOR[hero.cls][0]);
-  return {
-    value: totals.dps,
-    text: formatFixed(totals.dps),
-    gives: [['За минуту', `${formatFixed(totals.dps * 60)} урона`], ...byPlayer(totals.dps)],
-    makeScale: () => levelScale(R => R.dps, totals.dps, [['Урон в с', R => formatFixed(R.dps)]]),
-    steps: ledger(adds, totals.dps),
-    notes: ['Частота оружия не учтена: чем чаще оно бьет, тем меньше урон одного удара.'],
     items: [],
   };
 }

@@ -3,7 +3,6 @@
  */
 import { ARMOR_TYPES, nativeArmor } from '../../data/armor-types.js';
 import { CLASSES } from '../../data/classes.js';
-import { COMPANIONS } from '../../data/companions.js';
 import { GAME, MAX_LEVEL } from '../../data/game.js';
 import { QUALITY } from '../../data/quality.js';
 import { RACES } from '../../data/races.js';
@@ -77,7 +76,6 @@ export function cleanBuild(raw) {
     q = whole(raw.q, 0, top, 0),
     qs = {},
     k = {},
-    co = {},
     ar = {},
     kinds = ['n', 'b', ...SETS[c].map((_, i) => String(i))],
     part = name => (isObject(raw.by[name]) ? raw.by[name] : {});
@@ -94,7 +92,6 @@ export function cleanBuild(raw) {
       ar[s] = type;
   }
   for (const s of SET_SLOTS) k[s] = kinds.includes(part('k')[s]) ? part('k')[s] : 'n';
-  for (const s in COMPANIONS) co[s] = whole(part('co')[s], 0, COMPANIONS[s].length - 1, 0);
   return {
     cls: c,
     race: whole(raw.race, 0, RACES.length - 1, 0),
@@ -104,7 +101,6 @@ export function cleanBuild(raw) {
     by: {
       k,
       wp: whole(raw.by.wp, -1, WEAPONS[c].length - 1, -1),
-      co,
       p: cleanProps(raw.by.p, slots),
       ar,
       sx: cleanSpecials(raw.by.sx, slots),

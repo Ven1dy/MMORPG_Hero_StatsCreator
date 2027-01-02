@@ -54,7 +54,7 @@ export function checkRules(before, after) {
 export const CASES = [
   ['w', 50, 7, {}, 'boss', 'dps'],
   ['w', 50, 7, {}, 'player', 'all'],
-  ['a', 10, 3, { wings: 0, chest: 6 }, 'player', 'ehp'],
+  ['a', 10, 3, { cloak: 0, chest: 6 }, 'player', 'ehp'],
   ['m', 50, 5, { weapon: 7, head: 6, hands: 9, feet: 6 }, 'mob', 'all'],
 ];
 

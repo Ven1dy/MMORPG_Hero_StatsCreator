@@ -1,7 +1,6 @@
 /**
  * Связь экрана с 3D-сценой: загрузка и облик героя.
  */
-import { COMPANIONS } from '../../data/companions.js';
 import { QUALITY } from '../../data/quality.js';
 import { SETS } from '../../data/sets.js';
 import { WEAPONS } from '../../data/weapons.js';
@@ -32,18 +31,12 @@ export function updateStage() {
   const b = hero.by[hero.cls],
     wq = slotQuality('weapon'),
     eg = isEndgame(hero.lv, wq) && b.wp >= 0,
-    wi = eg ? b.wp : 0,
-    /* сломанные спутники и крылья не показываются */
-    part = (s, k) => (slotQuality(s) >= 1 ? { k, q: slotQuality(s) } : null);
+    wi = eg ? b.wp : 0;
   view.stage.set({
     cls: hero.cls,
     armor: armorLook(),
-    wings: part('wings', b.co.wings),
     weapon: { i: wi, c: eg ? WEAPONS[hero.cls][wi][1] : QUALITY[wq][1], q: wq },
     shield: hero.cls === 'w' ? { c: eg ? accentColor() : QUALITY[slotQuality('off')][1], q: slotQuality('off') } : null,
-    pet: part('pet', COMPANIONS.pet[b.co.pet][1]),
-    mount: part('mount', COMPANIONS.mount[b.co.mount][1]),
-    spirit: part('spirit', b.co.spirit),
     color: accentColor(),
     q: hero.q,
   });

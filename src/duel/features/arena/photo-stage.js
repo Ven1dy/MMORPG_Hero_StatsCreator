@@ -17,7 +17,7 @@ export const photo = {
   wantedPair: '',
 };
 
-/* Готовые снимки: облик -> {body, wings} */
+/* Готовые снимки: облик -> {body} */
 export const snapshots = {};
 
 /* Что рисовать для левого и правого бойца */

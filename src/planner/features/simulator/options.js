@@ -4,7 +4,7 @@
 import { BOSSES, UNIQUE_CHANCE } from '../../data/bosses.js';
 import { BRANCHES, BRANCH_MAX_RANK } from '../../data/branches.js';
 import { RANK_REQUIRED, UNLOCK_LEVEL } from '../../data/craft-costs.js';
-import { ITEMS } from '../../data/items.js';
+import { ITEMS, KINDS } from '../../data/items.js';
 import { QUALITY } from '../../data/quality.js';
 import { QUEST_LEVELS } from '../../data/sources.js';
 import { branchOf, branchRank, branchTask, isBranchStuck, itemWorth } from '../../rules/branches.js';
@@ -50,8 +50,7 @@ export const craftOptions = () => {
   return `<div class="craft-set">
     <div class="craft-kind">${choice('ck', ['Оружие', 'Броня', 'Украшения'], T.k)}${T.k === 1 ? choice('w', ['Легкая', 'Средняя', 'Тяжелая'], state.cw) : ''}</div>
     <div class="pick">
-      ${ITEMS.map((_, i) => i)
-        .filter(i => ITEMS[i].k === T.k)
+      ${KINDS.filter(i => ITEMS[i].k === T.k)
         .map(i => {
           const t = ITEMS[i];
           return `<button data-ci="${i}" aria-pressed="${i === state.ci}" aria-label="${t.n}" title="${t.n}">${itemIcon(t, cq)}</button>`;

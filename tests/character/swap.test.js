@@ -55,7 +55,6 @@ test('список не меняет героя, предупреждает о �
   const before = JSON.stringify(hero);
   assert.equal(swapNeeds(wornAt('head')), 'named');
   assert.equal(swapNeeds(wornAt('belt')), 'special');
-  assert.equal(swapNeeds(wornAt('pet')), '');
   slotsFor('w').forEach(listAt);
   assert.equal(JSON.stringify(hero), before);
 });

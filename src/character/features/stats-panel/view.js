@@ -36,12 +36,16 @@ const poolBar = x =>
 const statRow = x =>
   `<button ${attrs('sr', x)}>${icon(x.icon || '')}<span>${x.name}</span><b>${mark(x)}${x.text}${shortSub(x) ? `<i>${shortSub(x)}</i>` : ''}${capLine(x)}</b></button>`;
 
+const partHtml = x => `<div class="spart"><h5>${x.name}</h5>${rows(x.ids, statRow)}</div>`;
+
+const groupHtml = g => `<section class="sgr"><h4>${g.name}</h4><div class="sparts">${g.parts.map(partHtml).join('')}</div></section>`;
+
 export function renderStatsPanel() {
   const host = $('cstat');
   host.innerHTML = `<div class="five">${rows(MAIN_STATS, mainStat)}</div>
     <div class="vbs">${rows(POOL_STATS, poolBar)}</div>
     <div class="grps">
-      ${STAT_GROUPS.map(g => `<section class="sgr"><h4>${g.name}</h4>${rows(g.ids, statRow)}</section>`).join('')}
+      ${STAT_GROUPS.map(groupHtml).join('')}
     </div>`;
   clearMarksLater(host);
 }

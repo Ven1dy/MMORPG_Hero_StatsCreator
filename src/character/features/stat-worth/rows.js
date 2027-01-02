@@ -11,7 +11,7 @@ import { hero, slotsFor } from '../../state.js';
 import { totals } from '../../totals.js';
 
 /* Чего оценка не знает: в ней нет бега, маны, толпы, контроля и добычи */
-const NOT_COUNTED = 'mpf mpr mst cost mpk hpk ms mnt luck xp rng back aoe dot stn ctd bfd shp thrt'.split(' ');
+const NOT_COUNTED = 'mpf mpp mpr mst cost mpk hpk ms mnt luck xp rng back aoe dot stn ctd bfd shp thrt'.split(' ');
 
 /* Что не работает против этой цели */
 const NOT_FOR = { player: ['pve', 'boss'], mob: ['pvp', 'boss', 'tgh', 'sbc'], boss: ['pvp', 'tgh', 'sbc'] };

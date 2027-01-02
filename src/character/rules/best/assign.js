@@ -4,7 +4,6 @@
  */
 import { slopesOf } from './slopes.js';
 import { countOf, usefulIn } from './rules.js';
-import { strongOf } from './choice.js';
 import { GAME } from '../../data/game.js';
 import { choicesFor } from '../props.js';
 
@@ -68,8 +67,7 @@ function maxFlow(slots, room) {
 export function assign(model, x, slope) {
   const all = [...model.live],
     slots = model.open.map(s => {
-      const strong = strongOf(s, x),
-        ids = usefulIn(model, s).filter(id => id !== strong);
+      const ids = usefulIn(model, s);
       return { n: model.active(s, x).length, ids: ids.map(id => all.indexOf(id)), w: ids.map(id => slope[id] * model.value(s, id)) };
     }),
     shut = model.slots.filter(s => !model.open.includes(s)),
@@ -81,14 +79,13 @@ export function assign(model, x, slope) {
   model.open.forEach((s, k) => {
     const old = x.p[s],
       { n } = slots[k],
-      strong = strongOf(s, x),
       p = old.map((id, i) => (i < n && want[k].includes(id) ? id : null)),
       rest = want[k].filter(id => !p.includes(id));
     for (let i = 0; i < n && rest.length; i++) p[i] ??= rest.shift();
     y.p[s] = want[k];
     for (let i = 0; i < p.length; i++) {
       if (p[i]) continue;
-      const fits = id => !p.includes(id) && !want[k].includes(id) && countOf(y, id) < GAME.SAME && (i >= n || id !== strong);
+      const fits = id => !p.includes(id) && !want[k].includes(id) && countOf(y, id) < GAME.SAME;
       p[i] = [...old, ...choicesFor(model.c, s)].find(fits) ?? old.find(id => !p.includes(id));
       y.p[s] = p.filter(Boolean);
     }

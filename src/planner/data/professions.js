@@ -4,7 +4,7 @@
 
 export const PROFESSIONS = [
   { n: 'Оружейник', i: 'forging', c: '#ff8f33', d: 'Все оружие: ближнее, дальнее и магическое', k: 0, art: 'sword', shop: 'Кузница' },
-  { n: 'Бронник', i: 'heavy-shield', c: '#7fb6ff', d: 'Вся броня, щиты, плащи, пояса и рюкзаки', k: 1, art: 'helmet', shop: 'Бронная' },
+  { n: 'Бронник', i: 'heavy-shield', c: '#7fb6ff', d: 'Вся броня, щиты, плащи и пояса', k: 1, art: 'helmet', shop: 'Бронная' },
   { n: 'Ювелир', i: 'diamond', c: '#ff9fe5', d: 'Кольца, серьги, амулеты', k: 2, art: 'necklace', shop: 'Стол ювелира' },
   { n: 'Горняк', i: 'mining-diamonds', c: '#cfae78', d: 'Руда для оружия и брони' },
   { n: 'Травник', i: 'trefoil-lily', c: '#72cf5f', d: 'Травы для зелий и еды' },

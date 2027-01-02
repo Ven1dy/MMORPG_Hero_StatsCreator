@@ -15,13 +15,14 @@ test('у каждого слота героя и планировщика одн
   assert.deepEqual([...placed].sort(), SLOTS.filter(k => !SPECIAL_FAMILIES.includes(slotFamily(k))).sort());
 });
 
-test('с каждой стороны по семь слотов', () => {
-  for (const list of Object.values(SLOT_PLACES)) assert.equal(list.length, 7);
+test('16 слотов: слева доспех, справа плащ, пояс и оружие, снизу бижутерия', () => {
+  assert.deepEqual(Object.values(SLOT_PLACES).map(x => x.length), [7, 4, 5]);
+  for (const s of ['back', 'wings', 'spirit', 'pet', 'mount']) assert.ok(!placed.includes(s), s);
 });
 
 test('byPlace ставит слоты в порядке мест и не меняет исходный список', () => {
-  const list = ['weapon', 'mount', 'head'];
-  assert.deepEqual(byPlace(list), ['head', 'weapon', 'mount']);
+  const list = ['weapon', 'ring2', 'head'];
+  assert.deepEqual(byPlace(list), ['head', 'weapon', 'ring2']);
   assert.deepEqual(byPlace([{ s: 'neck' }, { s: 'feet' }], x => x.s).map(x => x.s), ['feet', 'neck']);
-  assert.deepEqual(list, ['weapon', 'mount', 'head']);
+  assert.deepEqual(list, ['weapon', 'ring2', 'head']);
 });

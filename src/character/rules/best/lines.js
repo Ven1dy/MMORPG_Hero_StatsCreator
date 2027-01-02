@@ -69,7 +69,7 @@ export function* blocksPass(model, x, now) {
     top = now + STEP;
   for (const a of used) {
     for (const b of model.live) {
-      if (a === b || b === 'dmg') continue;
+      if (a === b) continue;
       let room = GAME.SAME - countOf(x, b),
         y = x;
       const T = S.slice();

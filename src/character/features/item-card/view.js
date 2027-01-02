@@ -13,15 +13,15 @@ import { hero } from '../../state.js';
 import { totals } from '../../totals.js';
 import { cardHead, clickHint, effectBlock } from '../../../items/card.js';
 import { itemPicture } from '../../../items/cell.js';
+import { SLOT_PLACES } from '../../../core/slot-places.js';
 import { lookButton } from '../../../item3d/button.js';
 import { heroModel } from '../../../item3d/match.js';
 import { itemImage } from '../../ui/item-image.js';
 import { qualityGem } from '../../ui/quality-gem.js';
 import { whereHtml } from '../../ui/where.js';
 
-/* Имморталка или фишка оружия, особенность спутника */
-const effectHtml = it =>
-  `${it.imm ? effectBlock('Уникальный эффект', it.imm[0], it.imm[1]) : ''}${it.fx ? effectBlock('Особенность', '', it.fx[1]) : ''}`;
+/* Имморталка или фишка оружия */
+const effectHtml = it => (it.imm ? effectBlock('Уникальный эффект', it.imm[0], it.imm[1]) : '');
 
 /* Особое свойство. Выбрано, но качество ниже нужного - только строка о том, когда откроется */
 const specialHtml = (it, by) =>
@@ -83,11 +83,9 @@ export function itemCardHtml(slot, pinned) {
     ${pinned ? '' : clickHint}`;
 }
 
-/* Слоты под героем: карточка над рядом, у остальных сбоку */
-const BOTTOM = ['neck', 'ear1', 'ear2', 'ring1', 'ring2', 'pet', 'mount'];
-
+/* У слотов под героем карточка над рядом, у остальных сбоку */
 export const itemTip = {
   layer: 'item',
-  side: slot => (BOTTOM.includes(slot) ? 'y' : 'x'),
+  side: slot => (SLOT_PLACES.bottom.includes(slot) ? 'y' : 'x'),
   html: itemCardHtml,
 };

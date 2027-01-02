@@ -13,7 +13,7 @@ import { buildFighter } from '../../src/duel/rules/fighter.js';
 import { fighterSpecials, heroKey } from '../../src/duel/rules/specials.js';
 import { duel } from '../../src/duel/state.js';
 
-const WARRIOR = { off: 'riposte', belt: 'flask', back: 'camp', ring1: 'fury' };
+const WARRIOR = { off: 'riposte', belt: 'flask', ring1: 'fury' };
 const ARCHER = { off: 'riposte', cloak: 'mist', ear2: 'echo' };
 
 const make = (c, sx, q = SPECIAL_QUALITY) => {
@@ -57,6 +57,7 @@ test('ниже Mythic свойств нет, панель называет ну�
 });
 
 test('панель: список совпадает со свойствами в бою, отмечено, что в дуэли не действует', () => {
+  hero.by.w.sx.belt = 'camp';
   const f = make('w', 1),
     list = fighterSpecials(f);
   assert.deepEqual(Object.fromEntries(list.map(x => [x.id, x.v])), buildFighter(f).R.sx);

@@ -35,7 +35,7 @@ export function* chainsPass(model, x, now) {
     const S = model.sums(x);
     let from = null;
     for (const b of model.live) {
-      if (b === 'dmg' || a === b || countOf(x, b) >= GAME.SAME) continue;
+      if (a === b || countOf(x, b) >= GAME.SAME) continue;
       const T = S.slice();
       T[model.at(a)] -= model.value(top, a);
       T[model.at(b)] += model.value(top, b);

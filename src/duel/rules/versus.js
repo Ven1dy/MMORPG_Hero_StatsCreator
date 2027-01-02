@@ -19,13 +19,10 @@ const TOTALS = {
   MP: [R => R.mp, formatFixed],
   ATK: [R => R.atk, formatFixed],
   WSP: [attackRate, v => formatFixed(v, 2)],
-  DPS: [R => R.dps, formatFixed],
   PD: [R => R.pd, formatFixed],
   MD: [R => R.md, formatFixed],
-  EHP: [R => R.ehp, formatFixed],
   HPR: [R => (R.hp * R.hpr) / 100, short],
   MPR: [R => (R.mp * R.mpr) / 100, short],
-  POW: [R => R.pow, formatFixed],
 };
 
 const reader = id =>
@@ -61,15 +58,20 @@ function statRow(id, heroes) {
 
 const oneAttack = ids => [...new Set(ids.map(id => (id.startsWith('ATK') ? 'ATK' : id)))];
 
+const partRows = (ids, A, B) =>
+  oneAttack(ids)
+    .filter(id => !isPlanned(id) || A.v[id] || B.v[id])
+    .map(id => statRow(id, [A, B]));
+
 /* Все характеристики. Те, что пока только числа, видны, если они есть хотя бы у одного бойца.
-   [{ name, rows: [{ id, name, icon, color, what, sides, best, gap }] }] */
+   [{ name, parts: [{ name, rows }], rows: [{ id, name, icon, color, what, sides, best, gap }] }] */
 export const versusStats = (A, B) =>
-  [{ name: 'Основные', ids: [...MAIN_STATS, ...POOL_STATS] }, ...STAT_GROUPS].map(g => ({
-    name: g.name,
-    rows: oneAttack(g.ids)
-      .filter(id => !isPlanned(id) || A.v[id] || B.v[id])
-      .map(id => statRow(id, [A, B])),
-  })).filter(g => g.rows.length);
+  [{ name: 'Основные', parts: [{ name: '', ids: [...MAIN_STATS, ...POOL_STATS] }] }, ...STAT_GROUPS]
+    .map(g => {
+      const parts = g.parts.map(x => ({ name: x.name, rows: partRows(x.ids, A, B) })).filter(x => x.rows.length);
+      return { name: g.name, parts, rows: parts.flatMap(x => x.rows) };
+    })
+    .filter(g => g.rows.length);
 
 /* Числа вещи строками. Одна характеристика из разных частей вещи складывается в одну строку */
 export function itemLines(it) {

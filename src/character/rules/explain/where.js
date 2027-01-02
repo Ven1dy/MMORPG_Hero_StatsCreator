@@ -1,11 +1,10 @@
 /**
- * Где взять характеристику, которой пока нет на вещах: слоты, классы, спутники, тип брони и сеты.
+ * Где взять характеристику, которой пока нет на вещах: слоты, классы, тип брони и сеты.
  * Все списки читаются из данных в момент вызова.
  */
 import { ARMOR_TYPES } from '../../data/armor-types.js';
 import { BOSS_TRIO } from '../../data/boss-items.js';
-import { CLASSES, CLASS_IDS } from '../../data/classes.js';
-import { COMPANIONS } from '../../data/companions.js';
+import { CLASS_IDS } from '../../data/classes.js';
 import { QUALITY } from '../../data/quality.js';
 import { SETS } from '../../data/sets.js';
 import { CLASS_POOLS } from '../../data/slot-pools.js';
@@ -21,9 +20,8 @@ const TYPE_WORDS = {
   w: 'оружие',
   o: 'щит',
   a: 'доспехи',
-  c: 'плащ, рюкзак, крылья',
+  c: 'плащ',
   j: 'бижутерия',
-  x: 'скакун, дух, питомец',
 };
 
 const classList = ids => ids.map(c => OF_CLASS[c]).join(' и ');
@@ -41,11 +39,9 @@ function byClass(wordsOf) {
   return [...(shared.length ? [shared.join(', ')] : []), ...parts].join('; ');
 }
 
-/* Спутники, типы брони и сеты, которые усиливают характеристику */
+/* Типы брони и сеты, которые усиливают характеристику */
 function otherWords(id) {
   const out = [];
-  for (const s in COMPANIONS)
-    for (const v of COMPANIONS[s]) if (v[2] === id) out.push(s === 'wings' ? `${v[0]} крылья` : v[0]);
   for (const a of Object.values(ARMOR_TYPES)) if (a.bonus[0] === id) out.push(`доспехи типа ${a.n}`);
   for (const c of CLASS_IDS)
     for (const [name, tiers] of [...SETS[c].map(x => [x[0], x[5]]), BOSS_TRIO[c]])

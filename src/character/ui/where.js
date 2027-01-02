@@ -26,7 +26,7 @@ export function whereHtml(it) {
   </div>`;
 }
 
-const KIND_TEXT = { set: 'сет', plain: 'обычные', companion: 'крылья и спутники' };
+const KIND_TEXT = { set: 'сет', plain: 'обычные' };
 
 /* Что именно берется: у вещей с боссов и оружия слоты по именам, у остальных вид и количество */
 const kitItems = ({ kind, items }) =>
@@ -44,6 +44,6 @@ export const kitHtml = items =>
 /* Строка каталога о виде вещей. Именные вещи бывают только в концовке, у них есть наименьшие уровень и качество */
 export function kindWhere(kind) {
   const names = KIND_SOURCES[kind].map(id => SOURCES.find(x => x.id === id).n),
-    low = kind === 'companion' ? kindQualities(kind)[0] : Math.max(ENDGAME_QUALITY, kindQualities(kind)[0]);
-  return `<p class="kindfrom"><b>Где взять:</b> ${names.map((n, i) => (i ? lower(n) : n)).join(', ')}. Качество от ${QUALITY[low][0]}${kind === 'companion' ? '' : `, ${MAX_LEVEL} уровень`}.</p>`;
+    low = Math.max(ENDGAME_QUALITY, kindQualities(kind)[0]);
+  return `<p class="kindfrom"><b>Где взять:</b> ${names.map((n, i) => (i ? lower(n) : n)).join(', ')}. Качество от ${QUALITY[low][0]}, ${MAX_LEVEL} уровень.</p>`;
 }

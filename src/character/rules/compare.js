@@ -37,8 +37,8 @@ export const MAIN_ROWS = [
   ['MD', 'Маг. защита', x => x.md, ''],
 ];
 
-/* Уже входят в урон, здоровье и ману */
-const INSIDE_MAIN = ['dmf', 'hpf', 'mpf', 'hp'];
+/* Уже входят в урон, здоровье, ману и защиту */
+const INSIDE_MAIN = ['dmf', 'dmg', 'hpf', 'hp', 'mpf', 'mpp', 'pdf', 'pdp', 'mdf', 'mdp'];
 
 const round1 = v => Math.round(v * 10) / 10;
 

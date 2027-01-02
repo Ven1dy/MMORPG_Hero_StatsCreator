@@ -1,11 +1,10 @@
 /**
- * Лучшие отдельные замены: в каждом слоте по одной лучшей строке, типу брони, виду вещи и спутнику.
+ * Лучшие отдельные замены: в каждом слоте по одной лучшей строке, типу брони и виду вещи.
  * Перебираются все варианты, качество и уровень не меняются.
  */
 import { copyChoice } from './choice.js';
 import { putLine, roomFor, usefulIn } from './rules.js';
 import { ARMOR_TYPES } from '../../data/armor-types.js';
-import { COMPANIONS } from '../../data/companions.js';
 import { SETS } from '../../data/sets.js';
 import { WEAPONS } from '../../data/weapons.js';
 
@@ -27,7 +26,6 @@ function optionsOf(model, s) {
   return [
     ['wp', s === 'weapon' && model.uniqueWeapon ? keysOf(WEAPONS[c].length, [-1]) : []],
     ['k', model.setSlots.includes(s) ? keysOf(SETS[c].length, ['b', 'n']).map(String) : []],
-    ['co', COMPANIONS[s] ? keysOf(COMPANIONS[s].length, []) : []],
     ['ar', x.ar[s] ? Object.keys(ARMOR_TYPES) : []],
   ];
 }

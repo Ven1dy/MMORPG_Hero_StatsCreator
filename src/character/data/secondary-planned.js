@@ -14,8 +14,6 @@ export const PLANNED = {
   dbf: ['Длительность ослаблений', 9, '@stoned-skull', 'Твои ослабления и проклятия держатся на враге дольше.'],
   wdx: ['Особый урон оружия', 27, '@spears', 'Прибавка от вида оружия: колющий, рубящий или дробящий урон.', 'wdx'],
   /* защита */
-  pdp: ['Физ. защита, проценты', 1.8, '@checked-shield', 'Процент ко всей физической защите.'],
-  mdp: ['Маг. защита, проценты', 1.8, '@magic-shield', 'Процент ко всей магической защите.'],
   pvd: ['Защита от монстров', 4.5, '@monster-grasp', 'Меньше урона от монстров и боссов. Закалка делает то же против игроков.'],
   rme: ['Защита от ближнего боя', 4.5, '@sword-clash', 'Меньше урона от ударов вблизи.'],
   rra: ['Защита от дальнего боя', 4.5, '@arrows-shield', 'Меньше урона от стрел.'],
@@ -41,7 +39,6 @@ export const PLANNED = {
   mrg: ['Мана вне боя', 27, '@water-drop', 'Прямая прибавка к восстановлению маны, пока нет боя.', 'mrg'],
   mrc: ['Мана в бою', 9, '@droplets', 'Мана восстанавливается и во время боя.', 'mrc'],
   mpc: ['Мана после заклинания', 9, '@crystal-ball', 'Несколько секунд после заклинания мана приходит быстрее.', 'mpc'],
-  mpp: ['Запас маны', 1.8, '@gem-necklace', 'Процент ко всей мане.'],
   /* стойкость к каждому виду контроля */
   cfe: ['Стойкость к страху', 13.5, '@terror', 'Испуг проходит быстрее.'],
   csl: ['Стойкость ко сну', 13.5, '@night-sleep', 'Усыпление проходит быстрее.'],
@@ -56,7 +53,7 @@ export const PLANNED = {
   swm: ['Скорость плавания', 18, '@swimfins', 'Герой быстрее плывет по воде.'],
   uws: ['Скорость под водой', 18, '@scuba-mask', 'Герой быстрее плывет под водой.'],
   brt: ['Запас дыхания', 27, '@bubbles', 'Под водой можно пробыть дольше.'],
-  gls: ['Скорость планирования', 9, '@hang-glider', 'На крыльях герой летит быстрее.'],
+  gls: ['Скорость планирования', 9, '@hang-glider', 'Герой быстрее летит, когда планирует с высоты.'],
   lad: ['Скорость лазания', 18, '@ladder', 'Герой быстрее поднимается по лестницам и стенам.'],
   fal: ['Защита от падения', 13.5, '@falling', 'Меньше урона при падении с высоты.'],
   det: ['Обнаружение скрытых', 9, '@awareness', 'Невидимых врагов видно с большего расстояния.'],
@@ -72,25 +69,13 @@ export const PLANNED = {
   dur: ['Сохранность вещей', 9, '@drop-weapon', 'Вещи теряют меньше прочности, когда герой гибнет.'],
 };
 
-/* Новые группы и добавка к прежним: имя прежней группы такое же, как в secondary.js */
-export const PLANNED_GROUPS = [
-  ['Атака', 'ssk foc sbp rad gcd cst dbf wdx'],
-  ['Защита', 'pdp mdp pvd rme rra rma rpa thd fme fra fma pfm pfr pfs wdr sie'],
-  ['Лечение и восстановление', 'hpo hsk hcr hcd pvh hrg hrc mrg mrc mpc mpp'],
-  ['Стойкость к видам контроля', 'cfe csl ctr csn cim cip'],
-  ['Ко всем основным', 'all alp'],
-  ['Путешествия', 'swm uws brt gls lad fal det agr'],
-  ['Ремесло и добыча', 'gol xpl cra crs voc hon hlo dur'],
-];
-
 /* Куда их можно поставить. Типы слотов те же, что в slot-choices.js */
 export const PLANNED_CHOICES = {
   w: 'ssk foc sbp rad gcd cst dbf wdx',
   o: 'pdp mdp pvd rme rra rma fme fra fma pfm pfr pfs wdr sie csn ctr',
   a: 'all alp foc pdp mdp pvd rme rra rma rpa fme fra fma pfm pfr pfs wdr sie thd mpp cfe csl ctr csn cim cip',
-  c: 'all alp mpp fal swm uws brt gls lad det agr thd hrg mrg gol dur',
+  c: 'all alp mpp fal swm uws brt gls lad det agr thd hrg mrg gol xpl cra crs voc hon hlo dur',
   j: 'ssk rad gcd cst dbf hpo hsk hcr hcd pvh hrg hrc mrg mrc mpc mpp cfe csl ctr csn cim cip',
-  x: 'all hrg mrg swm uws brt gls lad fal det agr gol xpl cra crs voc hon hlo dur',
 };
 
 /* Характеристики, которые есть смысл носить только этим классам */

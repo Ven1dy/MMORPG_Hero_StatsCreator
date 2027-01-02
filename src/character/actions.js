@@ -13,7 +13,7 @@ import { bindItemProps } from './features/item-props/preview.js';
 import { statWorthActions } from './features/stat-worth/actions.js';
 import { tabActions } from './ui/tabs.js';
 import { renderCharacter } from './render.js';
-import { hero, slotQuality } from './state.js';
+import { hero } from './state.js';
 import { $ } from '../core/dom.js';
 
 /* Включить концовку игры: 50 уровень и не ниже Legendary на этих слотах */
@@ -58,11 +58,6 @@ export const actions = {
     for (const s of SET_SLOTS) hero.by[hero.cls].k[s] = x;
     hero.sel = 'chest';
     enableEndgame(SET_SLOTS);
-  },
-  /* вид спутника */ co(slot, y) {
-    hero.by[hero.cls].co[slot] = +y;
-    hero.sel = slot;
-    if (slotQuality(slot) < 1) hero.qs[slot] = 1;
   },
   /* готовая сборка */ pre(x) {
     const by = hero.by[hero.cls];

@@ -42,14 +42,10 @@ export function addSlotExamples() {
   state.g57 = 1;
   [
     ['cloak', 3],
-    ['wings', 5],
     ['shoulders', 2],
     ['bracers', 1],
     ['belt', 1],
     ['legs', 2],
-    ['pet', 4],
-    ['mount', 3],
-    ['spirit', 5],
     ['tal', 4],
     ['rel', 3],
     ['charm', 2],

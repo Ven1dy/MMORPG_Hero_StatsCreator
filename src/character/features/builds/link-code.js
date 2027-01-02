@@ -16,7 +16,9 @@ const DIGITS = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
 const words = s => s.split(' ');
 
 const KIND_SLOTS = words('head shoulders chest bracers hands legs feet');
-const PET_SLOTS = words('wings pet mount spirit');
+/* Четыре знака после оружия занимали виды крыльев, питомца, скакуна и духа. Вещей таких больше нет, место осталось */
+const NO_PETS = '0000';
+/* back, wings, mount, spirit и pet остались ради прежних ссылок: эти слоты убирает cleanBuild */
 export const SLOT_CODES = words(
   'shoulders bracers hands belt legs feet weapon head chest cloak back wings mount off neck ear1 ear2 ring1 ring2 spirit pet',
 );
@@ -32,7 +34,7 @@ export const SPECIAL_CODES = words(
 export const MORE_STAT_CODES = words(
   'skd ssk foc sbc sbp rad gcd cst dbf wdx pdp mdp dmr pvd rme rra rma rpa thd fme fra fma pfm pfr pfs wdr sie ' +
     'hpo hsk hcr hcd pvh hrg hrc mrg mrc mpc mpp cfe csl ctr csn cim cip all alp swm uws brt gls lad fal det agr ' +
-    'gol xpl cra crs voc hon hlo dur',
+    'gol xpl cra crs voc hon hlo dur dmg pdf mdf cdf cdrf dmrf',
 );
 const ARMOR_CODES = { p: 'plate', l: 'leather', c: 'cloth' };
 
@@ -55,7 +57,7 @@ const moreRow = text => [0, 2, 4, 6].map(i => MORE_STAT_CODES[number(text[i]) * 
 
 /* Записать сборку после cleanBuild. Имя может быть пустым */
 export function encodeBuild(name, b) {
-  const { k, wp, co, p = {}, ar = {}, sx = {} } = b.by,
+  const { k, wp, p = {}, ar = {}, sx = {} } = b.by,
     more = Object.fromEntries(Object.entries(p).filter(x => x[1].some(isMore))),
     list = (o, f) =>
       Object.keys(o)
@@ -65,7 +67,7 @@ export function encodeBuild(name, b) {
     part = (sign, text) => (text ? `.${sign}${text}` : ''),
     body = [
       LINK_VERSION + b.cls + digit(b.race) + String(b.lv).padStart(2, '0') + digit(b.q),
-      KIND_SLOTS.map(s => k[s]).join('') + digit(wp) + PET_SLOTS.map(s => digit(co[s])).join(''),
+      KIND_SLOTS.map(s => k[s]).join('') + digit(wp) + NO_PETS,
       part('q', list(b.qs, digit)),
       part('a', list(ar, t => Object.keys(ARMOR_CODES).find(x => ARMOR_CODES[x] === t))),
       part('p', list(p, row => [0, 1, 2, 3].map(i => statSign(row, i)).join(''))),
@@ -97,9 +99,9 @@ function readProps(base, more) {
 /* Запись версии 1. Здесь только разбор, значения проверяет cleanBuild */
 function readV1(body) {
   const [head, ...parts] = body.split('.'),
-    m = /^1([a-z])(\w)(\d\d)(\w)([a-z0-9]{7})([\w-])([\w-]{4})$/i.exec(head);
+    m = /^1([a-z])(\w)(\d\d)(\w)([a-z0-9]{7})([\w-])[\w-]{4}$/i.exec(head);
   if (!m) return null;
-  const [, cls, race, lv, q, kinds, wp, pets] = m,
+  const [, cls, race, lv, q, kinds, wp] = m,
     part = sign => parts.find(x => x[0] === sign)?.slice(1) ?? '';
   return {
     name: fromBase64(part('n')),
@@ -112,7 +114,6 @@ function readV1(body) {
       by: {
         k: Object.fromEntries(KIND_SLOTS.map((s, i) => [s, kinds[i]])),
         wp: number(wp),
-        co: Object.fromEntries(PET_SLOTS.map((s, i) => [s, number(pets[i])])),
         p: readProps(part('p'), part('x')),
         ar: readList(part('a'), 1, x => ARMOR_CODES[x]),
         sx: readList(part('s'), 1, x => SPECIAL_CODES[number(x)]),

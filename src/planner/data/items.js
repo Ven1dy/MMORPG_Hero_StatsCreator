@@ -3,7 +3,7 @@
  */
 import { MOUNT, PET, SPIRIT } from './hero-models.js';
 
-/* Виды вещей. k - семейство (0 оружие, 1 броня, 2 украшения, 3 спутники и особые), s - слот, g - род имени,
+/* Виды вещей. k - семейство (0 оружие, 1 броня, 2 украшения, 3 особые), s - слот, g - род имени,
    i - иконка rpg-awesome, p - рисунок слота, v - свой рисунок, art - имя рисунка в img/gear/icon */
 export const ITEMS = [
   { k: 0, s: 'weapon', n: 'меч', g: 0, i: 'broadsword', d: 'sword' },
@@ -133,3 +133,10 @@ const ART = {
   32: 'ward',
 };
 ITEMS.forEach((it, i) => (it.art = ART[i] ?? it.p));
+
+/* Рюкзака, крыльев, питомца, скакуна и духа среди вещей больше нет. Строки остались: сохранения помнят номера видов */
+const GONE = ['back', 'wings', 'pet', 'mount', 'spirit'];
+export const isGoneKind = t => GONE.includes(ITEMS[t].s);
+
+/* Номера видов, которые есть в игре: только из них собираются списки, крафт и добыча */
+export const KINDS = ITEMS.map((_, i) => i).filter(i => !isGoneKind(i));

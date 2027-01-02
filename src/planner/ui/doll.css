@@ -1,4 +1,4 @@
-/* Герой со слотами вокруг: по семь слева, справа и снизу. */
+/* Герой со слотами вокруг: семь слева, четыре справа и пять снизу. */
 
 .doll {
   display: grid;
@@ -17,9 +17,9 @@
 .doll-row {
   grid-column: 1/-1;
   display: grid;
-  grid-template-columns: repeat(7, minmax(0, var(--item)));
-  gap: 8px 2px;
-  justify-content: space-between;
+  grid-template-columns: repeat(5, minmax(0, var(--item)));
+  gap: 8px 5px;
+  justify-content: start;
 }
 
 /* Рамка героя растягивается на высоту колонок */

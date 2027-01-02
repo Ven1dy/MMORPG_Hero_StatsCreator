@@ -1,13 +1,11 @@
 /**
  * Чем можно заменить вещь в слоте: все вещи игры для этого слота и класса.
- * Оружие, сеты, вещи с боссов, спутники, а у остальных слотов вещи с разными особыми свойствами.
+ * Оружие, сеты, вещи с боссов, а у остальных слотов вещи с разными особыми свойствами.
  */
 import { buildItem } from './item.js';
 import { isEndgame } from './quality.js';
 import { chosenSpecial, specialText, specialsFor, whyNotSpecial } from './specials.js';
-import { COMPANIONS } from '../data/companions.js';
 import { ENDGAME_QUALITY, MAX_LEVEL } from '../data/game.js';
-import { SECONDARY } from '../data/secondary.js';
 import { SETS } from '../data/sets.js';
 import { SET_SLOTS } from '../data/slots.js';
 import { SPECIAL_QUALITY } from '../data/specials.js';
@@ -31,14 +29,6 @@ function kindsOf(c, s, by) {
       kind('n', { text: PLAIN }),
     ];
   }
-  if (COMPANIONS[s])
-    return COMPANIONS[s].map((x, i) => ({
-      act: `co:${s}:${i}`,
-      by: { co: { ...by.co, [s]: i } },
-      on: by.co[s] === i,
-      text: `${SECONDARY[x[2]][0]}. ${x[3]}`,
-      color: x[4],
-    }));
   return null;
 }
 
@@ -64,8 +54,7 @@ export function swapsFor({ c, s, l, q }, by) {
   return (kindsOf(c, s, by) ?? specialKinds(s, q, by)).map(x => {
     const raise = x.named && !isEndgame(l, q),
       its = { ...by, ...x.by },
-      least = raise ? ENDGAME_QUALITY : COMPANIONS[s] ? 1 : 0,
-      it = buildItem(c, s, raise ? MAX_LEVEL : l, Math.max(q, least), its);
+      it = buildItem(c, s, raise ? MAX_LEVEL : l, raise ? Math.max(q, ENDGAME_QUALITY) : q, its);
     return { ...x, it, its, name: x.name ?? it.n, text: x.text ?? `${it.kind}. ${it.imm[1]}`, on: x.on && !raise };
   });
 }

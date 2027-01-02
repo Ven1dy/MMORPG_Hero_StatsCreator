@@ -1,9 +1,7 @@
 /**
  * Слоты героя: порядок, имена, рисунки пустых мест.
  */
-import { MOUNT, PET, SPIRIT } from './hero-models.js';
-
-/* 26 боевых слотов; цифра в конце - номер места в семействе. Особых предметов по одному каждого вида */
+/* 21 боевой слот; цифра в конце - номер места в семействе. Особых предметов по одному каждого вида */
 export const SPECIAL_FAMILIES = ['tal', 'art', 'rel', 'eye', 'charm'];
 
 export const SLOTS = [
@@ -18,16 +16,11 @@ export const SLOTS = [
   'legs',
   'feet',
   'cloak',
-  'back',
-  'wings',
   'neck',
   'ear1',
   'ear2',
   'ring1',
   'ring2',
-  'spirit',
-  'pet',
-  'mount',
   ...SPECIAL_FAMILIES,
 ];
 
@@ -46,14 +39,9 @@ export const SLOT_NAMES = {
   legs: 'Ноги',
   feet: 'Сапоги',
   cloak: 'Плащ',
-  back: 'Рюкзак',
-  wings: 'Крылья',
   neck: 'Амулет',
   ear: 'Серьга',
   ring: 'Кольцо',
-  spirit: 'Дух',
-  pet: 'Питомец',
-  mount: 'Скакун',
   tal: 'Талисман',
   art: 'Артефакт',
   rel: 'Реликвия',
@@ -71,10 +59,6 @@ export const GHOST_ICONS = {
   chest: 'body',
   hands: 'gloves',
   feet: 'boots',
-  back: 'backpack',
-  pet: PET,
-  mount: MOUNT,
-  spirit: 'spirit-' + SPIRIT,
   neck: 'necklace',
   ear: 'earring',
   tal: 'talisman',

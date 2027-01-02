@@ -17,7 +17,6 @@ export function isCounted(item, items) {
 export function effectsOf(R) {
   return [
     ...R.items.filter(x => x.imm).map(x => ({ name: x.n, text: x.imm[1], counted: isCounted(x, R.items) })),
-    ...R.items.filter(x => x.fx).map(x => ({ name: x.n, text: x.fx[1], counted: false })),
     ...setBonuses(R.c, R.cnt, R.tr)
       .filter(b => !b[3])
       .map(([name, n, text]) => ({ name: `${name}, ${n} предм.`, text, counted: false })),

@@ -7,7 +7,6 @@ import { renderBestSpecial } from './features/best-special/view.js';
 import { renderBossItems } from './features/boss-items/view.js';
 import { renderBuilds } from './features/builds/view.js';
 import { renderClassCompare } from './features/class-compare/view.js';
-import { renderCompanions } from './features/companions/view.js';
 import { renderGearTable } from './features/gear-table/view.js';
 import { updateStage } from './features/hero-screen/stage.js';
 import { renderHeroScreen } from './features/hero-screen/view.js';
@@ -42,7 +41,6 @@ const SECTIONS = [
   renderWeapons,
   renderSets,
   renderBossItems,
-  renderCompanions,
   renderSecondaryList,
   renderClassCompare,
 ];

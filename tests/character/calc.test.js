@@ -28,7 +28,9 @@ test('источники складываются в итог', () => {
       assert.equal(R.pow, R.items.reduce((a, x) => a + x.pow, 0));
       assert.equal(R.atk, Math.round(((R.t[X.main] + R.sum('atk') + R.sum('dmf')) * (1 + R.sum('dmg') / 100) * X.k.dmg) / 100));
       assert.equal(R.hp, Math.round((R.t.vit * 10 + R.sum('hpf')) * (1 + R.sum('hp') / 100)));
-      assert.equal(R.mp, Math.round((R.t.spi * 10 + R.sum('mpf')) * (1 + R.sum('mp') / 100)));
+      assert.equal(R.mp, Math.round((R.t.spi * 10 + R.sum('mpf')) * (1 + R.sum('mpp') / 100)));
+      assert.equal(R.pd, Math.round((R.sum('pd') + R.sum('pdf') + R.t.vit * GAME.VPD) * (1 + R.sum('pdp') / 100)));
+      assert.equal(R.md, Math.round((R.sum('md') + R.sum('mdf') + R.t.spi * GAME.SMD) * (1 + R.sum('mdp') / 100)));
     }
 });
 

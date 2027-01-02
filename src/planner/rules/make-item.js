@@ -3,19 +3,19 @@
  */
 import { randomInt } from '../../core/math.js';
 import { SUFFIXES, adjectiveFor } from '../data/item-names.js';
-import { ITEMS } from '../data/items.js';
+import { ITEMS, KINDS } from '../data/items.js';
 import { itemProps } from './props.js';
 import { state } from '../state.js';
 
 /* сначала слот, потом вид вещи: иначе из-за 22 видов оружия падало бы одно оружие */
-export const ITEM_FAMILIES = [...new Set(ITEMS.map(x => x.s))];
+export const ITEM_FAMILIES = [...new Set(KINDS.map(i => ITEMS[i].s))];
 
 /* Номера видов для слота */
-export const kindsOf = f => ITEMS.map((_, i) => i).filter(i => ITEMS[i].s === f);
+export const kindsOf = f => KINDS.filter(i => ITEMS[i].s === f);
 
 /* Случайный вид вещи для источника */
 export const pickItemType = src => {
-  /* спутники и особые предметы - из данжей и с боссов. Приручения, заданий и достижений в симуляторе нет */
+  /* особые предметы - из данжей и с боссов. Заданий и достижений в симуляторе нет */
   const sp = ['dun', 'hard', 'boss'].includes(src) && Math.random() < 0.18,
     f = ITEM_FAMILIES.filter(x => (ITEMS[kindsOf(x)[0]].k === 3) === sp),
     l = kindsOf(f[randomInt(0, f.length - 1)]);

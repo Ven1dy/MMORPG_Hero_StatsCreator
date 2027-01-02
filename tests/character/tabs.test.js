@@ -44,6 +44,6 @@ test('нажатие открывает свою вкладку и не прос
 test('в советах и каталоге на месте все блоки, id не повторяются', () => {
   const ids = [...(advisorTemplate + catalogTemplate).matchAll(/ id="([\w-]+)"/g)].map(m => m[1]);
   assert.equal(new Set(ids).size, ids.length);
-  for (const id of ['biout', 'swmain', 'bspout', 'wgrid', 'sgrid', 'bgrid', 'co-wings', 'co-pet', 'co-mount', 'co-spirit'])
+  for (const id of ['biout', 'swmain', 'bspout', 'wgrid', 'sgrid', 'bgrid'])
     assert.ok(ids.includes(id), id);
 });

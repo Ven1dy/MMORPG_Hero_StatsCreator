@@ -4,19 +4,23 @@
  */
 import { CLASSES } from '../../data/classes.js';
 import { GAME } from '../../data/game.js';
-import { SECONDARY, SECONDARY_GROUPS, unitOf } from '../../data/secondary.js';
+import { SECONDARY, unitOf } from '../../data/secondary.js';
+import { SECONDARY_GROUPS } from '../../data/stat-groups.js';
 import { STATS } from '../../data/stats.js';
 import { totals } from '../../totals.js';
 
-/* Прибавки к урону, здоровью и мане называются иначе, чем сами урон, здоровье и мана */
-const FLAT_NAMES = { dmf: 'Прибавка урона', hpf: 'Прибавка здоровья', mpf: 'Прибавка маны' };
-
-/* Группы доп. характеристик под короткими именами кнопок */
-const SHORT_NAMES = { 'Только на бижутерии': 'Бижутерия' };
+/* Прибавки называются иначе, чем сами урон, здоровье, мана и защита */
+const FLAT_NAMES = {
+  dmf: 'Прибавка урона',
+  hpf: 'Прибавка здоровья',
+  mpf: 'Прибавка маны',
+  pdf: 'Прибавка физ. защиты',
+  mdf: 'Прибавка маг. защиты',
+};
 
 export const GROUPS = [
   ['main', 'Основное'],
-  ...SECONDARY_GROUPS.map(([n], i) => ['s' + i, SHORT_NAMES[n] || n]),
+  ...SECONDARY_GROUPS.map((g, i) => ['s' + i, g.name]),
   ['all', 'Все'],
 ];
 
@@ -26,8 +30,8 @@ const mainColumns = () => {
     lv = k => totals.lv[k] || 0;
   return [
     ['ATK', 'Урон', [['atk', 1], ['dmf', 1], [main, 1]], lv(main), totals.atk],
-    ['PD', 'Физ. защита', [['pd', 1], ['vit', GAME.VPD]], lv('vit') * GAME.VPD, totals.pd],
-    ['MD', 'Маг. защита', [['md', 1], ['spi', GAME.SMD]], lv('spi') * GAME.SMD, totals.md],
+    ['PD', 'Физ. защита', [['pd', 1], ['pdf', 1], ['vit', GAME.VPD]], lv('vit') * GAME.VPD, totals.pd],
+    ['MD', 'Маг. защита', [['md', 1], ['mdf', 1], ['spi', GAME.SMD]], lv('spi') * GAME.SMD, totals.md],
     ['HP', 'Здоровье', [['vit', GAME.HPV], ['hpf', 1]], lv('vit') * GAME.HPV, totals.hp],
     ['MP', 'Мана', [['spi', GAME.MPS], ['mpf', 1]], lv('spi') * GAME.MPS, totals.mp],
     ...Object.keys(STATS).map(k => [k, STATS[k].n, [[k, 1]], lv(k), totals.t[k]]),
@@ -43,7 +47,7 @@ const secondaryColumn = id => ({
   total: totals.v[id],
 });
 
-const secondaryColumns = i => SECONDARY_GROUPS[i][1].split(' ').map(secondaryColumn);
+const secondaryColumns = i => SECONDARY_GROUPS[i].ids.map(secondaryColumn);
 
 const columnsOf = group =>
   group === 'main'

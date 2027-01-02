@@ -84,6 +84,14 @@
   color: #f1cf8d;
 }
 
+.vsw-stats .vsw-part th {
+  grid-column: 1/-1;
+  padding-top: 9px;
+  text-align: center;
+  font-size: 14px;
+  color: #a9c6c4;
+}
+
 @media (max-width: 760px) {
   .vsw-stats {
     --mid: 36%;

@@ -15,7 +15,7 @@ const sign = body => `${body}.${checksum(body)}`;
 
 test('новые характеристики возвращаются из ссылки рядом с прежними', () => {
   resetHero();
-  hero.by.w.p = { weapon: ['skd', 'cr', null, 'wdx'], chest: ['all', 'cip', 'sie', 'dmr'], pet: [null, 'dur'], ring2: ['ls', 'dbl'] };
+  hero.by.w.p = { weapon: ['skd', 'cr', null, 'wdx'], chest: ['all', 'cip', 'sie', 'dmr'], cloak: [null, 'dur'], ring2: ['ls', 'dbl'] };
   const build = now(),
     code = encodeBuild('Танк', build);
   assert.equal(build.by.p.weapon[0], 'skd');

@@ -2,7 +2,7 @@
  * Средний обмен ударами героя и цели: сколько урона в секунду он наносит и получает.
  * Удар считается как в src/duel/engine/strike.js, но в среднем, без случая, бега и маны.
  */
-import { capped } from '../data/caps.js';
+import { capped, cutHit } from '../data/caps.js';
 import { EFFECTS, GAME } from '../data/game.js';
 import { WEAPONS } from '../data/weapons.js';
 import { halfDamageDefense } from './calc.js';
@@ -20,6 +20,9 @@ const RESISTS = ['rfi', 'ric', 'rli', 'rna', 'rlt', 'rdk'];
 /* по герою бьют оружием и магией поровну, врукопашную - каждый третий удар игрока и половина ударов монстров */
 const MAGIC_SHARE = 0.5;
 const MELEE_SHARE = { player: 1 / 3, mob: 0.5, boss: 0.5 };
+
+/* ударов монстра или босса в секунду: от них зависит польза прямого снижения урона */
+const MOB_HITS = 0.5;
 
 const part = (v, id) => capped(id, v[id]) / 100;
 
@@ -40,7 +43,22 @@ export function foeFor(R, target) {
     foe = { target, K, c: '', v: { ...v, acc: 95, cr: 5, cd: 150 }, pd: def, md: def, in: 1, time: T.kill };
   /* удар подобран так, чтобы после защиты героя запас здоровья кончился ровно за kill секунд */
   foe.in = R.hp / T.kill / damageFrom(R, foe)[1];
+  if (R.v.cdrf || R.v.dmrf) foe.in = exactStrength(R, foe, R.hp / T.kill);
   return foe;
+}
+
+/* Прямое снижение растет не вместе с ударом, поэтому силу цели ищем делением пополам: при ней герой теряет need в секунду */
+function exactStrength(R, foe, need) {
+  let lo = 0,
+    hi = foe.in;
+  const taken = x => damageFrom(R, { ...foe, in: x })[1];
+  while (taken(hi) < need) hi *= 2;
+  for (let i = 0; i < 50; i++) {
+    const x = (lo + hi) / 2;
+    if (taken(x) < need) lo = x;
+    else hi = x;
+  }
+  return hi;
 }
 
 /* Сколько снарядов вылетает за удар и доля урона каждого: посох и венец мага */
@@ -79,10 +97,11 @@ function rhythm(R) {
   return { mul: mul + free * k.hit[2] * balls * share, hits: hits + free * sp * balls };
 }
 
-/* Во сколько раз криты A поднимают урон по D */
-function critFactor(A, D) {
+/* Во сколько раз криты A поднимают урон по D. hit - обычный удар до защиты: к нему прибавляются прямые числа крита */
+function critFactor(A, D, hit) {
   const p = part(A, 'cr') * (1 - part(D, 'res')),
-    size = 1 + (A.cd / 100 - 1) * (1 - part(D, 'cdres'));
+    more = (A.cd / 100 - 1) * (1 - part(D, 'cdres')),
+    size = 1 + Math.max(Math.min(0, more), more + (A.cdf - D.cdrf) / hit);
   return 1 + p * (size * (1 + A.exe / 100) - 1);
 }
 
@@ -106,12 +125,13 @@ export function damageTo(R, foe) {
     land = hitChance(A, D) * (R.c === 'w' && foe.c === 'w' ? 1 - part(D, 'par') : 1) * (1 + A.dbl / 100),
     scale = pvp ? GAME.PVP / 100 : 1,
     bonus = pvp ? A.pvp : A.pve + (foe.target === 'boss' ? A.boss : 0);
-  let v = R.atk * mul * critFactor(A, D);
+  let v = R.atk * mul * critFactor(A, D, ((R.atk * mul) / hits) * (mag ? 1 + A.el / 100 : 1));
   v *= defFactor(mag ? foe.md : foe.pd, part(A, mag ? 'mpen' : 'pen'), foe.K);
   if (mag) v *= (1 + A.el / 100) * resistFactor(D);
   if (pvp) v *= 1 - part(D, 'tgh');
   if (foe.c === 'w') v *= blockFactor(D, A);
-  return [(v + A.gd * hits) * (1 + bonus / 100) * scale * land * (1 - part(D, 'dmr')), hits * land];
+  v = cutHit((v + A.gd * hits) * (1 + bonus / 100) * scale, D.dmrf * scale * hits);
+  return [v * land * (1 - part(D, 'dmr')), hits * land];
 }
 
 /* Урон цели до защиты героя и то, что от него остается, в секунду */
@@ -120,7 +140,7 @@ export function damageFrom(R, foe) {
     D = R.v,
     pvp = foe.target === 'player',
     war = R.c === 'w',
-    beat = pvp ? rhythm(foe.R) : { hits: 0 },
+    beat = pvp ? rhythm(foe.R) : { hits: MOB_HITS },
     scale = pvp ? GAME.PVP / 100 : 1,
     rage = pvp ? 1 + A.pvp / 100 : 1,
     raw = pvp ? foe.R.atk * beat.mul * scale * rage : foe.in,
@@ -128,9 +148,10 @@ export function damageFrom(R, foe) {
   let keep =
     (1 - MAGIC_SHARE) * defFactor(R.pd, pen, foe.K) +
     MAGIC_SHARE * defFactor(R.md, pen, foe.K) * resistFactor(D);
-  keep *= critFactor(A, D);
+  keep *= critFactor(A, D, pvp ? (foe.R.atk * beat.mul) / beat.hits : foe.in / MOB_HITS);
   if (pvp) keep *= 1 - part(D, 'tgh');
   if (war) keep *= blockFactor(D, A);
   const land = hitChance(A, D) * (war ? 1 - part(D, 'par') * MELEE_SHARE[foe.target] : 1) * (1 + A.dbl / 100);
-  return [raw, (raw * keep + A.gd * beat.hits * scale * rage) * land * (1 - part(D, 'dmr'))];
+  const hit = cutHit(raw * keep + A.gd * beat.hits * scale * rage, D.dmrf * scale * beat.hits);
+  return [raw, hit * land * (1 - part(D, 'dmr'))];
 }

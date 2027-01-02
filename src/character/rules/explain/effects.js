@@ -8,6 +8,7 @@ import { BASE_STATS } from '../../data/secondary.js';
 import { hero } from '../../state.js';
 import { totals } from '../../totals.js';
 import { bonus, decimal, formatFixed, formatNumber, passed, percentText, short } from './format.js';
+import { PAIR_EFFECTS } from './effects-pairs.js';
 import { blockCut, critFactor, hitChance, limited, playerShare } from './limits.js';
 
 const T = formatFixed(1000);
@@ -63,9 +64,10 @@ const hits = (v, c) => formatNumber(hitChance(v, BASE_EVASION[c]));
 const misses = e => formatNumber(100 - hitChance(BASE_STATS.acc, e));
 
 export const EFFECTS_OF = {
+  ...PAIR_EFFECTS,
   dmf: flat('урона', 'dmg', 'dmg'),
   hpf: flat('здоровья', 'hp', 'hp'),
-  mpf: flat('маны', 'mp'),
+  mpf: flat('маны', 'mpp'),
   hp: [
     v => `+${short(totals.hp / bonus(totals.sum('hp')) / 100)} здоровья`,
     v => `+${formatFixed(totals.hp - (totals.hp * bonus(totals.sum('hp') - v)) / bonus(totals.sum('hp')))} здоровья`,

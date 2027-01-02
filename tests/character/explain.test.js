@@ -14,7 +14,7 @@ const IDS = [...new Set(['ATK', ...MAIN_STATS, ...POOL_STATS, ...STAT_GROUPS.fla
 /* '+1 180,5%' -> 1180.5 */
 const numberIn = text => Number(text.replace(/\s/g, '').replace(',', '.').replace(/[%x]/g, ''));
 
-const VALUES = { ATK: 'atk', HP: 'hp', MP: 'mp', PD: 'pd', MD: 'md', DPS: 'dps', EHP: 'ehp', POW: 'pow' };
+const VALUES = { ATK: 'atk', HP: 'hp', MP: 'mp', PD: 'pd', MD: 'md' };
 
 /* Герои с целыми, поврежденными и полностью сломанными вещами */
 const HEROES = CLASS_IDS.flatMap(cls => [{ cls }, { cls, lv: 1, q: 1 }, { cls, lv: 33, q: 4, race: 1 }, { cls, q: 10, dead: 3 }, { cls, dead: 99 }]);
@@ -41,6 +41,10 @@ for (const h of HEROES)
       assert.doesNotMatch(all, /NaN|undefined|Infinity|\[object/, id);
     }
   });
+
+test('урона в секунду, запаса прочности и силы предметов среди характеристик нет', () => {
+  for (const id of ['DPS', 'EHP', 'POW']) assert.ok(!IDS.includes(id), id);
+});
 
 test('в подсказках сказано, откуда очки характеристики и как идет восстановление', () => {
   resetHero({ cls: 'w' });

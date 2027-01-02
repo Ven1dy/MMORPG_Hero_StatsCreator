@@ -27,7 +27,7 @@ export function changeText({ type, slot, from, to }, A, B) {
   return [itemName(A, slot), itemName(B, slot)];
 }
 
-export const TYPE_NAMES = { p: 'характеристика', ar: 'тип брони', k: 'вид вещи', wp: 'вид оружия', co: 'вид' };
+export const TYPE_NAMES = { p: 'характеристика', ar: 'тип брони', k: 'вид вещи', wp: 'вид оружия' };
 
 const move = r => `${r.name.toLowerCase()} ${formatNumber(r.from)} → ${formatNumber(r.to)}${r.unit}`;
 

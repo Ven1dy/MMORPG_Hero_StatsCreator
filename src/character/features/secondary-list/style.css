@@ -1,24 +1,36 @@
 /* Все доп. характеристики */
 
 .dgr {
-  columns: 2;
-  column-gap: 34px;
   margin-top: 28px;
 }
 
 .dg {
+  margin-bottom: 30px;
+}
+
+/* Подгруппы одной группы идут в две колонки */
+.dgparts {
+  columns: 2;
+  column-gap: 34px;
+}
+
+.dgpart {
   break-inside: avoid-column;
-  margin-bottom: 26px;
+  padding-bottom: 14px;
+}
+
+.dgpart h4 {
+  margin: 0 0 7px;
+  font-size: 18px;
+  color: #a9c6c4;
 }
 
 .dg h3 {
   font-size: 30px;
   color: #ffe9bd;
-  margin-bottom: 8px;
-}
-
-.dg:nth-child(3) {
-  break-after: column;
+  margin-bottom: 12px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid #c0914c73;
 }
 
 .dr {
@@ -84,10 +96,7 @@
 }
 
 @media (max-width: 900px) {
-  .dgr {
+  .dgparts {
     columns: 1;
-  }
-  .dg:nth-child(3) {
-    break-after: auto;
   }
 }

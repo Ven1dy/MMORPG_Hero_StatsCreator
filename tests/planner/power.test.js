@@ -92,9 +92,9 @@ test('новая вещь: разброс от 0,9 до 1,1, вид из нуж�
       assert.equal('w' in it, ITEMS[it.t].k === 1);
     }
     assert.equal(new Set(made.map(x => x.id)).size, made.length);
-    for (let i = 0; i < 500; i++) assert.notEqual(ITEMS[pickItemType('mob')].k, 3, 'спутники с мобов не падают');
+    for (let i = 0; i < 500; i++) assert.notEqual(ITEMS[pickItemType('mob')].k, 3, 'особые предметы с мобов не падают');
     for (const src of ['dun', 'hard', 'boss'])
-      assert.ok(Array.from({ length: 200 }, () => pickItemType(src)).some(t => ITEMS[t].k === 3), `спутники падают: ${src}`);
+      assert.ok(Array.from({ length: 200 }, () => pickItemType(src)).some(t => ITEMS[t].k === 3), `особые предметы падают: ${src}`);
   });
 });
 

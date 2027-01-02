@@ -22,9 +22,9 @@ const sign = body => `${body}.${checksum(body)}`;
 
 /* Непростая сборка каждого класса: разные качества, свои характеристики, чужой тип брони */
 const RICH = {
-  w: { race: 1, lv: 7, q: 10, qs: { off: 3, pet: 0 }, p: { weapon: ['cr', null, 'dmf'], ring2: ['ls', 'dbl', 'ign', 'hpk'] }, ar: { head: 'cloth' } },
+  w: { race: 1, lv: 7, q: 10, qs: { off: 3 }, p: { weapon: ['cr', null, 'dmf'], ring2: ['ls', 'dbl', 'ign', 'hpk'] }, ar: { head: 'cloth' } },
   a: { race: 0, lv: 50, q: 0, qs: { weapon: 10 }, p: { ear1: ['mpk', 'exe'] }, ar: { chest: 'plate', feet: 'cloth' } },
-  m: { race: 1, lv: 33, q: 6, qs: { wings: 9, spirit: 1 }, p: { chest: [null, 'hpf'] }, ar: { legs: 'leather' } },
+  m: { race: 1, lv: 33, q: 6, qs: {}, p: { chest: [null, 'hpf'] }, ar: { legs: 'leather' } },
 };
 
 function rich(cls) {
@@ -55,13 +55,17 @@ const GOLD = {
   m: '1m1336b00000023421.qb9j1.a4l.p8-k__.kh5fg',
 };
 
+/* В них записаны крылья, питомец, скакун и дух. Таких вещей больше нет, поэтому есть отметка о пропавшем */
 test('готовые ссылки версии 1 читаются всегда', () => {
-  assert.deepEqual(decodeBuild(GOLD.w), { name: 'Танк', build: rich('w'), dropped: false });
-  assert.deepEqual(decodeBuild(GOLD.m), { name: '', build: rich('m'), dropped: false });
+  assert.deepEqual(decodeBuild(GOLD.w), { name: 'Танк', build: rich('w'), dropped: true });
+  assert.deepEqual(decodeBuild(GOLD.m), { name: '', build: rich('m'), dropped: true });
 });
 
+/* Слоты, которых больше нет: в таблице они остаются, иначе сдвинутся номера остальных */
+const GONE = ['back', 'wings', 'mount', 'spirit', 'pet'];
+
 test('в таблицах формата есть все слоты и характеристики игры, без повторов', () => {
-  for (const [list, ids] of [[SLOT_CODES, SLOTS.map(x => x[0])], [[...STAT_CODES, ...MORE_STAT_CODES], Object.keys(SECONDARY)]]) assert.deepEqual([...list].sort(), [...ids].sort());
+  for (const [list, ids] of [[SLOT_CODES, [...SLOTS.map(x => x[0]), ...GONE]], [[...STAT_CODES, ...MORE_STAT_CODES], Object.keys(SECONDARY)]]) assert.deepEqual([...list].sort(), [...ids].sort());
   for (const list of [SLOT_CODES, STAT_CODES]) {
     assert.ok(list.length <= 62, 'место в списке записывается одним знаком');
   }
@@ -75,7 +79,7 @@ test('самая длинная запись помещается в преде�
     b.by.ar[s] = 'cloth';
     if (specialsFor(s).length) b.by.sx[s] = specialsFor(s)[+s.at(-1) || 0].id;
   }
-  assert.equal(Object.keys(b.by.sx).length, 9);
+  assert.equal(Object.keys(b.by.sx).length, 8);
   const code = encodeBuild('щ'.repeat(20) + '龍'.repeat(20), b);
   assert.ok(code.length < MAX_CODE, `длина ${code.length}`);
   assert.equal(decodeBuild(code).error, undefined);

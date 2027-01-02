@@ -2,16 +2,12 @@
  * Вещь из совета: рисунок и ячейка с карточкой при наведении.
  */
 import { slotTitle } from './labels.js';
-import { companionImage, slotImage, weaponImage } from '../../ui/item-image.js';
+import { slotImage, weaponImage } from '../../ui/item-image.js';
 import { itemCell, itemPicture } from '../../../items/cell.js';
 
 /* Рисунок вещи слота при выборе x */
 export const imageOf = ({ c, q, uniqueWeapon }, slot, x) =>
-  slot in x.co
-    ? companionImage(slot, x.co[slot], q[slot])
-    : slot === 'weapon' && uniqueWeapon && x.wp >= 0
-      ? weaponImage(c, x.wp)
-      : slotImage(slot, q[slot], c);
+  slot === 'weapon' && uniqueWeapon && x.wp >= 0 ? weaponImage(c, x.wp) : slotImage(slot, q[slot], c);
 
 /* Рисунок именной вещи из списка, который оценка не считает */
 export const blindImage = (model, x) => (x.type === 'wp' ? weaponImage(model.c, x.to) : imageOf(model, x.slot, model.start));

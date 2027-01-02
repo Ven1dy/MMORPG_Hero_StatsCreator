@@ -28,7 +28,7 @@ test('в новой игре и после продажи вещи слот не
   assert.equal(chosenSlot(), null);
 });
 
-test('карточка есть у каждого из 26 слотов и показывает только подходящие вещи сумки', () => {
+test('карточка есть у каждого из 21 слота и показывает только подходящие вещи сумки', () => {
   const [ring, head] = [make('ring'), make('head')];
   state.bag = [ring, head];
   for (const k of SLOTS) assert.ok(slotCard(k, true).includes(slotName(k)), k);

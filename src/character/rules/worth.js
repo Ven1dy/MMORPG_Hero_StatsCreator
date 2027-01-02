@@ -24,16 +24,23 @@ export function power(R, target, foe = foeFor(R, target)) {
 export function withMore(R, id, x) {
   const X = CLASSES[R.c],
     B = { ...R, v: { ...R.v } },
-    hpShare = 1 + R.sum('hp') / 100,
+    share = id => 1 + R.sum(id) / 100,
+    hpShare = share('hp'),
     addHp = n => (B.hp += (n * hpShare * X.k.hp) / 100),
-    addAttack = n => (B.atk += (n * (1 + R.sum('dmg') / 100) * X.k.dmg) / 100);
+    addAttack = n => (B.atk += (n * share('dmg') * X.k.dmg) / 100),
+    addArmor = (key, up, n) => (B[key] += (n * share(up) * X.k.def) / 100);
   if (id === X.main || id === 'dmf') addAttack(x);
   else if (id === 'vit') {
     addHp(x * GAME.HPV);
-    B.pd += (x * GAME.VPD * X.k.def) / 100;
-  } else if (id === 'spi') B.md += (x * GAME.SMD * X.k.def) / 100;
+    addArmor('pd', 'pdp', x * GAME.VPD);
+  } else if (id === 'spi') addArmor('md', 'mdp', x * GAME.SMD);
   else if (id === 'hpf') addHp(x);
   else if (id === 'hp') B.hp *= 1 + x / 100 / hpShare;
+  else if (id === 'dmg') B.atk *= 1 + x / 100 / share('dmg');
+  else if (id === 'pdf') addArmor('pd', 'pdp', x);
+  else if (id === 'mdf') addArmor('md', 'mdp', x);
+  else if (id === 'pdp') B.pd *= 1 + x / 100 / share('pdp');
+  else if (id === 'mdp') B.md *= 1 + x / 100 / share('mdp');
   if (id === 'rgn') B.hpr *= 1 + x / 100 / (1 + R.sum('rgn') / 100);
   if (id in B.v) B.v[id] += x;
   return B;

@@ -1,7 +1,6 @@
 /**
  * Откуда набралась характеристика: вещи, сеты, раса. Читает totals.src: [источник, число, слот вещи, порог сета].
  */
-import { COMPANIONS } from '../../data/companions.js';
 import { SLOT_BY_ID } from '../../data/slots.js';
 import { totals } from '../../totals.js';
 import { plural } from '../../../core/text.js';
@@ -9,9 +8,8 @@ import { formatNumber, percentText } from './format.js';
 
 export const itemIn = slot => totals.items.find(x => x.s === slot);
 
-/* Слот с номером у колец и серег. Спутник назван по имени: слот "Дух" совпадает с характеристикой */
-const placeName = s =>
-  COMPANIONS[s] && s !== 'wings' ? itemIn(s).n : SLOT_BY_ID[s][1] + (/\d$/.test(s) ? ' ' + s.at(-1) : '');
+/* Слот с номером у колец и серег */
+const placeName = s => SLOT_BY_ID[s][1] + (/\d$/.test(s) ? ' ' + s.at(-1) : '');
 
 export const itemCount = n => `${n} ${plural(n, 'вещь', 'вещи', 'вещей')}`;
 
@@ -36,7 +34,7 @@ export const percentAdds = (id, base) =>
 
 const KIND_WORDS = { a: 'доспехи', j: 'украшения' };
 
-/* На каких местах прописана прямая прибавка: "украшения 50, рюкзак 14" */
+/* На каких местах прописана прямая прибавка: "украшения 50, пояс 14" */
 export function placesOf(id) {
   const sums = {};
   for (const [, v, slot] of itemRows(id)) {
@@ -88,10 +86,6 @@ export function groupItems(parts, say = plus) {
   const all = parts.map(([id, k, name]) => [name, fromItems(id), k]).filter(x => x[0] && x[1]);
   return groupSlots([...slots.values()], say, all);
 }
-
-/* Сила каждой целой вещи */
-export const groupPower = () =>
-  groupSlots(totals.items.filter(x => x.dur).map(x => ({ slot: x.s, value: x.pow, named: [] })), plus);
 
 /* Сломанные вещи, которые целыми дали бы одну из характеристик */
 export function brokenNote(ids) {
