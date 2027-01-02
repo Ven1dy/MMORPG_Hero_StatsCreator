@@ -4,7 +4,7 @@
 import { CLASSES } from '../../data/classes.js';
 import { BASE_EVASION } from '../../data/game.js';
 import { QUALITY } from '../../data/quality.js';
-import { BASE_STATS, isFlat } from '../../data/secondary.js';
+import { BASE_STATS, isFlat, isPlanned } from '../../data/secondary.js';
 import { secondaryValue } from '../quality.js';
 import { hero } from '../../state.js';
 import { totals } from '../../totals.js';
@@ -29,6 +29,9 @@ function lineNote(id) {
   const at = q => `${amount(id, secondaryValue(id, hero.lv, q))} (${QUALITY[q][0]})`;
   return `Одна строка на вещи${isFlat(id) ? ` ${hero.lv} уровня` : ''} дает от ${at(FIRST)} до ${at(QUALITY.length - 1)}.`;
 }
+
+/* Честная пометка: число на вещи есть, а бой его еще не читает */
+const PLANNED_NOTE = 'Пока только число: бой и оценка силы его не считают.';
 
 /* Предел пишет шкала. Без шкалы он идет примечанием, а у характеристик без предела об этом сказано прямо */
 const growthNote = (id, v, scale) =>
@@ -58,7 +61,7 @@ export function explainSecondary(id) {
       digits: 1,
       unit: isFlat(id) ? '' : '%',
     }),
-    notes: [growthNote(id, v, scale), lineNote(id), note, ...brokenNote([id])].filter(Boolean),
+    notes: [isPlanned(id) ? PLANNED_NOTE : growthNote(id, v, scale), lineNote(id), note, ...brokenNote([id])].filter(Boolean),
     items: groupItems([[id, 1]], x => '+' + amount(id, x)),
     empty: () => whereSecondary(id),
     cap,

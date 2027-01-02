@@ -6,7 +6,7 @@ import { CAPS } from '../../character/data/caps.js';
 import { GAME } from '../../character/data/game.js';
 import { BASE_STATS, SECONDARY } from '../../character/data/secondary.js';
 
-/* Вкладка «Общие»: шесть карточек по три числа, поэтому ряд ровный */
+/* Вкладка «Общие» */
 export function addBaseFields() {
   addField('hpv', 'base', 'Здоровье и мана', 'Здоровья за 1 живучести', GAME, 'HPV', { mn: 1 });
   addField('mpv', 'base', 'Здоровье и мана', 'Маны за 1 духа', GAME, 'MPS', { mn: 1 });
@@ -31,6 +31,8 @@ export function addBaseFields() {
     mn: 20,
     note: 'на 50 уровне',
   });
+  addField('vpd', 'base', 'Защита от характеристик', 'Физ. защиты за 1 живучести', GAME, 'VPD', { st: 0.1 });
+  addField('smd', 'base', 'Защита от характеристик', 'Маг. защиты за 1 духа', GAME, 'SMD', { st: 0.1 });
   addCapFields();
 }
 

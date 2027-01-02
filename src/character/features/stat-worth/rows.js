@@ -2,7 +2,7 @@
  * Строки вкладки «Что выгоднее усилить»: какие характеристики считать и что оценка не видит.
  */
 import { CLASSES } from '../../data/classes.js';
-import { SECONDARY, isFlat, unitOf } from '../../data/secondary.js';
+import { SECONDARY, isFlat, isPlanned, unitOf } from '../../data/secondary.js';
 import { STATS } from '../../data/stats.js';
 import { choicesFor } from '../../rules/props.js';
 import { secondaryValue } from '../../rules/quality.js';
@@ -11,7 +11,7 @@ import { hero, slotsFor } from '../../state.js';
 import { totals } from '../../totals.js';
 
 /* Чего оценка не знает: в ней нет бега, маны, толпы, контроля и добычи */
-const NOT_COUNTED = 'spi mpf mpr mst cost mpk hpk ms mnt luck xp rng back aoe dot stn ctd bfd shp thrt'.split(' ');
+const NOT_COUNTED = 'mpf mpr mst cost mpk hpk ms mnt luck xp rng back aoe dot stn ctd bfd shp thrt'.split(' ');
 
 /* Что не работает против этой цели */
 const NOT_FOR = { player: ['pve', 'boss'], mob: ['pvp', 'boss', 'tgh'], boss: ['pvp', 'tgh'] };
@@ -27,7 +27,7 @@ export const pointSize = id => (isFlat(id) ? 10 : 1);
 
 const available = c => {
   const own = new Set(slotsFor(c).flatMap(s => choicesFor(c, s)));
-  return Object.keys(SECONDARY).filter(id => own.has(id));
+  return Object.keys(SECONDARY).filter(id => own.has(id) && !isPlanned(id));
 };
 
 const isCounted = (id, target) => !NOT_COUNTED.includes(id) && !NOT_FOR[target].includes(id);
@@ -52,7 +52,7 @@ export function worthRows(target, by) {
     .sort((a, b) => b.line[by] - a.line[by] || b.line.all - a.line.all);
 }
 
-/* Пять основных: чужие классу и мана остаются без числа */
+/* Пять основных: чужие классу остаются без числа */
 export const mainRows = target =>
   Object.keys(STATS).map(id => {
     const s = STATS[id],
@@ -62,8 +62,8 @@ export const mainRows = target =>
       name: s.n,
       icon: s.i,
       color: s.c,
-      gain: own && isCounted(id, target) ? gainOf(totals, id, MAIN_POINTS, target) : null,
-      note: own ? 'Дает ману, оценка ее не считает' : 'Этому классу не нужна',
+      gain: own ? gainOf(totals, id, MAIN_POINTS, target) : null,
+      note: own ? '' : 'Этому классу не нужна',
     };
   });
 

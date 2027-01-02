@@ -26,8 +26,8 @@ const mainColumns = () => {
     lv = k => totals.lv[k] || 0;
   return [
     ['ATK', 'Урон', [['atk', 1], ['dmf', 1], [main, 1]], lv(main), totals.atk],
-    ['PD', 'Физ. защита', [['pd', 1]], 0, totals.pd],
-    ['MD', 'Маг. защита', [['md', 1]], 0, totals.md],
+    ['PD', 'Физ. защита', [['pd', 1], ['vit', GAME.VPD]], lv('vit') * GAME.VPD, totals.pd],
+    ['MD', 'Маг. защита', [['md', 1], ['spi', GAME.SMD]], lv('spi') * GAME.SMD, totals.md],
     ['HP', 'Здоровье', [['vit', GAME.HPV], ['hpf', 1]], lv('vit') * GAME.HPV, totals.hp],
     ['MP', 'Мана', [['spi', GAME.MPS], ['mpf', 1]], lv('spi') * GAME.MPS, totals.mp],
     ...Object.keys(STATS).map(k => [k, STATS[k].n, [[k, 1]], lv(k), totals.t[k]]),

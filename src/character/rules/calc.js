@@ -37,8 +37,8 @@ export function fillMain(R, sum) {
   R.hpr = tick * (1 + sum('rgn') / 100);
   R.mpr = tick * (1 + (sum('rgn') + sum('mpr')) / 100);
   R.atk = Math.round(((sum('atk') + sum('dmf') + t[X.main]) * (1 + sum('dmg') / 100) * X.k.dmg) / 100);
-  R.pd = Math.round((sum('pd') * X.k.def) / 100);
-  R.md = Math.round((sum('md') * X.k.def) / 100);
+  R.pd = Math.round(((sum('pd') + t.vit * GAME.VPD) * X.k.def) / 100);
+  R.md = Math.round(((sum('md') + t.spi * GAME.SMD) * X.k.def) / 100);
   const K = halfDamageDefense(R.l);
   R.pdr = (R.pd / (R.pd + K)) * 100;
   R.mdr = (R.md / (R.md + K)) * 100;

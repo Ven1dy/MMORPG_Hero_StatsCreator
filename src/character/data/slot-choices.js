@@ -2,6 +2,7 @@
  * Какие доп. характеристики игрок может поставить на вещь.
  * Списки по типу слота из slots.js. sp, pn, df и back раскрываются по классу, как в slot-pools.js.
  */
+import { PLANNED_CHOICES, PLANNED_CLASS_ONLY } from './secondary-planned.js';
 
 const RESISTS = 'rfi ric rli rna rlt rdk';
 
@@ -14,7 +15,7 @@ export const CHOICES = {
   x: 'cr cd acc cdr pve boss pvp back eva res hpf mpf ms mnt luck xp',
 };
 
-for (const t in CHOICES) CHOICES[t] = CHOICES[t].split(' ');
+for (const t in CHOICES) CHOICES[t] = `${CHOICES[t]} ${PLANNED_CHOICES[t]}`.split(' ');
 
 /* Характеристики, которые есть смысл носить только этим классам */
 export const CLASS_ONLY = {
@@ -30,4 +31,5 @@ export const CLASS_ONLY = {
   thrt: 'w',
   rng: 'am',
   dot: 'am',
+  ...PLANNED_CLASS_ONLY,
 };

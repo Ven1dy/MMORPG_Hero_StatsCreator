@@ -28,7 +28,10 @@ export function withMore(R, id, x) {
     addHp = n => (B.hp += (n * hpShare * X.k.hp) / 100),
     addAttack = n => (B.atk += (n * (1 + R.sum('dmg') / 100) * X.k.dmg) / 100);
   if (id === X.main || id === 'dmf') addAttack(x);
-  else if (id === 'vit') addHp(x * GAME.HPV);
+  else if (id === 'vit') {
+    addHp(x * GAME.HPV);
+    B.pd += (x * GAME.VPD * X.k.def) / 100;
+  } else if (id === 'spi') B.md += (x * GAME.SMD * X.k.def) / 100;
   else if (id === 'hpf') addHp(x);
   else if (id === 'hp') B.hp *= 1 + x / 100 / hpShare;
   if (id === 'rgn') B.hpr *= 1 + x / 100 / (1 + R.sum('rgn') / 100);

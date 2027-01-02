@@ -28,6 +28,12 @@ export const SPECIAL_CODES = words(
   'riposte blockHeal lastStand flask opening followUp mist freeStep veil startShield camp doubleLoot ' +
     'coldMath rot resonance echo keenEar critShield whisper firstBlood fury sureHit brink manaFlask',
 );
+/* Продолжение STAT_CODES: одного знака на все не хватило, здесь по два. Такие характеристики лежат в куске x */
+export const MORE_STAT_CODES = words(
+  'skd ssk foc sbc sbp rad gcd cst dbf wdx pdp mdp dmr pvd rme rra rma rpa thd fme fra fma pfm pfr pfs wdr sie ' +
+    'hpo hsk hcr hcd pvh hrg hrc mrg mrc mpc mpp cfe csl ctr csn cim cip all alp swm uws brt gls lad fal det agr ' +
+    'gol xpl cra crs voc hon hlo dur',
+);
 const ARMOR_CODES = { p: 'plate', l: 'leather', c: 'cloth' };
 
 const digit = n => DIGITS[n] ?? '-';
@@ -36,9 +42,21 @@ const number = x => DIGITS.indexOf(x);
 /* Характеристики вещи: четыре знака, - нет выбора, _ места нет */
 const statSign = (row, i) => (i < row.length ? digit(STAT_CODES.indexOf(row[i])) : '_');
 
+const SIZE = DIGITS.length;
+
+const isMore = id => MORE_STAT_CODES.includes(id);
+
+/* Кусок x: два знака на место, -- обычная характеристика из куска p */
+const moreSign = id => {
+  const n = MORE_STAT_CODES.indexOf(id);
+  return n < 0 ? '--' : digit(Math.floor(n / SIZE)) + digit(n % SIZE);
+};
+const moreRow = text => [0, 2, 4, 6].map(i => MORE_STAT_CODES[number(text[i]) * SIZE + number(text[i + 1])] ?? null);
+
 /* Записать сборку после cleanBuild. Имя может быть пустым */
 export function encodeBuild(name, b) {
   const { k, wp, co, p = {}, ar = {}, sx = {} } = b.by,
+    more = Object.fromEntries(Object.entries(p).filter(x => x[1].some(isMore))),
     list = (o, f) =>
       Object.keys(o)
         .filter(s => SLOT_CODES.includes(s))
@@ -51,6 +69,7 @@ export function encodeBuild(name, b) {
       part('q', list(b.qs, digit)),
       part('a', list(ar, t => Object.keys(ARMOR_CODES).find(x => ARMOR_CODES[x] === t))),
       part('p', list(p, row => [0, 1, 2, 3].map(i => statSign(row, i)).join(''))),
+      part('x', list(more, row => [0, 1, 2, 3].map(i => moreSign(row[i])).join(''))),
       part('s', list(sx, id => digit(SPECIAL_CODES.indexOf(id)))),
       part('n', toBase64(cleanName(name))),
     ].join('');
@@ -64,6 +83,14 @@ function readList(text, size, f) {
     const slot = SLOT_CODES[number(text[i])];
     if (slot) out[slot] = f(text.slice(i + 1, i + 1 + size));
   }
+  return out;
+}
+
+/* Характеристики вещей: кусок p и поверх него кусок x */
+function readProps(base, more) {
+  const out = readList(base, 4, x => [...x.replace(/_+$/, '')].map(v => STAT_CODES[number(v)] ?? null)),
+    extra = readList(more, 8, moreRow);
+  for (const s in out) out[s] = out[s].map((id, i) => id ?? extra[s]?.[i] ?? null);
   return out;
 }
 
@@ -86,7 +113,7 @@ function readV1(body) {
         k: Object.fromEntries(KIND_SLOTS.map((s, i) => [s, kinds[i]])),
         wp: number(wp),
         co: Object.fromEntries(PET_SLOTS.map((s, i) => [s, number(pets[i])])),
-        p: readList(part('p'), 4, x => [...x.replace(/_+$/, '')].map(v => STAT_CODES[number(v)] ?? null)),
+        p: readProps(part('p'), part('x')),
         ar: readList(part('a'), 1, x => ARMOR_CODES[x]),
         sx: readList(part('s'), 1, x => SPECIAL_CODES[number(x)]),
       },

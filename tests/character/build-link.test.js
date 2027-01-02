@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import { beforeEach, test } from 'node:test';
 import { cleanBuild } from '../../src/character/features/builds/clean.js';
 import { catchBuildLink, codeFromHash, onBuildLink } from '../../src/character/features/builds/link-catch.js';
-import { MAX_CODE, SLOT_CODES, STAT_CODES, buildLink, decodeBuild, encodeBuild } from '../../src/character/features/builds/link-code.js';
+import { MAX_CODE, MORE_STAT_CODES, SLOT_CODES, STAT_CODES, buildLink, decodeBuild, encodeBuild } from '../../src/character/features/builds/link-code.js';
 import { closeLink, link, openLink, returnHero, wearLink } from '../../src/character/features/builds/link-state.js';
 import { checksum } from '../../src/character/features/builds/link-text.js';
 import { buildToText, textToBuilds } from '../../src/character/features/builds/share.js';
@@ -61,8 +61,8 @@ test('готовые ссылки версии 1 читаются всегда',
 });
 
 test('в таблицах формата есть все слоты и характеристики игры, без повторов', () => {
-  for (const [list, ids] of [[SLOT_CODES, SLOTS.map(x => x[0])], [STAT_CODES, Object.keys(SECONDARY)]]) {
-    assert.deepEqual([...list].sort(), [...ids].sort());
+  for (const [list, ids] of [[SLOT_CODES, SLOTS.map(x => x[0])], [[...STAT_CODES, ...MORE_STAT_CODES], Object.keys(SECONDARY)]]) assert.deepEqual([...list].sort(), [...ids].sort());
+  for (const list of [SLOT_CODES, STAT_CODES]) {
     assert.ok(list.length <= 62, 'место в списке записывается одним знаком');
   }
 });
@@ -71,7 +71,7 @@ test('самая длинная запись помещается в преде�
   const b = rich('w');
   for (const [i, s] of SLOT_CODES.entries()) {
     b.qs[s] = i % 10;
-    b.by.p[s] = ['cr', 'cd', 'as', 'pen'];
+    b.by.p[s] = ['skd', 'ssk', 'dur', 'pen'];
     b.by.ar[s] = 'cloth';
     if (specialsFor(s).length) b.by.sx[s] = specialsFor(s)[+s.at(-1) || 0].id;
   }

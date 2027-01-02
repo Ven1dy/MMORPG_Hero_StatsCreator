@@ -4,7 +4,7 @@
 import { CAPS } from '../../../character/data/caps.js';
 import { GAME } from '../../../character/data/game.js';
 import { QUALITY } from '../../../character/data/quality.js';
-import { SECONDARY } from '../../../character/data/secondary.js';
+import { SECONDARY, isPlanned } from '../../../character/data/secondary.js';
 import { SPECIAL_BY_ID, SPECIAL_QUALITY } from '../../../character/data/specials.js';
 import { $ } from '../../../core/dom.js';
 import { formatNumber } from '../../../core/text.js';
@@ -26,6 +26,9 @@ const idleSpecials = () =>
     .filter(x => x.off)
     .map(x => `«${x.n}»`)
     .join(', ');
+
+/* Сколько характеристик бой еще не знает */
+const plannedCount = () => Object.keys(SECONDARY).filter(isPlanned).length;
 
 /* Правила словами. Числа берутся из умений, поэтому текст всегда совпадает с мастерской */
 export function renderRulebook() {
@@ -69,6 +72,7 @@ export function renderRulebook() {
       'Что в дуэли не работает',
       `Урон по монстрам и боссам, урон в спину, урон по площади, угроза, добыча, опыт, скорость верхом и все, что срабатывает за убийство. Дальность атаки помогает, только если бой начинается дальше выстрела: сейчас это ${x(G.GAP)} м против ${x(K.a.hit[1])} м.`,
     ),
+    r('Пока только числа', `Новых характеристик с такой пометкой ${plannedCount()}. Их уже можно ставить на вещи, но в бою они ничего не меняют.`),
     r('Что пока черновик', 'Сами умения. Когда у классов появятся настоящие, заменим.'),
   ].join('');
 }

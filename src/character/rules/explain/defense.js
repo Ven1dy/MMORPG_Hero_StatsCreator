@@ -2,6 +2,8 @@
  * Объяснение защиты: физическая, магическая, сколько урона выдержит герой. И сила героя.
  */
 import { CLASSES } from '../../data/classes.js';
+import { GAME } from '../../data/game.js';
+import { STATS } from '../../data/stats.js';
 import { RANGE_FACTOR, halfDamageDefense } from '../calc.js';
 import { hero } from '../../state.js';
 import { totals } from '../../totals.js';
@@ -30,7 +32,10 @@ export function explainArmor(id) {
     key = phys ? 'pd' : 'md',
     v = totals[key],
     cut = phys ? totals.pdr : totals.mdr,
-    sum = totals.sum(key),
+    stat = phys ? 'vit' : 'spi',
+    per = phys ? GAME.VPD : GAME.SMD,
+    sum = totals.sum(key) + totals.t[stat] * per,
+    points = (label, n) => ({ label, note: `${formatFixed(n)} × ${decimal(per)}`, add: n * per }),
     half = halfDamageDefense(hero.lv),
     say = formatFixed;
   return {
@@ -42,13 +47,22 @@ export function explainArmor(id) {
       ...(v ? [[`Сейчас ${say(v)}`, `из ${say(1000)} ${phys ? 'физического' : 'магического'} урона пройдет ${passed(cut)}`]] : []),
     ],
     makeScale: () => armorScale(key, v, half),
-    steps: ledger([{ label: 'С вещей', note: itemsWith(key), add: fromItems(key) }, ...extrasOf(key), knobAdd('def', sum)], v),
+    steps: ledger(
+      [
+        { label: 'С вещей', note: itemsWith(key), add: fromItems(key) },
+        points(`${STATS[stat].n} с уровня и расы`, totals.lv[stat] || 0),
+        points(`${STATS[stat].n} с вещей`, totals.gear[stat]),
+        ...extrasOf(key),
+        knobAdd('def', sum),
+      ],
+      v,
+    ),
     notes: [
       ...(v ? [`Снижение: ${say(v)} / (${say(v)} + ${say(half)}) = ${percentText(cut)}, против врага ${hero.lv} уровня.`] : []),
-      ...brokenNote([key]),
+      ...brokenNote([key, stat]),
     ],
-    items: groupItems([[key, 1]]),
-    empty: `Дают доспехи, плащ, рюкзак, крылья${phys ? ' и щит' : ''}.`,
+    items: groupItems([[key, 1, 'защита'], [stat, per, STATS[stat].n.toLowerCase()]]),
+    empty: `Дают доспехи, плащ, рюкзак, крылья${phys ? ', щит и живучесть' : ' и дух'}.`,
   };
 }
 

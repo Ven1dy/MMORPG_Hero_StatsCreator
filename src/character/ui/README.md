@@ -18,7 +18,7 @@
 | [choice-buttons.css](choice-buttons.css) | Кнопки выбора: раса, вид вещи, ряд слотов | 76 |
 | [class-cards.css](class-cards.css) | Выбор класса: три портрета | 65 |
 | [hero-look.js](hero-look.js) | Как одет герой: облик для снимков и цвет по надетым вещам. | 40 |
-| [icon.js](icon.js) | Векторная иконка по имени из data/icon-paths.js. | 7 |
+| [icon.js](icon.js) | Векторная иконка по имени из data/icon-paths.js и data/icon-paths-more.js. | 10 |
 | [item-image.js](item-image.js) | Рисунки вещей: снимки 3D-моделей из img/gear/icon и img/hero. Снимает их tools/art/render.mjs. | 32 |
 | [panel.css](panel.css) | Темная панель с золотой каймой и ромбами | 41 |
 | [quality-gem.js](quality-gem.js) | Камень качества: чем выше качество, тем больше граней. | 27 |

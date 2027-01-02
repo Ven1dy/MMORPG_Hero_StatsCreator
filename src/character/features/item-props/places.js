@@ -5,7 +5,7 @@ import { panel } from './panel-state.js';
 import { placesOf, strongProp } from './place-info.js';
 import { GAME } from '../../data/game.js';
 import { QUALITY } from '../../data/quality.js';
-import { SECONDARY, SECONDARY_GROUPS, unitOf } from '../../data/secondary.js';
+import { SECONDARY, SECONDARY_GROUPS, isPlanned, unitOf } from '../../data/secondary.js';
 import { CLASS_POOLS } from '../../data/slot-pools.js';
 import { secondaryValue } from '../../rules/quality.js';
 import { choicesFor, countSame, propsOf, whyNot } from '../../rules/props.js';
@@ -35,7 +35,8 @@ function optionButton(it, place, id, level, strong) {
     on = propsOf(c, s, by)[place] === id,
     why = on ? '' : id === strong ? 'Уже есть усиленной строкой' : whyNot(c, s, place, id, by, slots),
     n = countSame(c, id, by, slots),
-    note = why || (n ? `На вещах: ${n} из ${GAME.SAME}` : '');
+    count = n ? `На вещах: ${n} из ${GAME.SAME}` : '',
+    note = why || [count, isPlanned(id) ? 'Пока только число' : ''].filter(Boolean).join('. ');
   return `<button class="ipopt" data-c="prop:${s}:${place}:${id}" data-say="${SECONDARY[id][0]}" aria-pressed="${on}"${why ? ' disabled' : ''}>
       ${icon(SECONDARY[id][2])}<span>${SECONDARY[id][0]}${CLASS_POOLS[c][s][place] === id ? ' <u>стандартная</u>' : ''}${note ? `<small>${note}</small>` : ''}</span><b>${plus(id, secondaryValue(id, l, level))}</b>
     </button>`;

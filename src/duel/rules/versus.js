@@ -2,7 +2,7 @@
  * Сравнение двух бойцов: все характеристики по группам и вещи по слотам. R - расчет героя из calcHero.
  */
 import { CAPS, capped } from '../../character/data/caps.js';
-import { SECONDARY, unitOf } from '../../character/data/secondary.js';
+import { SECONDARY, isPlanned, unitOf } from '../../character/data/secondary.js';
 import { SLOT_BY_ID } from '../../character/data/slots.js';
 import { STATS } from '../../character/data/stats.js';
 import { formatFixed, formatNumber, short } from '../../character/rules/explain/format.js';
@@ -61,12 +61,15 @@ function statRow(id, heroes) {
 
 const oneAttack = ids => [...new Set(ids.map(id => (id.startsWith('ATK') ? 'ATK' : id)))];
 
-/* Все характеристики: [{ name, rows: [{ id, name, icon, color, what, sides, best, gap }] }] */
+/* Все характеристики. Те, что пока только числа, видны, если они есть хотя бы у одного бойца.
+   [{ name, rows: [{ id, name, icon, color, what, sides, best, gap }] }] */
 export const versusStats = (A, B) =>
   [{ name: 'Основные', ids: [...MAIN_STATS, ...POOL_STATS] }, ...STAT_GROUPS].map(g => ({
     name: g.name,
-    rows: oneAttack(g.ids).map(id => statRow(id, [A, B])),
-  }));
+    rows: oneAttack(g.ids)
+      .filter(id => !isPlanned(id) || A.v[id] || B.v[id])
+      .map(id => statRow(id, [A, B])),
+  })).filter(g => g.rows.length);
 
 /* Числа вещи строками. Одна характеристика из разных частей вещи складывается в одну строку */
 export function itemLines(it) {

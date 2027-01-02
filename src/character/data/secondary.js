@@ -1,7 +1,9 @@
 /**
  * Доп. характеристики: бывают только на вещах.
  * Строка: [имя, потолок на 50 уровне и Celestial, иконка, пояснение, прямая прибавка].
+ * Характеристики, которых бой еще не знает, лежат отдельно: secondary-planned.js.
  */
+import { PLANNED, PLANNED_GROUPS } from './secondary-planned.js';
 
 /* доп. характеристики: только на шмоте, набор у каждого слота постоянный. Число - потолок одной строки на 50 уровне и Celestial.
    Пятое поле - прямая прибавка: к урону, здоровью или мане, без процентов */
@@ -69,7 +71,11 @@ export const SECONDARY = {
   hout: ['Исходящее лечение', 9, '@sparkles', 'Любое твое лечение сильнее: и себя, и союзников.'],
   ctd: ['Длительность контроля', 9, '@snowflake-2', 'Твои оглушение, заморозка и замедление держатся дольше.'],
   bfd: ['Длительность усилений', 9, '@hourglass', 'Твои усиления и защитные умения действуют дольше.'],
+  ...PLANNED,
 };
+
+/* Пока только число: бой и оценка силы ее не считают */
+export const isPlanned = id => id in PLANNED;
 
 export const isFlat = id => SECONDARY[id][4];
 
@@ -78,10 +84,18 @@ export const unitOf = id => (isFlat(id) ? '' : '%');
 export const BASE_STATS = { acc: 90, cr: 5, cd: 150, as: 100, cs: 100, ms: 100, mnt: 100 };
 
 /* Доп. характеристики по группам */
-export const SECONDARY_GROUPS = [
+const GROUPS = [
   ['Атака', 'dmf cr cd as cs acc pen mpen pve boss pvp back el aoe dot rng cdr'],
   ['Защита', 'hpf hp res cdres tgh eva par blk blp shp thrt'],
   ['Полезные', 'mpf ms mnt luck xp'],
   ['Только на бижутерии', 'gd dbl exe ls mst hpk mpk hph mpr cost ign thr heal hout rgn stn ctd bfd'],
   ['Сопротивления', 'rfi ric rli rna rlt rdk'],
 ];
+
+/* Новые характеристики дописываются в конец своей группы, новые группы идут последними */
+const joinGroups = (list, more) => [
+  ...list.map(([name, ids]) => [name, [ids, ...more.filter(x => x[0] === name).map(x => x[1])].join(' ')]),
+  ...more.filter(x => !list.some(g => g[0] === x[0])),
+];
+
+export const SECONDARY_GROUPS = joinGroups(GROUPS, PLANNED_GROUPS);

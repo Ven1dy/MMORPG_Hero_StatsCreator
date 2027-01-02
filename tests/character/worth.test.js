@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import { before, test } from 'node:test';
 import { CAPS, capped } from '../../src/character/data/caps.js';
 import { CLASSES, CLASS_IDS } from '../../src/character/data/classes.js';
+import { GAME } from '../../src/character/data/game.js';
 import { SECONDARY } from '../../src/character/data/secondary.js';
 import { TARGETS, damageFrom, damageTo, foeFor } from '../../src/character/rules/worth-fight.js';
 import { atLimit, gainOf, power, withMore } from '../../src/character/rules/worth.js';
@@ -51,6 +52,7 @@ test('урон и здоровье дают прирост каждому кла
     for (const target in TARGETS) {
       assert.ok(gainOf(heroes[c], CLASSES[c].main, 50, target).dps > 0.5);
       assert.ok(gainOf(heroes[c], 'vit', 50, target).ehp > 0.5);
+      assert.ok(gainOf(heroes[c], 'spi', 50, target).ehp > 0.1, 'дух полезен каждому классу');
       near(gainOf(heroes[c], 'luck', 50, target).all, 0, 'удача в бою не нужна');
     }
 });
@@ -79,6 +81,8 @@ test('withMore совпадает с полным расчетом при при
     const R = heroes[c],
       hpShare = 1 + R.sum('hp') / 100;
     near(withMore(R, 'vit', 10).hp, R.hp + 100 * hpShare, 'живучесть');
+    near(withMore(R, 'vit', 10).pd, R.pd + (10 * GAME.VPD * CLASSES[c].k.def) / 100, 'физическая защита от живучести');
+    near(withMore(R, 'spi', 10).md, R.md + (10 * GAME.SMD * CLASSES[c].k.def) / 100, 'магическая защита от духа');
     near(withMore(R, 'hpf', 100).hp, R.hp + 100 * hpShare, 'здоровье');
     near(withMore(R, 'dmf', 10).atk, R.atk + (10 * (1 + R.sum('dmg') / 100) * CLASSES[c].k.dmg) / 100, 'урон');
     near(withMore(R, 'cr', 7).v.cr, R.v.cr + 7, 'шанс крита');

@@ -6,6 +6,8 @@
 export const GAME = {
   HPV: 10,
   MPS: 10,
+  VPD: 0.5,
+  SMD: 0.5,
   FULL: 15,
   START: 50,
   PERLV: 5,

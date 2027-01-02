@@ -4,7 +4,7 @@
 import { resetHero } from '../helpers/hero.js';
 import assert from 'node:assert/strict';
 import { beforeEach, test } from 'node:test';
-import { SECONDARY } from '../../src/character/data/secondary.js';
+import { SECONDARY, isPlanned } from '../../src/character/data/secondary.js';
 import { slotsFor } from '../../src/character/state.js';
 import { fighterItemImage, gearHtml } from '../../src/duel/features/versus/gear-view.js';
 import { statsHtml } from '../../src/duel/features/versus/stats-view.js';
@@ -19,7 +19,7 @@ beforeEach(() => resetHero());
 test('в окне есть все характеристики, каждая один раз', () => {
   const ids = rowsOf(make('w'), make('m')).map(x => x.id);
   assert.equal(new Set(ids).size, ids.length);
-  for (const id of [...Object.keys(SECONDARY), 'str', 'agi', 'int', 'vit', 'spi', 'HP', 'MP', 'ATK', 'PD', 'MD', 'DPS'])
+  for (const id of [...Object.keys(SECONDARY).filter(id => !isPlanned(id)), 'str', 'agi', 'int', 'vit', 'spi', 'HP', 'MP', 'ATK', 'PD', 'MD', 'DPS'])
     assert.ok(ids.includes(id), id);
 });
 

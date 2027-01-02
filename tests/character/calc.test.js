@@ -75,7 +75,8 @@ test('сломанные вещи не считаются, сравнение с
   hero.dead = 100;
   const broken = calcHero('w', 0, 50, () => 7);
   assert.equal(broken.pow, 0);
-  assert.equal(broken.pd, 0);
+  assert.equal(broken.pd, Math.round(broken.lv.vit * GAME.VPD), 'остается защита от живучести');
+  assert.equal(broken.md, Math.round(broken.lv.spi * GAME.SMD), 'остается защита от духа');
   assert.equal(broken.atk, broken.lv.str);
   assert.deepEqual(broken.cnt, {});
   assert.equal(calcBuild(currentBuild()).atk, full.atk);

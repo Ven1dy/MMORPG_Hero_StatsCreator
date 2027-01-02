@@ -2,7 +2,7 @@
  * Раздел «Все доп. характеристики»: потолок и слоты, где они живут.
  */
 import { CLASSES, CLASS_IDS } from '../../data/classes.js';
-import { SECONDARY, SECONDARY_GROUPS, unitOf } from '../../data/secondary.js';
+import { SECONDARY, SECONDARY_GROUPS, isPlanned, unitOf } from '../../data/secondary.js';
 import { SLOT_BY_ID } from '../../data/slots.js';
 import { choicesFor, propsOf } from '../../rules/props.js';
 import { hero, slotsFor } from '../../state.js';
@@ -45,7 +45,7 @@ function secondaryCard(id) {
     u = unitOf(id);
   return `<div class="dr" data-tip="stat:${id}" tabindex="0" role="group" aria-label="${name}">${icon(img || '')}<div>
         <b>${name}</b>
-        <p>${text}</p>
+        <p>${text}${isPlanned(id) ? ' <i>Пока только число.</i>' : ''}</p>
       </div>
       <em>до +${formatNumber(top)}${u}<small>сейчас ${formatNumber(totals.v[id])}${u}</small></em>
       <div class="ds">

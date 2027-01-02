@@ -18,7 +18,7 @@
 | [badge.css](badge.css) | Пометка «герой считается по твоим числам» | 11 |
 | [badge.js](badge.js) | Плашка «числа изменены» на вкладке героя. | 15 |
 | [fields.js](fields.js) | Список всех чисел игры, которые можно менять, и функция добавления нового. | 36 |
-| [groups/base.js](groups/base.js) | Мастерская, вкладка «Общие». | 46 |
+| [groups/base.js](groups/base.js) | Мастерская, вкладка «Общие». | 48 |
 | [groups/bosses.js](groups/bosses.js) | Мастерская, вкладка «Вещи с боссов». | 58 |
 | [groups/classes.js](groups/classes.js) | Мастерская, вкладка «Классы и расы». | 69 |
 | [groups/effect.js](groups/effect.js) | Помощники для чисел внутри эффектов и бонусов. | 35 |

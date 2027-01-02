@@ -7,7 +7,7 @@ import { snapshot } from '../helpers/snapshot.js';
 import { CLASSES, CLASS_IDS } from '../../src/character/data/classes.js';
 import { QUALITY } from '../../src/character/data/quality.js';
 import { RACES } from '../../src/character/data/races.js';
-import { SECONDARY } from '../../src/character/data/secondary.js';
+import { SECONDARY, isPlanned } from '../../src/character/data/secondary.js';
 import { TARGETS } from '../../src/character/rules/worth-fight.js';
 import { gainOf, power } from '../../src/character/rules/worth.js';
 
@@ -68,7 +68,7 @@ test('оценка урона, выживания и пользы характе
       out[`${name}, цель ${TARGETS[target].n.toLowerCase()}`] = { 'Урон в секунду': p.dps, Запас: p.ehp };
     }
     out[`${name}, прирост против игрока, %`] = Object.fromEntries(
-      Object.keys(SECONDARY).map(id => [`${SECONDARY[id][0]} (${id})`, gainOf(R, id, SECONDARY[id][1], 'player').all]),
+      Object.keys(SECONDARY).filter(id => !isPlanned(id)).map(id => [`${SECONDARY[id][0]} (${id})`, gainOf(R, id, SECONDARY[id][1], 'player').all]),
     );
   }
   snapshot('heroes-worth', out);

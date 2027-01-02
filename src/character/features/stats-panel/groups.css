@@ -79,7 +79,7 @@
   color: #b9c8c3;
 }
 
-/* Большой экран: строки крупнее, все группы по-прежнему помещаются по высоте */
+/* Большой экран: строки крупнее */
 @media (min-height: 1020px) {
   @container (min-width: 780px) {
     .sr {
@@ -95,10 +95,19 @@
   }
 }
 
-/* На большом экране строки выше: панель вровень с блоком героя */
+/* На большом экране пять колонок: характеристик больше сотни, в четырех они уходят далеко за край */
 @media (min-width: 1601px) and (min-height: 900px) {
-  .sr {
-    min-height: 31px;
-    font-size: 16px;
+  @container (min-width: 1060px) {
+    .grps {
+      columns: 5 196px;
+      column-gap: 16px;
+    }
+    .sr {
+      min-height: 27px;
+      font-size: 15px;
+    }
+    .sgr h4 {
+      font-size: 20px;
+    }
   }
 }
