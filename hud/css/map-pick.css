@@ -1,0 +1,8 @@
+/* Переключатель вариантов карты вверху экрана, между рамкой противника и названием места. */
+.map-pick { position: absolute; right: 404px; top: 16px; display: grid; justify-items: center; gap: 4px; }
+.map-pick-name { font-size: 16px; line-height: 20px; font-weight: 500; white-space: nowrap; }
+.map-pick-name b { font-weight: 800; }
+.map-pick-list { display: flex; gap: 3px; }
+.map-pick button { display: grid; place-items: center; width: 28px; height: 28px; border-radius: calc(7px * var(--round)); background: rgba(13, 16, 24, .6); font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; transition: background .15s; }
+.map-pick button:hover { background: rgba(52, 62, 84, .92); }
+.map-pick button[aria-pressed='true'] { background: var(--accent); color: #16100A; text-shadow: none; }

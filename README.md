@@ -96,7 +96,7 @@
 
 ## Игровой экран
 
-Отдельная страница: [ven1dy.github.io/MMORPG_Hero_StatsCreator/hud/](https://ven1dy.github.io/MMORPG_Hero_StatsCreator/hud/). Интерфейс игры поверх сцены на Three.js: 19 умений с кастом и откатом, цепочка из 4 главных и 6 дополнительных заданий, полоса опыта, чат, карта с масштабом. Два вида: [круглый](https://ven1dy.github.io/MMORPG_Hero_StatsCreator/hud/?style=round) и [квадратный](https://ven1dy.github.io/MMORPG_Hero_StatsCreator/hud/?style=square). Код и описание - в [hud](hud/README.md).
+Отдельная страница: [ven1dy.github.io/MMORPG_Hero_StatsCreator/hud/](https://ven1dy.github.io/MMORPG_Hero_StatsCreator/hud/). Интерфейс игры поверх сцены на Three.js: 19 умений с кастом и откатом, цепочка из 4 главных и 6 дополнительных заданий, полоса опыта, чат, карта с масштабом в десяти вариантах. Два вида: [круглый](https://ven1dy.github.io/MMORPG_Hero_StatsCreator/hud/?style=round) и [квадратный](https://ven1dy.github.io/MMORPG_Hero_StatsCreator/hud/?style=square). Код и описание - в [hud](hud/README.md).
 
 ## Запуск у себя
 

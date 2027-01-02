@@ -41,7 +41,7 @@ const panels = createPanels(game);
 const plates = createPlates(game, find('plates'));
 const vitals = createVitals(game);
 const tracker = createTracker(quests, travel);
-find('hud').append(...vitals.nodes, minimap.node, tracker.node, chat.node, ...castbar.nodes, ...panels.nodes, menu.node, createExpBar(level).node, windows.node);
+find('hud').append(...vitals.nodes, ...minimap.nodes, tracker.node, chat.node, ...castbar.nodes, ...panels.nodes, menu.node, createExpBar(level).node, windows.node);
 
 /* События боя двигают задания */
 game.on('skill', ({ id }) => quests.notify(`cast:${id}`));

@@ -36,7 +36,7 @@ export function createWindows(quests, travel) {
       h('article.page', {}, h('img', { src: iconUrl(id), alt: '' }), h('div', {}, h('h3', {}, s.name, h('small', { style: { color: SCHOOLS[s.school].color } }, SCHOOLS[s.school].name)), h('p', {}, s.about), h('div.facts', {}, ...skillFacts(s))))));
 
   function bigMap() {
-    map = createMapView({ quests, travel, ...MAP, zoom: 1.16, min: 1.16, max: 4 });
+    map = createMapView({ quests, travel, ...MAP, zoom: 1.16, max: 4 });
     const zoom = (name, label, k) => h('button.zoom', { 'aria-label': label, title: label, onclick: () => map.zoomBy(k) }, icon(ICONS[name], 18, 2.6));
     return h('div.bigmap', {}, map.node, h('div.bigmap-zoom', {}, zoom('plus', 'Наблизити', 1.45), zoom('minus', 'Віддалити', 1 / 1.45)), h('p', {}, 'Коліщатко змінює масштаб, перетягування рухає карту. Натисни мітку, щоб побігти до неї.'));
   }
