@@ -10,7 +10,7 @@ import { renderFighters, shown } from './view.js';
 import { dropResult, runTests } from '../tests/run.js';
 import { cancelScheduledTests, scheduleTests } from '../tests/schedule.js';
 import { renderReport } from '../tests/view.js';
-import { specialsKey } from '../../rules/specials.js';
+import { heroKey } from '../../rules/specials.js';
 import { duel, saveDuel } from '../../state.js';
 
 export function onFightersChanged() {
@@ -25,9 +25,9 @@ export function onFightersChanged() {
   if (duel.live) scheduleTests(() => runTests(), 200);
 }
 
-/* Показ вкладки: на вкладке героя могли выбрать другие особые свойства */
-export function syncHeroSpecials() {
-  if (specialsKey() !== shown.specials) onFightersChanged();
+/* Показ вкладки: на вкладке героя могли выбрать другие характеристики и особые свойства */
+export function syncHeroChoice() {
+  if (heroKey() !== shown.hero) onFightersChanged();
 }
 
 export function bindFighters() {

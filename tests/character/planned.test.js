@@ -81,5 +81,5 @@ test('сравнение бойцов показывает их, только е
   const A = arenaFighter('w').R,
     ids = (x, y) => versusStats(x, y).flatMap(g => g.rows.map(r => r.id));
   assert.ok(!ids(A, A).some(isPlanned));
-  assert.deepEqual(ids(A, { ...A, v: { ...A.v, skd: 9 } }).filter(isPlanned), ['skd']);
+  assert.deepEqual(ids(A, { ...A, v: { ...A.v, ssk: 9 } }).filter(isPlanned), ['ssk']);
 });

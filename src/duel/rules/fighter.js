@@ -23,10 +23,13 @@ export const isFighterEndgame = f => {
 /* Особые свойства бойца: слот -> id. f.sx = 1 - как у героя этого класса, иначе их нет */
 export const chosenSpecials = f => (f.sx ? hero.by[f.c].sx : undefined);
 
+/* Доп. характеристики вещей: слот -> коды. f.pr = 1 - как у героя этого класса, иначе стандартные */
+export const chosenProps = f => (f.pr ? hero.by[f.c].p : undefined);
+
 /* Герой с вкладки «Персонаж» превращается в бойца. Прочность не учитывается: на арене все целое */
 export const buildFighter = (f, l = levelQuality(f)[0], q = levelQuality(f)[1]) => {
   const C = hero,
-    by = { k: sameKind(f.kd), wp: f.wp, co: DEFAULT_COMPANIONS[f.c], sx: chosenSpecials(f) },
+    by = { k: sameKind(f.kd), wp: f.wp, co: DEFAULT_COMPANIONS[f.c], sx: chosenSpecials(f), p: chosenProps(f) },
     d = C.dead;
   C.dead = 0;
   const R = calcHero(f.c, f.race, l, () => q, by);

@@ -5,10 +5,8 @@
 
 export const PLANNED = {
   /* атака */
-  skd: ['Урон умений', 9, '@embrassed-energy', 'Умения бьют сильнее, обычная атака остается прежней.'],
   ssk: ['Урон главного умения', 13.5, '@star-struck', 'Сильнее только самое сильное умение класса.'],
   foc: ['Тактическая подготовка', 4.5, '@targeting', 'Враг реже уклоняется, парирует и закрывается щитом от твоих ударов.'],
-  sbc: ['Обход щита', 9, '@shield-bash', 'Шанс, что удар пройдет мимо блока.'],
   sbp: ['Пробивание щита', 9, '@cracked-shield', 'Заблокированный удар теряет меньше урона.'],
   rad: ['Радиус умений', 4.5, '@resize', 'Умения по площади задевают больше места.'],
   gcd: ['Пауза между умениями', 4.5, '@stopwatch', 'Следующее умение можно применить раньше.'],
@@ -18,7 +16,6 @@ export const PLANNED = {
   /* защита */
   pdp: ['Физ. защита, проценты', 1.8, '@checked-shield', 'Процент ко всей физической защите.'],
   mdp: ['Маг. защита, проценты', 1.8, '@magic-shield', 'Процент ко всей магической защите.'],
-  dmr: ['Снижение урона', 1.8, '@shield-impact', 'Меньше любого урона, от кого бы он ни пришел.'],
   pvd: ['Защита от монстров', 4.5, '@monster-grasp', 'Меньше урона от монстров и боссов. Закалка делает то же против игроков.'],
   rme: ['Защита от ближнего боя', 4.5, '@sword-clash', 'Меньше урона от ударов вблизи.'],
   rra: ['Защита от дальнего боя', 4.5, '@arrows-shield', 'Меньше урона от стрел.'],
@@ -77,8 +74,8 @@ export const PLANNED = {
 
 /* Новые группы и добавка к прежним: имя прежней группы такое же, как в secondary.js */
 export const PLANNED_GROUPS = [
-  ['Атака', 'skd ssk foc sbc sbp rad gcd cst dbf wdx'],
-  ['Защита', 'pdp mdp dmr pvd rme rra rma rpa thd fme fra fma pfm pfr pfs wdr sie'],
+  ['Атака', 'ssk foc sbp rad gcd cst dbf wdx'],
+  ['Защита', 'pdp mdp pvd rme rra rma rpa thd fme fra fma pfm pfr pfs wdr sie'],
   ['Лечение и восстановление', 'hpo hsk hcr hcd pvh hrg hrc mrg mrc mpc mpp'],
   ['Стойкость к видам контроля', 'cfe csl ctr csn cim cip'],
   ['Ко всем основным', 'all alp'],
@@ -88,11 +85,11 @@ export const PLANNED_GROUPS = [
 
 /* Куда их можно поставить. Типы слотов те же, что в slot-choices.js */
 export const PLANNED_CHOICES = {
-  w: 'skd ssk foc sbc sbp rad gcd cst dbf wdx',
-  o: 'pdp mdp dmr pvd rme rra rma fme fra fma pfm pfr pfs wdr sie csn ctr',
-  a: 'all alp skd foc pdp mdp dmr pvd rme rra rma rpa fme fra fma pfm pfr pfs wdr sie thd mpp cfe csl ctr csn cim cip',
+  w: 'ssk foc sbp rad gcd cst dbf wdx',
+  o: 'pdp mdp pvd rme rra rma fme fra fma pfm pfr pfs wdr sie csn ctr',
+  a: 'all alp foc pdp mdp pvd rme rra rma rpa fme fra fma pfm pfr pfs wdr sie thd mpp cfe csl ctr csn cim cip',
   c: 'all alp mpp fal swm uws brt gls lad det agr thd hrg mrg gol dur',
-  j: 'skd ssk rad gcd cst dbf hpo hsk hcr hcd pvh hrg hrc mrg mrc mpc mpp cfe csl ctr csn cim cip',
+  j: 'ssk rad gcd cst dbf hpo hsk hcr hcd pvh hrg hrc mrg mrc mpc mpp cfe csl ctr csn cim cip',
   x: 'all hrg mrg swm uws brt gls lad fal det agr gol xpl cra crs voc hon hlo dur',
 };
 

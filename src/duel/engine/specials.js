@@ -7,11 +7,8 @@ import { SPECIAL_BY_ID } from '../../character/data/specials.js';
 import { logEvent } from './battle-log.js';
 import { buffTime } from './control.js';
 import { heal } from './health.js';
-import { SKILLS, STAFF_SPELLS } from './skills.js';
+import { SKILLS, STAFF_SPELLS, isDamageSkill } from './skills.js';
 import { shieldFromCrit } from './specials-health.js';
-
-/* Умения с перезарядкой и уроном: их считает "Резонанс" */
-const DAMAGE_SKILLS = { w: ['dash', 'heavy'], a: ['aim'], m: ['big', 'nova'] };
 
 /* Запас на погрешность: время боя складывается из шагов по 0.05 */
 export const EPS = 1e-9;
@@ -20,7 +17,6 @@ export const constants = id => SPECIAL_BY_ID[id].x;
 export const nameOf = id => SPECIAL_BY_ID[id].n;
 export const plus = v => 1 + v / 100;
 
-const isDamageSkill = (c, n) => DAMAGE_SKILLS[c].some(k => SKILLS[c][k][0] === n);
 /* Обычный удар, выстрел, заклинание посоха и искра: перезарядки у них нет */
 const isBasicAttack = (c, n) =>
   n === SKILLS[c].hit[0] || (c === 'm' && (n === 'Искра' || STAFF_SPELLS.includes(n)));

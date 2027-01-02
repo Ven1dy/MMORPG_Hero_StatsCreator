@@ -24,6 +24,11 @@ export const SKILLS = {
   },
 };
 
+/* Умения с перезарядкой и уроном: их усиливает "Урон умений" и считает "Резонанс" */
+const DAMAGE_SKILLS = { w: ['dash', 'heavy'], a: ['aim'], m: ['big', 'nova'] };
+
+export const isDamageSkill = (c, n) => DAMAGE_SKILLS[c].some(k => SKILLS[c][k][0] === n);
+
 export const STAFF_SPELLS = ['Молния', 'Ледяная стрела', 'Огненный шар', 'Стрела пустоты', 'Луч света'];
 
 export const STAFF_RESISTS = ['rli', 'ric', 'rfi', 'rdk', 'rlt'];

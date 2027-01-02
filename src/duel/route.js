@@ -4,7 +4,7 @@
 import { bootLive } from './features/arena/live/boot.js';
 import { pauseFight } from './features/arena/playback.js';
 import { showBalanceMap } from './features/balance-map/open.js';
-import { syncHeroSpecials } from './features/fighters/events.js';
+import { syncHeroChoice } from './features/fighters/events.js';
 import { runTests } from './features/tests/run.js';
 import { MAP_HASH, afterFrame, openTab } from '../core/tabs.js';
 
@@ -21,7 +21,7 @@ export function routeDuel() {
   }
   if (location.hash === MAP_HASH) showBalanceMap();
   else scrollTo(0, 0);
-  syncHeroSpecials();
+  syncHeroChoice();
   /* Сначала браузер показывает вкладку, размер холста и кадр до боя ставит наблюдатель из canvas.js. Потом - загрузка сцены */
   afterFrame().then(() => {
     if (openTab() !== 'duel') return;

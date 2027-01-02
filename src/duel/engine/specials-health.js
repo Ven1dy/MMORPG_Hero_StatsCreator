@@ -2,6 +2,7 @@
  * Особые свойства вещей, связанные со здоровьем и маной: щиты, фляга, эликсир, сниженный урон и лечение.
  * Как и в specials.js, без свойства расчет не меняется, battle.random не вызывается.
  */
+import { capped } from '../../character/data/caps.js';
 import { distance, logEvent } from './battle-log.js';
 import { heal, shieldPower } from './health.js';
 import { constants, EPS, nameOf, plus } from './specials.js';
@@ -12,12 +13,12 @@ const shieldOf = (f, v) => ((f.d.hpM * v) / 100) * shieldPower(f);
 /* "Запас бойца": щит в начале боя */
 export const startShield = d => (d.sx.startShield ? shieldOf({ d }, d.sx.startShield) : 0);
 
-/* "Крепкая стойка" и "Завеса": доля урона, которая проходит по e. Яд оружия посчитан от уже сниженного
+/* Снижение урона, "Крепкая стойка" и "Завеса": доля урона, которая проходит по e. Яд оружия посчитан от уже сниженного
    удара, а яд с пометкой raw снижает stepFighter */
 export function damageTaken(battle, e, n) {
   const { opening, veil } = e.d.sx;
-  let m = 1;
-  if (n === 'Яд') return m;
+  if (n === 'Яд') return 1;
+  let m = 1 - capped('dmr', e.d.v.dmr) / 100;
   if (opening && battle.time <= constants('opening').t + EPS) m *= plus(-opening);
   if (veil && distance(battle) > constants('veil').m) m *= plus(-veil);
   return m;

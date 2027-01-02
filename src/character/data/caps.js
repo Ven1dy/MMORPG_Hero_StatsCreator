@@ -15,6 +15,8 @@ export const CAPS = {
   res: 90,
   cdres: 75,
   tgh: 75,
+  dmr: 30,
+  sbc: 75,
   cost: 60,
   stn: 75,
   rfi: 30,

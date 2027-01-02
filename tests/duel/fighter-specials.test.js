@@ -10,7 +10,7 @@ import { itemSpecial } from '../../src/character/rules/specials.js';
 import { specialButtons } from '../../src/duel/features/fighters/panel-specials.js';
 import { fighterSummary } from '../../src/duel/features/tests/log.js';
 import { buildFighter } from '../../src/duel/rules/fighter.js';
-import { fighterSpecials, specialsKey } from '../../src/duel/rules/specials.js';
+import { fighterSpecials, heroKey } from '../../src/duel/rules/specials.js';
 import { duel } from '../../src/duel/state.js';
 
 const WARRIOR = { off: 'riposte', belt: 'flask', back: 'camp', ring1: 'fury' };
@@ -70,13 +70,13 @@ test('панель: список совпадает со свойствами в
 
 test('новый выбор на вкладке героя меняет ключ, только если боец его берет', () => {
   make('w', 1);
-  const before = specialsKey();
+  const before = heroKey();
   hero.by.w.sx.neck = 'rot';
-  assert.notEqual(specialsKey(), before);
+  assert.notEqual(heroKey(), before);
   make('w', 0);
-  const off = specialsKey();
+  const off = heroKey();
   delete hero.by.w.sx.neck;
-  assert.equal(specialsKey(), off);
+  assert.equal(heroKey(), off);
 });
 
 test('журнал тестов называет число действующих в дуэли свойств', () => {

@@ -14,7 +14,7 @@ import { totals } from '../../totals.js';
 const NOT_COUNTED = 'mpf mpr mst cost mpk hpk ms mnt luck xp rng back aoe dot stn ctd bfd shp thrt'.split(' ');
 
 /* Что не работает против этой цели */
-const NOT_FOR = { player: ['pve', 'boss'], mob: ['pvp', 'boss', 'tgh'], boss: ['pvp', 'tgh'] };
+const NOT_FOR = { player: ['pve', 'boss'], mob: ['pvp', 'boss', 'tgh', 'sbc'], boss: ['pvp', 'tgh', 'sbc'] };
 
 /* Основные характеристики сравниваются по столько очков */
 export const MAIN_POINTS = 10;
@@ -30,7 +30,10 @@ const available = c => {
   return Object.keys(SECONDARY).filter(id => own.has(id) && !isPlanned(id));
 };
 
-const isCounted = (id, target) => !NOT_COUNTED.includes(id) && !NOT_FOR[target].includes(id);
+/* Обход щита виден только у воина: цель оценки - такой же герой, а щит есть лишь у него */
+const noShield = id => id === 'sbc' && hero.cls !== 'w';
+
+const isCounted = (id, target) => !noShield(id) && !NOT_COUNTED.includes(id) && !NOT_FOR[target].includes(id);
 
 export function worthRows(target, by) {
   const c = hero.cls;

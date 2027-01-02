@@ -71,6 +71,9 @@ export const SECONDARY = {
   hout: ['Исходящее лечение', 9, '@sparkles', 'Любое твое лечение сильнее: и себя, и союзников.'],
   ctd: ['Длительность контроля', 9, '@snowflake-2', 'Твои оглушение, заморозка и замедление держатся дольше.'],
   bfd: ['Длительность усилений', 9, '@hourglass', 'Твои усиления и защитные умения действуют дольше.'],
+  skd: ['Урон умений', 9, '@embrassed-energy', 'Умения с перезарядкой бьют сильнее, обычная атака остается прежней.'],
+  sbc: ['Обход щита', 9, '@shield-bash', 'Враг реже закрывается щитом от твоих ударов.'],
+  dmr: ['Снижение урона', 1.8, '@shield-impact', 'Меньше любого урона: от ударов, яда, огня и отражения.'],
   ...PLANNED,
 };
 
@@ -85,8 +88,8 @@ export const BASE_STATS = { acc: 90, cr: 5, cd: 150, as: 100, cs: 100, ms: 100, 
 
 /* Доп. характеристики по группам */
 const GROUPS = [
-  ['Атака', 'dmf cr cd as cs acc pen mpen pve boss pvp back el aoe dot rng cdr'],
-  ['Защита', 'hpf hp res cdres tgh eva par blk blp shp thrt'],
+  ['Атака', 'dmf cr cd as cs acc pen mpen pve boss pvp back el aoe dot rng cdr skd sbc'],
+  ['Защита', 'hpf hp res cdres tgh eva par blk blp shp thrt dmr'],
   ['Полезные', 'mpf ms mnt luck xp'],
   ['Только на бижутерии', 'gd dbl exe ls mst hpk mpk hph mpr cost ign thr heal hout rgn stn ctd bfd'],
   ['Сопротивления', 'rfi ric rli rna rlt rdk'],

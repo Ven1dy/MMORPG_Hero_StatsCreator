@@ -13,13 +13,14 @@ import {
   statList,
   weaponButtons,
 } from './panel-parts.js';
+import { propButtons } from './panel-props.js';
 import { specialButtons } from './panel-specials.js';
 import { duel } from '../../state.js';
-import { specialsKey } from '../../rules/specials.js';
+import { heroKey } from '../../rules/specials.js';
 import { fighterColor } from '../../ui/look.js';
 
-/* Какой выбор особых свойств сейчас на панелях */
-export const shown = { specials: '' };
+/* Какой выбор с вкладки героя сейчас на панелях */
+export const shown = { hero: '' };
 
 export function renderFighter(i) {
   const f = duel.f[i];
@@ -29,6 +30,7 @@ export function renderFighter(i) {
   ${gearButtons(i, f)}
   ${weaponButtons(i, f)}
   ${fighterNote(i, f)}
+  ${propButtons(i, f)}
   ${specialButtons(i, f)}
   ${ownLevel(i, f)}
   ${statList(f)}`;
@@ -57,7 +59,7 @@ export function renderSharedControls() {
 }
 
 export function renderFighters() {
-  shown.specials = specialsKey();
+  shown.hero = heroKey();
   renderFighter(0);
   renderFighter(1);
   renderSharedControls();

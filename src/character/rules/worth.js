@@ -15,7 +15,7 @@ export function power(R, target, foe = foeFor(R, target)) {
     drain = ((out * v.ls) / 100 + v.hph * hits) * (1 + v.hout / 100),
     healing = (drain + (R.hp * R.hpr) / 100 / REGEN_TICK) * (1 + v.heal / 100);
   return {
-    dps: out + (taken * v.thr) / 100,
+    dps: out + ((taken * v.thr) / 100) * (1 - capped('dmr', foe.v.dmr) / 100),
     ehp: (raw * (R.hp + healing * foe.time)) / taken,
   };
 }

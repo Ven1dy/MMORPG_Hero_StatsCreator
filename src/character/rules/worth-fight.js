@@ -72,7 +72,7 @@ function rhythm(R) {
     const wait = cooldown * (1 - part(v, 'cdr')) * (1 - v.ign / 100) + time,
       n = 1 / wait;
     busy += n * time;
-    mul += n * damage;
+    mul += n * damage * (1 + v.skd / 100);
     hits += n;
   }
   const free = Math.max(0, 1 - busy) * speed;
@@ -91,8 +91,8 @@ const hitChance = (A, D) => between(A.acc - capped('eva', D.eva), 20, 100) / 100
 /* Какую часть урона пропускает защита def при пробивании pen */
 const defFactor = (def, pen, K) => 1 - (def * (1 - pen)) / (def * (1 - pen) + K);
 
-/* Блок в среднем */
-const blockFactor = D => 1 - part(D, 'blk') * Math.min(1, (GAME.BLK + capped('blp', D.blp)) / 100);
+/* Блок D в среднем, когда бьет A */
+const blockFactor = (D, A) => 1 - part(D, 'blk') * (1 - part(A, 'sbc')) * Math.min(1, (GAME.BLK + capped('blp', D.blp)) / 100);
 
 const resistFactor = D => 1 - RESISTS.reduce((a, id) => a + part(D, id), 0) / RESISTS.length;
 
@@ -110,8 +110,8 @@ export function damageTo(R, foe) {
   v *= defFactor(mag ? foe.md : foe.pd, part(A, mag ? 'mpen' : 'pen'), foe.K);
   if (mag) v *= (1 + A.el / 100) * resistFactor(D);
   if (pvp) v *= 1 - part(D, 'tgh');
-  if (foe.c === 'w') v *= blockFactor(D);
-  return [(v + A.gd * hits) * (1 + bonus / 100) * scale * land, hits * land];
+  if (foe.c === 'w') v *= blockFactor(D, A);
+  return [(v + A.gd * hits) * (1 + bonus / 100) * scale * land * (1 - part(D, 'dmr')), hits * land];
 }
 
 /* Урон цели до защиты героя и то, что от него остается, в секунду */
@@ -130,7 +130,7 @@ export function damageFrom(R, foe) {
     MAGIC_SHARE * defFactor(R.md, pen, foe.K) * resistFactor(D);
   keep *= critFactor(A, D);
   if (pvp) keep *= 1 - part(D, 'tgh');
-  if (war) keep *= blockFactor(D);
+  if (war) keep *= blockFactor(D, A);
   const land = hitChance(A, D) * (war ? 1 - part(D, 'par') * MELEE_SHARE[foe.target] : 1) * (1 + A.dbl / 100);
-  return [raw, (raw * keep + A.gd * beat.hits * scale * rage) * land];
+  return [raw, (raw * keep + A.gd * beat.hits * scale * rage) * land * (1 - part(D, 'dmr'))];
 }

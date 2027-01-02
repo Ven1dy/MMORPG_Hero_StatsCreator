@@ -8,7 +8,7 @@ import { distance, enemyOf, logEvent } from './battle-log.js';
 import { buffTime } from './control.js';
 import { heal, takeDamage } from './health.js';
 import { onHit } from './on-hit.js';
-import { SKILLS, spellResist } from './skills.js';
+import { SKILLS, isDamageSkill, spellResist } from './skills.js';
 import { afterHit, countSkill, enemyMissed, strikePower, sureCrit } from './specials.js';
 
 /* один удар: попадание, парирование, блок, крит, защита. Погибший, например от отражения, больше не бьет.
@@ -43,6 +43,7 @@ export function strike(battle, f, mul, n, x = {}) {
   }
   let v = ((a.atk * mul * GAME.PVP) / 100) * (0.92 + battle.random() * 0.16);
   if (mag) v *= 1 + A.el / 100;
+  if (isDamageSkill(a.c, n)) v *= 1 + A.skd / 100;
   if (mag && a.B.shoulders)
     v *= resist === 'ric' ? 1 - EFFECTS.bmsi / 100 : resist === 'rfi' ? 1 + EFFECTS.bmsh / 100 : 1;
   let cr = battle.random() * 100 < capped('cr', A.cr) * (1 - capped('res', D.res) / 100);
@@ -71,7 +72,8 @@ export function strike(battle, f, mul, n, x = {}) {
   if (mag) v *= 1 - capped(resist, D[resist]) / 100;
   if (e.g > battle.time) v *= 1 - SKILLS.w.guard[2];
   let bl = 0;
-  if (d.c === 'w' && e.stun <= battle.time && battle.random() * 100 < capped('blk', D.blk)) {
+  /* обход щита уменьшает сам шанс блока */
+  if (d.c === 'w' && e.stun <= battle.time && battle.random() * 100 < capped('blk', D.blk) * (1 - capped('sbc', A.sbc) / 100)) {
     v *= 1 - Math.min(100, GAME.BLK + capped('blp', D.blp)) / 100;
     bl = 1;
     f.st.blk++;

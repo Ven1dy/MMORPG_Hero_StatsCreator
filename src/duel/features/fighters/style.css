@@ -103,3 +103,16 @@
     font-size: 18px;
   }
 }
+
+/* Свои доп. характеристики: имена длинные, поэтому в один столбец */
+.dprp {
+  grid-template-columns: 1fr;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.dprp small {
+  margin-left: auto;
+  color: var(--mute);
+  font-size: 13px;
+}
