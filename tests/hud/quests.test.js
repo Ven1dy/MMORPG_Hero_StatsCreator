@@ -3,12 +3,12 @@
  */
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { MAIN, PINNED, SIDE } from '../../hud/js/data/quests.js';
+import { DAILY, MAIN, PINNED, SIDE } from '../../hud/js/data/quests.js';
 import { SKILLS } from '../../hud/js/data/skills.js';
 import { ITEMS, SLOTS } from '../../hud/js/data/slots.js';
 import { floorAt, floorPoint } from '../../hud/js/fx/space.js';
 import { createQuests } from '../../hud/js/game/quests.js';
-import { HOME, createTravel } from '../../hud/js/game/travel.js';
+import { HOME, createTravel, nearest, wayTo } from '../../hud/js/game/travel.js';
 
 const act = (quests, quest) => {
   const step = quests.stepOf(quest);
@@ -30,13 +30,13 @@ test('главная линия идет по порядку, вся цепоч�
     assert.ok(quests.active().filter(q => q.kind === 'main').length <= 1);
     act(quests, quests.active()[0]);
   }
-  assert.equal(done.length, MAIN.length + SIDE.length);
+  assert.equal(done.length, MAIN.length + SIDE.length + DAILY.length);
   assert.deepEqual(done.filter(id => MAIN.some(q => q.id === id)), MAIN.map(q => q.id));
 });
 
 test('каждый шаг выполним: метки на карте, умения и предметы есть на панели', () => {
   const onBar = new Set(SLOTS.map(s => s.id));
-  for (const quest of [...MAIN, ...SIDE])
+  for (const quest of [...MAIN, ...SIDE, ...DAILY])
     for (const step of quest.steps) {
       const [kind, id] = step.on.split(':');
       if (kind === 'mark') {
@@ -69,6 +69,37 @@ test('окно заданий: на старте часть открытых, в
   assert.deepEqual(pins, { [spare.id]: true, fangs: false });
   act(quests, quests.all.find(q => q.id === 'mist'));
   assert.ok(seen().includes('solid'));
+});
+
+test('цели в окне: нынешняя и следующая, перед сдачей - выполненная и нынешняя, затем готово', () => {
+  const quests = createQuests();
+  const mill = quests.all.find(q => q.id === 'mill');
+  const seen = () => quests.goalsOf(mill).map(g => [g.mode, g.count, g.goal]);
+  assert.deepEqual(seen(), [['now', 2, 3], ['next', 0, 2]]);
+  for (let i = 0; i < 3; i++) act(quests, mill);
+  assert.deepEqual(seen(), [['done', 2, 2], ['now', 0, 2]]);
+  assert.ok(!quests.isReady(mill));
+  act(quests, mill);
+  act(quests, mill);
+  assert.ok(quests.isReady(mill));
+  act(quests, mill);
+  assert.ok(quests.isDone('mill'));
+});
+
+test('сдача - всегда последний шаг с одной меткой, на старте готово одно ежедневное', () => {
+  for (const quest of [...MAIN, ...SIDE, ...DAILY])
+    quest.steps.forEach((s, i) => s.give && assert.deepEqual([i, s.marks.length, s.goal], [quest.steps.length - 1, 1, 1], quest.id));
+  const quests = createQuests();
+  assert.deepEqual(quests.active().filter(quests.isReady).map(q => [q.id, q.kind]), [['warmup', 'daily']]);
+});
+
+test('расстояние в метрах, стрелка вверх - север, ближайшая метка из нескольких', () => {
+  const me = { x: 100, y: 100 };
+  assert.deepEqual(wayTo(me, { x: 100, y: 60 }), { far: 20, turn: 0 });
+  assert.equal(wayTo(me, { x: 140, y: 100 }).turn, 90);
+  assert.equal(wayTo(me, { x: 60, y: 100 }).turn, -90);
+  assert.equal(nearest(me, [{ x: 300, y: 100 }, { x: 110, y: 100 }, { x: 0, y: 0 }]).x, 110);
+  assert.equal(nearest(me, []), undefined);
 });
 
 test('пробежка доходит до метки и возвращается', () => {

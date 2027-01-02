@@ -14,7 +14,8 @@
 .journal h2 { margin-bottom: 12px; font-size: 17px; font-weight: 700; color: #C3CCDD; }
 .journal .entry { margin-bottom: 22px; }
 .journal .entry h3 { justify-content: space-between; }
-.journal section:first-child .is-open h3 { color: #FFC27D; }
+.journal .is-main.is-open h3 { color: #FFC27D; }
+.journal .is-daily.is-open h3 { color: #8FCBFF; }
 .pin { display: flex; align-items: center; gap: 5px; align-self: center; height: 26px; padding: 0 10px 0 7px; border-radius: calc(6px * var(--round)); background: rgba(52, 62, 84, .92); font-size: 15px; font-weight: 700; color: var(--ink); }
 .pin:hover { background: rgba(74, 87, 116, .95); }
 .pin[aria-pressed='true'] { background: none; color: #A9CF96; }

@@ -1,9 +1,17 @@
 /**
- * Положение героини на карте: пробежка до метки и назад. Единицы - пиксели карты 750x480.
+ * Положение героини на карте: пробежка до метки и назад, расстояние и направление до метки. Единицы - пиксели карты 750x480.
  */
 export const HOME = { x: 334, y: 239 };
 const SPEED = 190;
 const STAY = 500;
+/* Метров в одном пикселе карты */
+const METERS = 0.5;
+
+/* Путь от a до b: метры и поворот стрелки в градусах, 0 - вверх по карте */
+export const wayTo = (a, b) => ({ far: Math.round(Math.hypot(b.x - a.x, b.y - a.y) * METERS), turn: Math.round((Math.atan2(b.x - a.x, a.y - b.y) * 180) / Math.PI) });
+
+/* Ближайшая к a метка из списка, пустой список - undefined */
+export const nearest = (a, marks) => marks.reduce((best, m) => (best && Math.hypot(best.x - a.x, best.y - a.y) <= Math.hypot(m.x - a.x, m.y - a.y) ? best : m), undefined);
 
 export function createTravel(arrive) {
   const me = { ...HOME, turn: 0, goal: null, moving: false };

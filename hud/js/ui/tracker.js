@@ -1,65 +1,102 @@
 /**
- * Окно заданий справа: главное со всей цепочкой шагов и побочные под ним. Без подложки.
- * При наведении видна шапка: добавить задание из журнала, сделать окно ниже или выше. Размер меняет mover.js.
+ * Окно заданий справа, без подложки: номер, название, расстояние до метки и ближайшие цели. Цвет названия - вид задания, зеленый ромб - можно сдавать.
+ * Заголовок сворачивает список, при наведении рядом видны кнопки: добавить задание из журнала, сделать окно ниже или выше. Размер меняет mover.js.
  */
-import { h, icon, setText, toggle } from '../core/dom.js';
+import { h, icon, setText, setVar, toggle } from '../core/dom.js';
 import { ICONS } from '../core/icons.js';
+import { readText, writeText } from '../core/store.js';
 import { needOf } from '../game/need.js';
+import { nearest, wayTo } from '../game/travel.js';
 
-const AHEAD = 2;
+const KEY = 'mmo-hud-quests-v1';
 const LEAVE = 1500;
 const GROW = 90;
+const KINDS = { main: 'Головне завдання', side: 'Додаткове завдання', daily: 'Щоденне завдання' };
+const ARROW = '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 0l5.500 14L7 10.500 1.500 14z"/></svg>';
+const FOLD = '<svg viewBox="0 0 11 9" aria-hidden="true"><path d="M5.500 0L11 9H0z"/></svg>';
+
+const drawn = (tag, art) => {
+  const node = h(tag);
+  node.innerHTML = art;
+  return node.firstChild;
+};
+const ready = text => h('span.step.is-ready', {}, icon(ICONS.check, 16, 3), text);
 
 /* add() открывает журнал, grow(на сколько) меняет высоту */
 export function createTracker(quests, travel, { add, grow }) {
-  const list = h('div.tracker-list');
-  const number = h('small');
+  const list = h('div.tracker-list', { id: 'hud-quests' });
+  const title = h('span');
   const tool = (name, label, run) => h('button.tracker-tool', { title: label, 'aria-label': label, onclick: run }, icon(ICONS[name], 18, 2));
-  const head = h('div.tracker-head', { 'data-grip': true }, h('b', {}, 'Завдання'), number,
-    h('button.tracker-add', { title: 'Вибрати завдання в журналі', onclick: add }, icon(ICONS.plus, 17, 2.4), 'Додати'),
-    tool('shorter', 'Зменшити вікно', () => grow(-GROW)), tool('taller', 'Збільшити вікно', () => grow(GROW)));
+  const fold = h('button.tracker-fold', { 'aria-controls': 'hud-quests', onclick: () => show(!shown) }, title, drawn('span', FOLD));
+  const head = h('div.tracker-head', { 'data-grip': true },
+    h('div.tracker-tools', {},
+      h('button.tracker-add', { title: 'Вибрати завдання в журналі', onclick: add }, icon(ICONS.plus, 17, 2.4), 'Додати'),
+      tool('shorter', 'Зменшити вікно', () => grow(-GROW)), tool('taller', 'Збільшити вікно', () => grow(GROW))),
+    fold);
   const node = h('section.tracker', { 'aria-label': 'Завдання' }, head, list);
+  let shown = readText(KEY) !== 'hidden';
   /* Выполненное задание еще немного видно с отметкой */
   const leaving = new Map();
+  /* Расстояния на экране: { задание, число, стрелка } */
+  let ways = [];
 
+  function show(on) {
+    shown = on;
+    writeText(KEY, on ? 'shown' : 'hidden');
+    toggle(node, 'is-folded', !on);
+    fold.setAttribute('aria-expanded', String(on));
+    fold.title = on ? 'Згорнути завдання' : 'Розгорнути завдання';
+    if (on) edges();
+  }
+
+  const markOf = (q, marks = quests.marks()) => nearest(travel.me, marks.filter(m => m.quest.id === q.id));
   function act(q) {
-    const mark = quests.marks().find(m => m.quest.id === q.id);
+    const mark = markOf(q);
     if (mark) travel.go(mark);
   }
-  const count = (q, step) => h('b.count', {}, `${quests.stateOf(q.id).count} / ${step.goal}`);
-  const now = (q, step) => h('span.step.is-now', {}, h('span', {}, step.text), count(q, step));
+  const badge = sign => h('span.quest-badge', { 'aria-hidden': 'true' }, sign);
+  const named = (q, ...more) => h('span.quest-name', {}, h('span.quest-title', {}, q.name), ...more);
 
-  function card(q) {
-    const at = quests.stateOf(q.id).at;
+  function far(q) {
+    const text = h('span');
+    const arrow = drawn('span', ARROW);
+    ways.push({ q, text, arrow });
+    return h('span.quest-far', {}, text, arrow);
+  }
+
+  function card(q, i) {
     const step = quests.stepOf(q);
-    const body = [];
-    if (q.kind === 'main') {
-      q.steps.forEach((s, i) => {
-        if (i === at) body.push(now(q, s));
-        else if (i === at - 1) body.push(h('span.step.is-done', {}, s.text));
-        else if (i > at && i <= at + AHEAD) body.push(h('span.step.is-next', {}, s.text));
-      });
-    } else body.push(now(q, step));
+    const done = quests.isReady(q);
     const need = needOf(step);
     const note = step.marks ? 'Натисни, щоб побігти до мітки' : need ? `Потрібне вміння: ${need.name}` : step.text;
-    return h(`button.quest.is-${q.kind}`, { title: note, onclick: () => act(q) },
-      h('span.quest-name', {}, q.name, q.kind === 'main' && h('small', {}, `крок ${at + 1} з ${q.steps.length}`)), ...body);
+    const goals = quests.goalsOf(q).map(g => h(`span.step.is-${g.mode}`, {}, h('span', {}, g.text), h('b.count', {}, `${g.count} / ${g.goal}`)));
+    return h(`button.quest.is-${q.kind}${done ? '.is-ready' : ''}`, { title: `${KINDS[q.kind]}, крок ${quests.stateOf(q.id).at + 1} з ${q.steps.length}. ${note}`, onclick: () => act(q) },
+      badge(i + 1), named(q, step.marks && far(q)), ...(done ? [ready('Готово, можна здати')] : goals));
   }
 
   function draw() {
     const open = quests.active();
     const seen = open.filter(quests.isPinned);
-    setText(number, `${seen.length} з ${open.length}`);
-    const gone = [...leaving.values()].map(q => h(`div.quest.is-${q.kind}.is-gone`, {}, h('span.quest-name', {}, q.name), h('span.step.is-done', {}, 'Виконано')));
-    const main = seen.filter(q => q.kind === 'main');
-    const side = seen.filter(q => q.kind === 'side');
-    const line = open.some(q => q.kind === 'main');
+    setText(title, `Завдання ${seen.length}`);
+    ways = [];
     const at = list.scrollTop;
-    list.replaceChildren(
-      ...(main.length ? [h('h2', {}, 'Головний квест')] : line ? [] : [h('h2', {}, 'Головну лінію пройдено')]), ...main.map(card),
-      ...(side.length || gone.length ? [h('h2.is-side', {}, 'Додаткові')] : []), ...gone, ...side.map(card));
+    const gone = [...leaving.values()].map(q => h(`div.quest.is-${q.kind}.is-gone`, {}, badge(''), named(q), ready('Виконано')));
+    list.replaceChildren(...seen.map(card), ...gone);
     list.scrollTop = at;
+    update();
     edges();
+  }
+  /* Расстояния меняются, пока героиня бежит */
+  function update() {
+    if (!shown) return;
+    const marks = quests.marks();
+    for (const { q, text, arrow } of ways) {
+      const mark = markOf(q, marks);
+      if (!mark) continue;
+      const way = wayTo(travel.me, mark);
+      setText(text, `${way.far} м`);
+      setVar(arrow, '--turn', `${way.turn}deg`);
+    }
   }
   /* Край списка, за которым есть продолжение, становится прозрачным */
   function edges() {
@@ -71,15 +108,14 @@ export function createTracker(quests, travel, { add, grow }) {
 
   for (const name of ['progress', 'step', 'pin']) quests.on(name, draw);
   quests.on('done', ({ quest }) => {
-    if (quest.kind === 'side') {
-      leaving.set(quest.id, quest);
-      setTimeout(() => {
-        leaving.delete(quest.id);
-        draw();
-      }, LEAVE);
-    }
+    leaving.set(quest.id, quest);
+    setTimeout(() => {
+      leaving.delete(quest.id);
+      draw();
+    }, LEAVE);
     draw();
   });
   draw();
-  return { node };
+  show(shown);
+  return { node, update };
 }

@@ -1,30 +1,46 @@
-/* Окно заданий справа. Без подложки, текст держится на тени. Ширину и высоту --w и --h ставит js/ui/mover.js. */
+/* Окно заданий справа: номер в ромбе, название, расстояние и цели. Без подложки, текст держится на тени. Ширину и высоту --w и --h ставит js/ui/mover.js. */
 .tracker { position: absolute; right: 14px; bottom: calc(150px + var(--floor)); width: var(--w, 336px); height: var(--h, 430px); }
-.tracker-list { display: grid; align-content: start; gap: 9px; height: 100%; padding-right: 14px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; --up: 0px; --down: 0px; mask-image: linear-gradient(transparent, #000 var(--up), #000 calc(100% - var(--down)), transparent); }
+.tracker-list { display: grid; align-content: start; gap: 10px; height: 100%; padding-right: 14px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; --up: 0px; --down: 0px; mask-image: linear-gradient(transparent, #000 var(--up), #000 calc(100% - var(--down)), transparent); }
 .tracker-list.is-above { --up: 26px; }
 .tracker-list.is-below { --down: 34px; }
 .tracker:is(:hover, .is-held) .tracker-list { scrollbar-width: thin; scrollbar-color: rgba(242, 244, 248, .55) transparent; padding-right: 3px; }
-.tracker-head { position: absolute; left: 0; right: 0; bottom: 100%; display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px 6px 0; font-size: 17px; line-height: 22px; white-space: nowrap; opacity: 0; visibility: hidden; transition: opacity .16s, visibility .16s; }
-.tracker:is(:hover, :focus-within, .is-held) .tracker-head { opacity: 1; visibility: visible; }
-.tracker-head b { font-size: 18px; font-weight: 800; }
-.tracker-head small { font-size: 15px; font-weight: 700; color: #C3CCDD; }
-.tracker-add { display: flex; align-items: center; gap: 4px; margin-left: auto; font-weight: 700; }
+
+/* Заголовок виден всегда, кнопки слева от него - при наведении */
+.tracker-head { position: absolute; left: 0; right: 0; bottom: 100%; display: flex; justify-content: flex-end; align-items: center; gap: 8px; height: 34px; padding: 0 14px 6px 0; font-size: 17px; font-weight: 700; line-height: 22px; white-space: nowrap; }
+.tracker-tools { display: flex; align-items: center; gap: 8px; margin-right: auto; opacity: 0; visibility: hidden; transition: opacity .16s, visibility .16s; }
+.tracker:is(:hover, :focus-within, .is-held) .tracker-tools { opacity: 1; visibility: visible; }
+.tracker-add { display: flex; align-items: center; gap: 4px; }
 .tracker-tool { display: grid; place-items: center; width: 26px; height: 28px; }
 .tracker-head svg { filter: drop-shadow(0 0 2px #04060a) drop-shadow(0 0 3px #04060a); }
 .tracker-head button:hover { color: var(--accent); }
-.tracker h2 { font-size: 14px; font-weight: 700; line-height: 16px; color: #C3CCDD; }
-.tracker h2.is-side { margin-top: 5px; }
-.quest { display: grid; gap: 2px; width: 100%; font-weight: 500; line-height: 20px; }
+.tracker-fold { display: flex; align-items: center; gap: 10px; height: 28px; color: #C3CCDD; }
+.tracker-fold svg { width: 11px; height: 9px; fill: currentColor; transition: rotate .16s; }
+
+/* Свернутое окно не закрывает сцену, остается только заголовок */
+.tracker.is-folded { pointer-events: none; }
+.tracker.is-folded .tracker-head { left: auto; pointer-events: auto; }
+.tracker.is-folded :is(.tracker-list, .tracker-tools, .pull) { display: none; }
+.tracker.is-folded .tracker-fold svg { rotate: 180deg; }
+
+.quest { --mark: #F7D27A; position: relative; display: grid; gap: 2px; width: 100%; padding-left: 23px; font-weight: 500; line-height: 20px; }
+.quest-badge { position: absolute; left: 0; top: 2px; display: grid; place-items: center; width: 18px; height: 18px; font-size: 11px; font-weight: 800; line-height: 18px; color: #1A120A; text-shadow: none; }
+.quest-badge::before { content: ''; position: absolute; inset: 2.5px; z-index: -1; rotate: 45deg; background: var(--mark); box-shadow: 0 0 0 1px #0A0D14, 0 1px 4px #04060a; }
+.quest-badge { isolation: isolate; }
 .quest-name { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 18px; font-weight: 800; line-height: 22px; color: #DCE6FA; }
-.quest.is-main .quest-name { color: #FFC27D; }
-.quest-name small { font-size: 14px; font-weight: 700; color: #C3CCDD; }
-.quest:is(button):hover .quest-name { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.quest.is-main { --mark: #FF9E45; }
+.quest.is-main .quest-name { color: #FFB765; }
+.quest.is-daily { --mark: #8FCBFF; }
+.quest.is-daily .quest-name { color: #8FCBFF; }
+.quest:is(.is-ready, .is-gone) { --mark: #7FD860; }
+.quest:is(button):hover .quest-title { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+
+/* Расстояние до ближайшей метки и направление на нее, верх - север, как на карте */
+.quest-far { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 700; color: #C3CCDD; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.quest-far svg { width: 13px; height: 13px; fill: var(--ink); rotate: var(--turn, 0deg); filter: drop-shadow(0 0 2px #04060a); }
+
 .step { display: flex; justify-content: space-between; gap: 14px; }
 .step .count { font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.step.is-done { color: #A9CF96; }
-.step.is-next { color: #B3BED3; }
-.is-main .step { position: relative; padding-left: 18px; }
-.is-main .step::before { content: ''; position: absolute; left: 2px; top: 6px; width: 7px; height: 7px; rotate: 45deg; box-shadow: 0 0 0 1.5px #B3BED3, 0 0 5px #04060a; }
-.is-main .step.is-now::before { background: #FFC27D; box-shadow: 0 0 0 1.5px #FFC27D, 0 0 5px #04060a; }
-.is-main .step.is-done::before { background: #A9CF96; box-shadow: 0 0 0 1.5px #A9CF96, 0 0 5px #04060a; }
-.quest.is-gone .quest-name { color: #A9CF96; }
+.step.is-next { color: #C3CCDD; }
+.step.is-done { color: #9DB891; }
+.step.is-ready { justify-content: flex-start; align-items: center; gap: 7px; font-weight: 800; color: #8BE36B; }
+.step.is-ready svg { filter: drop-shadow(0 0 2px #04060a); }

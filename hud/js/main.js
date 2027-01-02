@@ -137,7 +137,7 @@ function frame(now) {
   /* Полосы и ячейки обновляются реже кадра сцены */
   if (sinceUi >= BEAT_UI) {
     sinceUi = 0;
-    for (const part of [vitals, plates, panels]) part.update();
+    for (const part of [vitals, plates, panels, tracker]) part.update();
   }
   if (director) {
     director.frame(ms / 1000);

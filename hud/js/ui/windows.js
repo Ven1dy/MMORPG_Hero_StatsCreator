@@ -39,14 +39,14 @@ export function createWindows(quests, travel) {
       const here = open && i === s.at;
       return h(`li.${done ? 'is-done' : here ? 'is-now' : 'is-next'}`, {}, step.text, (here || step.goal > 1) && h('b', {}, `${done ? step.goal : here ? s.count : 0} / ${step.goal}`));
     });
-    return h(`article.entry.${mode}`, {}, h('h3', {}, q.name, open ? pinButton(q) : h('small', {}, s.done ? 'виконано' : 'ще закрито')), h('p', {}, q.about), h('ol', {}, ...steps));
+    return h(`article.entry.is-${q.kind}.${mode}`, {}, h('h3', {}, q.name, open ? pinButton(q) : h('small', {}, s.done ? 'виконано' : 'ще закрито')), h('p', {}, q.about), h('ol', {}, ...steps));
   }
   const journal = () => {
     /* Сначала побочные, которые можно добавить в окно, затем добавленные, закрытые и выполненные. Главные - по порядку */
     const rank = q => (quests.isOpen(q) ? Number(quests.isPinned(q)) : quests.isDone(q.id) ? 3 : 2);
-    const order = kind => quests.all.filter(q => q.kind === kind).sort((a, b) => (kind === 'side' ? rank(a) - rank(b) : 0));
+    const order = kind => quests.all.filter(q => q.kind === kind).sort((a, b) => (kind !== 'main' ? rank(a) - rank(b) : 0));
     const column = (kind, title) => h('section', {}, h('h2', {}, title), ...order(kind).map(questCard));
-    return h('div.journal', {}, column('main', 'Головна лінія'), column('side', 'Додаткові завдання'));
+    return h('div.journal', {}, column('main', 'Головна лінія'), h('div', {}, column('daily', 'Щоденні завдання'), column('side', 'Додаткові завдання')));
   };
 
   const book = () =>
