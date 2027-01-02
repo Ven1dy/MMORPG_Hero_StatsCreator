@@ -2,6 +2,7 @@
  * Подсказка над панелями: название, школа, каст, откат, мана и урон умения.
  */
 import { h, seconds, spaced, toggle } from '../core/dom.js';
+import { tipPlace } from '../core/place.js';
 import { SCHOOLS, SKILLS } from '../data/skills.js';
 import { infoOf } from './slot.js';
 
@@ -31,9 +32,13 @@ export function createTooltip(game) {
       skill && h('div.facts', {}, ...skillFacts(skill)),
       skill?.range && h('p.tooltip-bad', {}, `Ціль за ${game.dummies[game.target].far}: зараз не дістає`),
     ].filter(Boolean));
-    /* Над ячейкой, но не дальше краев панелей */
-    const at = slot.node.offsetLeft + slot.node.offsetWidth / 2 + slot.node.offsetParent.offsetLeft;
-    node.style.left = `${at}px`;
+    /* Над панелями, а если их переставили к верхнему краю - под ними */
+    const hud = node.parentNode;
+    const k = hud.getBoundingClientRect().width / hud.offsetWidth;
+    const cell = slot.node.getBoundingClientRect();
+    const all = slot.node.closest('.panels').getBoundingClientRect();
+    const at = tipPlace({ top: all.top / k, bottom: all.bottom / k }, (cell.left + cell.width / 2) / k, { width: node.offsetWidth, height: node.offsetHeight }, { width: hud.offsetWidth });
+    Object.assign(node.style, { left: `${at.left}px`, top: `${at.top}px` });
   }
   return { node, show };
 }

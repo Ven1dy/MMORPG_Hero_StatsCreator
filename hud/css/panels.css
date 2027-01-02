@@ -34,7 +34,7 @@
 .pager button:hover, .lock:hover { color: var(--accent); }
 .lock { position: absolute; left: calc(50% + 348px); bottom: calc(40px + var(--floor)); display: grid; place-items: center; width: 28px; height: 28px; filter: drop-shadow(0 0 2px #04060a) drop-shadow(0 0 4px #04060a); }
 
-.tooltip { position: absolute; bottom: calc(200px + var(--floor)); width: 320px; transform: translateX(-50%); padding: 12px 14px 13px; border-radius: calc(8px * var(--round)); background: var(--glass); box-shadow: 0 0 0 1px var(--line), inset 0 0 0 1px rgba(214, 226, 250, .2); font-size: 16px; line-height: 20px; text-shadow: none; pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .12s .08s; z-index: 5; }
+.tooltip { position: absolute; width: 320px; padding: 12px 14px 13px; border-radius: calc(8px * var(--round)); background: var(--glass); box-shadow: 0 0 0 1px var(--line), inset 0 0 0 1px rgba(214, 226, 250, .2); font-size: 16px; line-height: 20px; text-shadow: none; pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .12s .08s; z-index: 5; }
 .tooltip.is-on { opacity: 1; visibility: visible; }
 .tooltip-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 5px; font-weight: 700; }
 .tooltip-head b { font-size: 18px; font-weight: 800; }

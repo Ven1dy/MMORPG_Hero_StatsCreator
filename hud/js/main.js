@@ -4,6 +4,7 @@
 import { spaced } from './core/dom.js';
 import { keepFit } from './core/fit.js';
 import { startLook } from './core/look.js';
+import { readJson, writeJson } from './core/store.js';
 import { REWARD } from './data/level.js';
 import { createBattle } from './game/battle.js';
 import { createLevel } from './game/level.js';
@@ -11,11 +12,13 @@ import { needOf } from './game/need.js';
 import { setOpening } from './game/opening.js';
 import { createQuests } from './game/quests.js';
 import { createTravel } from './game/travel.js';
+import { createArrange } from './ui/arrange.js';
 import { createCastbar } from './ui/castbar.js';
 import { createChat } from './ui/chat.js';
 import { createExpBar } from './ui/exp-bar.js';
 import { createMenu } from './ui/menu.js';
 import { createMinimap } from './ui/minimap.js';
+import { createMover } from './ui/mover.js';
 import { createPanels } from './ui/panels.js';
 import { createPlates } from './ui/plates.js';
 import { createTracker } from './ui/tracker.js';
@@ -24,23 +27,28 @@ import { createWindows } from './ui/windows.js';
 
 const MAX_STEP = 60;
 const BEAT_UI = 50;
+const PINS = 'mmo-hud-pins-v1';
 const find = id => document.getElementById(id);
 
 startLook();
 const game = createBattle();
 const level = createLevel();
-const quests = createQuests();
+const quests = createQuests({ pins: { ...readJson(PINS) } });
 const travel = createTravel(key => quests.visit(key));
 
 const castbar = createCastbar(game);
 const chat = createChat(game);
 const windows = createWindows(quests, travel);
-const menu = createMenu((id, name) => windows.open(id) || castbar.announce(name, 'Цей екран ще не намальовано'));
+const menu = createMenu({
+  open: (id, name) => windows.open(id) || castbar.announce(name, 'Цей екран ще не намальовано'),
+  arrange: () => (windows.close(), arrange.start()),
+  reset: () => mover.reset(),
+});
 const minimap = createMinimap(game, quests, travel);
 const panels = createPanels(game);
 const plates = createPlates(game, find('plates'));
 const vitals = createVitals(game);
-const tracker = createTracker(quests, travel);
+const tracker = createTracker(quests, travel, { add: () => windows.open('quests'), grow: by => mover.grow('tracker', by) });
 find('hud').append(...vitals.nodes, ...minimap.nodes, tracker.node, chat.node, ...castbar.nodes, ...panels.nodes, menu.node, createExpBar(level).node, windows.node);
 
 /* События боя двигают задания */
@@ -71,13 +79,14 @@ quests.on('done', ({ quest }) => {
   hint();
 });
 hint();
+quests.on('pin', ({ pins }) => writeJson(PINS, pins));
 
 /* После щелчка мышью фокус снимается: Enter открывает чат, а клавиши не нажимают прошлую кнопку повторно */
 addEventListener('click', e => {
   if (e.detail && e.target.closest('button') && !e.target.closest('[role="dialog"], .chat')) document.activeElement.blur();
 });
 addEventListener('keydown', e => {
-  if (e.key === 'Escape') windows.close() || game.cancel();
+  if (e.key === 'Escape') arrange.stop() || menu.close() || windows.close() || game.cancel();
 });
 
 let stage = null;
@@ -87,6 +96,15 @@ keepFit(find('hud'), [find('scene'), find('plates')], scale => {
   size = scale;
   stage?.resize(scale);
 });
+
+/* Сдвиги считаются от размера экрана, поэтому перемещение включается после подгонки */
+const [hero, foe] = vitals.nodes;
+const [corner, maps] = minimap.nodes;
+const mover = createMover(find('hud'), {
+  hero: [hero], foe: [foe], corner: [corner], maps: [maps], tracker: [tracker.node], chat: [chat.node],
+  cast: castbar.nodes.slice(0, 3), panels: panels.nodes.slice(0, 3), menu: [menu.node], window: [windows.node],
+});
+const arrange = createArrange(find('hud'), mover);
 
 /* Без WebGL или three.js остается неподвижный кадр, интерфейс работает */
 async function startScene() {

@@ -1,5 +1,17 @@
-/* Список заданий справа. Без подложки, текст держится на тени. */
-.tracker { position: absolute; right: 0; bottom: calc(150px + var(--floor)); width: 350px; padding-right: 28px; display: grid; gap: 9px; }
+/* Окно заданий справа. Без подложки, текст держится на тени. Ширину и высоту --w и --h ставит js/ui/mover.js. */
+.tracker { position: absolute; right: 14px; bottom: calc(150px + var(--floor)); width: var(--w, 336px); height: var(--h, 430px); }
+.tracker-list { display: grid; align-content: start; gap: 9px; height: 100%; padding-right: 14px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; --up: 0px; --down: 0px; mask-image: linear-gradient(transparent, #000 var(--up), #000 calc(100% - var(--down)), transparent); }
+.tracker-list.is-above { --up: 26px; }
+.tracker-list.is-below { --down: 34px; }
+.tracker:is(:hover, .is-held) .tracker-list { scrollbar-width: thin; scrollbar-color: rgba(242, 244, 248, .55) transparent; padding-right: 3px; }
+.tracker-head { position: absolute; left: 0; right: 0; bottom: 100%; display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px 6px 0; font-size: 17px; line-height: 22px; white-space: nowrap; opacity: 0; visibility: hidden; transition: opacity .16s, visibility .16s; }
+.tracker:is(:hover, :focus-within, .is-held) .tracker-head { opacity: 1; visibility: visible; }
+.tracker-head b { font-size: 18px; font-weight: 800; }
+.tracker-head small { font-size: 15px; font-weight: 700; color: #C3CCDD; }
+.tracker-add { display: flex; align-items: center; gap: 4px; margin-left: auto; font-weight: 700; }
+.tracker-tool { display: grid; place-items: center; width: 26px; height: 28px; }
+.tracker-head svg { filter: drop-shadow(0 0 2px #04060a) drop-shadow(0 0 3px #04060a); }
+.tracker-head button:hover { color: var(--accent); }
 .tracker h2 { font-size: 14px; font-weight: 700; line-height: 16px; color: #C3CCDD; }
 .tracker h2.is-side { margin-top: 5px; }
 .quest { display: grid; gap: 2px; width: 100%; font-weight: 500; line-height: 20px; }

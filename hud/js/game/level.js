@@ -22,3 +22,6 @@ export function createLevel({ level = START_LEVEL, exp = START_EXP } = {}) {
   };
   return hero;
 }
+
+/* Доля уровня, целые проценты и сколько опыта осталось */
+export const expFacts = ({ exp, need }) => ({ part: exp / need, percent: Math.floor((exp / need) * 100), rest: need - exp });

@@ -1,0 +1,23 @@
+/* Форма новой вкладки чата поверх истории и кнопки рядом с вкладками. */
+.chat-tool { display: grid; place-items: center; align-self: flex-end; width: 26px; margin-bottom: 2px; height: 26px; margin-left: -8px; color: var(--ink); filter: drop-shadow(0 0 2px #04060a) drop-shadow(0 0 3px #04060a); }
+.chat-tool:hover { color: var(--accent); }
+.chat-tool:disabled { color: #8490a6; cursor: default; }
+
+.maker { position: absolute; left: -8px; right: 0; bottom: 0; display: grid; gap: 12px; padding: 14px 16px 16px; border-radius: calc(10px * var(--round)); background: var(--glass); box-shadow: 0 0 0 1px var(--line), inset 0 0 0 1px rgba(214, 226, 250, .2); font-size: 17px; text-shadow: none; }
+.maker > b { font-size: 19px; font-weight: 800; line-height: 24px; }
+.maker-name { width: 100%; height: 36px; padding: 0; border: 0; border-bottom: 2px solid rgba(242, 244, 248, .6); outline: 0; background: none; font-size: 18px; -webkit-user-select: text; user-select: text; }
+.maker-name:focus { border-color: var(--accent); }
+.maker-name::placeholder { color: #C3CCDD; opacity: 1; }
+.maker fieldset { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 0; padding: 0; border: 0; }
+.maker legend { margin-bottom: 6px; padding: 0; color: #C3CCDD; }
+.maker label { display: flex; align-items: center; gap: 7px; font-weight: 700; cursor: pointer; }
+.maker label input { width: 18px; height: 18px; margin: 0; accent-color: var(--accent); cursor: pointer; }
+.maker-end { display: flex; gap: 10px; }
+.maker-end button { height: 34px; padding: 0 16px; border-radius: calc(7px * var(--round)); background: rgba(52, 62, 84, .92); font-weight: 700; }
+.maker-end button:hover { background: rgba(74, 87, 116, .95); }
+.maker-end .is-main { background: var(--accent); color: #16100A; }
+.maker-end .is-main:hover { background: #FFB575; }
+.maker-end .is-main:disabled { background: rgba(52, 62, 84, .6); color: #A7B2C7; cursor: default; }
+.maker-end button:last-child { margin-left: auto; color: #FFA596; }
+/* Пока форма открыта, история и поле ввода не просвечивают сквозь нее */
+.chat:has(.maker:not([hidden])) :is(.chat-log, .chat-form) { opacity: 0; visibility: hidden; }

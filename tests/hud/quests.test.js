@@ -3,7 +3,7 @@
  */
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { MAIN, SIDE } from '../../hud/js/data/quests.js';
+import { MAIN, PINNED, SIDE } from '../../hud/js/data/quests.js';
 import { SKILLS } from '../../hud/js/data/skills.js';
 import { ITEMS, SLOTS } from '../../hud/js/data/slots.js';
 import { floorAt, floorPoint } from '../../hud/js/fx/space.js';
@@ -55,6 +55,20 @@ test('одна метка не засчитывается дважды', () => {
   assert.ok(quests.visit(key));
   assert.equal(quests.visit(key), false);
   assert.equal(quests.stateOf('logs').count, 1);
+});
+
+test('окно заданий: на старте часть открытых, выбор игрока важнее, открытое позже видно сразу', () => {
+  const pins = {};
+  const quests = createQuests({ pins });
+  const seen = () => quests.active().filter(quests.isPinned).map(q => q.id);
+  assert.deepEqual(seen(), ['mill', ...PINNED]);
+  const spare = quests.active().find(q => !quests.isPinned(q));
+  quests.pin(spare, true);
+  quests.pin(quests.all.find(q => q.id === 'fangs'), false);
+  assert.ok(seen().includes(spare.id) && !seen().includes('fangs'));
+  assert.deepEqual(pins, { [spare.id]: true, fangs: false });
+  act(quests, quests.all.find(q => q.id === 'mist'));
+  assert.ok(seen().includes('solid'));
 });
 
 test('пробежка доходит до метки и возвращается', () => {

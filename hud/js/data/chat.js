@@ -9,7 +9,14 @@ export const CHANNELS = {
   dmg: { name: 'Шкода', color: '#FFA596' },
 };
 
-export const TABS = [['all', 'Усі'], ['grp', 'Група'], ['gld', 'Гільдія'], ['trd', 'Торг'], ['dmg', 'Шкода']];
+/* вкладка, название, каналы */
+export const TABS = [
+  ['all', 'Усі', ['sys', 'grp', 'gld', 'trd']],
+  ['grp', 'Група', ['grp']],
+  ['gld', 'Гільдія', ['gld']],
+  ['trd', 'Торг', ['trd']],
+  ['dmg', 'Шкода', ['dmg']],
+];
 
 /* канал, автор, текст */
 export const FIRST = [

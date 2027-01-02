@@ -1,0 +1,31 @@
+/* Перемещение частей: курсор, стороны для размера окна и рамки режима расстановки. */
+[data-grip] { cursor: move; touch-action: none; }
+.is-moving, .is-moving * { cursor: move !important; -webkit-user-select: none !important; user-select: none !important; }
+
+/* Невидимые полосы по сторонам, за них меняют размер. В углах видны уголки */
+.pull { position: absolute; opacity: 0; transition: opacity .16s; touch-action: none; }
+.pull.is-n, .pull.is-s { left: 12px; right: 12px; height: 10px; cursor: ns-resize; }
+.pull.is-e, .pull.is-w { top: 12px; bottom: 12px; width: 10px; cursor: ew-resize; }
+.pull.is-n, .pull.is-nw, .pull.is-ne { top: -6px; }
+.pull.is-s, .pull.is-sw, .pull.is-se { bottom: -6px; }
+.pull.is-w, .pull.is-nw, .pull.is-sw { left: -6px; }
+.pull.is-e, .pull.is-ne, .pull.is-se { right: -6px; }
+.pull:is(.is-nw, .is-ne, .is-sw, .is-se) { width: 18px; height: 18px; border: 0 solid var(--ink); filter: drop-shadow(0 0 2px #04060a) drop-shadow(0 0 2px #04060a); }
+.pull:is(.is-nw, .is-se) { cursor: nwse-resize; }
+.pull:is(.is-ne, .is-sw) { cursor: nesw-resize; }
+.pull.is-nw { border-width: 2px 0 0 2px; }
+.pull.is-ne { border-width: 2px 2px 0 0; }
+.pull.is-sw { border-width: 0 0 2px 2px; }
+.pull.is-se { border-width: 0 2px 2px 0; }
+:is(:hover, .is-held) > .pull { opacity: .8; }
+
+.arrange { position: absolute; inset: 0; z-index: 20; background: rgba(6, 9, 16, .35); }
+.frame { position: absolute; display: grid; place-items: center; background: rgba(13, 16, 24, .42); box-shadow: inset 0 0 0 1px rgba(242, 244, 248, .7); border-radius: calc(6px * var(--round)); cursor: move; touch-action: none; }
+.frame:hover { background: rgba(52, 62, 84, .6); }
+.frame span { padding: 2px 10px; border-radius: calc(5px * var(--round)); background: var(--glass); text-shadow: none; font-size: 18px; font-weight: 800; line-height: 24px; white-space: nowrap; }
+.arrange-bar { position: absolute; left: 50%; top: 42%; transform: translateX(-50%); display: flex; align-items: center; gap: 12px; padding: 12px 12px 12px 20px; border-radius: calc(10px * var(--round)); background: var(--glass); box-shadow: 0 0 0 1px var(--line), inset 0 0 0 1px rgba(214, 226, 250, .2); font-size: 18px; font-weight: 700; text-shadow: none; white-space: nowrap; }
+.arrange-bar p { margin-right: 10px; }
+.arrange-bar button { height: 36px; padding: 0 16px; border-radius: calc(7px * var(--round)); background: rgba(52, 62, 84, .92); }
+.arrange-bar button:hover { background: rgba(74, 87, 116, .95); }
+.arrange-bar .is-main { background: var(--accent); color: #16100A; }
+.arrange-bar .is-main:hover { background: #FFB575; }

@@ -6,7 +6,7 @@ import test from 'node:test';
 import { pickLook } from '../../hud/js/core/look.js';
 import { REWARD, START_LEVEL, needFor } from '../../hud/js/data/level.js';
 import { MAIN, SIDE } from '../../hud/js/data/quests.js';
-import { createLevel } from '../../hud/js/game/level.js';
+import { createLevel, expFacts } from '../../hud/js/game/level.js';
 
 test('остаток опыта переходит на следующий уровень', () => {
   const hero = createLevel({ level: 40, exp: needFor(40) - 100 });
@@ -23,6 +23,11 @@ test('большая награда поднимает несколько уро
   const hero = createLevel({ level: 40, exp: 0 });
   hero.gain(needFor(40) + needFor(41) + 7);
   assert.deepEqual([hero.level, hero.exp], [42, 7]);
+});
+
+test('числа для подсказки: доля, целые проценты и остаток', () => {
+  assert.deepEqual(expFacts({ exp: 115200, need: 180000 }), { part: 0.64, percent: 64, rest: 64800 });
+  assert.equal(expFacts({ exp: 179999, need: 180000 }).percent, 99);
 });
 
 test('вся цепочка заданий дает новый уровень', () => {

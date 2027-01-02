@@ -2,11 +2,10 @@
  * Журнал заданий без экрана: текущие шаги, счетчики, метки на карте и переход к следующему заданию.
  */
 import { createBus } from '../core/bus.js';
-import { MAIN, SIDE, START } from '../data/quests.js';
+import { MAIN, PINNED, SIDE, START } from '../data/quests.js';
 
-const SIDE_SHOWN = 4;
-
-export function createQuests() {
+/* pins - выбор игрока: { id: показывать ли задание в окне }. Без выбора видны главное, стартовые и открытые позже */
+export function createQuests({ pins = {} } = {}) {
   const bus = createBus();
   const all = [...MAIN.map(q => ({ ...q, kind: 'main' })), ...SIDE.map(q => ({ ...q, kind: 'side' }))];
   const state = new Map(all.map(q => [q.id, { at: START[q.id]?.[0] ?? 0, count: START[q.id]?.[1] ?? 0, used: new Set(), done: false }]));
@@ -22,8 +21,14 @@ export function createQuests() {
   const stepOf = q => q.steps[state.get(q.id).at];
   const active = () => {
     const open = all.filter(isOpen);
-    return [...open.filter(q => q.kind === 'main'), ...open.filter(q => q.kind === 'side').slice(0, SIDE_SHOWN)];
+    return [...open.filter(q => q.kind === 'main'), ...open.filter(q => q.kind === 'side')];
   };
+
+  const isPinned = q => pins[q.id] ?? (q.kind === 'main' || Boolean(q.after) || PINNED.includes(q.id));
+  function pin(q, on) {
+    pins[q.id] = on;
+    bus.emit('pin', { quest: q, pins });
+  }
 
   function progress(q) {
     const s = state.get(q.id);
@@ -64,5 +69,5 @@ export function createQuests() {
     return true;
   }
 
-  return { ...bus, all, active, isDone, isOpen, stepOf, marks, visit, notify, stateOf: id => state.get(id) };
+  return { ...bus, all, active, pin, isPinned, isDone, isOpen, stepOf, marks, visit, notify, stateOf: id => state.get(id) };
 }

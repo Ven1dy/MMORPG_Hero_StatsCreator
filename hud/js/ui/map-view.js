@@ -72,7 +72,7 @@ export function createMapView({ quests, travel, max, ...start }) {
   }
 
   function syncMarks() {
-    const list = quests.marks();
+    const list = quests.marks().filter(m => quests.isPinned(m.quest));
     for (const [key, b] of buttons)
       if (!list.some(m => m.key === key)) {
         b.remove();
