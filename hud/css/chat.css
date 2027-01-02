@@ -1,5 +1,5 @@
 /* Чат: в покое только текст. Вкладки и поле ввода проявляются при наведении и вводе. */
-.chat { position: absolute; left: 28px; bottom: 28px; width: 500px; }
+.chat { position: absolute; left: 28px; bottom: calc(28px + var(--floor)); width: 500px; }
 .chat::before { content: ''; position: absolute; inset: -52px -12px -20px -28px; z-index: -1; }
 .chat-log { height: 255px; overflow: hidden; display: flex; flex-direction: column; gap: 6px; font-size: 18px; line-height: 23px; -webkit-user-select: text; user-select: text; scrollbar-width: thin; scrollbar-color: rgba(242, 244, 248, .55) transparent; }
 /* Короткая вкладка прижата к низу, как и полная */

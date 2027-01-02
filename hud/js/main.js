@@ -1,14 +1,19 @@
 /**
  * Точка входа: собирает бой, задания, интерфейс и сцену, затем ведет общий цикл кадров.
  */
+import { spaced } from './core/dom.js';
 import { keepFit } from './core/fit.js';
+import { startLook } from './core/look.js';
+import { REWARD } from './data/level.js';
 import { createBattle } from './game/battle.js';
+import { createLevel } from './game/level.js';
 import { needOf } from './game/need.js';
 import { setOpening } from './game/opening.js';
 import { createQuests } from './game/quests.js';
 import { createTravel } from './game/travel.js';
 import { createCastbar } from './ui/castbar.js';
 import { createChat } from './ui/chat.js';
+import { createExpBar } from './ui/exp-bar.js';
 import { createMenu } from './ui/menu.js';
 import { createMinimap } from './ui/minimap.js';
 import { createPanels } from './ui/panels.js';
@@ -21,7 +26,9 @@ const MAX_STEP = 60;
 const BEAT_UI = 50;
 const find = id => document.getElementById(id);
 
+startLook();
 const game = createBattle();
+const level = createLevel();
 const quests = createQuests();
 const travel = createTravel(key => quests.visit(key));
 
@@ -34,13 +41,22 @@ const panels = createPanels(game);
 const plates = createPlates(game, find('plates'));
 const vitals = createVitals(game);
 const tracker = createTracker(quests, travel);
-find('hud').append(...vitals.nodes, minimap.node, tracker.node, chat.node, ...castbar.nodes, ...panels.nodes, menu.node, windows.node);
+find('hud').append(...vitals.nodes, minimap.node, tracker.node, chat.node, ...castbar.nodes, ...panels.nodes, menu.node, createExpBar(level).node, windows.node);
 
 /* События боя двигают задания */
 game.on('skill', ({ id }) => quests.notify(`cast:${id}`));
-game.on('down', () => quests.notify('kill'));
+game.on('down', () => {
+  level.gain(REWARD.kill);
+  quests.notify('kill');
+});
 game.on('combo', ({ id }) => quests.notify(`combo:${id}`));
 game.on('item', ({ id, item, on }) => on && quests.notify(`${item.toggle ? 'toggle' : 'item'}:${id}`));
+
+level.on('level', x => {
+  Object.assign(game.hero, { level: x.level, hp: game.hero.hpMax, mana: game.hero.manaMax });
+  chat.say(`Новий рівень: ${x.level}.`);
+  castbar.announce('Новий рівень', String(x.level));
+});
 
 const hint = () => panels.hint(new Set(quests.active().flatMap(q => (q.kind === 'main' ? needOf(quests.stepOf(q))?.id ?? [] : []))));
 quests.on('got', ({ text }) => chat.say(text));
@@ -49,8 +65,9 @@ quests.on('step', ({ quest, step }) => {
   hint();
 });
 quests.on('done', ({ quest }) => {
-  chat.say(`Завдання виконано: ${quest.name}.`);
+  chat.say(`Завдання виконано: ${quest.name}. Досвід: ${spaced(REWARD[quest.kind])}.`);
   castbar.announce('Завдання виконано', quest.name);
+  level.gain(REWARD[quest.kind]);
   hint();
 });
 hint();

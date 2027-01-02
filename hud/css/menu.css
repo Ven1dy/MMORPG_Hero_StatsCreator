@@ -1,10 +1,16 @@
 /* Меню справа внизу. Кнопка настроек остается на месте, пункты уходят вправо по одному. */
-.menu { position: absolute; right: 28px; bottom: 28px; width: 512px; }
+.menu { position: absolute; right: 28px; bottom: calc(28px + var(--floor)); width: 512px; }
 .menu-list { display: flex; }
 .menu-item { display: grid; justify-items: center; gap: 5px; width: 64px; font-size: 15px; font-weight: 700; line-height: 17px; text-align: center; transition: opacity .2s, transform .24s cubic-bezier(.2, .8, .3, 1), visibility .24s; transition-delay: calc((7 - var(--i)) * 18ms); }
 .menu-item svg, .gear svg { filter: drop-shadow(0 1px 1px #04060a) drop-shadow(0 0 3px rgba(4, 6, 10, .9)); color: #EFF3FB; }
 .menu-item:hover, .menu-item:hover svg, .gear:hover, .gear:hover svg { color: var(--accent); }
 .menu-list.is-hidden .menu-item { opacity: 0; visibility: hidden; transform: translateX(36px); transition-delay: calc(var(--i) * 18ms); }
-.gear { position: absolute; right: 0; bottom: calc(100% + 16px); display: flex; align-items: center; gap: 8px; height: 36px; font-size: 17px; font-weight: 700; }
+.menu-top { position: absolute; right: 0; bottom: calc(100% + 16px); display: flex; align-items: center; gap: 22px; }
+.looks { display: flex; gap: 4px; }
+.looks button { display: grid; place-items: center; width: 32px; height: 36px; color: #B3BED3; }
+.looks button:hover { color: #fff; }
+.looks button[aria-pressed='true'] { color: var(--accent); }
+.looks svg { filter: drop-shadow(0 1px 1px #04060a) drop-shadow(0 0 3px rgba(4, 6, 10, .9)); }
+.gear { display: flex; align-items: center; gap: 8px; height: 36px; font-size: 17px; font-weight: 700; }
 .gear svg { transition: rotate .3s; }
 .gear[aria-expanded='false'] svg { rotate: 90deg; }

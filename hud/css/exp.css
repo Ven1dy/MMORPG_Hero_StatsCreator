@@ -1,0 +1,12 @@
+/* Полоса опыта по нижнему краю экрана: деления по пять процентов, полученный опыт, прибавка рядом с числом. */
+.exp { position: absolute; left: 28px; right: 28px; bottom: 8px; height: 17px; line-height: 17px; }
+.exp-track { position: absolute; inset: 0; overflow: hidden; border-radius: calc(9px * var(--round)); background: rgba(9, 13, 24, .82); box-shadow: 0 0 0 1px rgba(5, 7, 13, .85); }
+.exp-track > * { position: absolute; inset: 0; }
+.exp-fresh, .exp-fill { transform: translateX(calc((var(--part, 0) - 1) * 100%)); }
+.exp-fresh { background: #BBA3F0; transition: transform .25s ease-out; }
+.exp-fill { background: linear-gradient(180deg, #A384E6, #7C5BCB 55%, #5F42A6); transition: transform .9s .35s cubic-bezier(.3, .7, .2, 1); }
+.exp-marks { background: repeating-linear-gradient(90deg, transparent 0 calc(5% - 2.5px), rgba(5, 7, 13, .5) calc(5% - 2.5px) calc(5% - 1px), rgba(214, 226, 250, .22) calc(5% - 1px) 5%); }
+.exp-text { font-size: 14px; font-weight: 700; line-height: inherit; text-align: center; text-shadow: var(--soft-shadow); font-variant-numeric: tabular-nums; }
+.exp-track > .exp-gain { left: calc(50% + 142px); right: auto; font-size: 14px; font-weight: 800; line-height: inherit; color: #F7E3AC; text-shadow: var(--soft-shadow); opacity: 0; transition: opacity .3s; }
+.exp-track > .exp-gain.is-on { opacity: 1; transition-duration: .1s; }
+.exp.is-still :is(.exp-fresh, .exp-fill) { transition: none; }

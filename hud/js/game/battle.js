@@ -2,6 +2,7 @@
  * Бой без экрана: мана, касты, откаты, урон, эффекты и зоны на полу. Время приходит через tick(мс).
  */
 import { createBus } from '../core/bus.js';
+import { START_LEVEL } from '../data/level.js';
 import { DUMMIES, START_TARGET } from '../data/scene.js';
 import { EFFECTS, SKILLS } from '../data/skills.js';
 import { ITEMS } from '../data/slots.js';
@@ -18,7 +19,7 @@ export function createBattle({ random = Math.random } = {}) {
     ...bus,
     random,
     now: 0,
-    hero: { level: 40, name: 'Мірала', hp: 6690, hpMax: 8470, mana: 5590, manaMax: 7990, staff: null, effects: createEffects() },
+    hero: { level: START_LEVEL, name: 'Мірала', hp: 6690, hpMax: 8470, mana: 5590, manaMax: 7990, staff: null, effects: createEffects() },
     dummies: DUMMIES.map((d, i) => ({ ...d, index: i, level: 40, hpMax: 10000, hp: d.hp * 100, down: 0, effects: createEffects() })),
     target: START_TARGET,
     cast: null,

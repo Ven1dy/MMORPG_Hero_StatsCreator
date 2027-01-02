@@ -48,8 +48,9 @@ export function createVitals(game) {
   const mana = bar('mana');
   const good = effectRow(false);
   const bad = effectRow(true);
+  const level = h('b.level');
   const me = h('div.me', { role: 'group', 'aria-label': 'Мій герой' },
-    h('div.who', {}, h('b.level', {}, String(hero.level)), h('span.name', {}, hero.name), h('span.class', {}, 'Маг')),
+    h('div.who', {}, level, h('span.name', {}, hero.name), h('span.class', {}, 'Маг')),
     h('div.bars', {}, hp.node, mana.node), good.node, bad.node);
 
   const foeHp = bar('foe');
@@ -60,6 +61,7 @@ export function createVitals(game) {
     h('div.who', {}, h('b.level', {}, '40'), foeName, foeFar), h('div.bars', {}, foeHp.node), foeBad.node);
 
   function update() {
+    setText(level, String(hero.level));
     showBar(hp, hero.hp, hero.hpMax);
     showBar(mana, hero.mana, hero.manaMax);
     good.update(hero.effects, game.now);

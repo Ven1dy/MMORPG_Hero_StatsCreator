@@ -1,5 +1,5 @@
 /* Окна меню: журнал заданий, список умений, карта. */
-.window { position: absolute; left: 50%; top: 142px; transform: translateX(-50%); display: flex; flex-direction: column; max-height: 690px; padding: 20px 26px 26px; border-radius: 12px; background: var(--glass); box-shadow: 0 0 0 1px var(--line), inset 0 0 0 1px rgba(214, 226, 250, .2), 0 18px 50px rgba(4, 6, 10, .55); text-shadow: none; z-index: 10; }
+.window { position: absolute; left: 50%; top: 142px; transform: translateX(-50%); display: flex; flex-direction: column; max-height: 690px; padding: 20px 26px 26px; border-radius: calc(12px * var(--round)); background: var(--glass); box-shadow: 0 0 0 1px var(--line), inset 0 0 0 1px rgba(214, 226, 250, .2), 0 18px 50px rgba(4, 6, 10, .55); text-shadow: none; z-index: 10; }
 .window:not([data-kind='map']) { width: 1000px; }
 .window header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
 .window h1 { font-size: 26px; font-weight: 800; line-height: 32px; }
@@ -28,7 +28,7 @@
 
 .book { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 40px; padding-right: 12px; }
 .page { display: flex; gap: 14px; }
-.page img { flex: none; width: 56px; height: 56px; border-radius: 8px; box-shadow: 0 0 0 1px #070b16, 0 0 0 2px rgba(214, 226, 250, .3); }
+.page img { flex: none; width: 56px; height: 56px; border-radius: calc(8px * var(--round)); box-shadow: 0 0 0 1px #070b16, 0 0 0 2px rgba(214, 226, 250, .3); }
 .page p { margin-top: 2px; text-wrap: pretty; }
 .page .facts { margin-top: 5px; }
 @media (prefers-reduced-motion: reduce) {

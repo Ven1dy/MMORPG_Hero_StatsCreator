@@ -3,6 +3,7 @@
  * zoom - сколько пикселей экрана приходится на пиксель карты 750x480.
  */
 import { calm, h, setVar, toggle } from '../core/dom.js';
+import { look } from '../core/look.js';
 
 const WIDE = 750;
 const TALL = 480;
@@ -42,7 +43,7 @@ export function createMapView({ quests, travel, width, height, zoom, min, max, r
   function place(el, x, y, rim) {
     let px = (x - view.center.x) * view.zoom;
     let py = (y - view.center.y) * view.zoom;
-    const far = Math.hypot(px, py);
+    const far = look.square ? Math.max(Math.abs(px), Math.abs(py)) : Math.hypot(px, py);
     const edge = width / 2 - 13;
     const out = round && far > edge;
     if (out && rim) {

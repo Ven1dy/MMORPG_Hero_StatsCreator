@@ -1,8 +1,9 @@
 /**
- * Меню справа внизу. Кнопка Налаштування прячет пункты и показывает их снова.
+ * Меню справа внизу. Кнопка Налаштування прячет пункты и показывает их снова. Рядом выбор вида: круглый или квадратный.
  */
 import { h, icon, toggle } from '../core/dom.js';
 import { ICONS } from '../core/icons.js';
+import { chooseLook, look } from '../core/look.js';
 
 const ITEMS = [['hero', 'Герой'], ['skills', 'Здібності'], ['bag', 'Сумка'], ['quests', 'Завдання'], ['map', 'Карта'], ['guild', 'Гільдія'], ['craft', 'Ремесло'], ['mail', 'Пошта']];
 const KEY = 'mmo-hud-menu-v1';
@@ -22,6 +23,18 @@ const save = on => {
   }
 };
 
+function createLooks() {
+  const mark = () => buttons.forEach((b, i) => b.setAttribute('aria-pressed', String(look.square === Boolean(i))));
+  const choose = name => {
+    chooseLook(name);
+    mark();
+  };
+  const buttons = [['round', 'Круглий вигляд'], ['square', 'Квадратний вигляд']].map(([name, label]) =>
+    h('button', { title: label, 'aria-label': label, onclick: () => choose(name) }, icon(ICONS[name], 22, 2)));
+  mark();
+  return h('div.looks', { role: 'group', 'aria-label': 'Вигляд інтерфейсу' }, ...buttons);
+}
+
 export function createMenu(open) {
   const items = ITEMS.map(([id, name], i) => h('button.menu-item', { style: { '--i': i }, onclick: () => open(id, name) }, icon(ICONS[id], 30), name));
   const list = h('div.menu-list', { id: 'hud-menu', role: 'group', 'aria-label': 'Меню' }, ...items);
@@ -37,5 +50,5 @@ export function createMenu(open) {
     gear.title = on ? 'Сховати меню' : 'Показати меню';
   }
   set(shown);
-  return { node: h('div.menu', {}, gear, list) };
+  return { node: h('div.menu', {}, h('div.menu-top', {}, createLooks(), gear), list) };
 }
