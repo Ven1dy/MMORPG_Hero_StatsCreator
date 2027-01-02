@@ -1,0 +1,13 @@
+/* Каст по центру: подсказка о сочетании, полоса, отказ и объявления. */
+.cast { position: absolute; left: calc(50% - 180px); bottom: 210px; width: 360px; height: 20px; border-radius: 6px; overflow: hidden; background: rgba(9, 13, 24, .85); box-shadow: 0 0 0 1px var(--line), inset 0 0 0 1px rgba(241, 203, 115, .3); opacity: 0; transition: opacity .15s; }
+.cast.is-on { opacity: 1; }
+.cast-fill { position: absolute; inset: 0; background: linear-gradient(180deg, #F3CF74, #C98A2E); transform: translateX(calc((var(--part, 0) - 1) * 100%)); }
+.cast-text { position: relative; display: flex; justify-content: space-between; gap: 10px; padding: 0 9px; font-size: 16px; font-weight: 700; line-height: 20px; white-space: nowrap; text-shadow: var(--soft-shadow); font-variant-numeric: tabular-nums; }
+.combo { position: absolute; left: 50%; bottom: 242px; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; height: 26px; padding: 0 12px 0 4px; border-radius: 13px; background: #86CBF7; color: #0C1222; font-size: 16px; font-weight: 700; white-space: nowrap; text-shadow: none; opacity: 0; visibility: hidden; transition: opacity .2s, visibility .2s; }
+.combo.is-on { opacity: 1; visibility: visible; }
+.combo b { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #0C1222; color: #fff; font-size: 14px; font-weight: 800; }
+.refuse { position: absolute; left: 50%; bottom: 276px; transform: translateX(-50%); font-size: 18px; font-weight: 700; color: #FFB4A8; white-space: nowrap; opacity: 0; transition: opacity .15s; }
+.refuse.is-on { opacity: 1; }
+.news { position: absolute; left: 50%; top: 150px; width: 560px; transform: translateX(-50%); font-size: 24px; font-weight: 800; line-height: 30px; text-align: center; text-wrap: balance; pointer-events: none; opacity: 0; transition: opacity .5s; }
+.news small { display: block; font-size: 17px; line-height: 22px; font-weight: 700; color: #FFC27D; }
+.news.is-on { opacity: 1; transition-duration: .2s; }

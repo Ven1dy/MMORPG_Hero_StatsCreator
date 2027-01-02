@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>5А1. Екран гри</title>
+  <meta name="description" content="Живий екран гри: бій магинею, здібності, завдання, чат і карта.">
+  <meta name="theme-color" content="#1b2130">
+  <link rel="icon" href="../img/hud/icon/star-fall.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/scene.css">
+  <link rel="stylesheet" href="css/vitals.css">
+  <link rel="stylesheet" href="css/map.css">
+  <link rel="stylesheet" href="css/quests.css">
+  <link rel="stylesheet" href="css/chat.css">
+  <link rel="stylesheet" href="css/panels.css">
+  <link rel="stylesheet" href="css/cast.css">
+  <link rel="stylesheet" href="css/menu.css">
+  <link rel="stylesheet" href="css/windows.css">
+  <!-- Версия three.js та же, что в src/core/three.js -->
+  <script defer src="https://cdn.jsdelivr.net/npm/three@0.152.2/build/three.min.js"></script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <div class="scene" id="scene">
+    <img class="scene-still" src="../img/hud/scene/still.webp" alt="Магиня стоїть перед колом з тренувальними манекенами" width="1920" height="1080">
+    <canvas class="scene-canvas" id="canvas" aria-hidden="true"></canvas>
+  </div>
+  <div class="shade" aria-hidden="true"></div>
+  <div class="scene plates" id="plates"></div>
+  <main class="hud" id="hud"></main>
+  <p class="turn">Це екран гри для комп'ютера. Поверни телефон боком або відкрий сторінку на більшому екрані.</p>
+  <noscript><p class="turn is-on">Щоб екран гри працював, увімкни JavaScript.</p></noscript>
+</body>
+</html>

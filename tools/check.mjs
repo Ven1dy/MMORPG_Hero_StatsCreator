@@ -11,10 +11,11 @@ const MAX_LINES = { js: 160, mjs: 160, css: 160, py: 160 };
 const problems = [];
 const problem = (file, text) => problems.push(`${file}: ${text}`);
 
-const files = ['src', 'tools', 'tests'].flatMap(listFiles).filter(f => /\.(m?js|css|py)$/.test(f));
+const files = ['src', 'hud', 'tools', 'tests'].flatMap(listFiles).filter(f => /\.(m?js|css|py)$/.test(f));
 const js = files.filter(f => /\.m?js$/.test(f));
 const py = files.filter(f => f.endsWith('.py'));
-const css = files.filter(f => f.endsWith('.css') && f !== 'src/styles.css');
+const css = files.filter(f => f.startsWith('src/') && f.endsWith('.css') && f !== 'src/styles.css');
+const hudCss = files.filter(f => f.startsWith('hud/') && f.endsWith('.css'));
 const sources = new Map(files.map(f => [f, read(f)]));
 
 /* Длина и первый комментарий */
@@ -39,6 +40,12 @@ for (const file of css) if (!linked.includes(file)) problem(file, 'не подк
 for (const file of linked) if (!css.includes(file)) problem('src/styles.css', `нет файла ${file}`);
 if (new Set(linked).size !== linked.length) problem('src/styles.css', 'файл подключен дважды');
 
+/* Игровой экран - отдельная страница, его стили подключает hud/index.html */
+const hudPage = read('hud/index.html');
+const hudLinked = [...hudPage.matchAll(/<link rel="stylesheet" href="(css\/[^"]+)">/g)].map(m => 'hud/' + m[1]);
+for (const file of hudCss) if (hudLinked.filter(f => f === file).length !== 1) problem(file, 'должен быть подключен в hud/index.html один раз');
+for (const file of hudLinked) if (!hudCss.includes(file)) problem('hud/index.html', `нет файла ${file}`);
+
 /* Класс, описанный сразу в двух частях сайта: стили одной незаметно ломают другую */
 const owners = new Map();
 for (const file of css) {
@@ -59,7 +66,7 @@ for (const [file, source] of sources)
   }
 
 /* Ссылки в документации */
-const docs = [...listFiles('docs'), ...['src', 'tests'].flatMap(listFiles).filter(f => f.endsWith('.md')), 'README.md', 'CLAUDE.md'];
+const docs = [...listFiles('docs'), ...['src', 'hud', 'tests'].flatMap(listFiles).filter(f => f.endsWith('.md')), 'README.md', 'CLAUDE.md'];
 for (const file of docs)
   for (const m of read(file).matchAll(/\]\((?!https?:)([^)#]+)/g)) {
     const path = resolveImport(file, m[1]);
@@ -73,4 +80,4 @@ if (problems.length) {
   console.error(problems.join('\n'));
   console.error(`Проблем: ${problems.length}`);
   process.exitCode = 1;
-} else console.log(`Все в порядке: ${js.length} файлов JavaScript, ${css.length + 1} файлов CSS, ${py.length} файлов Python`);
+} else console.log(`Все в порядке: ${js.length} файлов JavaScript, ${css.length + hudCss.length + 1} файлов CSS, ${py.length} файлов Python`);

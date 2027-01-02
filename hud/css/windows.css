@@ -1,0 +1,36 @@
+/* Окна меню: журнал заданий, список умений, карта. */
+.window { position: absolute; left: 50%; top: 142px; transform: translateX(-50%); display: flex; flex-direction: column; max-height: 690px; padding: 20px 26px 26px; border-radius: 12px; background: var(--glass); box-shadow: 0 0 0 1px var(--line), inset 0 0 0 1px rgba(214, 226, 250, .2), 0 18px 50px rgba(4, 6, 10, .55); text-shadow: none; z-index: 10; }
+.window:not([data-kind='map']) { width: 1000px; }
+.window header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.window h1 { font-size: 26px; font-weight: 800; line-height: 32px; }
+.window-close { display: grid; place-items: center; width: 36px; height: 36px; margin-right: -8px; }
+.window-close:hover { color: var(--accent); }
+.window-body { overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgba(242, 244, 248, .4) transparent; }
+.window[data-kind='map'] .window-body { overflow: visible; }
+.window h3 { display: flex; align-items: baseline; gap: 12px; font-size: 19px; font-weight: 800; line-height: 24px; }
+.window h3 small { font-size: 15px; font-weight: 700; color: #C3CCDD; }
+
+.journal { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; padding-right: 12px; }
+.journal h2 { margin-bottom: 12px; font-size: 17px; font-weight: 700; color: #C3CCDD; }
+.journal .entry { margin-bottom: 22px; }
+.journal .entry h3 { justify-content: space-between; }
+.journal section:first-child .is-open h3 { color: #FFC27D; }
+.entry p { margin: 3px 0 7px; color: #C3CCDD; text-wrap: pretty; }
+.entry li { position: relative; display: flex; justify-content: space-between; gap: 14px; padding: 2px 0 2px 20px; color: #B3BED3; }
+.entry li::before { content: ''; position: absolute; left: 3px; top: 9px; width: 7px; height: 7px; rotate: 45deg; box-shadow: 0 0 0 1.5px currentColor; }
+.entry li.is-now { color: #fff; font-weight: 700; }
+.entry li.is-now::before { color: #FFC27D; background: #FFC27D; }
+.entry li.is-done { color: #A9CF96; }
+.entry li.is-done::before { background: #A9CF96; }
+.entry li b { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.entry.is-closed h3 { color: #B3BED3; }
+.entry.is-done h3 { color: #A9CF96; }
+
+.book { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 40px; padding-right: 12px; }
+.page { display: flex; gap: 14px; }
+.page img { flex: none; width: 56px; height: 56px; border-radius: 8px; box-shadow: 0 0 0 1px #070b16, 0 0 0 2px rgba(214, 226, 250, .3); }
+.page p { margin-top: 2px; text-wrap: pretty; }
+.page .facts { margin-top: 5px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}

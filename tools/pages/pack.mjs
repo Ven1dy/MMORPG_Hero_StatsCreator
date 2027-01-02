@@ -8,6 +8,7 @@ import { copyFileSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { ROOT, listFiles, read } from '../lib/project.mjs';
 import { bundle } from './bundle.mjs';
+import { hudFiles } from './hud.mjs';
 import { joinStyles } from './styles.mjs';
 
 const DIST = `${ROOT}/dist`;
@@ -46,10 +47,12 @@ const folder = `build-${hash.digest('hex').slice(0, 10)}`;
 rmSync(DIST, { recursive: true, force: true });
 for (const [name, text] of files) write(`${folder}/${name}`, text);
 write('index.html', pageFor(folder));
+const hud = hudFiles();
+for (const [path, text] of hud) write(path, text);
 const images = listFiles('img');
 for (const path of images) copy(path);
 copy('tools/pages/sw.js', 'sw.js');
 /* Без этого файла GitHub Pages обрабатывает сайт через Jekyll */
 write('.nojekyll', '');
 const size = [...files].map(([name, text]) => `  ${name} ${Math.round(Buffer.byteLength(text) / 1024)} КБ`).join('\n');
-console.log(`Готово: dist/${folder}\n${size}\nМодулей ${code.length}, картинок ${images.length}`);
+console.log(`Готово: dist/${folder}\n${size}\nМодулей ${code.length}, картинок ${images.length}, файлов игрового экрана ${hud.size}`);

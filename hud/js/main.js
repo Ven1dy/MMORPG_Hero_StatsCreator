@@ -1,0 +1,117 @@
+/**
+ * Точка входа: собирает бой, задания, интерфейс и сцену, затем ведет общий цикл кадров.
+ */
+import { keepFit } from './core/fit.js';
+import { createBattle } from './game/battle.js';
+import { needOf } from './game/need.js';
+import { setOpening } from './game/opening.js';
+import { createQuests } from './game/quests.js';
+import { createTravel } from './game/travel.js';
+import { createCastbar } from './ui/castbar.js';
+import { createChat } from './ui/chat.js';
+import { createMenu } from './ui/menu.js';
+import { createMinimap } from './ui/minimap.js';
+import { createPanels } from './ui/panels.js';
+import { createPlates } from './ui/plates.js';
+import { createTracker } from './ui/tracker.js';
+import { createVitals } from './ui/vitals.js';
+import { createWindows } from './ui/windows.js';
+
+const MAX_STEP = 60;
+const BEAT_UI = 50;
+const find = id => document.getElementById(id);
+
+const game = createBattle();
+const quests = createQuests();
+const travel = createTravel(key => quests.visit(key));
+
+const castbar = createCastbar(game);
+const chat = createChat(game);
+const windows = createWindows(quests, travel);
+const menu = createMenu((id, name) => windows.open(id) || castbar.announce(name, 'Цей екран ще не намальовано'));
+const minimap = createMinimap(game, quests, travel);
+const panels = createPanels(game);
+const plates = createPlates(game, find('plates'));
+const vitals = createVitals(game);
+const tracker = createTracker(quests, travel);
+find('hud').append(...vitals.nodes, minimap.node, tracker.node, chat.node, ...castbar.nodes, ...panels.nodes, menu.node, windows.node);
+
+/* События боя двигают задания */
+game.on('skill', ({ id }) => quests.notify(`cast:${id}`));
+game.on('down', () => quests.notify('kill'));
+game.on('combo', ({ id }) => quests.notify(`combo:${id}`));
+game.on('item', ({ id, item, on }) => on && quests.notify(`${item.toggle ? 'toggle' : 'item'}:${id}`));
+
+const hint = () => panels.hint(new Set(quests.active().flatMap(q => (q.kind === 'main' ? needOf(quests.stepOf(q))?.id ?? [] : []))));
+quests.on('got', ({ text }) => chat.say(text));
+quests.on('step', ({ quest, step }) => {
+  if (quest.kind === 'main') castbar.announce(quest.name, step.text);
+  hint();
+});
+quests.on('done', ({ quest }) => {
+  chat.say(`Завдання виконано: ${quest.name}.`);
+  castbar.announce('Завдання виконано', quest.name);
+  hint();
+});
+hint();
+
+/* После щелчка мышью фокус снимается: Enter открывает чат, а клавиши не нажимают прошлую кнопку повторно */
+addEventListener('click', e => {
+  if (e.detail && e.target.closest('button') && !e.target.closest('[role="dialog"], .chat')) document.activeElement.blur();
+});
+addEventListener('keydown', e => {
+  if (e.key === 'Escape') windows.close() || game.cancel();
+});
+
+let stage = null;
+let director = null;
+let size = 1;
+keepFit(find('hud'), [find('scene'), find('plates')], scale => {
+  size = scale;
+  stage?.resize(scale);
+});
+
+/* Без WebGL или three.js остается неподвижный кадр, интерфейс работает */
+async function startScene() {
+  const canvas = find('canvas');
+  try {
+    const { createStage } = await import('./fx/stage.js');
+    const { createDirector } = await import('./fx/director.js');
+    stage = await createStage(window.THREE, canvas);
+    stage.resize(size);
+    director = createDirector(stage, game);
+  } catch (error) {
+    console.warn('Сцена недоступна, показан неподвижный кадр:', error.message);
+    stage = director = null;
+  }
+}
+
+let last = 0;
+let sinceUi = BEAT_UI;
+function frame(now) {
+  const ms = Math.min(MAX_STEP, now - last);
+  last = now;
+  sinceUi += ms;
+  game.tick(ms);
+  travel.tick(ms);
+  castbar.update();
+  minimap.update();
+  windows.update();
+  /* Полосы и ячейки обновляются реже кадра сцены */
+  if (sinceUi >= BEAT_UI) {
+    sinceUi = 0;
+    for (const part of [vitals, plates, panels]) part.update();
+  }
+  if (director) {
+    director.frame(ms / 1000);
+    document.body.classList.add('is-live');
+  }
+  requestAnimationFrame(frame);
+}
+
+await startScene();
+setOpening(game);
+requestAnimationFrame(now => {
+  last = now;
+  frame(now);
+});

@@ -11,7 +11,7 @@ const CHECK = process.argv.includes('--check');
 const START = '<!-- index:start -->';
 const END = '<!-- index:end -->';
 
-const all = ['src', 'tests'].flatMap(listFiles);
+const all = ['src', 'hud', 'tests'].flatMap(listFiles);
 const files = all
   .filter(f => /\.(js|css)$/.test(f))
   .map(path => {
